@@ -126,54 +126,62 @@ function DataTabSkeleton() {
 
 function PlaygroundTabSkeleton() {
   return (
-    <div className="space-y-6">
-      <section className="space-y-5 rounded-lg border p-6">
-        <div>
-          <h3 className="font-medium">Bot information</h3>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Manage the name and description used to identify this bot.
-          </p>
+    <div className="grid min-w-0 flex-1 grid-cols-1 lg:items-start lg:grid-cols-[minmax(0,1fr)_minmax(24rem,26.5rem)]">
+      <div className="min-w-0 space-y-6 lg:pr-3">
+        <section className="space-y-5 rounded-lg border p-6">
+          <div>
+            <h3 className="font-medium">Bot information</h3>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Manage the name and description used to identify this bot.
+            </p>
+          </div>
+          <SkeletonField label="Name" />
+          <SkeletonField className="h-24 w-full" label="Description" />
+          <div className="flex justify-end">
+            <Button disabled type="button">
+              Save changes
+            </Button>
+          </div>
+        </section>
+        <section className="space-y-5 rounded-lg border p-6">
+          <div>
+            <h3 className="font-medium">Comportamento</h3>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Define how the bot should communicate and which language to use.
+            </p>
+          </div>
+          <div className="grid gap-5 md:grid-cols-2">
+            <SkeletonField label="Personality" />
+            <SkeletonField label="Language" />
+          </div>
+          <div className="flex justify-end">
+            <Button disabled type="button">
+              Save changes
+            </Button>
+          </div>
+        </section>
+        <section className="space-y-5 rounded-lg border p-6">
+          <div>
+            <h3 className="font-medium">Bot instructions</h3>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Adjust the main instructions used by the bot when generating
+              responses.
+            </p>
+          </div>
+          <SkeletonField className="h-32 w-full" label="System message" />
+          <div className="flex justify-end">
+            <Button disabled type="button">
+              Save changes
+            </Button>
+          </div>
+        </section>
+      </div>
+
+      <aside className="min-w-0 lg:sticky lg:top-4 lg:z-10 lg:self-start">
+        <div className="min-w-0 lg:min-h-[32rem]">
+          <DeploymentSkeleton variant="chat" />
         </div>
-        <SkeletonField label="Name" />
-        <SkeletonField className="h-24 w-full" label="Description" />
-        <div className="flex justify-end">
-          <Button disabled type="button">
-            Save changes
-          </Button>
-        </div>
-      </section>
-      <section className="space-y-5 rounded-lg border p-6">
-        <div>
-          <h3 className="font-medium">Comportamento</h3>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Define how the bot should communicate and which language to use.
-          </p>
-        </div>
-        <div className="grid gap-5 md:grid-cols-2">
-          <SkeletonField label="Personality" />
-          <SkeletonField label="Language" />
-        </div>
-        <div className="flex justify-end">
-          <Button disabled type="button">
-            Save changes
-          </Button>
-        </div>
-      </section>
-      <section className="space-y-5 rounded-lg border p-6">
-        <div>
-          <h3 className="font-medium">Bot instructions</h3>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Adjust the main instructions used by the bot when generating
-            responses.
-          </p>
-        </div>
-        <SkeletonField className="h-32 w-full" label="System message" />
-        <div className="flex justify-end">
-          <Button disabled type="button">
-            Save changes
-          </Button>
-        </div>
-      </section>
+      </aside>
     </div>
   );
 }
