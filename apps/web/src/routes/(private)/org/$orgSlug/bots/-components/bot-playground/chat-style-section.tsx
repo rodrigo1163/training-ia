@@ -24,6 +24,10 @@ import {
   floatingPositionOptions,
   type ChatConfigFormValues,
 } from "./form-utils";
+import type { ChatColorPalette, ChatTheme } from "@training-ia/contracts";
+
+type PaletteColorField = keyof ChatColorPalette;
+type PaletteColorPath = `style.colors.${ChatTheme}.${PaletteColorField}`;
 
 const shadowLabels: Record<(typeof chatShadowOptions)[number], string> = {
   none: "None",
@@ -93,9 +97,13 @@ function StyleSlider({
 export function ChatStyleSection({
   form,
   isSaving,
+  onPaletteThemeChange,
+  paletteTheme,
 }: {
   form: UseFormReturn<ChatConfigFormValues>;
   isSaving: boolean;
+  onPaletteThemeChange: (theme: ChatTheme) => void;
+  paletteTheme: ChatTheme;
 }) {
   return (
     <section className="mt-6 rounded-lg border bg-card p-6">
@@ -210,7 +218,25 @@ export function ChatStyleSection({
       </div>
 
       <div className="mt-6">
-        <h4 className="mb-4 text-sm font-medium">Component colors</h4>
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+          <h4 className="text-sm font-medium">Component colors</h4>
+          <div className="flex items-center gap-2">
+            <span className="text-xs text-muted-foreground">Theme:</span>
+            {(["light", "dark"] as const).map((theme) => (
+              <Button
+                aria-pressed={paletteTheme === theme}
+                disabled={isSaving}
+                key={theme}
+                onClick={() => onPaletteThemeChange(theme)}
+                size="sm"
+                type="button"
+                variant={paletteTheme === theme ? "default" : "outline"}
+              >
+                {theme === "light" ? "Light" : "Dark"}
+              </Button>
+            ))}
+          </div>
+        </div>
         <div className="grid min-w-0 gap-5 md:grid-cols-2">
           {(
             [
@@ -220,17 +246,23 @@ export function ChatStyleSection({
               ["inputBackgroundColor", "Input background"],
               ["inputTextColor", "Input text"],
               ["starterQuestionsTextColor", "Suggestions text"],
+              ["assistantMessageTextColor", "Assistant message text"],
+              ["userMessageTextColor", "User message text"],
               [
                 "assistantMessageBackgroundColor",
                 "Assistant message background",
               ],
               ["userMessageBackgroundColor", "User message background"],
+              ["launcherBackgroundColor", "Floating button background"],
+              ["chatBorderColor", "Chat border color"],
             ] as const
           ).map(([field, label]) => (
             <Controller
               control={form.control}
               key={field}
-              name={field}
+              name={
+                `style.colors.${paletteTheme}.${field}` as PaletteColorPath
+              }
               render={({ field: inputField, fieldState }) => (
                 <Field data-invalid={fieldState.invalid}>
                   <FieldLabel htmlFor={inputField.name}>{label}</FieldLabel>
@@ -257,6 +289,17 @@ export function ChatStyleSection({
                   {field === "footerBackgroundColor" && (
                     <p className="text-xs text-muted-foreground">
                       Leave empty to use the header background color.
+                    </p>
+                  )}
+                  {field === "chatBorderColor" && (
+                    <p className="text-xs text-muted-foreground">
+                      Used for the chat frame, message bubbles, suggestions, and input border.
+                    </p>
+                  )}
+                  {(field === "assistantMessageTextColor" ||
+                    field === "userMessageTextColor") && (
+                    <p className="text-xs text-muted-foreground">
+                      Leave empty to choose a readable text color automatically.
                     </p>
                   )}
                 </Field>

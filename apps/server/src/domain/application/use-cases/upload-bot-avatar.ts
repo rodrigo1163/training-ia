@@ -83,11 +83,20 @@ export class UploadBotAvatarUseCase {
       return left(configError);
     }
 
+    const styleError = bot.updateStyle({
+      ...bot.style,
+      avatarUrl: this.uploader.publicUrl({ key: storageKey }),
+    });
+    if (styleError) {
+      throw styleError;
+    }
+
     await this.bots.update(bot);
 
     if (previousStorageKey && previousStorageKey !== storageKey) {
       await this.uploader.deleteObject({ key: previousStorageKey });
     }
+
 
     return right({ bot });
   }

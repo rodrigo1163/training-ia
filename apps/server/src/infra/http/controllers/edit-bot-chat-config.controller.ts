@@ -9,16 +9,80 @@ import {
 } from '@nestjs/common';
 import z from 'zod';
 import type { OrganizationMember } from '@/domain/enterprise/entities/organization-member';
+import { MAX_CHAT_MESSAGE_LIMIT } from '@/domain/enterprise/entities/chat-config';
+import type { BotChatConfigPatch } from '@/domain/enterprise/entities/bot';
 import {
-  MAX_CHAT_MESSAGE_LIMIT,
-  type ChatConfigPatch,
-} from '@/domain/enterprise/entities/chat-config';
+  CHAT_COLOR_FIELDS,
+  CHAT_STYLE_LIMITS,
+  chatFontFamilies,
+  chatMessageFontSizes,
+  chatShadows,
+  floatingPositions,
+  launcherIcons,
+} from '@/domain/enterprise/entities/bot-style';
 import { EditBotChatConfigUseCase } from '@/domain/application/use-cases/edit-bot-chat-config';
 import { ResourceNotFoundError } from '@/core/errors/errors/resource-not-found-error';
 import { OrganizationGuard } from '@/infra/http/guards/organization.guard';
 import { OrganizationMemberContext } from '@/infra/http/decorators/organization-member.decorator';
 import { ZodValidationPipe } from '@/infra/http/pipes/zod-validation-pipe';
 import { BotPresenter } from '@/infra/http/presenters/bot-presenter';
+
+const colorPaletteShape = Object.fromEntries(
+  CHAT_COLOR_FIELDS.map((field) => [field, z.string().nullable()]),
+) as Record<(typeof CHAT_COLOR_FIELDS)[number], z.ZodNullable<z.ZodString>>;
+
+const styleSchema = z
+  .object({
+    avatarUrl: z.string().nullable(),
+    colors: z
+      .object({
+        light: z.object(colorPaletteShape).strict(),
+        dark: z.object(colorPaletteShape).strict(),
+      })
+      .strict(),
+    launcherSize: z
+      .number()
+      .int()
+      .min(CHAT_STYLE_LIMITS.launcherSize.min)
+      .max(CHAT_STYLE_LIMITS.launcherSize.max)
+      .nullable(),
+    launcherIcon: z.enum(launcherIcons).nullable(),
+    chatBorderWidth: z
+      .number()
+      .int()
+      .min(CHAT_STYLE_LIMITS.chatBorderWidth.min)
+      .max(CHAT_STYLE_LIMITS.chatBorderWidth.max)
+      .nullable(),
+    chatFontFamily: z.enum(chatFontFamilies).nullable(),
+    chatMessageFontSize: z.enum(chatMessageFontSizes).nullable(),
+    chatWidth: z
+      .number()
+      .int()
+      .min(CHAT_STYLE_LIMITS.chatWidth.min)
+      .max(CHAT_STYLE_LIMITS.chatWidth.max)
+      .nullable(),
+    chatHeight: z
+      .number()
+      .int()
+      .min(CHAT_STYLE_LIMITS.chatHeight.min)
+      .max(CHAT_STYLE_LIMITS.chatHeight.max)
+      .nullable(),
+    chatRadius: z
+      .number()
+      .int()
+      .min(CHAT_STYLE_LIMITS.chatRadius.min)
+      .max(CHAT_STYLE_LIMITS.chatRadius.max)
+      .nullable(),
+    messageRadius: z
+      .number()
+      .int()
+      .min(CHAT_STYLE_LIMITS.messageRadius.min)
+      .max(CHAT_STYLE_LIMITS.messageRadius.max)
+      .nullable(),
+    chatShadow: z.enum(chatShadows).nullable(),
+    floatingPosition: z.enum(floatingPositions).nullable(),
+  })
+  .strict();
 
 const chatConfigPatchSchema = z
   .object({
@@ -29,6 +93,7 @@ const chatConfigPatchSchema = z
     generateStarterQuestionsAfterResponse: z.boolean(),
     initialMessage: z.string().nullable(),
     headerStatusText: z.string().nullable(),
+    style: styleSchema,
     chatBackgroundColor: z.string().nullable(),
     headerFooterBackgroundColor: z.string().nullable(),
     footerBackgroundColor: z.string().nullable(),
@@ -92,7 +157,7 @@ export class EditBotChatConfigController {
     const result = await this.editChatConfig.execute({
       organizationMember,
       botSlug,
-      patch: body as ChatConfigPatch,
+      patch: body as BotChatConfigPatch,
     });
 
     if (result.isLeft()) {

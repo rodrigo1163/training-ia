@@ -25,17 +25,15 @@ const sendMessageInput: SendMessageInput = {
 test("uses the current visual defaults when style settings are absent", () => {
   const config = resolveChatConfig({});
 
-  assert.equal(config.chatWidth, 424);
-  assert.equal(config.chatHeight, 676);
-  assert.equal(config.chatRadius, 12);
-  assert.equal(config.messageRadius, 8);
-  assert.equal(config.chatShadow, "2xl");
-  assert.equal(config.floatingPosition, "bottom-right");
-  assert.equal(config.footerBackgroundColor, null);
-  assert.equal(config.inputBackgroundColor, null);
-  assert.equal(config.inputTextColor, null);
-  assert.equal(config.starterQuestionsTextColor, null);
-  assert.equal(defaultChatConfig.chatWidth, 424);
+  assert.equal(config.style.chatWidth, 424);
+  assert.equal(config.style.chatHeight, 676);
+  assert.equal(config.style.chatRadius, 12);
+  assert.equal(config.style.messageRadius, 8);
+  assert.equal(config.style.chatShadow, "2xl");
+  assert.equal(config.style.floatingPosition, "bottom-right");
+  assert.equal(config.style.colors.light.chatBackgroundColor, "#ffffff");
+  assert.equal(config.style.colors.dark.chatBackgroundColor, "#111827");
+  assert.equal(defaultChatConfig.style.chatWidth, 424);
 });
 
 async function getRequestError(response: Response) {

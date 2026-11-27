@@ -7,7 +7,8 @@ import {
 } from "@/hooks/use-bots";
 import type {
   Bot,
-  ChatConfig,
+  ChatTheme,
+  ChatWidgetConfig,
   EditBotInput,
 } from "@/api/bots/types";
 import { toast } from "@training-ia/ui/components/ui/toast";
@@ -51,19 +52,21 @@ export function BotPlayground({
   onOpenEmbed: () => Promise<void>;
   orgSlug: string;
 }) {
-  const [liveChatConfig, setLiveChatConfig] = useState<ChatConfig>(
-    bot.chatConfig,
-  );
+  const [liveChatConfig, setLiveChatConfig] = useState<ChatWidgetConfig>({
+    ...bot.chatConfig,
+    style: bot.style,
+  });
+  const [paletteTheme, setPaletteTheme] = useState<ChatTheme>("light");
   const [isChatConfigSaving, setIsChatConfigSaving] = useState(false);
-  const handleLiveChatConfigChange = useCallback((config: ChatConfig) => {
+  const handleLiveChatConfigChange = useCallback((config: ChatWidgetConfig) => {
     setLiveChatConfig((current) =>
       JSON.stringify(current) === JSON.stringify(config) ? current : config,
     );
   }, []);
 
   useEffect(() => {
-    setLiveChatConfig(bot.chatConfig);
-  }, [bot.chatConfig]);
+    setLiveChatConfig({ ...bot.chatConfig, style: bot.style });
+  }, [bot.chatConfig, bot.style]);
 
   const informationForm = useForm<InformationFormValues>({
     defaultValues: getInformationValues(bot),
@@ -186,6 +189,8 @@ export function BotPlayground({
           onInformationSubmit={onInformationSubmit}
           onInstructionsSubmit={onInstructionsSubmit}
           onLiveChatConfigChange={handleLiveChatConfigChange}
+          onPaletteThemeChange={setPaletteTheme}
+          paletteTheme={paletteTheme}
           orgSlug={orgSlug}
         />
       </div>
@@ -196,6 +201,7 @@ export function BotPlayground({
             <BotChat
               botSlug={botSlug}
               chatConfig={liveChatConfig}
+              previewTheme={paletteTheme}
               onOpenEmbed={onOpenEmbed}
               orgSlug={orgSlug}
             />

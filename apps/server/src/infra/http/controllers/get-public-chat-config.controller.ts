@@ -48,6 +48,7 @@ export class GetPublicChatConfigController {
     return {
       config: PublicChatConfigPresenter.toHTTP(
         result.value.bot.chatConfig,
+        result.value.bot.style,
         result.value.starterQuestions,
       ),
     };

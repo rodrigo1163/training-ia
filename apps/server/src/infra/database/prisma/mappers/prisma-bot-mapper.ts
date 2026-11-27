@@ -1,5 +1,6 @@
 import { UniqueEntityId } from '@/core/entities/unique-entity-id';
 import { Bot } from '@/domain/enterprise/entities/bot';
+import { normalizeBotStyle } from '@/domain/enterprise/entities/bot-style';
 import type { ChatConfig } from '@/domain/enterprise/entities/chat-config';
 import { Slug } from '@/domain/enterprise/value-objects/slug';
 import type {
@@ -55,6 +56,7 @@ export class PrismaBotMapper {
           maxMessagesPerDay: raw.maxMessagesPerDay,
           maxUserMessagesPerConversation: raw.maxUserMessagesPerConversation,
         },
+        style: normalizeBotStyle(raw.style),
         slug: Slug.create(raw.slug),
         createdAt: raw.createdAt,
         updatedAt: raw.updatedAt,
@@ -73,6 +75,7 @@ export class PrismaBotMapper {
       personality: bot.personality,
       language: bot.language,
       systemMessage: bot.systemMessage,
+      style: bot.style,
       avatarUrl: bot.chatConfig.avatarUrl,
       avatarStorageKey: bot.chatConfig.avatarStorageKey,
       inputPlaceholder: bot.chatConfig.inputPlaceholder,
@@ -117,6 +120,7 @@ export class PrismaBotMapper {
       personality: bot.personality,
       language: bot.language,
       systemMessage: bot.systemMessage,
+      style: bot.style,
       avatarUrl: bot.chatConfig.avatarUrl,
       avatarStorageKey: bot.chatConfig.avatarStorageKey,
       inputPlaceholder: bot.chatConfig.inputPlaceholder,

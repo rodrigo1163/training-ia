@@ -11,3 +11,21 @@ export {
   CHAT_LIMIT_ERROR_CODES,
   type ChatLimitErrorCode,
 } from './chat-errors.js';
+export {
+  CHAT_COLOR_FIELDS,
+  CHAT_STYLE_LIMITS,
+  chatFontFamilies,
+  chatMessageFontSizes,
+  chatShadows,
+  chatThemes,
+  floatingPositions,
+  launcherIcons,
+  type BotStyle,
+  type ChatColorPalette,
+  type ChatFontFamily,
+  type ChatMessageFontSize,
+  type ChatShadow,
+  type ChatTheme,
+  type FloatingPosition,
+  type LauncherIcon,
+} from './chat-style.js';

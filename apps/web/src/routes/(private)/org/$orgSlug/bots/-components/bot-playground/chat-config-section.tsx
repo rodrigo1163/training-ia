@@ -3,11 +3,18 @@ import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
 import { useEditChatConfigMutation } from "@/hooks/use-bots";
-import type { Bot, ChatConfig, ChatConfigPatch } from "@/api/bots/types";
+import type {
+  Bot,
+  ChatConfigPatch,
+  ChatWidgetConfig,
+} from "@/api/bots/types";
 import {
+  CHAT_COLOR_FIELDS,
   DEFAULT_CHAT_MODEL_ID,
   getChatModelDefinition,
   STARTER_QUESTIONS_MODEL_ID,
+  type BotStyle,
+  type ChatTheme,
 } from "@training-ia/contracts";
 import { toast } from "@training-ia/ui/components/ui/toast";
 
@@ -24,24 +31,55 @@ import {
   type ChatConfigFormValues,
 } from "./form-utils";
 
+function normalizePalette(
+  palette: ChatConfigFormValues["style"]["colors"]["light"],
+) {
+  return Object.fromEntries(
+    CHAT_COLOR_FIELDS.map((field) => [field, toNullableText(palette[field])]),
+  ) as BotStyle["colors"]["light"];
+}
+
+function getLiveStyle(
+  style: BotStyle,
+  values: ChatConfigFormValues,
+): BotStyle {
+  return {
+    ...style,
+    colors: {
+      light: normalizePalette(values.style.colors.light),
+      dark: normalizePalette(values.style.colors.dark),
+    },
+    chatWidth: values.chatWidth,
+    chatHeight: values.chatHeight,
+    chatRadius: values.chatRadius,
+    messageRadius: values.messageRadius,
+    chatShadow: values.chatShadow,
+    floatingPosition: values.floatingPosition,
+  };
+}
+
 export function ChatConfigSection({
   bot,
   botSlug,
   isOtherMutationPending,
   onLiveChatConfigChange,
+  onPaletteThemeChange,
   onSavingChange,
   orgSlug,
+  paletteTheme,
 }: {
   bot: Bot;
   botSlug: string;
   isOtherMutationPending: boolean;
-  onLiveChatConfigChange: (config: ChatConfig) => void;
+  onLiveChatConfigChange: (config: ChatWidgetConfig) => void;
+  onPaletteThemeChange: (theme: ChatTheme) => void;
   onSavingChange: (isSaving: boolean) => void;
   orgSlug: string;
+  paletteTheme: ChatTheme;
 }) {
   const chatConfigMutation = useEditChatConfigMutation(orgSlug, botSlug);
   const chatForm = useForm<ChatConfigFormValues>({
-    defaultValues: getChatConfigValues(bot.chatConfig),
+    defaultValues: getChatConfigValues(bot.chatConfig, bot.style),
     mode: "onChange",
     resolver: zodResolver(chatConfigSchema),
   });
@@ -85,7 +123,7 @@ export function ChatConfigSection({
     primaryModelDefinition,
   ]);
 
-  const liveChatConfig = useMemo(
+  const liveChatConfig = useMemo<ChatWidgetConfig>(
     () => ({
       ...bot.chatConfig,
       inputPlaceholder: toNullableText(liveValues.inputPlaceholder ?? ""),
@@ -95,43 +133,11 @@ export function ChatConfigSection({
         .map(({ value }) => (value ?? "").trim())
         .filter(Boolean),
       initialMessage: toNullableText(liveValues.initialMessage ?? ""),
+      assistantName: bot.chatConfig.assistantName,
       headerStatusText: toNullableText(liveValues.headerStatusText ?? ""),
-      chatBackgroundColor: toNullableText(liveValues.chatBackgroundColor ?? ""),
-      headerFooterBackgroundColor: toNullableText(
-        liveValues.headerFooterBackgroundColor ?? "",
-      ),
-      footerBackgroundColor: toNullableText(
-        liveValues.footerBackgroundColor ?? "",
-      ),
-      inputBackgroundColor: toNullableText(
-        liveValues.inputBackgroundColor ?? "",
-      ),
-      inputTextColor: toNullableText(liveValues.inputTextColor ?? ""),
-      starterQuestionsTextColor: toNullableText(
-        liveValues.starterQuestionsTextColor ?? "",
-      ),
-      assistantMessageBackgroundColor: toNullableText(
-        liveValues.assistantMessageBackgroundColor ?? "",
-      ),
-      userMessageBackgroundColor: toNullableText(
-        liveValues.userMessageBackgroundColor ?? "",
-      ),
-      chatWidth: liveValues.chatWidth ?? null,
-      chatHeight: liveValues.chatHeight ?? null,
-      chatRadius: liveValues.chatRadius ?? null,
-      messageRadius: liveValues.messageRadius ?? null,
-      chatShadow: liveValues.chatShadow ?? null,
-      floatingPosition: liveValues.floatingPosition ?? null,
-      model: liveValues.model ?? null,
-      temperature: liveValues.temperature ?? null,
-      maxTokens: liveValues.maxTokens ?? null,
-      maxMessagesPerDay: liveValues.maxMessagesPerDay ?? null,
-      maxUserMessagesPerConversation:
-        liveValues.maxUserMessagesPerConversation ?? null,
-      generateStarterQuestionsAfterResponse:
-        liveValues.generateStarterQuestionsAfterResponse ?? false,
+      style: getLiveStyle(bot.style, liveValues as ChatConfigFormValues),
     }),
-    [bot.chatConfig, liveValues],
+    [bot.chatConfig, bot.style, liveValues],
   );
 
   useEffect(() => {
@@ -146,10 +152,10 @@ export function ChatConfigSection({
     const botChanged = previousBotSlugRef.current !== botSlug;
 
     if (botChanged || !chatForm.formState.isDirty) {
-      chatForm.reset(getChatConfigValues(bot.chatConfig));
+      chatForm.reset(getChatConfigValues(bot.chatConfig, bot.style));
     }
     previousBotSlugRef.current = botSlug;
-  }, [botSlug, bot.chatConfig, chatForm]);
+  }, [botSlug, bot.chatConfig, bot.style, chatForm]);
 
   function onSubmit(values: ChatConfigFormValues) {
     if (isSaving) return;
@@ -177,48 +183,20 @@ export function ChatConfigSection({
     if (dirtyFields.headerStatusText) {
       patch.headerStatusText = toNullableText(values.headerStatusText);
     }
-    if (dirtyFields.chatBackgroundColor) {
-      patch.chatBackgroundColor = toNullableText(values.chatBackgroundColor);
-    }
-    if (dirtyFields.headerFooterBackgroundColor) {
-      patch.headerFooterBackgroundColor = toNullableText(
-        values.headerFooterBackgroundColor,
-      );
-    }
-    if (dirtyFields.footerBackgroundColor) {
-      patch.footerBackgroundColor = toNullableText(
-        values.footerBackgroundColor,
-      );
-    }
-    if (dirtyFields.inputBackgroundColor) {
-      patch.inputBackgroundColor = toNullableText(values.inputBackgroundColor);
-    }
-    if (dirtyFields.inputTextColor) {
-      patch.inputTextColor = toNullableText(values.inputTextColor);
-    }
-    if (dirtyFields.starterQuestionsTextColor) {
-      patch.starterQuestionsTextColor = toNullableText(
-        values.starterQuestionsTextColor,
-      );
-    }
-    if (dirtyFields.assistantMessageBackgroundColor) {
-      patch.assistantMessageBackgroundColor = toNullableText(
-        values.assistantMessageBackgroundColor,
-      );
-    }
-    if (dirtyFields.userMessageBackgroundColor) {
-      patch.userMessageBackgroundColor = toNullableText(
-        values.userMessageBackgroundColor,
-      );
-    }
-    if (dirtyFields.chatWidth) patch.chatWidth = values.chatWidth;
-    if (dirtyFields.chatHeight) patch.chatHeight = values.chatHeight;
-    if (dirtyFields.chatRadius) patch.chatRadius = values.chatRadius;
-    if (dirtyFields.messageRadius) patch.messageRadius = values.messageRadius;
-    if (dirtyFields.chatShadow) patch.chatShadow = values.chatShadow;
-    if (dirtyFields.floatingPosition) {
-      patch.floatingPosition = values.floatingPosition;
-    }
+
+    const styleFields = [
+      "chatWidth",
+      "chatHeight",
+      "chatRadius",
+      "messageRadius",
+      "chatShadow",
+      "floatingPosition",
+    ] as const;
+    const isStyleDirty =
+      Boolean(dirtyFields.style) ||
+      styleFields.some((field) => Boolean(dirtyFields[field]));
+    if (isStyleDirty) patch.style = getLiveStyle(bot.style, values);
+
     if (dirtyFields.model) patch.model = values.model;
     if (dirtyFields.temperature) patch.temperature = values.temperature;
     if (dirtyFields.maxTokens) patch.maxTokens = values.maxTokens;
@@ -239,7 +217,7 @@ export function ChatConfigSection({
         toast.add({ title: error.message, type: "error" });
       },
       onSuccess: (updatedBot) => {
-        chatForm.reset(getChatConfigValues(updatedBot.chatConfig));
+        chatForm.reset(getChatConfigValues(updatedBot.chatConfig, updatedBot.style));
         toast.add({
           title: "Chat configuration saved successfully.",
           type: "success",
@@ -253,7 +231,12 @@ export function ChatConfigSection({
       <ChatAvatarSection bot={bot} botSlug={botSlug} orgSlug={orgSlug} />
       <ChatConfigurationSection form={chatForm} isSaving={isSaving} />
       <StarterQuestionsSection form={chatForm} isSaving={isSaving} />
-      <ChatStyleSection form={chatForm} isSaving={isSaving} />
+      <ChatStyleSection
+        form={chatForm}
+        isSaving={isSaving}
+        onPaletteThemeChange={onPaletteThemeChange}
+        paletteTheme={paletteTheme}
+      />
       <AiConfigurationSection
         form={chatForm}
         isSaving={isSaving}

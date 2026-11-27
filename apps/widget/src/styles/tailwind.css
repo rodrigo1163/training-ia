@@ -12,11 +12,16 @@
 }
 
 .chat-shimmer {
-  background: linear-gradient(90deg, var(--muted-foreground) 25%, var(--foreground) 50%, var(--muted-foreground) 75%);
+  background: linear-gradient(90deg, #6b7280 25%, #111827 50%, #6b7280 75%);
   background-size: 200% 100%;
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
   -webkit-text-fill-color: transparent;
   animation: chat-shimmer 1.5s linear infinite;
+}
+
+.chat-widget-input::placeholder {
+  color: currentColor;
+  opacity: 0.65;
 }

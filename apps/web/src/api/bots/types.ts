@@ -1,4 +1,13 @@
-import type { ChatModelId } from "@training-ia/contracts";
+import type {
+  BotStyle,
+  ChatModelId,
+} from "@training-ia/contracts";
+
+export type {
+  BotStyle,
+  ChatColorPalette,
+  ChatTheme,
+} from "@training-ia/contracts";
 
 export const botPersonalities = [
   "NEUTRAL",
@@ -24,34 +33,21 @@ export type Bot = {
   language: string;
   systemMessage: string | null;
   chatConfig: ChatConfig;
+  style: BotStyle;
   slug: string;
   documentCount: number;
   createdAt: string;
 };
 
 export type ChatConfig = {
-  avatarUrl: string | null;
   inputPlaceholder: string | null;
   submitButtonText: string | null;
   showMessageTimestamps: boolean;
   starterQuestions: string[];
   generateStarterQuestionsAfterResponse: boolean;
   initialMessage: string | null;
+  assistantName: string | null;
   headerStatusText: string | null;
-  chatBackgroundColor: string | null;
-  headerFooterBackgroundColor: string | null;
-  footerBackgroundColor: string | null;
-  inputBackgroundColor: string | null;
-  inputTextColor: string | null;
-  starterQuestionsTextColor: string | null;
-  assistantMessageBackgroundColor: string | null;
-  userMessageBackgroundColor: string | null;
-  chatWidth: number | null;
-  chatHeight: number | null;
-  chatRadius: number | null;
-  messageRadius: number | null;
-  chatShadow: "none" | "sm" | "md" | "lg" | "2xl" | null;
-  floatingPosition: "bottom-right" | "bottom-left" | null;
   model: ChatModelId | null;
   temperature: number | null;
   maxTokens: number | null;
@@ -59,7 +55,16 @@ export type ChatConfig = {
   maxUserMessagesPerConversation: number | null;
 };
 
-export type ChatConfigPatch = Partial<Omit<ChatConfig, "avatarUrl">>;
+export type ChatWidgetConfig = Omit<
+  ChatConfig,
+  | "model"
+  | "temperature"
+  | "maxTokens"
+  | "maxMessagesPerDay"
+  | "maxUserMessagesPerConversation"
+> & { style: BotStyle };
+
+export type ChatConfigPatch = Partial<ChatConfig> & { style?: BotStyle };
 export type ChatConfigResponse = { bot?: Bot };
 
 export type EditBotInput = {

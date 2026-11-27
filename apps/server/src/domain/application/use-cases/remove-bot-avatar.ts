@@ -32,6 +32,9 @@ export class RemoveBotAvatarUseCase {
     });
     if (configError) throw configError;
 
+    const styleError = bot.updateStyle({ ...bot.style, avatarUrl: null });
+    if (styleError) throw styleError;
+
     await this.bots.update(bot);
 
     if (previousStorageKey) {

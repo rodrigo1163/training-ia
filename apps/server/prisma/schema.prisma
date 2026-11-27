@@ -115,6 +115,7 @@ model Bot {
   generateStarterQuestionsAfterResponse Boolean                       @default(false)
   initialMessage                        String?                       @db.Text
   headerStatusText                      String?
+  style                                 Json                          @default("{}")
   chatBackgroundColor                   String?
   headerFooterBackgroundColor           String?
   footerBackgroundColor                 String?

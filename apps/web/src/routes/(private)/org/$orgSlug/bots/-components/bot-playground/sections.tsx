@@ -1,6 +1,10 @@
 import type { UseFormReturn } from "react-hook-form";
 
-import type { Bot, ChatConfig } from "@/api/bots/types";
+import type {
+  Bot,
+  ChatTheme,
+  ChatWidgetConfig,
+} from "@/api/bots/types";
 
 import { BotBehaviorSection } from "./bot-behavior-section";
 import { BotInformationSection } from "./bot-information-section";
@@ -24,7 +28,9 @@ type BotPlaygroundSectionsProps = {
   onChatConfigSavingChange: (isSaving: boolean) => void;
   onInformationSubmit: (values: InformationFormValues) => void;
   onInstructionsSubmit: (values: InstructionsFormValues) => void;
-  onLiveChatConfigChange: (config: ChatConfig) => void;
+  onLiveChatConfigChange: (config: ChatWidgetConfig) => void;
+  onPaletteThemeChange: (theme: ChatTheme) => void;
+  paletteTheme: ChatTheme;
   orgSlug: string;
 };
 
@@ -41,6 +47,8 @@ export function BotPlaygroundSections({
   onInformationSubmit,
   onInstructionsSubmit,
   onLiveChatConfigChange,
+  onPaletteThemeChange,
+  paletteTheme,
   orgSlug,
 }: BotPlaygroundSectionsProps) {
   return (
@@ -65,8 +73,10 @@ export function BotPlaygroundSections({
         botSlug={botSlug}
         isOtherMutationPending={isOtherMutationPending}
         onLiveChatConfigChange={onLiveChatConfigChange}
+        onPaletteThemeChange={onPaletteThemeChange}
         onSavingChange={onChatConfigSavingChange}
         orgSlug={orgSlug}
+        paletteTheme={paletteTheme}
       />
     </div>
   );

@@ -1,30 +1,22 @@
-import type { ChatLimitErrorCode } from "@training-ia/contracts";
+import type {
+  BotStyle,
+  ChatColorPalette,
+  ChatLimitErrorCode,
+  ChatTheme,
+} from "@training-ia/contracts";
 
-export type { ChatLimitErrorCode };
+export type { BotStyle, ChatColorPalette, ChatLimitErrorCode, ChatTheme };
 
 export interface ChatConfig {
-  avatarUrl: string | null;
   inputPlaceholder: string | null;
   submitButtonText: string | null;
   showMessageTimestamps: boolean;
   starterQuestions: string[];
   generateStarterQuestionsAfterResponse: boolean;
   initialMessage: string | null;
+  assistantName?: string | null;
   headerStatusText: string | null;
-  chatBackgroundColor: string | null;
-  headerFooterBackgroundColor: string | null;
-  footerBackgroundColor: string | null;
-  inputBackgroundColor: string | null;
-  inputTextColor: string | null;
-  starterQuestionsTextColor: string | null;
-  assistantMessageBackgroundColor: string | null;
-  userMessageBackgroundColor: string | null;
-  chatWidth: number | null;
-  chatHeight: number | null;
-  chatRadius: number | null;
-  messageRadius: number | null;
-  chatShadow: "none" | "sm" | "md" | "lg" | "2xl" | null;
-  floatingPosition: "bottom-right" | "bottom-left" | null;
+  style?: BotStyle;
 }
 
 export interface ChatWidgetProps {
@@ -34,6 +26,7 @@ export interface ChatWidgetProps {
   openDelay?: number;
   displayMode?: "floating" | "inline";
   mode?: "test" | "public";
+  previewTheme?: ChatTheme;
   chatConfig?: ChatConfig;
   onFloatingPositionChange?: (position: "bottom-right" | "bottom-left") => void;
 }

@@ -1,12 +1,13 @@
 import type { ChatConfig } from '@/domain/enterprise/entities/chat-config';
+import type { BotStyle } from '@/domain/enterprise/entities/bot-style';
 
 export class PublicChatConfigPresenter {
   static toHTTP(
     config: ChatConfig,
+    style: BotStyle,
     starterQuestions = config.starterQuestions,
   ) {
     return {
-      avatarUrl: config.avatarUrl,
       inputPlaceholder: config.inputPlaceholder,
       submitButtonText: config.submitButtonText,
       showMessageTimestamps: config.showMessageTimestamps,
@@ -14,21 +15,9 @@ export class PublicChatConfigPresenter {
       generateStarterQuestionsAfterResponse:
         config.generateStarterQuestionsAfterResponse,
       initialMessage: config.initialMessage,
+      assistantName: null,
       headerStatusText: config.headerStatusText,
-      chatBackgroundColor: config.chatBackgroundColor,
-      headerFooterBackgroundColor: config.headerFooterBackgroundColor,
-      footerBackgroundColor: config.footerBackgroundColor,
-      inputBackgroundColor: config.inputBackgroundColor,
-      inputTextColor: config.inputTextColor,
-      starterQuestionsTextColor: config.starterQuestionsTextColor,
-      assistantMessageBackgroundColor: config.assistantMessageBackgroundColor,
-      userMessageBackgroundColor: config.userMessageBackgroundColor,
-      chatWidth: config.chatWidth,
-      chatHeight: config.chatHeight,
-      chatRadius: config.chatRadius,
-      messageRadius: config.messageRadius,
-      chatShadow: config.chatShadow,
-      floatingPosition: config.floatingPosition,
+      style,
     };
   }
 }

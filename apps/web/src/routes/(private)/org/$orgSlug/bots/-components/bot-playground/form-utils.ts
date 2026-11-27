@@ -12,6 +12,11 @@ import {
   getChatModelDefinition,
   type ChatModelId,
 } from "@training-ia/contracts";
+import type {
+  BotStyle,
+  ChatColorPalette,
+  ChatTheme,
+} from "@training-ia/contracts";
 import { isSafeCssColor } from "@training-ia/ui/helpers/chat-colors";
 
 import {
@@ -69,16 +74,50 @@ const chatColorSchema = z
     error: "Use a valid hexadecimal, RGB, or HSL color.",
   });
 
-export const DEFAULT_CHAT_COLORS = {
+const chatColorPaletteSchema = z.object({
+  chatBackgroundColor: chatColorSchema,
+  headerFooterBackgroundColor: chatColorSchema,
+  footerBackgroundColor: chatColorSchema,
+  inputBackgroundColor: chatColorSchema,
+  inputTextColor: chatColorSchema,
+  starterQuestionsTextColor: chatColorSchema,
+  assistantMessageBackgroundColor: chatColorSchema,
+  assistantMessageTextColor: chatColorSchema,
+  userMessageBackgroundColor: chatColorSchema,
+  userMessageTextColor: chatColorSchema,
+  launcherBackgroundColor: chatColorSchema,
+  chatBorderColor: chatColorSchema,
+});
+
+export const DEFAULT_CHAT_COLORS: ChatColorPalette = {
   chatBackgroundColor: "#ffffff",
   headerFooterBackgroundColor: "#0865cf",
-  footerBackgroundColor: "",
-  inputBackgroundColor: "",
-  inputTextColor: "",
-  starterQuestionsTextColor: "",
+  footerBackgroundColor: "#f8fafc",
+  inputBackgroundColor: "#ffffff",
+  inputTextColor: "#111827",
+  starterQuestionsTextColor: "#1f2937",
   assistantMessageBackgroundColor: "#f6f8fc",
+  assistantMessageTextColor: "#111827",
   userMessageBackgroundColor: "#0865cf",
-} as const;
+  userMessageTextColor: "#ffffff",
+  launcherBackgroundColor: "#0865cf",
+  chatBorderColor: "#e3eaf3",
+};
+
+export const DEFAULT_DARK_CHAT_COLORS: ChatColorPalette = {
+  chatBackgroundColor: "#111827",
+  headerFooterBackgroundColor: "#1f2937",
+  footerBackgroundColor: "#1f2937",
+  inputBackgroundColor: "#111827",
+  inputTextColor: "#f9fafb",
+  starterQuestionsTextColor: "#f9fafb",
+  assistantMessageBackgroundColor: "#1f2937",
+  assistantMessageTextColor: "#f9fafb",
+  userMessageBackgroundColor: "#2563eb",
+  userMessageTextColor: "#ffffff",
+  launcherBackgroundColor: "#2563eb",
+  chatBorderColor: "#374151",
+};
 
 const starterQuestionSchema = z.object({
   value: z
@@ -197,14 +236,12 @@ export const chatConfigSchema = z
     headerStatusText: z.string().max(CHAT_CONFIG_TEXT_LIMITS.headerStatusText, {
       error: `Header status must be at most ${CHAT_CONFIG_TEXT_LIMITS.headerStatusText} characters.`,
     }),
-    chatBackgroundColor: chatColorSchema,
-    headerFooterBackgroundColor: chatColorSchema,
-    footerBackgroundColor: chatColorSchema,
-    inputBackgroundColor: chatColorSchema,
-    inputTextColor: chatColorSchema,
-    starterQuestionsTextColor: chatColorSchema,
-    assistantMessageBackgroundColor: chatColorSchema,
-    userMessageBackgroundColor: chatColorSchema,
+    style: z.object({
+      colors: z.object({
+        light: chatColorPaletteSchema,
+        dark: chatColorPaletteSchema,
+      }),
+    }),
     chatWidth: z
       .number()
       .int()
@@ -293,7 +330,38 @@ export function getInstructionsValues(bot: Bot): InstructionsFormValues {
   return { systemMessage: bot.systemMessage ?? "" };
 }
 
-export function getChatConfigValues(config: ChatConfig): ChatConfigFormValues {
+const chatColorFields = [
+  "chatBackgroundColor",
+  "headerFooterBackgroundColor",
+  "footerBackgroundColor",
+  "inputBackgroundColor",
+  "starterQuestionsTextColor",
+  "inputTextColor",
+  "assistantMessageBackgroundColor",
+  "assistantMessageTextColor",
+  "userMessageBackgroundColor",
+  "userMessageTextColor",
+  "launcherBackgroundColor",
+  "chatBorderColor",
+] as const satisfies readonly (keyof ChatColorPalette)[];
+
+type FormColorPalette = {
+  [Field in keyof ChatColorPalette]: string;
+};
+
+function getPaletteValues(
+  colors: BotStyle["colors"][ChatTheme] | undefined,
+  defaults: ChatColorPalette,
+): FormColorPalette {
+  return Object.fromEntries(
+    chatColorFields.map((field) => [field, colors?.[field] ?? defaults[field]]),
+  ) as FormColorPalette;
+}
+
+export function getChatConfigValues(
+  config: ChatConfig,
+  style: BotStyle,
+): ChatConfigFormValues {
   return {
     inputPlaceholder: config.inputPlaceholder ?? "",
     submitButtonText: config.submitButtonText ?? "",
@@ -301,32 +369,19 @@ export function getChatConfigValues(config: ChatConfig): ChatConfigFormValues {
     starterQuestions: config.starterQuestions.map((value) => ({ value })),
     initialMessage: config.initialMessage ?? "",
     headerStatusText: config.headerStatusText ?? "",
-    chatBackgroundColor:
-      config.chatBackgroundColor ?? DEFAULT_CHAT_COLORS.chatBackgroundColor,
-    headerFooterBackgroundColor:
-      config.headerFooterBackgroundColor ??
-      DEFAULT_CHAT_COLORS.headerFooterBackgroundColor,
-    footerBackgroundColor:
-      config.footerBackgroundColor ?? DEFAULT_CHAT_COLORS.footerBackgroundColor,
-    inputBackgroundColor:
-      config.inputBackgroundColor ?? DEFAULT_CHAT_COLORS.inputBackgroundColor,
-    inputTextColor: config.inputTextColor ?? DEFAULT_CHAT_COLORS.inputTextColor,
-    starterQuestionsTextColor:
-      config.starterQuestionsTextColor ??
-      DEFAULT_CHAT_COLORS.starterQuestionsTextColor,
-    assistantMessageBackgroundColor:
-      config.assistantMessageBackgroundColor ??
-      DEFAULT_CHAT_COLORS.assistantMessageBackgroundColor,
-    userMessageBackgroundColor:
-      config.userMessageBackgroundColor ??
-      DEFAULT_CHAT_COLORS.userMessageBackgroundColor,
-    chatWidth: config.chatWidth ?? CHAT_STYLE_DEFAULTS.chatWidth,
-    chatHeight: config.chatHeight ?? CHAT_STYLE_DEFAULTS.chatHeight,
-    chatRadius: config.chatRadius ?? CHAT_STYLE_DEFAULTS.chatRadius,
-    messageRadius: config.messageRadius ?? CHAT_STYLE_DEFAULTS.messageRadius,
-    chatShadow: config.chatShadow ?? CHAT_STYLE_DEFAULTS.chatShadow,
+    style: {
+      colors: {
+        light: getPaletteValues(style.colors.light, DEFAULT_CHAT_COLORS),
+        dark: getPaletteValues(style.colors.dark, DEFAULT_DARK_CHAT_COLORS),
+      },
+    },
+    chatWidth: style.chatWidth ?? CHAT_STYLE_DEFAULTS.chatWidth,
+    chatHeight: style.chatHeight ?? CHAT_STYLE_DEFAULTS.chatHeight,
+    chatRadius: style.chatRadius ?? CHAT_STYLE_DEFAULTS.chatRadius,
+    messageRadius: style.messageRadius ?? CHAT_STYLE_DEFAULTS.messageRadius,
+    chatShadow: style.chatShadow ?? CHAT_STYLE_DEFAULTS.chatShadow,
     floatingPosition:
-      config.floatingPosition ?? CHAT_STYLE_DEFAULTS.floatingPosition,
+      style.floatingPosition ?? CHAT_STYLE_DEFAULTS.floatingPosition,
     model: config.model,
     temperature: config.temperature,
     maxTokens: config.maxTokens,

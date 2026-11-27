@@ -176,6 +176,7 @@ export const BotScalarFieldEnum = {
   generateStarterQuestionsAfterResponse: 'generateStarterQuestionsAfterResponse',
   initialMessage: 'initialMessage',
   headerStatusText: 'headerStatusText',
+  style: 'style',
   chatBackgroundColor: 'chatBackgroundColor',
   headerFooterBackgroundColor: 'headerFooterBackgroundColor',
   footerBackgroundColor: 'footerBackgroundColor',
@@ -382,6 +383,13 @@ export const SortOrder = {
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
 export const NullableJsonNullValueInput = {

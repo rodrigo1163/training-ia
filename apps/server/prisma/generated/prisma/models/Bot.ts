@@ -145,6 +145,7 @@ export type BotCountAggregateOutputType = {
   generateStarterQuestionsAfterResponse: number
   initialMessage: number
   headerStatusText: number
+  style: number
   chatBackgroundColor: number
   headerFooterBackgroundColor: number
   footerBackgroundColor: number
@@ -290,6 +291,7 @@ export type BotCountAggregateInputType = {
   generateStarterQuestionsAfterResponse?: true
   initialMessage?: true
   headerStatusText?: true
+  style?: true
   chatBackgroundColor?: true
   headerFooterBackgroundColor?: true
   footerBackgroundColor?: true
@@ -418,6 +420,7 @@ export type BotGroupByOutputType = {
   generateStarterQuestionsAfterResponse: boolean
   initialMessage: string | null
   headerStatusText: string | null
+  style: runtime.JsonValue
   chatBackgroundColor: string | null
   headerFooterBackgroundColor: string | null
   footerBackgroundColor: string | null
@@ -482,6 +485,7 @@ export type BotWhereInput = {
   generateStarterQuestionsAfterResponse?: Prisma.BoolFilter<"Bot"> | boolean
   initialMessage?: Prisma.StringNullableFilter<"Bot"> | string | null
   headerStatusText?: Prisma.StringNullableFilter<"Bot"> | string | null
+  style?: Prisma.JsonFilter<"Bot">
   chatBackgroundColor?: Prisma.StringNullableFilter<"Bot"> | string | null
   headerFooterBackgroundColor?: Prisma.StringNullableFilter<"Bot"> | string | null
   footerBackgroundColor?: Prisma.StringNullableFilter<"Bot"> | string | null
@@ -528,6 +532,7 @@ export type BotOrderByWithRelationInput = {
   generateStarterQuestionsAfterResponse?: Prisma.SortOrder
   initialMessage?: Prisma.SortOrderInput | Prisma.SortOrder
   headerStatusText?: Prisma.SortOrderInput | Prisma.SortOrder
+  style?: Prisma.SortOrder
   chatBackgroundColor?: Prisma.SortOrderInput | Prisma.SortOrder
   headerFooterBackgroundColor?: Prisma.SortOrderInput | Prisma.SortOrder
   footerBackgroundColor?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -578,6 +583,7 @@ export type BotWhereUniqueInput = Prisma.AtLeast<{
   generateStarterQuestionsAfterResponse?: Prisma.BoolFilter<"Bot"> | boolean
   initialMessage?: Prisma.StringNullableFilter<"Bot"> | string | null
   headerStatusText?: Prisma.StringNullableFilter<"Bot"> | string | null
+  style?: Prisma.JsonFilter<"Bot">
   chatBackgroundColor?: Prisma.StringNullableFilter<"Bot"> | string | null
   headerFooterBackgroundColor?: Prisma.StringNullableFilter<"Bot"> | string | null
   footerBackgroundColor?: Prisma.StringNullableFilter<"Bot"> | string | null
@@ -624,6 +630,7 @@ export type BotOrderByWithAggregationInput = {
   generateStarterQuestionsAfterResponse?: Prisma.SortOrder
   initialMessage?: Prisma.SortOrderInput | Prisma.SortOrder
   headerStatusText?: Prisma.SortOrderInput | Prisma.SortOrder
+  style?: Prisma.SortOrder
   chatBackgroundColor?: Prisma.SortOrderInput | Prisma.SortOrder
   headerFooterBackgroundColor?: Prisma.SortOrderInput | Prisma.SortOrder
   footerBackgroundColor?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -673,6 +680,7 @@ export type BotScalarWhereWithAggregatesInput = {
   generateStarterQuestionsAfterResponse?: Prisma.BoolWithAggregatesFilter<"Bot"> | boolean
   initialMessage?: Prisma.StringNullableWithAggregatesFilter<"Bot"> | string | null
   headerStatusText?: Prisma.StringNullableWithAggregatesFilter<"Bot"> | string | null
+  style?: Prisma.JsonWithAggregatesFilter<"Bot">
   chatBackgroundColor?: Prisma.StringNullableWithAggregatesFilter<"Bot"> | string | null
   headerFooterBackgroundColor?: Prisma.StringNullableWithAggregatesFilter<"Bot"> | string | null
   footerBackgroundColor?: Prisma.StringNullableWithAggregatesFilter<"Bot"> | string | null
@@ -713,6 +721,7 @@ export type BotCreateInput = {
   generateStarterQuestionsAfterResponse?: boolean
   initialMessage?: string | null
   headerStatusText?: string | null
+  style?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   chatBackgroundColor?: string | null
   headerFooterBackgroundColor?: string | null
   footerBackgroundColor?: string | null
@@ -759,6 +768,7 @@ export type BotUncheckedCreateInput = {
   generateStarterQuestionsAfterResponse?: boolean
   initialMessage?: string | null
   headerStatusText?: string | null
+  style?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   chatBackgroundColor?: string | null
   headerFooterBackgroundColor?: string | null
   footerBackgroundColor?: string | null
@@ -803,6 +813,7 @@ export type BotUpdateInput = {
   generateStarterQuestionsAfterResponse?: Prisma.BoolFieldUpdateOperationsInput | boolean
   initialMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   headerStatusText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  style?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   chatBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   headerFooterBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   footerBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -849,6 +860,7 @@ export type BotUncheckedUpdateInput = {
   generateStarterQuestionsAfterResponse?: Prisma.BoolFieldUpdateOperationsInput | boolean
   initialMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   headerStatusText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  style?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   chatBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   headerFooterBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   footerBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -894,6 +906,7 @@ export type BotCreateManyInput = {
   generateStarterQuestionsAfterResponse?: boolean
   initialMessage?: string | null
   headerStatusText?: string | null
+  style?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   chatBackgroundColor?: string | null
   headerFooterBackgroundColor?: string | null
   footerBackgroundColor?: string | null
@@ -934,6 +947,7 @@ export type BotUpdateManyMutationInput = {
   generateStarterQuestionsAfterResponse?: Prisma.BoolFieldUpdateOperationsInput | boolean
   initialMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   headerStatusText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  style?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   chatBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   headerFooterBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   footerBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -975,6 +989,7 @@ export type BotUncheckedUpdateManyInput = {
   generateStarterQuestionsAfterResponse?: Prisma.BoolFieldUpdateOperationsInput | boolean
   initialMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   headerStatusText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  style?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   chatBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   headerFooterBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   footerBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1039,6 +1054,7 @@ export type BotCountOrderByAggregateInput = {
   generateStarterQuestionsAfterResponse?: Prisma.SortOrder
   initialMessage?: Prisma.SortOrder
   headerStatusText?: Prisma.SortOrder
+  style?: Prisma.SortOrder
   chatBackgroundColor?: Prisma.SortOrder
   headerFooterBackgroundColor?: Prisma.SortOrder
   footerBackgroundColor?: Prisma.SortOrder
@@ -1313,6 +1329,7 @@ export type BotCreateWithoutOrganizationInput = {
   generateStarterQuestionsAfterResponse?: boolean
   initialMessage?: string | null
   headerStatusText?: string | null
+  style?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   chatBackgroundColor?: string | null
   headerFooterBackgroundColor?: string | null
   footerBackgroundColor?: string | null
@@ -1357,6 +1374,7 @@ export type BotUncheckedCreateWithoutOrganizationInput = {
   generateStarterQuestionsAfterResponse?: boolean
   initialMessage?: string | null
   headerStatusText?: string | null
+  style?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   chatBackgroundColor?: string | null
   headerFooterBackgroundColor?: string | null
   footerBackgroundColor?: string | null
@@ -1431,6 +1449,7 @@ export type BotScalarWhereInput = {
   generateStarterQuestionsAfterResponse?: Prisma.BoolFilter<"Bot"> | boolean
   initialMessage?: Prisma.StringNullableFilter<"Bot"> | string | null
   headerStatusText?: Prisma.StringNullableFilter<"Bot"> | string | null
+  style?: Prisma.JsonFilter<"Bot">
   chatBackgroundColor?: Prisma.StringNullableFilter<"Bot"> | string | null
   headerFooterBackgroundColor?: Prisma.StringNullableFilter<"Bot"> | string | null
   footerBackgroundColor?: Prisma.StringNullableFilter<"Bot"> | string | null
@@ -1471,6 +1490,7 @@ export type BotCreateWithoutDeploymentInput = {
   generateStarterQuestionsAfterResponse?: boolean
   initialMessage?: string | null
   headerStatusText?: string | null
+  style?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   chatBackgroundColor?: string | null
   headerFooterBackgroundColor?: string | null
   footerBackgroundColor?: string | null
@@ -1516,6 +1536,7 @@ export type BotUncheckedCreateWithoutDeploymentInput = {
   generateStarterQuestionsAfterResponse?: boolean
   initialMessage?: string | null
   headerStatusText?: string | null
+  style?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   chatBackgroundColor?: string | null
   headerFooterBackgroundColor?: string | null
   footerBackgroundColor?: string | null
@@ -1575,6 +1596,7 @@ export type BotUpdateWithoutDeploymentInput = {
   generateStarterQuestionsAfterResponse?: Prisma.BoolFieldUpdateOperationsInput | boolean
   initialMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   headerStatusText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  style?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   chatBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   headerFooterBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   footerBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1620,6 +1642,7 @@ export type BotUncheckedUpdateWithoutDeploymentInput = {
   generateStarterQuestionsAfterResponse?: Prisma.BoolFieldUpdateOperationsInput | boolean
   initialMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   headerStatusText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  style?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   chatBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   headerFooterBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   footerBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1663,6 +1686,7 @@ export type BotCreateWithoutDailyChatUsageInput = {
   generateStarterQuestionsAfterResponse?: boolean
   initialMessage?: string | null
   headerStatusText?: string | null
+  style?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   chatBackgroundColor?: string | null
   headerFooterBackgroundColor?: string | null
   footerBackgroundColor?: string | null
@@ -1708,6 +1732,7 @@ export type BotUncheckedCreateWithoutDailyChatUsageInput = {
   generateStarterQuestionsAfterResponse?: boolean
   initialMessage?: string | null
   headerStatusText?: string | null
+  style?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   chatBackgroundColor?: string | null
   headerFooterBackgroundColor?: string | null
   footerBackgroundColor?: string | null
@@ -1767,6 +1792,7 @@ export type BotUpdateWithoutDailyChatUsageInput = {
   generateStarterQuestionsAfterResponse?: Prisma.BoolFieldUpdateOperationsInput | boolean
   initialMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   headerStatusText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  style?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   chatBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   headerFooterBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   footerBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1812,6 +1838,7 @@ export type BotUncheckedUpdateWithoutDailyChatUsageInput = {
   generateStarterQuestionsAfterResponse?: Prisma.BoolFieldUpdateOperationsInput | boolean
   initialMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   headerStatusText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  style?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   chatBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   headerFooterBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   footerBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1855,6 +1882,7 @@ export type BotCreateWithoutGeneratedStarterQuestionsInput = {
   generateStarterQuestionsAfterResponse?: boolean
   initialMessage?: string | null
   headerStatusText?: string | null
+  style?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   chatBackgroundColor?: string | null
   headerFooterBackgroundColor?: string | null
   footerBackgroundColor?: string | null
@@ -1900,6 +1928,7 @@ export type BotUncheckedCreateWithoutGeneratedStarterQuestionsInput = {
   generateStarterQuestionsAfterResponse?: boolean
   initialMessage?: string | null
   headerStatusText?: string | null
+  style?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   chatBackgroundColor?: string | null
   headerFooterBackgroundColor?: string | null
   footerBackgroundColor?: string | null
@@ -1959,6 +1988,7 @@ export type BotUpdateWithoutGeneratedStarterQuestionsInput = {
   generateStarterQuestionsAfterResponse?: Prisma.BoolFieldUpdateOperationsInput | boolean
   initialMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   headerStatusText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  style?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   chatBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   headerFooterBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   footerBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2004,6 +2034,7 @@ export type BotUncheckedUpdateWithoutGeneratedStarterQuestionsInput = {
   generateStarterQuestionsAfterResponse?: Prisma.BoolFieldUpdateOperationsInput | boolean
   initialMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   headerStatusText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  style?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   chatBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   headerFooterBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   footerBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2047,6 +2078,7 @@ export type BotCreateWithoutDocumentsInput = {
   generateStarterQuestionsAfterResponse?: boolean
   initialMessage?: string | null
   headerStatusText?: string | null
+  style?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   chatBackgroundColor?: string | null
   headerFooterBackgroundColor?: string | null
   footerBackgroundColor?: string | null
@@ -2092,6 +2124,7 @@ export type BotUncheckedCreateWithoutDocumentsInput = {
   generateStarterQuestionsAfterResponse?: boolean
   initialMessage?: string | null
   headerStatusText?: string | null
+  style?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   chatBackgroundColor?: string | null
   headerFooterBackgroundColor?: string | null
   footerBackgroundColor?: string | null
@@ -2151,6 +2184,7 @@ export type BotUpdateWithoutDocumentsInput = {
   generateStarterQuestionsAfterResponse?: Prisma.BoolFieldUpdateOperationsInput | boolean
   initialMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   headerStatusText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  style?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   chatBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   headerFooterBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   footerBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2196,6 +2230,7 @@ export type BotUncheckedUpdateWithoutDocumentsInput = {
   generateStarterQuestionsAfterResponse?: Prisma.BoolFieldUpdateOperationsInput | boolean
   initialMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   headerStatusText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  style?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   chatBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   headerFooterBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   footerBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2239,6 +2274,7 @@ export type BotCreateManyOrganizationInput = {
   generateStarterQuestionsAfterResponse?: boolean
   initialMessage?: string | null
   headerStatusText?: string | null
+  style?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   chatBackgroundColor?: string | null
   headerFooterBackgroundColor?: string | null
   footerBackgroundColor?: string | null
@@ -2279,6 +2315,7 @@ export type BotUpdateWithoutOrganizationInput = {
   generateStarterQuestionsAfterResponse?: Prisma.BoolFieldUpdateOperationsInput | boolean
   initialMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   headerStatusText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  style?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   chatBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   headerFooterBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   footerBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2323,6 +2360,7 @@ export type BotUncheckedUpdateWithoutOrganizationInput = {
   generateStarterQuestionsAfterResponse?: Prisma.BoolFieldUpdateOperationsInput | boolean
   initialMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   headerStatusText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  style?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   chatBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   headerFooterBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   footerBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2367,6 +2405,7 @@ export type BotUncheckedUpdateManyWithoutOrganizationInput = {
   generateStarterQuestionsAfterResponse?: Prisma.BoolFieldUpdateOperationsInput | boolean
   initialMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   headerStatusText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  style?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   chatBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   headerFooterBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   footerBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2457,6 +2496,7 @@ export type BotSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = ru
   generateStarterQuestionsAfterResponse?: boolean
   initialMessage?: boolean
   headerStatusText?: boolean
+  style?: boolean
   chatBackgroundColor?: boolean
   headerFooterBackgroundColor?: boolean
   footerBackgroundColor?: boolean
@@ -2504,6 +2544,7 @@ export type BotSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extension
   generateStarterQuestionsAfterResponse?: boolean
   initialMessage?: boolean
   headerStatusText?: boolean
+  style?: boolean
   chatBackgroundColor?: boolean
   headerFooterBackgroundColor?: boolean
   footerBackgroundColor?: boolean
@@ -2546,6 +2587,7 @@ export type BotSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extension
   generateStarterQuestionsAfterResponse?: boolean
   initialMessage?: boolean
   headerStatusText?: boolean
+  style?: boolean
   chatBackgroundColor?: boolean
   headerFooterBackgroundColor?: boolean
   footerBackgroundColor?: boolean
@@ -2588,6 +2630,7 @@ export type BotSelectScalar = {
   generateStarterQuestionsAfterResponse?: boolean
   initialMessage?: boolean
   headerStatusText?: boolean
+  style?: boolean
   chatBackgroundColor?: boolean
   headerFooterBackgroundColor?: boolean
   footerBackgroundColor?: boolean
@@ -2612,7 +2655,7 @@ export type BotSelectScalar = {
   updatedAt?: boolean
 }
 
-export type BotOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "name" | "description" | "personality" | "language" | "systemMessage" | "avatarUrl" | "avatarStorageKey" | "inputPlaceholder" | "submitButtonText" | "showMessageTimestamps" | "starterQuestions" | "generateStarterQuestionsAfterResponse" | "initialMessage" | "headerStatusText" | "chatBackgroundColor" | "headerFooterBackgroundColor" | "footerBackgroundColor" | "inputBackgroundColor" | "inputTextColor" | "starterQuestionsTextColor" | "assistantMessageBackgroundColor" | "userMessageBackgroundColor" | "chatWidth" | "chatHeight" | "chatRadius" | "messageRadius" | "chatShadow" | "floatingPosition" | "model" | "temperature" | "maxTokens" | "maxMessagesPerDay" | "maxUserMessagesPerConversation" | "slug" | "createdAt" | "updatedAt", ExtArgs["result"]["bot"]>
+export type BotOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "name" | "description" | "personality" | "language" | "systemMessage" | "avatarUrl" | "avatarStorageKey" | "inputPlaceholder" | "submitButtonText" | "showMessageTimestamps" | "starterQuestions" | "generateStarterQuestionsAfterResponse" | "initialMessage" | "headerStatusText" | "style" | "chatBackgroundColor" | "headerFooterBackgroundColor" | "footerBackgroundColor" | "inputBackgroundColor" | "inputTextColor" | "starterQuestionsTextColor" | "assistantMessageBackgroundColor" | "userMessageBackgroundColor" | "chatWidth" | "chatHeight" | "chatRadius" | "messageRadius" | "chatShadow" | "floatingPosition" | "model" | "temperature" | "maxTokens" | "maxMessagesPerDay" | "maxUserMessagesPerConversation" | "slug" | "createdAt" | "updatedAt", ExtArgs["result"]["bot"]>
 export type BotInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   documents?: boolean | Prisma.Bot$documentsArgs<ExtArgs>
@@ -2654,6 +2697,7 @@ export type $BotPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
     generateStarterQuestionsAfterResponse: boolean
     initialMessage: string | null
     headerStatusText: string | null
+    style: runtime.JsonValue
     chatBackgroundColor: string | null
     headerFooterBackgroundColor: string | null
     footerBackgroundColor: string | null
@@ -3120,6 +3164,7 @@ export interface BotFieldRefs {
   readonly generateStarterQuestionsAfterResponse: Prisma.FieldRef<"Bot", 'Boolean'>
   readonly initialMessage: Prisma.FieldRef<"Bot", 'String'>
   readonly headerStatusText: Prisma.FieldRef<"Bot", 'String'>
+  readonly style: Prisma.FieldRef<"Bot", 'Json'>
   readonly chatBackgroundColor: Prisma.FieldRef<"Bot", 'String'>
   readonly headerFooterBackgroundColor: Prisma.FieldRef<"Bot", 'String'>
   readonly footerBackgroundColor: Prisma.FieldRef<"Bot", 'String'>
