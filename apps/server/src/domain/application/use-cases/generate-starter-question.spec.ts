@@ -418,6 +418,21 @@ describe('Generate starter question', () => {
     expect(generatedQuestions.created).toHaveLength(0);
   });
 
+  it('allows any valid origin when no origins are configured', async () => {
+    deployments.deployment = BotDeployment.create(
+      {
+        botId,
+        publicKey: 'public-key',
+        allowedOrigins: [],
+      },
+      deploymentId,
+    );
+
+    const result = await sut.execute(validRequest());
+
+    expect(result.isRight()).toBe(true);
+  });
+
   it('rejects invalid deployment, origin, conversation, and slot requests', async () => {
     deployments.deployment = null;
     const missingDeployment = await sut.execute(validRequest());

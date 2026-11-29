@@ -439,6 +439,25 @@ describe('Send bot message', () => {
     expect(result.value).toBeInstanceOf(OriginNotAllowedError);
   });
 
+  it('allows any valid origin when no origins are configured', async () => {
+    deployments.deployment = BotDeployment.create(
+      {
+        botId,
+        publicKey: 'public-key',
+        allowedOrigins: [],
+      },
+      deploymentId,
+    );
+
+    const result = await sut.execute({
+      ...validRequest(),
+      origin: 'https://other.example.com',
+    });
+
+    expect(result.isRight()).toBe(true);
+    expect(chats.createdTurn?.origin).toBe('https://other.example.com');
+  });
+
   it('rejects a conversation that does not belong to the deployment', async () => {
     chats.conversation = null;
 

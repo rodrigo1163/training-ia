@@ -127,7 +127,7 @@ export class SendBotMessageUseCase {
     const normalizedOrigin = this.normalizeOrigin(origin);
     const isOriginAllowed =
       normalizedOrigin !== null &&
-      deployment.allowedOrigins.includes(normalizedOrigin);
+      deployment.isOriginAllowed(normalizedOrigin);
 
     if (!isOriginAllowed) {
       return left(new OriginNotAllowedError());

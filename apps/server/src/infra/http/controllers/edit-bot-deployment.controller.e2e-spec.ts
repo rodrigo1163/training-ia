@@ -49,7 +49,7 @@ describe('Edit bot deployment (E2E)', () => {
         `/organization/${auth.organization.slug}/bots/support-bot/deployment`,
       )
       .send({
-        allowedOrigins: ['https://app.example.com'],
+        allowedOrigins: [],
         status: 'INACTIVE',
       })
       .expect(200);
@@ -59,7 +59,7 @@ describe('Edit bot deployment (E2E)', () => {
         id: expect.any(String),
         publicKey: expect.stringMatching(/^dep_/),
         status: 'INACTIVE',
-        allowedOrigins: ['https://app.example.com'],
+        allowedOrigins: [],
         createdAt: expect.any(String),
         updatedAt: expect.any(String),
       },

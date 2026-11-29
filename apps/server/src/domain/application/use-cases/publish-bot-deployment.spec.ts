@@ -47,6 +47,17 @@ describe('Publish bot deployment', () => {
     expect(deployments.items).toHaveLength(1);
   });
 
+  it('publishes a bot without restricting origins', async () => {
+    const result = await sut.execute({
+      organizationMember,
+      botSlug: 'support-bot',
+    });
+
+    expect(result.isRight()).toBe(true);
+    if (result.isLeft()) throw result.value;
+    expect(result.value.deployment.allowedOrigins).toEqual([]);
+  });
+
   it('rejects an unknown bot', async () => {
     const result = await sut.execute({
       organizationMember,

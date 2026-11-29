@@ -71,7 +71,7 @@ export class GenerateStarterQuestionUseCase {
     const normalizedOrigin = this.normalizeOrigin(input.origin);
     if (
       normalizedOrigin === null ||
-      !deployment.allowedOrigins.includes(normalizedOrigin)
+      !deployment.isOriginAllowed(normalizedOrigin)
     ) {
       return left(new OriginNotAllowedError());
     }

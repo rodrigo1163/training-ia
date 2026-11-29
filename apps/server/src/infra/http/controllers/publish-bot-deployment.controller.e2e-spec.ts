@@ -41,7 +41,7 @@ describe('Publish bot deployment (E2E)', () => {
       .post(
         `/organization/${auth.organization.slug}/bots/support-bot/deployment`,
       )
-      .send({ allowedOrigins: ['https://example.com'] })
+      .send({})
       .expect(201);
 
     expect(response.body).toEqual({
@@ -49,7 +49,7 @@ describe('Publish bot deployment (E2E)', () => {
         id: expect.any(String),
         publicKey: expect.stringMatching(/^dep_/),
         status: 'ACTIVE',
-        allowedOrigins: ['https://example.com'],
+        allowedOrigins: [],
         createdAt: expect.any(String),
         updatedAt: null,
       },

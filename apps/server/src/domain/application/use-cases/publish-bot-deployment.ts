@@ -11,7 +11,7 @@ import { DeploymentAlreadyExistsError } from './errors/deployment-already-exists
 interface PublishBotDeploymentUseCaseRequest {
   organizationMember: OrganizationMember;
   botSlug: string;
-  allowedOrigins: string[];
+  allowedOrigins?: string[];
 }
 
 type PublishBotDeploymentUseCaseResponse = Either<
@@ -53,7 +53,7 @@ export class PublishBotDeploymentUseCase {
     const deployment = BotDeployment.create({
       botId: bot.id,
       publicKey: `dep_${randomBytes(24).toString('base64url')}`,
-      allowedOrigins,
+      allowedOrigins: allowedOrigins ?? [],
     });
 
     await this.deployments.create(deployment);

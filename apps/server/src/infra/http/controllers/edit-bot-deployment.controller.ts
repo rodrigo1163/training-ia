@@ -28,7 +28,6 @@ const editBodySchema = z
             { message: 'Origin must use HTTP or HTTPS.' },
           ),
       )
-      .min(1)
       .max(20)
       .optional(),
     status: z.enum(botDeploymentStatuses).optional(),

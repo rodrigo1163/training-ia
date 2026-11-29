@@ -86,15 +86,10 @@ export function BotEmbed({
     botSlug,
     query.data?.status,
   );
-  const originValues = form.watch("origins");
-  const hasAllowedOrigin = originValues.some(({ value }) => value.trim());
-
   function onSubmit(values: OriginsFormValues) {
     const allowedOrigins = values.origins
       .map(({ value }) => value.trim())
       .filter(Boolean);
-
-    if (allowedOrigins.length === 0) return;
 
     originsMutation.mutate({
       action: query.data ? "save" : "publish",
@@ -122,7 +117,8 @@ export function BotEmbed({
           <div>
             <h3 className="font-medium">Allowed origins</h3>
             <p className="mt-1 text-sm text-muted-foreground">
-              Define which websites can load and use this bot.
+              Optional. Leave empty to allow this bot on any website, or add
+              origins to restrict access.
             </p>
           </div>
 
@@ -179,7 +175,7 @@ export function BotEmbed({
             )}
             <div className="mt-4 flex justify-end">
               <Button
-                disabled={originsMutation.isPending || !hasAllowedOrigin}
+                disabled={originsMutation.isPending}
                 type="submit"
               >
                 {originsMutation.isPending
@@ -198,7 +194,7 @@ export function BotEmbed({
         <div>
           <h3 className="font-medium">Deployment status</h3>
           <p className="mt-1 text-sm text-muted-foreground">
-            Control the bot's availability on authorized websites.
+            Control the bot's availability on websites.
           </p>
         </div>
 

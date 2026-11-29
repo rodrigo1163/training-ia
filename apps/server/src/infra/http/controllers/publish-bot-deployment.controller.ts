@@ -28,8 +28,8 @@ const publishBodySchema = z.object({
           { message: 'Origin must use HTTP or HTTPS.' },
         ),
     )
-    .min(1)
-    .max(20),
+    .max(20)
+    .optional(),
 });
 type PublishBotDeploymentBody = z.infer<typeof publishBodySchema>;
 

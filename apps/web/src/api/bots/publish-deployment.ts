@@ -5,7 +5,7 @@ import type { BotDeployment, DeploymentResponse } from "./types";
 export async function publishDeployment(
   orgSlug: string,
   botSlug: string,
-  allowedOrigins: string[],
+  allowedOrigins?: string[],
 ): Promise<BotDeployment | null> {
   const response = await fetch(
     `${env.VITE_API_URL}/organization/${encodeURIComponent(orgSlug)}/bots/${encodeURIComponent(botSlug)}/deployment`,

@@ -49,6 +49,18 @@ describe('Edit bot deployment', () => {
     expect(deployments.items[0]?.updatedAt).toBeInstanceOf(Date);
   });
 
+  it('clears the allowed origins restriction', async () => {
+    const result = await sut.execute({
+      organizationMember,
+      botSlug: 'support-bot',
+      allowedOrigins: [],
+    });
+
+    expect(result.isRight()).toBe(true);
+    if (result.isLeft()) throw result.value;
+    expect(result.value.deployment.allowedOrigins).toEqual([]);
+  });
+
   it('rejects an unknown bot', async () => {
     const result = await sut.execute({
       organizationMember,

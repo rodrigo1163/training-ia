@@ -47,7 +47,7 @@ export class EditBotDeploymentUseCase {
 
     if (!deployment) return left(new ResourceNotFoundError());
 
-    if (allowedOrigins) {
+    if (allowedOrigins !== undefined) {
       deployment.allowedOrigins = allowedOrigins;
     }
 

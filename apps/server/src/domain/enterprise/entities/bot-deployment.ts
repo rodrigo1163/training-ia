@@ -7,7 +7,7 @@ export type BotDeploymentStatus = (typeof botDeploymentStatuses)[number];
 
 export class InvalidAllowedOriginsError extends Error {
   constructor() {
-    super('Allowed origins must contain between 1 and 20 unique HTTP(S) origins.');
+    super('Allowed origins must contain at most 20 unique HTTP(S) origins.');
   }
 }
 
@@ -30,7 +30,7 @@ export function normalizeAllowedOrigins(origins: string[]): string[] {
 
   const unique = [...new Set(normalized)];
 
-  if (unique.length < 1 || unique.length > 20) {
+  if (unique.length > 20) {
     throw new InvalidAllowedOriginsError();
   }
 
@@ -64,19 +64,29 @@ export class BotDeployment extends Entity<BotDeploymentProps> {
     this.touch();
   }
 
+  isOriginAllowed(origin: string) {
+    return (
+      this.props.allowedOrigins.length === 0 ||
+      this.props.allowedOrigins.includes(origin)
+    );
+  }
+
   private touch() {
     this.props.updatedAt = new Date();
   }
 
   static create(
-    props: Optional<BotDeploymentProps, 'status' | 'createdAt' | 'updatedAt'>,
+    props: Optional<
+      BotDeploymentProps,
+      'status' | 'allowedOrigins' | 'createdAt' | 'updatedAt'
+    >,
     id?: UniqueEntityId,
   ) {
     return new BotDeployment(
       {
         ...props,
         status: props.status ?? 'ACTIVE',
-        allowedOrigins: normalizeAllowedOrigins(props.allowedOrigins),
+        allowedOrigins: normalizeAllowedOrigins(props.allowedOrigins ?? []),
         createdAt: props.createdAt ?? new Date(),
         updatedAt: props.updatedAt ?? null,
       },

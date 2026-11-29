@@ -1,8 +1,11 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 import { Button } from "@training-ia/ui/components/ui/button";
 import { env } from "@/env";
-import { useDeploymentQuery } from "@/hooks/use-deployment";
+import {
+  useDeploymentMutation,
+  useDeploymentQuery,
+} from "@/hooks/use-deployment";
 import type { ChatTheme, ChatWidgetConfig } from "@/api/bots/types";
 
 import { DeploymentError } from "./deployment-error";
@@ -55,11 +58,38 @@ export function BotChat({
   } | null>(null);
   const [scriptAttempt, setScriptAttempt] = useState(0);
   const query = useDeploymentQuery(orgSlug, botSlug);
+  const publishMutation = useDeploymentMutation(orgSlug, botSlug);
+  const autoPublishAttemptRef = useRef<string | null>(null);
+  const deploymentIdentity = `${orgSlug}/${botSlug}`;
   const deploymentKey = query.data?.publicKey;
   const deploymentStatus = query.data?.status;
 
+  const publishWithoutOriginRestrictions = useCallback(() => {
+    autoPublishAttemptRef.current = deploymentIdentity;
+    publishMutation.mutate({ action: "publish", allowedOrigins: [] });
+  }, [deploymentIdentity, publishMutation.mutate]);
+
   chatConfigRef.current = chatConfig;
   previewThemeRef.current = previewTheme;
+
+  useEffect(() => {
+    if (
+      query.isPending ||
+      query.isError ||
+      query.data ||
+      autoPublishAttemptRef.current === deploymentIdentity
+    ) {
+      return;
+    }
+
+    publishWithoutOriginRestrictions();
+  }, [
+    deploymentIdentity,
+    publishWithoutOriginRestrictions,
+    query.data,
+    query.isError,
+    query.isPending,
+  ]);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -135,7 +165,12 @@ export function BotChat({
     );
   }, [chatConfig, deploymentKey, deploymentStatus, previewTheme]);
 
-  if (query.isPending) return <DeploymentSkeleton variant="chat" />;
+  if (
+    query.isPending ||
+    (!query.data && !query.isError && !publishMutation.isError)
+  ) {
+    return <DeploymentSkeleton variant="chat" />;
+  }
 
   if (query.isError && !query.data) {
     return (
@@ -146,15 +181,16 @@ export function BotChat({
     );
   }
 
-  if (!query.data) {
+  if (!query.data && publishMutation.isError) {
     return (
-      <ChatUnavailable
-        action={{ label: "Configure publication", onClick: onOpenEmbed }}
-        description="Publish the bot to start testing conversations here."
-        title="The bot is not published yet"
+      <DeploymentError
+        onOpenEmbed={onOpenEmbed}
+        onRetry={publishWithoutOriginRestrictions}
       />
     );
   }
+
+  if (!query.data) return <DeploymentSkeleton variant="chat" />;
 
   if (query.data.status !== "ACTIVE") {
     return (
