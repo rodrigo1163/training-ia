@@ -4,9 +4,14 @@ import { Prisma } from '../../../../../prisma/generated/prisma/client';
 import type {
   ChatRepository,
   CompleteAssistantInput,
+  ChatConversationSummary,
   CreateChatTurnInput,
   CreatedChatTurn,
 } from '@/domain/application/repositories/chat-repository';
+import type {
+  PaginationParams,
+  PaginationResult,
+} from '@/core/repositories/pagination-params';
 import type { ChatConversation } from '@/domain/enterprise/entities/chat-conversation';
 import type { ChatMessage } from '@/domain/enterprise/entities/chat-message';
 import {
@@ -61,6 +66,54 @@ export class PrismaChatRepository implements ChatRepository {
     }
 
     return PrismaChatMapper.messageToDomain(message);
+  }
+
+  async findManyConversationSummariesByDeploymentId(
+    deploymentId: string,
+    { page, pageSize }: PaginationParams,
+  ): Promise<PaginationResult<ChatConversationSummary>> {
+    const [conversations, totalItems] = await Promise.all([
+      this.prisma.chatConversation.findMany({
+        where: { deploymentId },
+        orderBy: [{ lastMessageAt: 'desc' }, { id: 'desc' }],
+        skip: (page - 1) * pageSize,
+        take: pageSize,
+        include: {
+          messages: {
+            orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
+            take: 1,
+          },
+        },
+      }),
+      this.prisma.chatConversation.count({ where: { deploymentId } }),
+    ]);
+
+    return {
+      items: conversations.map((conversation) =>
+        PrismaChatMapper.conversationSummaryToDomain(conversation),
+      ),
+      totalItems,
+    };
+  }
+
+  async findManyMessagesByConversationId(
+    conversationId: string,
+    { page, pageSize }: PaginationParams,
+  ): Promise<PaginationResult<ChatMessage>> {
+    const [messages, totalItems] = await Promise.all([
+      this.prisma.chatMessage.findMany({
+        where: { conversationId },
+        orderBy: [{ createdAt: 'asc' }, { id: 'asc' }],
+        skip: (page - 1) * pageSize,
+        take: pageSize,
+      }),
+      this.prisma.chatMessage.count({ where: { conversationId } }),
+    ]);
+
+    return {
+      items: messages.map(PrismaChatMapper.messageToDomain),
+      totalItems,
+    };
   }
 
   async hasActiveAssistant(conversationId: string): Promise<boolean> {

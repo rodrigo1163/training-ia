@@ -32,16 +32,30 @@ class FakeChatRepository implements ChatRepository {
     return this.conversation;
   }
 
-  async findMessageByIdAndConversationId() { return null; }
-  async findMessageByClientMessageId() { return null; }
-  async hasActiveAssistant() { return false; }
+  async findManyConversationSummariesByDeploymentId() {
+    return { items: [], totalItems: 0 };
+  }
+  async findManyMessagesByConversationId() {
+    return { items: [], totalItems: 0 };
+  }
+  async findMessageByIdAndConversationId() {
+    return null;
+  }
+  async findMessageByClientMessageId() {
+    return null;
+  }
+  async hasActiveAssistant() {
+    return false;
+  }
   async createTurn(): Promise<never> {
     throw new Error('Not used by this test.');
   }
-  async findRecentCompletedMessages() { return []; }
-  async markAssistantStreaming() { }
-  async completeAssistant() { }
-  async failAssistant() { }
+  async findRecentCompletedMessages() {
+    return [];
+  }
+  async markAssistantStreaming() {}
+  async completeAssistant() {}
+  async failAssistant() {}
 }
 
 class FakeGeneratedStarterQuestionRepository extends GeneratedStarterQuestionRepository {
@@ -51,14 +65,20 @@ class FakeGeneratedStarterQuestionRepository extends GeneratedStarterQuestionRep
     conversationId?: string;
   }> = [];
 
-  async findByBotId() { return this.questions; }
+  async findByBotId() {
+    return this.questions;
+  }
   async findByBotIdForConversation(botId: string, conversationId?: string) {
     this.findByBotIdForConversationCalls.push({ botId, conversationId });
     return this.questions;
   }
-  async findByIdempotencyKey() { return null; }
-  async create() { return null; }
-  async markUsed() { }
+  async findByIdempotencyKey() {
+    return null;
+  }
+  async create() {
+    return null;
+  }
+  async markUsed() {}
 }
 
 async function makeTestContext() {
@@ -66,10 +86,7 @@ async function makeTestContext() {
   const deployments = new InMemoryBotDeploymentRepository();
   const chats = new FakeChatRepository();
   const generatedQuestions = new FakeGeneratedStarterQuestionRepository();
-  const bot = makeBot(
-    { name: 'Support Bot' },
-    botId,
-  );
+  const bot = makeBot({ name: 'Support Bot' }, botId);
   const deployment = BotDeployment.create(
     {
       botId: bot.id,
@@ -127,7 +144,10 @@ describe('Get public chat config', () => {
   it('returns the config when the conversation belongs to the deployment', async () => {
     const context = await makeTestContext();
     context.chats.conversation = ChatConversation.create(
-      { deploymentId: context.deployment.id, origin: 'https://app.example.com' },
+      {
+        deploymentId: context.deployment.id,
+        origin: 'https://app.example.com',
+      },
       conversationId,
     );
 
@@ -162,7 +182,9 @@ describe('Get public chat config', () => {
     expect(result.isLeft()).toBe(true);
     if (result.isRight()) throw new Error('Expected a not found error.');
     expect(result.value).toBeInstanceOf(PublicChatNotFoundError);
-    expect(context.generatedQuestions.findByBotIdForConversationCalls).toEqual([]);
+    expect(context.generatedQuestions.findByBotIdForConversationCalls).toEqual(
+      [],
+    );
   });
 
   it('returns PublicChatNotFoundError when the conversation belongs to another deployment', async () => {
@@ -183,7 +205,9 @@ describe('Get public chat config', () => {
     expect(result.isLeft()).toBe(true);
     if (result.isRight()) throw new Error('Expected a not found error.');
     expect(result.value).toBeInstanceOf(PublicChatNotFoundError);
-    expect(context.generatedQuestions.findByBotIdForConversationCalls).toEqual([]);
+    expect(context.generatedQuestions.findByBotIdForConversationCalls).toEqual(
+      [],
+    );
   });
 
   it('does not use an invalid conversation to filter persisted questions', async () => {
@@ -203,7 +227,9 @@ describe('Get public chat config', () => {
     });
 
     expect(result.isLeft()).toBe(true);
-    expect(context.generatedQuestions.findByBotIdForConversationCalls).toHaveLength(0);
+    expect(
+      context.generatedQuestions.findByBotIdForConversationCalls,
+    ).toHaveLength(0);
   });
 
   it('prioritizes configured questions and fills the remaining slots from the catalog', async () => {

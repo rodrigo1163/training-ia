@@ -1,5 +1,5 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useEffect } from "react";
+import { useCallback, useEffect } from "react";
 
 import { useBotQuery } from "@/hooks/use-bots";
 
@@ -7,6 +7,7 @@ import { BotDetailsError } from "./-components/bot-details-error";
 import { BotDetailsSkeleton } from "./-components/bot-details-skeleton";
 import { BotEmbed } from "./-components/bot-embed";
 import { BotPlayground } from "./-components/bot-playground/bot-playground";
+import { ChatHistory } from "./-components/chat-history/chat-history";
 import { FetchDataTable } from "./-components/fetch-data-table";
 import { UploadActions } from "./-components/upload-actions";
 import {
@@ -16,7 +17,7 @@ import {
   TabsTrigger,
 } from "@training-ia/ui/components/ui/tabs";
 
-const botTabs = ["data", "playground", "embed"] as const;
+const botTabs = ["data", "playground", "embed", "history"] as const;
 type BotTab = (typeof botTabs)[number];
 
 function isBotTab(value: unknown): value is BotTab {
@@ -25,20 +26,25 @@ function isBotTab(value: unknown): value is BotTab {
 
 export const Route = createFileRoute("/(private)/org/$orgSlug/bots/$botSlug")({
   head: () => ({ meta: [{ title: "Bot | Training IA" }] }),
-  validateSearch: (search): { tab?: BotTab } => ({
+  validateSearch: (search): { tab?: BotTab; conversationId?: string } => ({
     tab:
       search.tab === "chat"
         ? "playground"
         : isBotTab(search.tab)
           ? search.tab
           : "data",
+    conversationId:
+      typeof search.conversationId === "string" &&
+      search.conversationId.length > 0
+        ? search.conversationId
+        : undefined,
   }),
   component: BotDetailsPage,
 });
 
 function BotDetailsPage() {
   const { orgSlug, botSlug } = Route.useParams();
-  const { tab } = Route.useSearch();
+  const { conversationId, tab } = Route.useSearch();
   const activeTab = tab ?? "data";
   const navigate = useNavigate();
   const query = useBotQuery(orgSlug, botSlug);
@@ -68,6 +74,21 @@ function BotDetailsPage() {
   };
 
   const handleOpenEmbed = () => setActiveTab("embed");
+  const handleConversationChange = useCallback(
+    async (nextConversationId: string | undefined) => {
+      await navigate({
+        params: { botSlug, orgSlug },
+        replace: true,
+        search: (previous) => ({
+          ...previous,
+          conversationId: nextConversationId,
+          tab: "history",
+        }),
+        to: "/org/$orgSlug/bots/$botSlug",
+      });
+    },
+    [botSlug, navigate, orgSlug],
+  );
 
   if (query.isPending) {
     return <BotDetailsSkeleton tab={activeTab} />;
@@ -90,10 +111,11 @@ function BotDetailsPage() {
         onValueChange={setActiveTab}
         value={activeTab}
       >
-        <TabsList className="grid w-full grid-cols-3">
+        <TabsList className="grid h-auto w-full grid-cols-2 sm:grid-cols-4">
           <TabsTrigger value="data">Dados</TabsTrigger>
           <TabsTrigger value="playground">Editor</TabsTrigger>
           <TabsTrigger value="embed">Incorporação</TabsTrigger>
+          <TabsTrigger value="history">Histórico</TabsTrigger>
         </TabsList>
 
         <TabsContent
@@ -124,6 +146,18 @@ function BotDetailsPage() {
 
         <TabsContent className="mt-4 min-h-0 min-w-0 flex-1" value="embed">
           {query.data && <BotEmbed botSlug={botSlug} orgSlug={orgSlug} />}
+        </TabsContent>
+
+        <TabsContent
+          className="mt-4 flex min-h-[34rem] min-w-0 flex-1 overflow-visible"
+          value="history"
+        >
+          <ChatHistory
+            botSlug={botSlug}
+            conversationId={conversationId}
+            onConversationChange={handleConversationChange}
+            orgSlug={orgSlug}
+          />
         </TabsContent>
       </Tabs>
     </div>

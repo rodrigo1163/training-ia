@@ -3,8 +3,9 @@ import { Button } from "@training-ia/ui/components/ui/button";
 import { Frame } from "@training-ia/ui/components/ui/frame";
 
 import { DeploymentSkeleton } from "./deployment-skeleton";
+import { ChatHistorySkeleton } from "./chat-history/chat-history-skeleton";
 
-type BotDetailsTab = "data" | "embed" | "playground";
+type BotDetailsTab = "data" | "embed" | "playground" | "history";
 
 function SkeletonField({
   label,
@@ -49,7 +50,10 @@ function DataTabSkeleton() {
         <div className="hidden min-w-0 @min-[60rem]:block">
           <div className="w-full min-w-[58rem]">
             <div className="grid grid-cols-[2.5rem_minmax(16rem,1fr)_6rem_7rem_8rem] items-center gap-4 border-b px-4 py-3 text-sm font-medium text-muted-foreground">
-              <span aria-label="Selecionar todos os documentos" className="sr-only">
+              <span
+                aria-label="Selecionar todos os documentos"
+                className="sr-only"
+              >
                 Selecionar todos os documentos
               </span>
               <Skeleton className="size-4 rounded-sm" />
@@ -189,6 +193,7 @@ function PlaygroundTabSkeleton() {
 function TabContentSkeleton({ tab }: { tab: BotDetailsTab }) {
   if (tab === "embed") return <DeploymentSkeleton variant="embed" />;
   if (tab === "playground") return <PlaygroundTabSkeleton />;
+  if (tab === "history") return <ChatHistorySkeleton />;
   return <DataTabSkeleton />;
 }
 
@@ -206,23 +211,27 @@ export function BotDetailsSkeleton({ tab }: { tab: BotDetailsTab }) {
       </div>
 
       <div className="min-h-0 min-w-0 flex-1 space-y-4">
-        <div className="grid h-10 w-full grid-cols-3 gap-1 rounded-md bg-muted p-1">
-          {(["data", "playground", "embed"] as const).map((value) => (
-            <span
-              className={`flex items-center justify-center rounded-sm px-3 text-sm ${
-                tab === value
-                  ? "bg-background font-medium text-foreground shadow-sm"
-                  : "text-muted-foreground"
-              }`}
-              key={value}
-            >
-              {value === "data"
-                ? "Data"
-                : value === "playground"
-                  ? "Playground"
-                  : "Embed"}
-            </span>
-          ))}
+        <div className="grid h-10 w-full grid-cols-4 gap-1 rounded-md bg-muted p-1">
+          {(["data", "playground", "embed", "history"] as const).map(
+            (value) => (
+              <span
+                className={`flex items-center justify-center rounded-sm px-3 text-sm ${
+                  tab === value
+                    ? "bg-background font-medium text-foreground shadow-sm"
+                    : "text-muted-foreground"
+                }`}
+                key={value}
+              >
+                {value === "data"
+                  ? "Data"
+                  : value === "playground"
+                    ? "Playground"
+                    : value === "embed"
+                      ? "Embed"
+                      : "Histórico"}
+              </span>
+            ),
+          )}
         </div>
         <TabContentSkeleton tab={tab} />
       </div>

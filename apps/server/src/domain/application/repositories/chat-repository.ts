@@ -1,5 +1,12 @@
-import type { ChatMessage, ChatPageContext } from '@/domain/enterprise/entities/chat-message';
+import type {
+  ChatMessage,
+  ChatPageContext,
+} from '@/domain/enterprise/entities/chat-message';
 import type { ChatConversation } from '@/domain/enterprise/entities/chat-conversation';
+import type {
+  PaginationParams,
+  PaginationResult,
+} from '@/core/repositories/pagination-params';
 
 export interface CreateChatTurnInput {
   botId: string;
@@ -21,6 +28,11 @@ export interface CreatedChatTurn {
   assistantMessage: ChatMessage;
 }
 
+export interface ChatConversationSummary {
+  conversation: ChatConversation;
+  lastMessage: ChatMessage | null;
+}
+
 export interface CompleteAssistantInput {
   assistantMessageId: string;
   content: string;
@@ -38,9 +50,25 @@ export interface CompleteAssistantInput {
 }
 
 export abstract class ChatRepository {
-  abstract findConversationByIdAndDeploymentId(id: string, deploymentId: string): Promise<ChatConversation | null>;
-  abstract findMessageByIdAndConversationId(id: string, conversationId: string): Promise<ChatMessage | null>;
-  abstract findMessageByClientMessageId(clientMessageId: string): Promise<ChatMessage | null>;
+  abstract findConversationByIdAndDeploymentId(
+    id: string,
+    deploymentId: string,
+  ): Promise<ChatConversation | null>;
+  abstract findMessageByIdAndConversationId(
+    id: string,
+    conversationId: string,
+  ): Promise<ChatMessage | null>;
+  abstract findMessageByClientMessageId(
+    clientMessageId: string,
+  ): Promise<ChatMessage | null>;
+  abstract findManyConversationSummariesByDeploymentId(
+    deploymentId: string,
+    params: PaginationParams,
+  ): Promise<PaginationResult<ChatConversationSummary>>;
+  abstract findManyMessagesByConversationId(
+    conversationId: string,
+    params: PaginationParams,
+  ): Promise<PaginationResult<ChatMessage>>;
   abstract hasActiveAssistant(conversationId: string): Promise<boolean>;
   abstract createTurn(input: CreateChatTurnInput): Promise<CreatedChatTurn>;
   abstract findRecentCompletedMessages(
@@ -50,5 +78,9 @@ export abstract class ChatRepository {
   ): Promise<ChatMessage[]>;
   abstract markAssistantStreaming(assistantMessageId: string): Promise<void>;
   abstract completeAssistant(input: CompleteAssistantInput): Promise<void>;
-  abstract failAssistant(assistantMessageId: string, code: string, message: string): Promise<void>;
+  abstract failAssistant(
+    assistantMessageId: string,
+    code: string,
+    message: string,
+  ): Promise<void>;
 }
