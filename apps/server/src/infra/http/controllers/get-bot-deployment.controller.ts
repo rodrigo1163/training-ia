@@ -35,7 +35,7 @@ export class GetBotDeploymentController {
         case ResourceNotFoundError:
           throw new NotFoundException(error.message);
         default:
-          throw new BadRequestException();
+          throw new BadRequestException(error.message);
       }
     }
 

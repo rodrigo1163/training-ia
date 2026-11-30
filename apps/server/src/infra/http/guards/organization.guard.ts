@@ -29,14 +29,18 @@ export class OrganizationGuard implements CanActivate {
     const userId = request.session?.user.id;
 
     if (!orgSlug || !userId) {
-      throw new ForbiddenException();
+      throw new ForbiddenException(
+        'Você não tem permissão para acessar esta organização.',
+      );
     }
 
     const organizationMember =
       await this.organizationMembers.findByOrgSlugAndUserId(orgSlug, userId);
 
     if (!organizationMember) {
-      throw new ForbiddenException();
+      throw new ForbiddenException(
+        'Você não tem permissão para acessar esta organização.',
+      );
     }
 
     request.organizationMember = organizationMember;

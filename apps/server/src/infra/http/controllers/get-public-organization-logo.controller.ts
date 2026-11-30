@@ -24,7 +24,7 @@ export class GetPublicOrganizationLogoController {
         key,
       )
     ) {
-      throw new NotFoundException();
+      throw new NotFoundException('Logo da organização não encontrada.');
     }
 
     try {
@@ -33,7 +33,7 @@ export class GetPublicOrganizationLogoController {
         type: object.contentType ?? 'image/webp',
       });
     } catch {
-      throw new NotFoundException();
+      throw new NotFoundException('Logo da organização não encontrada.');
     }
   }
 }

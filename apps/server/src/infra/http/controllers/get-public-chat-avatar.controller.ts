@@ -19,7 +19,7 @@ export class GetPublicChatAvatarController {
   @Header('Cache-Control', 'public, max-age=31536000, immutable')
   async handle(@Query('key') key: string | undefined) {
     if (!key || !isAvatarStorageKey(key)) {
-      throw new NotFoundException();
+      throw new NotFoundException('Avatar do chat não encontrado.');
     }
 
     try {
@@ -28,7 +28,7 @@ export class GetPublicChatAvatarController {
         type: object.contentType ?? 'image/webp',
       });
     } catch {
-      throw new NotFoundException();
+      throw new NotFoundException('Avatar do chat não encontrado.');
     }
   }
 }

@@ -72,7 +72,7 @@ describe('ChatConfig', () => {
           starterQuestions: ['How does it work?', '  how   does it work?  '],
         }),
       ),
-    ).toMatchObject({ message: 'Starter questions must be unique.' });
+    ).toMatchObject({ message: 'As perguntas iniciais devem ser únicas.' });
   });
 
   it('rejects invalid colors and numeric ranges', () => {
@@ -83,7 +83,7 @@ describe('ChatConfig', () => {
         }),
       ),
     ).toMatchObject({
-      message: 'chatBackgroundColor must be a valid CSS color.',
+      message: 'chatBackgroundColor deve ser uma cor CSS válida.',
     });
 
     expect(
@@ -92,7 +92,7 @@ describe('ChatConfig', () => {
           temperature: 3,
         }),
       ),
-    ).toMatchObject({ message: 'temperature must be between 0 and 2.' });
+    ).toMatchObject({ message: 'temperature deve ser entre 0 e 2.' });
   });
 
   it.each([
@@ -112,7 +112,7 @@ describe('ChatConfig', () => {
       expect(
         validateChatConfig(makeChatConfig({ maxMessagesPerDay: limit })),
       ).toMatchObject({
-        message: `maxMessagesPerDay must be an integer between 1 and ${MAX_CHAT_MESSAGE_LIMIT}.`,
+        message: `maxMessagesPerDay deve ser um número inteiro entre 1 e ${MAX_CHAT_MESSAGE_LIMIT}.`,
       });
     },
   );
@@ -125,7 +125,7 @@ describe('ChatConfig', () => {
           makeChatConfig({ maxUserMessagesPerConversation: limit }),
         ),
       ).toMatchObject({
-        message: `maxUserMessagesPerConversation must be an integer between 1 and ${MAX_CHAT_MESSAGE_LIMIT}.`,
+        message: `maxUserMessagesPerConversation deve ser um número inteiro entre 1 e ${MAX_CHAT_MESSAGE_LIMIT}.`,
       });
     },
   );
@@ -148,11 +148,11 @@ describe('ChatConfig', () => {
   it('rejects unknown shadow and floating position values', () => {
     expect(
       validateChatConfig(makeChatConfig({ chatShadow: 'huge' as never })),
-    ).toMatchObject({ message: 'chatShadow must be a valid shadow.' });
+    ).toMatchObject({ message: 'chatShadow deve ser uma sombra válida.' });
     expect(
       validateChatConfig(makeChatConfig({ floatingPosition: 'top' as never })),
     ).toMatchObject({
-      message: 'floatingPosition must be a valid position.',
+      message: 'floatingPosition deve ser uma posição válida.',
     });
   });
 });

@@ -72,7 +72,9 @@ export class GenerateStarterQuestionController {
           throw new BadRequestException(error.message);
         }
 
-        throw new BadRequestException();
+        throw new BadRequestException(
+          'Não foi possível processar a pergunta inicial.',
+        );
       }
 
       return result.value;
