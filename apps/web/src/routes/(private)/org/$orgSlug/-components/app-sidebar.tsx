@@ -39,7 +39,7 @@ const navSecondary = [
     title: "Configurações",
     items: [
       {
-        title: "Configurações da organização",
+        title: "Organização",
         to: "/org/$orgSlug/settings" as const,
         icon: Settings2Icon,
       },
