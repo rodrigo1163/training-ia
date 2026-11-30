@@ -30,9 +30,9 @@ export function BotInformationSection({
     <form noValidate onSubmit={form.handleSubmit(onSubmit)}>
       <section className="rounded-lg border bg-card p-6">
         <div>
-          <h3 className="font-medium">Bot information</h3>
+          <h3 className="font-medium">Informações do bot</h3>
           <p className="mt-1 text-sm text-muted-foreground">
-            Manage the name and description used to identify this bot.
+            Gerencie o nome e a descrição usados para identificar este bot.
           </p>
         </div>
 
@@ -42,7 +42,7 @@ export function BotInformationSection({
             name="name"
             render={({ field, fieldState }) => (
               <Field data-invalid={fieldState.invalid}>
-                <FieldLabel htmlFor={field.name}>Name</FieldLabel>
+                <FieldLabel htmlFor={field.name}>Nome</FieldLabel>
                 <Input
                   {...field}
                   aria-invalid={fieldState.invalid}
@@ -62,7 +62,7 @@ export function BotInformationSection({
             name="description"
             render={({ field, fieldState }) => (
               <Field data-invalid={fieldState.invalid}>
-                <FieldLabel>Description</FieldLabel>
+                <FieldLabel>Descrição</FieldLabel>
                 <DocumentTextEditor
                   ariaLabel="Bot description"
                   className="mb-0 h-64"
@@ -80,7 +80,7 @@ export function BotInformationSection({
         </div>
         <div className="mt-6 flex justify-end">
           <Button disabled={isSaving || !form.formState.isDirty} type="submit">
-            {isSaving ? "Saving..." : "Save changes"}
+            {isSaving ? "Salvando..." : "Salvar alterações"}
             {isSaving && <ButtonSpinner />}
           </Button>
         </div>

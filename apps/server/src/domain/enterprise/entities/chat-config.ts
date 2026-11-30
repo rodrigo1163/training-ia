@@ -86,12 +86,12 @@ function validateNullableText(
   maxLength: number,
 ): InvalidChatConfigError | null {
   if (value !== null && typeof value !== 'string') {
-    return new InvalidChatConfigError(`${field} must be a string or null.`);
+    return new InvalidChatConfigError(`${field} deve ser uma string ou nulo.`);
   }
 
   if (typeof value === 'string' && value.length > maxLength) {
     return new InvalidChatConfigError(
-      `${field} must be at most ${maxLength} characters.`,
+      `${field} deve ter no máximo ${maxLength} caracteres.`,
     );
   }
 
@@ -112,9 +112,9 @@ function validateNullableNumber(
     value < options.min ||
     value > options.max
   ) {
-    const integerMessage = options.integer ? ' an integer' : '';
+    const integerMessage = options.integer ? ' um número inteiro' : '';
     return new InvalidChatConfigError(
-      `${field} must be${integerMessage} between ${options.min} and ${options.max}.`,
+      `${field} deve ser${integerMessage} entre ${options.min} e ${options.max}.`,
     );
   }
 
@@ -128,7 +128,7 @@ export function validateChatConfig(
     config.avatarStorageKey !== null &&
     !isAvatarStorageKey(config.avatarStorageKey)
   ) {
-    return new InvalidChatConfigError('avatarStorageKey is invalid.');
+    return new InvalidChatConfigError('avatarStorageKey é inválido.');
   }
 
   if (config.avatarUrl !== null) {
@@ -138,7 +138,7 @@ export function validateChatConfig(
     try {
       new URL(config.avatarUrl);
     } catch {
-      return new InvalidChatConfigError('avatarUrl must be a valid URL.');
+      return new InvalidChatConfigError('avatarUrl deve ser uma URL válida.');
     }
   }
 
@@ -158,7 +158,7 @@ export function validateChatConfig(
       value !== null &&
       (typeof value !== 'string' || !colorPattern.test(value))
     ) {
-      return new InvalidChatConfigError(`${field} must be a valid CSS color.`);
+      return new InvalidChatConfigError(`${field} deve ser uma cor CSS válida.`);
     }
   }
 
@@ -172,7 +172,7 @@ export function validateChatConfig(
   }
 
   if (config.chatShadow !== null && !chatShadows.includes(config.chatShadow)) {
-    return new InvalidChatConfigError('chatShadow must be a valid shadow.');
+    return new InvalidChatConfigError('chatShadow deve ser uma sombra válida.');
   }
 
   if (
@@ -180,19 +180,19 @@ export function validateChatConfig(
     !floatingPositions.includes(config.floatingPosition)
   ) {
     return new InvalidChatConfigError(
-      'floatingPosition must be a valid position.',
+      'floatingPosition deve ser uma posição válida.',
     );
   }
 
   if (typeof config.showMessageTimestamps !== 'boolean') {
     return new InvalidChatConfigError(
-      'showMessageTimestamps must be a boolean.',
+      'showMessageTimestamps deve ser um booleano.',
     );
   }
 
   if (typeof config.generateStarterQuestionsAfterResponse !== 'boolean') {
     return new InvalidChatConfigError(
-      'generateStarterQuestionsAfterResponse must be a boolean.',
+      'generateStarterQuestionsAfterResponse deve ser um booleano.',
     );
   }
 
@@ -201,19 +201,19 @@ export function validateChatConfig(
     config.starterQuestions.length > 3
   ) {
     return new InvalidChatConfigError(
-      'Starter questions must contain at most three items.',
+      'As perguntas iniciais devem conter no máximo três itens.',
     );
   }
 
   const normalizedQuestions: string[] = [];
   for (const question of config.starterQuestions) {
     if (typeof question !== 'string' || question.trim().length === 0) {
-      return new InvalidChatConfigError('Starter questions must not be empty.');
+      return new InvalidChatConfigError('As perguntas iniciais não podem estar vazias.');
     }
 
     if (question.trim().length > 120) {
       return new InvalidChatConfigError(
-        'Starter questions must be at most 120 characters.',
+        'As perguntas iniciais devem ter no máximo 120 caracteres.',
       );
     }
 
@@ -223,7 +223,7 @@ export function validateChatConfig(
   }
 
   if (new Set(normalizedQuestions).size !== normalizedQuestions.length) {
-    return new InvalidChatConfigError('Starter questions must be unique.');
+    return new InvalidChatConfigError('As perguntas iniciais devem ser únicas.');
   }
 
   const temperatureError = validateNullableNumber(

@@ -51,7 +51,7 @@ export class UploadBotFileController {
     @OrganizationMemberContext() organizationMember: OrganizationMember,
   ) {
     if (!getSupportedDocumentExtension(file.originalname)) {
-      throw new BadRequestException('Invalid document extension');
+      throw new BadRequestException('Extensão de documento inválida.');
     }
 
     const result = await this.uploadFile.execute({

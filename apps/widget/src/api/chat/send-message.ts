@@ -46,7 +46,7 @@ export async function* sendMessage(
     const message =
       isRecord(payload) && typeof payload.message === "string"
         ? payload.message
-        : "Unable to send the message.";
+        : "Não foi possível enviar a mensagem.";
     const code =
       isRecord(payload) && isChatLimitErrorCode(payload.code)
         ? payload.code
@@ -58,7 +58,7 @@ export async function* sendMessage(
     );
   }
   if (!response.body) {
-    throw new ChatRequestError(502, "The server did not return a stream.");
+    throw new ChatRequestError(502, "O servidor não retornou um fluxo.");
   }
 
   for await (const event of parseSseStream(response.body)) {

@@ -16,7 +16,7 @@ function BotsPage() {
         <div>
           <h1 className="text-xl font-semibold">Bots</h1>
           <p className="text-sm text-muted-foreground">
-            Manage your bots and their documents.
+            Gerencie seus bots e documentos.
           </p>
         </div>
       </div>

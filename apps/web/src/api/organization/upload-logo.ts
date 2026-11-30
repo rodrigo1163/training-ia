@@ -31,7 +31,7 @@ export async function uploadOrganizationLogo(
       // Some NestJS errors, including an unmatched route, are plain text.
     }
 
-    throw new Error(message || "Unable to upload the organization logo.");
+    throw new Error(message || "Não foi possível enviar o logo da organização.");
   }
 
   return (await response.json()) as UploadOrganizationLogoResponse;

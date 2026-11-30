@@ -112,32 +112,32 @@ const chatConfigPatchSchema = z
     temperature: z.number().nullable(),
     maxTokens: z.number().nullable(),
     maxMessagesPerDay: z
-      .number({ error: 'Max messages per day must be a number.' })
-      .int({ error: 'Max messages per day must be an integer.' })
-      .min(1, { error: 'Max messages per day must be at least 1.' })
+      .number({ error: 'O máximo de mensagens por dia deve ser um número.' })
+      .int({ error: 'O máximo de mensagens por dia deve ser um número inteiro.' })
+      .min(1, { error: 'O máximo de mensagens por dia deve ser de pelo menos 1.' })
       .max(MAX_CHAT_MESSAGE_LIMIT, {
-        error: `Max messages per day must be at most ${MAX_CHAT_MESSAGE_LIMIT}.`,
+        error: `O máximo de mensagens por dia deve ser de no máximo ${MAX_CHAT_MESSAGE_LIMIT}.`,
       })
       .nullable(),
     maxUserMessagesPerConversation: z
       .number({
-        error: 'Max user messages per conversation must be a number.',
+        error: 'O máximo de mensagens do usuário por conversa deve ser um número.',
       })
       .int({
-        error: 'Max user messages per conversation must be an integer.',
+        error: 'O máximo de mensagens do usuário por conversa deve ser um número inteiro.',
       })
       .min(1, {
-        error: 'Max user messages per conversation must be at least 1.',
+        error: 'O máximo de mensagens do usuário por conversa deve ser de pelo menos 1.',
       })
       .max(MAX_CHAT_MESSAGE_LIMIT, {
-        error: `Max user messages per conversation must be at most ${MAX_CHAT_MESSAGE_LIMIT}.`,
+        error: `O máximo de mensagens do usuário por conversa deve ser de no máximo ${MAX_CHAT_MESSAGE_LIMIT}.`,
       })
       .nullable(),
   })
   .strict()
   .partial()
   .refine((value) => Object.keys(value).length > 0, {
-    message: 'At least one chat configuration field is required.',
+    message: 'É necessário informar pelo menos um campo da configuração do chat.',
   });
 
 type ChatConfigPatchBody = z.infer<typeof chatConfigPatchSchema>;

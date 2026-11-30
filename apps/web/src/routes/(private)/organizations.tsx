@@ -17,13 +17,13 @@ import { OrganizationRoutePending } from './-components/organization-route-state
 import { OrganizationsEmpty } from './-components/organizations-empty'
 
 export const Route = createFileRoute('/(private)/organizations')({
-  head: () => ({ meta: [{ title: 'Organizations | Training IA' }] }),
+  head: () => ({ meta: [{ title: 'Organizações | Training IA' }] }),
   beforeLoad: async ({ context }) => {
     const { data: organizations, error } = await authClient.organization.list()
 
     if (error) {
       throw new Error(
-        error.message ?? 'Unable to load organizations.',
+        error.message ?? 'Não foi possível carregar as organizações.',
       )
     }
 
@@ -54,7 +54,7 @@ function OrganizationsPage() {
 
       if (result.error) {
         throw new Error(
-          result.error.message ?? 'Unable to switch organization.',
+          result.error.message ?? 'Não foi possível trocar de organização.',
         )
       }
 
@@ -91,13 +91,13 @@ function OrganizationsPage() {
         <section className="rounded-md border border-border bg-card p-6 text-card-foreground shadow-sm sm:p-8">
           <header className="mb-7">
             <p className="mb-2 text-xs font-semibold uppercase text-muted-foreground">
-              Organization
+              Organização
             </p>
             <h1 className="text-2xl font-semibold tracking-normal">
-              Your organizations
+              Suas organizações
             </h1>
             <p className="mt-2 text-sm leading-6 text-muted-foreground">
-              Choose an organization to access the dashboard.
+              Escolha uma organização para acessar o painel.
             </p>
           </header>
 
@@ -155,7 +155,7 @@ function OrganizationsPage() {
             variant="outline"
           >
             <PlusIcon />
-            Add organization
+            Adicionar organização
           </Button>
         </section>
       </div>

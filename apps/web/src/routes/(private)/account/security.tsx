@@ -22,21 +22,21 @@ const changePasswordSchema = z
   .object({
     currentPassword: z
       .string()
-      .min(1, { error: "Enter your current password." }),
+      .min(1, { error: "Digite sua senha atual." }),
     newPassword: z
       .string()
-      .min(8, { error: "Password must be at least 8 characters." }),
-    confirmPassword: z.string().min(1, { error: "Repeat your new password." }),
+      .min(8, { error: "A senha deve ter pelo menos 8 caracteres." }),
+    confirmPassword: z.string().min(1, { error: "Repita sua nova senha." }),
   })
   .refine((values) => values.newPassword === values.confirmPassword, {
-    error: "Passwords do not match.",
+    error: "As senhas não coincidem.",
     path: ["confirmPassword"],
   });
 
 type ChangePasswordValues = z.infer<typeof changePasswordSchema>;
 
 export const Route = createFileRoute("/(private)/account/security")({
-  head: () => ({ meta: [{ title: "Security | Training IA" }] }),
+  head: () => ({ meta: [{ title: "Segurança | Training IA" }] }),
   component: SecurityPage,
 });
 
@@ -64,12 +64,12 @@ function SecurityPage() {
       });
 
       if (result.error) {
-        throw new Error(result.error.message ?? "Unable to change password.");
+        throw new Error(result.error.message ?? "Não foi possível alterar a senha.");
       }
     },
     onSuccess: () => {
       form.reset();
-      toast.add({ title: "Password updated.", type: "success" });
+      toast.add({ title: "Senha atualizada.", type: "success" });
     },
     onError: (error) => {
       toast.add({ title: error.message, type: "error" });
@@ -84,11 +84,11 @@ function SecurityPage() {
     <main className="mx-auto w-full max-w-3xl">
       <header className="mb-8">
         <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-          Account
+          Conta
         </p>
-        <h1 className="text-2xl font-semibold tracking-tight">Security</h1>
+        <h1 className="text-2xl font-semibold tracking-tight">Segurança</h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          Keep your account secure by updating your password regularly.
+          Mantenha sua conta segura atualizando sua senha regularmente.
         </p>
       </header>
 
@@ -96,10 +96,10 @@ function SecurityPage() {
         <div className="mb-6">
           <h2 className="flex items-center gap-2 text-base font-semibold">
             <KeyRoundIcon className="size-4 text-muted-foreground" />
-            Change password
+            Alterar senha
           </h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            Use a strong password that you do not use elsewhere.
+            Use uma senha forte que você não utilize em outros lugares.
           </p>
         </div>
 
@@ -110,13 +110,13 @@ function SecurityPage() {
               name="currentPassword"
               render={({ field, fieldState }) => (
                 <Field data-invalid={fieldState.invalid}>
-                  <FieldLabel htmlFor={field.name}>Current password</FieldLabel>
+                  <FieldLabel htmlFor={field.name}>Senha atual</FieldLabel>
                   <PasswordInput
                     {...field}
                     aria-invalid={fieldState.invalid}
                     autoComplete="current-password"
                     id={field.name}
-                    placeholder="Enter your current password"
+                    placeholder="Digite sua senha atual"
                   />
                   {fieldState.invalid && (
                     <FieldError errors={[fieldState.error]} />
@@ -130,16 +130,16 @@ function SecurityPage() {
               name="newPassword"
               render={({ field, fieldState }) => (
                 <Field data-invalid={fieldState.invalid}>
-                  <FieldLabel htmlFor={field.name}>New password</FieldLabel>
+                  <FieldLabel htmlFor={field.name}>Nova senha</FieldLabel>
                   <PasswordInput
                     {...field}
                     aria-invalid={fieldState.invalid}
                     autoComplete="new-password"
                     id={field.name}
-                    placeholder="At least 8 characters"
+                    placeholder="Pelo menos 8 caracteres"
                   />
                   <FieldDescription>
-                    Your password must be at least 8 characters long.
+                    Sua senha deve ter pelo menos 8 caracteres.
                   </FieldDescription>
                   {fieldState.invalid && (
                     <FieldError errors={[fieldState.error]} />
@@ -154,14 +154,14 @@ function SecurityPage() {
               render={({ field, fieldState }) => (
                 <Field data-invalid={fieldState.invalid}>
                   <FieldLabel htmlFor={field.name}>
-                    Repeat new password
+                    Repetir nova senha
                   </FieldLabel>
                   <PasswordInput
                     {...field}
                     aria-invalid={fieldState.invalid}
                     autoComplete="new-password"
                     id={field.name}
-                    placeholder="Repeat your new password"
+                      placeholder="Repita sua nova senha"
                   />
                   {fieldState.invalid && (
                     <FieldError errors={[fieldState.error]} />
@@ -177,13 +177,13 @@ function SecurityPage() {
               >
                 {changePasswordMutation.isPending ? (
                   <>
-                    Saving...
+                    Salvando...
                     <ButtonSpinner />
                   </>
                 ) : (
                   <>
                     <SaveIcon />
-                    Update password
+                    Atualizar senha
                   </>
                 )}
               </Button>

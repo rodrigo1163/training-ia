@@ -45,7 +45,7 @@ export const useFileUpload = (
   const validateFile = useCallback(
     (file: File | FileMetadata): string | null => {
       if (file.size > maxSize) {
-        return `File "${file.name}" exceeds the maximum size of ${formatBytes(maxSize)}.`;
+        return `O arquivo "${file.name}" excede o tamanho máximo de ${formatBytes(maxSize)}.`;
       }
 
       if (accept !== "*") {
@@ -65,7 +65,7 @@ export const useFileUpload = (
         });
 
         if (!isAccepted) {
-          return `File "${file.name}" is not an accepted file type.`;
+          return `O arquivo "${file.name}" não é de um tipo aceito.`;
         }
       }
 
@@ -128,7 +128,7 @@ export const useFileUpload = (
         setState((previousState) => ({
           ...previousState,
           errors: [
-            "Only one file can be uploaded at a time. Remove the current file before selecting another.",
+            "Só é possível enviar um arquivo por vez. Remova o arquivo atual antes de selecionar outro.",
           ],
         }));
 

@@ -36,7 +36,7 @@ export class UploadOrganizationLogoController {
     @Param('orgSlug') orgSlug: string,
     @OrganizationMemberContext() organizationMember: OrganizationMember,
   ) {
-    if (!file) throw new BadRequestException('Avatar file is required.');
+    if (!file) throw new BadRequestException('O arquivo do logo é obrigatório.');
 
     const result = await this.uploadLogo.execute({
       organizationMember,
@@ -54,7 +54,7 @@ export class UploadOrganizationLogoController {
       if (error instanceof InvalidAvatarFileError) {
         throw new BadRequestException(error.message);
       }
-      throw new BadRequestException('Unable to upload the avatar.');
+      throw new BadRequestException('Não foi possível enviar o logo.');
     }
 
     return result.value;

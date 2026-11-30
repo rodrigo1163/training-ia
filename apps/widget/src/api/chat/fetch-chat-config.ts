@@ -13,11 +13,11 @@ export async function fetchChatConfig(
     { cache: "no-store" },
   );
 
-  if (!response.ok) throw new Error("Unable to load the chat configuration.");
+  if (!response.ok) throw new Error("Não foi possível carregar a configuração do chat.");
 
   const payload = (await response.json()) as { config?: ChatConfig };
   if (!payload.config) {
-    throw new Error("The backend returned an invalid chat configuration.");
+    throw new Error("O backend retornou uma configuração de chat inválida.");
   }
 
   return payload.config;

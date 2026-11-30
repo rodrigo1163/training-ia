@@ -28,24 +28,24 @@ export const personalityLabels: Record<BotPersonality, string> = {
   CONCISE: "Concisa",
   DETAILED: "Detalhada",
   EDUCATIONAL: "Educacional",
-  EMPATHETIC: "Empathetic",
-  FRIENDLY: "Friendly",
+  EMPATHETIC: "Empática",
+  FRIENDLY: "Amigável",
   NEUTRAL: "Neutra",
-  PLAYFUL: "Playful",
+  PLAYFUL: "Divertida",
   PROFESSIONAL: "Profissional",
-  TECHNICAL: "Technical",
+  TECHNICAL: "Técnica",
 };
 
 export const botInformationSchema = z.object({
   name: z
     .string()
     .trim()
-    .min(2, { error: "Name must be at least 2 characters." })
-    .max(80, { error: "Name must be at most 80 characters." }),
+    .min(2, { error: "O nome deve ter pelo menos 2 caracteres." })
+    .max(80, { error: "O nome deve ter no máximo 80 caracteres." }),
   description: z
     .string()
     .trim()
-    .max(500, { error: "Description must be at most 500 characters." }),
+    .max(500, { error: "A descrição deve ter no máximo 500 caracteres." }),
 });
 
 export const botBehaviorSchema = z.object({
@@ -54,12 +54,12 @@ export const botBehaviorSchema = z.object({
     .string()
     .trim()
     .min(2, { error: "O idioma deve ter pelo menos 2 caracteres." })
-    .max(20, { error: "Language must be at most 20 characters." }),
+    .max(20, { error: "O idioma deve ter no máximo 20 caracteres." }),
 });
 
 export const botInstructionsSchema = z.object({
   systemMessage: z.string().trim().max(10_000, {
-    error: "System message must be at most 10,000 characters.",
+    error: "A mensagem do sistema deve ter no máximo 10.000 caracteres.",
   }),
 });
 
@@ -71,7 +71,7 @@ const chatColorSchema = z
   .string()
   .trim()
   .refine((value) => value === "" || isSafeCssColor(value), {
-    error: "Use a valid hexadecimal, RGB, or HSL color.",
+    error: "Use uma cor hexadecimal, RGB ou HSL válida.",
   });
 
 const chatColorPaletteSchema = z.object({
@@ -126,14 +126,14 @@ const starterQuestionSchema = z.object({
       (value) =>
         value.trim() === "" || value.length <= MAX_STARTER_QUESTION_LENGTH,
       {
-        error: `Starter questions must be at most ${MAX_STARTER_QUESTION_LENGTH} characters.`,
+        error: `As perguntas iniciais devem ter no máximo ${MAX_STARTER_QUESTION_LENGTH} caracteres.`,
       },
     ),
 });
 
 const starterQuestionsSchema = z
   .array(starterQuestionSchema)
-  .max(3, { error: "You can add at most 3 starter questions." })
+  .max(3, { error: "Você pode adicionar no máximo 3 perguntas iniciais." })
   .superRefine((questions, context) => {
     const firstQuestionByNormalizedValue = new Map<string, number>();
 
@@ -147,7 +147,7 @@ const starterQuestionsSchema = z
       if (firstQuestionByNormalizedValue.has(normalizedValue)) {
         context.addIssue({
           code: "custom",
-          message: "Starter questions must be unique.",
+          message: "As perguntas iniciais devem ser únicas.",
           path: [index, "value"],
         });
         continue;
@@ -167,30 +167,30 @@ const chatModelSchema = z.union([
     (value) =>
       typeof value === "string" &&
       chatModelIds.some((modelId) => modelId === value),
-    { error: "Select a valid chat model." },
+    { error: "Selecione um modelo de chat válido." },
   ),
 ]);
 
 const nullableTemperatureSchema = z
-  .number({ error: "Temperature must be a number." })
-  .min(0, { error: "Temperature must be at least 0." })
-  .max(2, { error: "Temperature must be at most 2." })
+  .number({ error: "A temperatura deve ser um número." })
+  .min(0, { error: "A temperatura deve ser de pelo menos 0." })
+  .max(2, { error: "A temperatura deve ser de no máximo 2." })
   .nullable();
 
 const nullableMaxTokensSchema = z
-  .number({ error: "Max tokens must be a number." })
-  .int({ error: "Max tokens must be an integer." })
-  .min(1, { error: "Max tokens must be at least 1." })
-  .max(200_000, { error: "Max tokens must be at most 200000." })
+  .number({ error: "O máximo de tokens deve ser um número." })
+  .int({ error: "O máximo de tokens deve ser um número inteiro." })
+  .min(1, { error: "O máximo de tokens deve ser de pelo menos 1." })
+  .max(200_000, { error: "O máximo de tokens deve ser de no máximo 200000." })
   .nullable();
 
 export const MAX_CHAT_MESSAGE_LIMIT = 1_000_000;
 const nullableChatMessageLimitSchema = z
-  .number({ error: "The message limit must be a number." })
-  .int({ error: "The message limit must be an integer." })
-  .min(1, { error: "The message limit must be at least 1." })
+  .number({ error: "O limite de mensagens deve ser um número." })
+  .int({ error: "O limite de mensagens deve ser um número inteiro." })
+  .min(1, { error: "O limite de mensagens deve ser de pelo menos 1." })
   .max(MAX_CHAT_MESSAGE_LIMIT, {
-    error: `The message limit must be at most ${MAX_CHAT_MESSAGE_LIMIT}.`,
+    error: `O limite de mensagens deve ser de no máximo ${MAX_CHAT_MESSAGE_LIMIT}.`,
   })
   .nullable();
 
@@ -223,18 +223,18 @@ export const floatingPositionOptions = ["bottom-right", "bottom-left"] as const;
 export const chatConfigSchema = z
   .object({
     inputPlaceholder: z.string().max(CHAT_CONFIG_TEXT_LIMITS.inputPlaceholder, {
-      error: `Input placeholder must be at most ${CHAT_CONFIG_TEXT_LIMITS.inputPlaceholder} characters.`,
+      error: `O placeholder da entrada deve ter no máximo ${CHAT_CONFIG_TEXT_LIMITS.inputPlaceholder} caracteres.`,
     }),
     submitButtonText: z.string().max(CHAT_CONFIG_TEXT_LIMITS.submitButtonText, {
-      error: `Submit button text must be at most ${CHAT_CONFIG_TEXT_LIMITS.submitButtonText} characters.`,
+      error: `O texto do botão de envio deve ter no máximo ${CHAT_CONFIG_TEXT_LIMITS.submitButtonText} caracteres.`,
     }),
     showMessageTimestamps: z.boolean(),
     starterQuestions: starterQuestionsSchema,
     initialMessage: z.string().max(CHAT_CONFIG_TEXT_LIMITS.initialMessage, {
-      error: `Initial message must be at most ${CHAT_CONFIG_TEXT_LIMITS.initialMessage} characters.`,
+      error: `A mensagem inicial deve ter no máximo ${CHAT_CONFIG_TEXT_LIMITS.initialMessage} caracteres.`,
     }),
     headerStatusText: z.string().max(CHAT_CONFIG_TEXT_LIMITS.headerStatusText, {
-      error: `Header status must be at most ${CHAT_CONFIG_TEXT_LIMITS.headerStatusText} characters.`,
+      error: `O status do cabeçalho deve ter no máximo ${CHAT_CONFIG_TEXT_LIMITS.headerStatusText} caracteres.`,
     }),
     style: z.object({
       colors: z.object({
@@ -278,7 +278,7 @@ export const chatConfigSchema = z
     if (!model || model.purpose !== "chat") {
       context.addIssue({
         code: "custom",
-        message: "Select a valid chat model.",
+        message: "Selecione um modelo de chat válido.",
         path: ["model"],
       });
       return;
@@ -287,7 +287,7 @@ export const chatConfigSchema = z
     if (values.temperature !== null && !model.supportsTemperature) {
       context.addIssue({
         code: "custom",
-        message: "This model does not support temperature.",
+        message: "Este modelo não oferece suporte à temperatura.",
         path: ["temperature"],
       });
     }
@@ -295,7 +295,7 @@ export const chatConfigSchema = z
     if (values.maxTokens !== null && !model.supportsMaxTokens) {
       context.addIssue({
         code: "custom",
-        message: "This model does not support max tokens.",
+        message: "Este modelo não oferece suporte ao máximo de tokens.",
         path: ["maxTokens"],
       });
     }
@@ -304,7 +304,7 @@ export const chatConfigSchema = z
     if (values.maxTokens !== null && values.maxTokens > maxTokensLimit) {
       context.addIssue({
         code: "custom",
-        message: `Max tokens must be at most ${maxTokensLimit}.`,
+        message: `O máximo de tokens deve ser de no máximo ${maxTokensLimit}.`,
         path: ["maxTokens"],
       });
     }

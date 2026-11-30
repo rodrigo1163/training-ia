@@ -10,10 +10,10 @@ export function DocumentDetailsError({
   return (
     <div className="mt-6 flex flex-col items-center gap-3 rounded-lg border p-8 text-center">
       <p className="text-sm text-destructive">
-        {error?.message ?? "Unable to load the document."}
+        {error?.message ?? "Não foi possível carregar o documento."}
       </p>
       <Button onClick={onRetry} size="sm" type="button" variant="outline">
-        Try again
+        Tentar novamente
       </Button>
     </div>
   );

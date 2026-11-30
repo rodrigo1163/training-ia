@@ -82,7 +82,7 @@ function BotDetailsPage() {
       <div className="flex flex-col gap-1">
         <h1 className="text-xl font-semibold">{query.data.name}</h1>
         <p className="max-w-2xl text-sm text-muted-foreground">
-          Configure and monitor this bot.
+          Configure e monitore este bot.
         </p>
       </div>
       <Tabs
@@ -91,9 +91,9 @@ function BotDetailsPage() {
         value={activeTab}
       >
         <TabsList className="grid w-full grid-cols-3">
-          <TabsTrigger value="data">Data</TabsTrigger>
-          <TabsTrigger value="playground">Playground</TabsTrigger>
-          <TabsTrigger value="embed">Embed</TabsTrigger>
+          <TabsTrigger value="data">Dados</TabsTrigger>
+          <TabsTrigger value="playground">Editor</TabsTrigger>
+          <TabsTrigger value="embed">Incorporação</TabsTrigger>
         </TabsList>
 
         <TabsContent

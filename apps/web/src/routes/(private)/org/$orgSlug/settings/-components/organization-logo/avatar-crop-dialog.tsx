@@ -31,7 +31,7 @@ function loadImage(source: string): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
     const image = new Image();
     image.onload = () => resolve(image);
-    image.onerror = () => reject(new Error("Unable to read this image."));
+    image.onerror = () => reject(new Error("Não foi possível ler esta imagem."));
     image.src = source;
   });
 }
@@ -45,7 +45,7 @@ async function createCroppedFile(source: string, area: CropArea) {
   canvas.height = height;
 
   const context = canvas.getContext("2d");
-  if (!context) throw new Error("Unable to prepare the cropped image.");
+  if (!context) throw new Error("Não foi possível preparar a imagem recortada.");
 
   context.drawImage(
     image,
@@ -62,7 +62,7 @@ async function createCroppedFile(source: string, area: CropArea) {
   const blob = await new Promise<Blob | null>((resolve) => {
     canvas.toBlob(resolve, "image/webp", 0.9);
   });
-  if (!blob) throw new Error("Unable to create the cropped image.");
+  if (!blob) throw new Error("Não foi possível criar a imagem recortada.");
 
   return new File([blob], "organization-logo.webp", { type: "image/webp" });
 }
@@ -109,7 +109,7 @@ export function AvatarCropDialog({
       setError(
         cropError instanceof Error
           ? cropError.message
-          : "Unable to crop this image.",
+          : "Não foi possível recortar esta imagem.",
       );
     } finally {
       setIsSaving(false);
@@ -120,10 +120,10 @@ export function AvatarCropDialog({
     <Dialog onOpenChange={onOpenChange} open={open}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>Crop organization logo</DialogTitle>
+          <DialogTitle>Recortar logo da organização</DialogTitle>
           <DialogDescription>
-            Drag the image to position it inside the circular frame, then use
-            the zoom control if needed.
+            Arraste a imagem para posicioná-la dentro do quadro circular e use
+            o controle de zoom se necessário.
           </DialogDescription>
         </DialogHeader>
 
@@ -140,8 +140,8 @@ export function AvatarCropDialog({
               zoom={zoom}
             >
               <Cropper.Description className="sr-only">
-                Drag to reposition the image and use the mouse wheel or pinch
-                gesture to zoom.
+                Arraste para reposicionar a imagem e use a roda do mouse ou o
+                gesto de pinça para ampliar.
               </Cropper.Description>
               <Cropper.Image className="pointer-events-none h-full w-full select-none object-cover" />
               <Cropper.CropArea className="pointer-events-none absolute top-1/2 left-1/2 aspect-square -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-primary shadow-[0_0_0_9999px_rgba(0,0,0,0.58)]" />
@@ -157,7 +157,7 @@ export function AvatarCropDialog({
               />
               <span className="sr-only">Zoom</span>
               <Slider
-                aria-label="Zoom"
+            aria-label="Zoom"
                 className="flex-1"
                 id="organization-logo-zoom"
                 max={3}
@@ -183,7 +183,7 @@ export function AvatarCropDialog({
             type="button"
             variant="outline"
           >
-            Cancel
+            Cancelar
           </Button>
           <Button
             disabled={!imageUrl || !cropArea || isSaving}
@@ -191,7 +191,7 @@ export function AvatarCropDialog({
             type="button"
           >
             {isSaving && <LoaderCircleIcon className="animate-spin" />}
-            Save
+            Salvar
           </Button>
         </DialogFooter>
       </DialogContent>

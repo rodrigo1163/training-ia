@@ -19,7 +19,7 @@ export async function validateAvatarFile(file: File): Promise<void> {
     await image.decode();
 
     if (image.naturalWidth <= 0 || image.naturalHeight <= 0) {
-      throw new Error("The avatar dimensions are invalid.");
+      throw new Error("As dimensões do avatar são inválidas.");
     }
   } finally {
     URL.revokeObjectURL(url);

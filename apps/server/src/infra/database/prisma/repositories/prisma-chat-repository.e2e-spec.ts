@@ -328,7 +328,7 @@ describe('PrismaChatRepository (E2E)', () => {
     await chats.failAssistant(
       turn.assistantMessage.id.toString(),
       'generation_failed',
-      'The response could not be generated.',
+      'Não foi possível gerar a resposta.',
     );
 
     await expect(

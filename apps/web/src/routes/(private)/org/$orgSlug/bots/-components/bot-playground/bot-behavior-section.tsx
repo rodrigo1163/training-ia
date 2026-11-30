@@ -42,7 +42,7 @@ export function BotBehaviorSection({
         <div>
           <h3 className="font-medium">Comportamento</h3>
           <p className="mt-1 text-sm text-muted-foreground">
-            Define how the bot should communicate and which language to use.
+            Defina como o bot deve se comunicar e qual idioma usar.
           </p>
         </div>
 
@@ -64,7 +64,7 @@ export function BotBehaviorSection({
                     onBlur={field.onBlur}
                     ref={field.ref}
                   >
-                    <SelectValue placeholder="Select a personality" />
+                    <SelectValue placeholder="Selecione uma personalidade" />
                   </SelectTrigger>
                   <SelectContent>
                     {botPersonalities.map((personality) => (
@@ -98,7 +98,7 @@ export function BotBehaviorSection({
                     onBlur={field.onBlur}
                     ref={field.ref}
                   >
-                    <SelectValue placeholder="Select a language" />
+                    <SelectValue placeholder="Selecione um idioma" />
                   </SelectTrigger>
                   <SelectContent>
                     {botLanguages.map((language) => (
@@ -117,7 +117,7 @@ export function BotBehaviorSection({
         </div>
         <div className="mt-6 flex justify-end">
           <Button disabled={isSaving || !form.formState.isDirty} type="submit">
-            {isSaving ? "Saving..." : "Save changes"}
+            {isSaving ? "Salvando..." : "Salvar alterações"}
             {isSaving && <ButtonSpinner />}
           </Button>
         </div>

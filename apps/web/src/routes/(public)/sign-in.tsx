@@ -19,16 +19,16 @@ import { toast } from '@training-ia/ui/components/ui/toast'
 import { authClient } from '@/lib/auth-client'
 
 const signInSchema = z.object({
-  email: z.email({ error: 'Enter a valid email address.' }),
+  email: z.email({ error: 'Digite um endereço de e-mail válido.' }),
   password: z
     .string()
-    .min(8, { error: 'Password must be at least 8 characters.' }),
+    .min(8, { error: 'A senha deve ter pelo menos 8 caracteres.' }),
 })
 
 type SignInValues = z.infer<typeof signInSchema>
 
 export const Route = createFileRoute('/(public)/sign-in')({
-  head: () => ({ meta: [{ title: 'Sign in | Training IA' }] }),
+  head: () => ({ meta: [{ title: 'Entrar | Training IA' }] }),
   component: SignInPage,
 })
 
@@ -48,7 +48,7 @@ function SignInPage() {
       const result = await authClient.signIn.email(values)
 
       if (result.error) {
-        throw new Error(result.error.message ?? 'Unable to authenticate.')
+        throw new Error(result.error.message ?? 'Não foi possível autenticar.')
       }
 
       return result.data
@@ -82,13 +82,13 @@ function SignInPage() {
         <section className="rounded-md border border-border bg-card p-6 text-card-foreground shadow-sm sm:p-8">
           <header className="mb-7">
             <p className="mb-2 text-xs font-semibold uppercase text-muted-foreground">
-              Welcome back
+              Bem-vindo de volta
             </p>
             <h1 className="text-2xl font-semibold tracking-normal">
-              Sign in to your account
+              Entre na sua conta
             </h1>
             <p className="mt-2 text-sm leading-6 text-muted-foreground">
-              Use your email and password to continue.
+              Use seu e-mail e sua senha para continuar.
             </p>
           </header>
 
@@ -103,7 +103,7 @@ function SignInPage() {
                 name="email"
                 render={({ field, fieldState }) => (
                   <Field data-invalid={fieldState.invalid}>
-                    <FieldLabel htmlFor={field.name}>Email</FieldLabel>
+                    <FieldLabel htmlFor={field.name}>E-mail</FieldLabel>
                     <Input
                       {...field}
                       aria-invalid={fieldState.invalid}
@@ -125,14 +125,14 @@ function SignInPage() {
                 name="password"
                 render={({ field, fieldState }) => (
                   <Field data-invalid={fieldState.invalid}>
-                    <FieldLabel htmlFor={field.name}>Password</FieldLabel>
+                    <FieldLabel htmlFor={field.name}>Senha</FieldLabel>
                     <PasswordInput
                       {...field}
                       aria-invalid={fieldState.invalid}
                       autoComplete="current-password"
                       className="h-11"
                       id={field.name}
-                      placeholder="At least 8 characters"
+                      placeholder="Pelo menos 8 caracteres"
                     />
                     {fieldState.invalid && (
                       <FieldError errors={[fieldState.error]} />
@@ -150,13 +150,13 @@ function SignInPage() {
               >
                 {signInMutation.isPending ? (
                   <>
-                    Please wait...
+                    Aguarde...
                     <ButtonSpinner />
                   </>
                 ) : (
                   <>
                     <ArrowRightIcon />
-                    Sign in
+                    Entrar
                   </>
                 )}
               </Button>
@@ -164,12 +164,12 @@ function SignInPage() {
           </form>
 
           <p className="mt-6 text-center text-sm text-muted-foreground">
-            Don’t have an account yet?{' '}
+            Ainda não tem uma conta?{' '}
             <Link
               className="font-semibold text-primary underline-offset-4 hover:underline"
               to="/sign-up"
             >
-              Create account
+              Criar conta
             </Link>
           </p>
         </section>

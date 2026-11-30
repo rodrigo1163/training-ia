@@ -30,18 +30,18 @@ function DataTabSkeleton() {
             <div className="min-w-0 sm:flex-1 sm:max-w-xs">
               <SkeletonField
                 className="h-9 w-full rounded-md"
-                label="Search documents"
+                label="Pesquisar documentos"
               />
             </div>
           </div>
           <div className="flex w-full items-center justify-start gap-2 sm:w-auto sm:justify-end">
             <div className="flex items-end gap-2">
               <Skeleton
-                aria-label="Loading page size"
+                aria-label="Carregando tamanho da página"
                 className="h-9 w-20 rounded-md"
               />
               <Button disabled type="button">
-                Add document
+                Adicionar documento
               </Button>
             </div>
           </div>
@@ -49,14 +49,14 @@ function DataTabSkeleton() {
         <div className="hidden min-w-0 @min-[60rem]:block">
           <div className="w-full min-w-[58rem]">
             <div className="grid grid-cols-[2.5rem_minmax(16rem,1fr)_6rem_7rem_8rem] items-center gap-4 border-b px-4 py-3 text-sm font-medium text-muted-foreground">
-              <span aria-label="Select all documents" className="sr-only">
-                Select all documents
+              <span aria-label="Selecionar todos os documentos" className="sr-only">
+                Selecionar todos os documentos
               </span>
               <Skeleton className="size-4 rounded-sm" />
-              <span>Document</span>
-              <span>Size</span>
+              <span>Documento</span>
+              <span>Tamanho</span>
               <span>Status</span>
-              <span className="sr-only">Actions</span>
+              <span className="sr-only">Ações</span>
             </div>
             {Array.from({ length: 5 }, (_, index) => (
               <div
@@ -103,7 +103,7 @@ function DataTabSkeleton() {
           <Skeleton className="h-4 w-40" />
           <div className="flex items-center justify-end gap-1">
             <Button disabled size="sm" type="button" variant="ghost">
-              Previous
+              Anterior
             </Button>
             <Button disabled size="sm" type="button" variant="ghost">
               1
@@ -115,7 +115,7 @@ function DataTabSkeleton() {
               3
             </Button>
             <Button disabled size="sm" type="button" variant="ghost">
-              Next
+              Próxima
             </Button>
           </div>
         </div>
@@ -132,14 +132,14 @@ function PlaygroundTabSkeleton() {
           <div>
             <h3 className="font-medium">Bot information</h3>
             <p className="mt-1 text-sm text-muted-foreground">
-              Manage the name and description used to identify this bot.
+              Gerencie o nome e a descrição usados para identificar este bot.
             </p>
           </div>
           <SkeletonField label="Name" />
           <SkeletonField className="h-24 w-full" label="Description" />
           <div className="flex justify-end">
             <Button disabled type="button">
-              Save changes
+              Salvar alterações
             </Button>
           </div>
         </section>
@@ -147,7 +147,7 @@ function PlaygroundTabSkeleton() {
           <div>
             <h3 className="font-medium">Comportamento</h3>
             <p className="mt-1 text-sm text-muted-foreground">
-              Define how the bot should communicate and which language to use.
+              Defina como o bot deve se comunicar e qual idioma usar.
             </p>
           </div>
           <div className="grid gap-5 md:grid-cols-2">
@@ -156,7 +156,7 @@ function PlaygroundTabSkeleton() {
           </div>
           <div className="flex justify-end">
             <Button disabled type="button">
-              Save changes
+              Salvar alterações
             </Button>
           </div>
         </section>
@@ -164,14 +164,14 @@ function PlaygroundTabSkeleton() {
           <div>
             <h3 className="font-medium">Bot instructions</h3>
             <p className="mt-1 text-sm text-muted-foreground">
-              Adjust the main instructions used by the bot when generating
+              Ajuste as instruções principais usadas pelo bot ao gerar
               responses.
             </p>
           </div>
           <SkeletonField className="h-32 w-full" label="System message" />
           <div className="flex justify-end">
             <Button disabled type="button">
-              Save changes
+              Salvar alterações
             </Button>
           </div>
         </section>
@@ -195,13 +195,13 @@ function TabContentSkeleton({ tab }: { tab: BotDetailsTab }) {
 export function BotDetailsSkeleton({ tab }: { tab: BotDetailsTab }) {
   return (
     <div
-      aria-label="Loading bot details"
+      aria-label="Carregando detalhes do bot"
       className="flex min-h-0 min-w-0 flex-1 flex-col gap-4 py-4"
     >
       <div className="flex flex-col gap-2">
         <Skeleton className="h-7 w-52" />
         <p className="text-sm text-muted-foreground">
-          Configure and monitor this bot.
+          Configure e monitore este bot.
         </p>
       </div>
 

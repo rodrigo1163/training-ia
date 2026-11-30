@@ -29,14 +29,14 @@ function AccountLayout() {
       <SidebarInset className="min-h-0 min-w-0 overflow-hidden md:m-2 md:rounded-xl md:border md:border-border">
         <header className="flex h-14 shrink-0 items-center border-b border-border bg-background px-3 sm:px-4">
           <SidebarTrigger
-            aria-label="Open or close sidebar"
+            aria-label="Abrir ou fechar a barra lateral"
             className="size-9 shrink-0 rounded-lg text-muted-foreground hover:bg-accent hover:text-accent-foreground"
           />
           <Breadcrumb className="ml-2">
             <BreadcrumbList>
               <BreadcrumbItem>
                 <BreadcrumbPage>
-                  {isSecurityRoute ? "Security" : "Preferences"}
+                  {isSecurityRoute ? "Segurança" : "Preferências"}
                 </BreadcrumbPage>
               </BreadcrumbItem>
             </BreadcrumbList>

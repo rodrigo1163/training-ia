@@ -116,9 +116,9 @@ export function DocumentDetailsDialog({
       <DialogContent className="max-h-[calc(100dvh-2rem)] max-w-4xl gap-0 overflow-hidden p-0 sm:max-h-[calc(100dvh-4rem)] sm:max-w-3xl">
         <div className="p-6 pb-6">
           <DialogHeader>
-            <DialogTitle>Source</DialogTitle>
+            <DialogTitle>Fonte</DialogTitle>
             <DialogDescription className="sr-only">
-              Details and preview of the selected document.
+              Detalhes e pré-visualização do documento selecionado.
             </DialogDescription>
           </DialogHeader>
 
@@ -129,7 +129,7 @@ export function DocumentDetailsDialog({
           ) : !data ? (
             <div className="mt-6 flex flex-col items-center gap-3 rounded-lg border p-8 text-center">
               <p className="text-sm text-muted-foreground">
-                This document is no longer available.
+                Este documento não está mais disponível.
               </p>
             </div>
           ) : (
@@ -138,10 +138,10 @@ export function DocumentDetailsDialog({
                 <DetailRow label="ID:">
                   <span className="break-all">{data.id}</span>
                 </DetailRow>
-                <DetailRow label="Title:">
+                <DetailRow label="Título:">
                   <span className="break-words">{data.title}</span>
                 </DetailRow>
-                <DetailRow label="Url:">
+                <DetailRow label="URL:">
                   <a
                     className="inline-flex max-w-full items-center gap-1 break-all text-primary underline-offset-2 hover:underline"
                     href={data.url}
@@ -171,11 +171,11 @@ export function DocumentDetailsDialog({
                   <TabsList>
                     <TabsTrigger value="preview">
                       <EyeIcon aria-hidden="true" />
-                      Preview
+                      Pré-visualizar
                     </TabsTrigger>
                     <TabsTrigger value="edit">
                       <PencilIcon aria-hidden="true" />
-                      Edit Markdown
+                      Editar Markdown
                     </TabsTrigger>
                   </TabsList>
                   <div className="flex items-center gap-2">
@@ -190,7 +190,7 @@ export function DocumentDetailsDialog({
                         size="sm"
                         type="button"
                       >
-                        {isUpdating ? "Saving..." : "Save"}
+                        {isUpdating ? "Salvando..." : "Salvar"}
                         {isUpdating && <ButtonSpinner />}
                       </Button>
                     )}
@@ -202,11 +202,11 @@ export function DocumentDetailsDialog({
                       variant="destructive"
                     >
                       {isDeleting ? (
-                        "Deleting..."
+                        "Excluindo..."
                       ) : (
                         <Trash2Icon aria-hidden="true" />
                       )}
-                      {isDeleting ? <ButtonSpinner /> : "Delete"}
+                      {isDeleting ? <ButtonSpinner /> : "Excluir"}
                     </Button>
                   </div>
                 </div>
@@ -241,15 +241,15 @@ export function DocumentDetailsDialog({
       >
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete document?</AlertDialogTitle>
+            <AlertDialogTitle>Excluir documento?</AlertDialogTitle>
             <AlertDialogDescription>
-              This action will permanently delete the file &quot;{data?.title}
+              Esta ação excluirá permanentemente o arquivo &quot;{data?.title}
               &quot;.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel disabled={isDeleting || isUpdating}>
-              Cancel
+              Cancelar
             </AlertDialogCancel>
             <AlertDialogAction
               disabled={isDeleting || isUpdating}
@@ -259,7 +259,7 @@ export function DocumentDetailsDialog({
               }}
               variant="destructive"
             >
-              {isDeleting ? "Deleting..." : "Delete"}
+              {isDeleting ? "Excluindo..." : "Excluir"}
               {isDeleting && <ButtonSpinner />}
             </AlertDialogAction>
           </AlertDialogFooter>

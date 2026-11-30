@@ -27,11 +27,11 @@ function isOrganizationLogoContentType(
 
 function validateOrganizationLogoFile(file: File): void {
   if (!isOrganizationLogoContentType(file.type)) {
-    throw new Error("Logo must be a PNG, JPG, JPEG, or WebP image.");
+    throw new Error("O logo deve ser uma imagem PNG, JPG, JPEG ou WebP.");
   }
 
   if (file.size <= 0 || file.size > ORGANIZATION_LOGO_MAX_SIZE) {
-    throw new Error("Logo files must be at most 2 MB.");
+    throw new Error("Os arquivos de logo devem ter no máximo 2 MB.");
   }
 }
 
@@ -55,12 +55,12 @@ export function useUpdateOrganizationNameMutation() {
 
       if (result.error) {
         throw new Error(
-          result.error.message ?? "Unable to update the organization name.",
+          result.error.message ?? "Não foi possível atualizar o nome da organização.",
         );
       }
 
       if (!result.data) {
-        throw new Error("Unable to update the organization name.");
+        throw new Error("Não foi possível atualizar o nome da organização.");
       }
 
       return result.data;

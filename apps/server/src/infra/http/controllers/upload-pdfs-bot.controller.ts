@@ -40,7 +40,7 @@ export class UploadPdfsBotController {
   ) {
     if (!files || files.length === 0) {
       throw new BadRequestException(
-        `You can upload between 1 and ${MAX_PDF_FILES} documents`,
+        `Você pode enviar entre 1 e ${MAX_PDF_FILES} documentos`,
       );
     }
 

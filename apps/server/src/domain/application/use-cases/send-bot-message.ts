@@ -80,7 +80,7 @@ type SendBotMessageUseCaseResponse = Either<
   SendBotMessageOutput
 >;
 
-const DEFAULT_INITIAL_MESSAGE = 'Hello! 👋 How can I help you today?';
+const DEFAULT_INITIAL_MESSAGE = 'Olá! 👋 Como posso ajudar você hoje?';
 
 interface StreamResponseRequest {
   bot: Bot;
@@ -444,8 +444,8 @@ export class SendBotMessageUseCase {
         (error instanceof DOMException && error.name === 'AbortError');
       const code = disconnected ? 'client_disconnected' : 'generation_failed';
       const message = disconnected
-        ? 'The client disconnected.'
-        : 'The response could not be generated.';
+        ? 'O cliente se desconectou.'
+        : 'Não foi possível gerar a resposta.';
 
       if (!disconnected) {
         this.logger.error(

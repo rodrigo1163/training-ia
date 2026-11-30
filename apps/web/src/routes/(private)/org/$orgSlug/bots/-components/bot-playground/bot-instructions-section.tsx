@@ -27,10 +27,9 @@ export function BotInstructionsSection({
     <form noValidate onSubmit={form.handleSubmit(onSubmit)}>
       <section className="rounded-lg border bg-card p-6">
         <div>
-          <h3 className="font-medium">Bot instructions</h3>
+          <h3 className="font-medium">Instruções do bot</h3>
           <p className="mt-1 text-sm text-muted-foreground">
-            Adjust the main instructions used by the bot when generating
-            responses.
+            Ajuste as instruções principais usadas pelo bot ao gerar respostas.
           </p>
         </div>
 
@@ -40,9 +39,9 @@ export function BotInstructionsSection({
             name="systemMessage"
             render={({ field, fieldState }) => (
               <Field data-invalid={fieldState.invalid}>
-                <FieldLabel>System message</FieldLabel>
+                <FieldLabel>Mensagem do sistema</FieldLabel>
                 <DocumentTextEditor
-                  ariaLabel="Bot system message"
+                  ariaLabel="Mensagem do sistema do bot"
                   className="mb-0 h-80"
                   hasEmptyTextError={false}
                   isSaving={isSaving}
@@ -58,7 +57,7 @@ export function BotInstructionsSection({
         </div>
         <div className="mt-6 flex justify-end">
           <Button disabled={isSaving || !form.formState.isDirty} type="submit">
-            {isSaving ? "Saving..." : "Save changes"}
+            {isSaving ? "Salvando..." : "Salvar alterações"}
             {isSaving && <ButtonSpinner />}
           </Button>
         </div>

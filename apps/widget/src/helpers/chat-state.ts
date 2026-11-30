@@ -24,7 +24,7 @@ export function createInitialChatState(
 }
 
 export const initialChatState = createInitialChatState(
-  "Hello! 👋 How can I help you today?",
+  "Olá! 👋 Como posso ajudar você hoje?",
 );
 
 export function canClearConversation(
@@ -123,7 +123,7 @@ export function chatReducer(state: ChatState, action: ChatAction): ChatState {
         message.id === state.activeAssistantId
           ? {
               ...message,
-              content: message.content || "Response stopped.",
+              content: message.content || "Resposta interrompida.",
               stopped: true,
             }
           : message,
@@ -153,7 +153,7 @@ export function chatReducer(state: ChatState, action: ChatAction): ChatState {
       code: isChatLimitErrorCode(event.data.code)
         ? event.data.code
         : undefined,
-      message: event.data.message ?? "Unable to get a response.",
+      message: event.data.message ?? "Não foi possível obter uma resposta.",
     });
   }
   return { ...state, isGenerating: false, activeAssistantId: undefined };

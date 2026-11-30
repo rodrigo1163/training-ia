@@ -11,8 +11,8 @@ type BotsTableEmptyProps = {
 };
 
 const messages: Record<BotsTableEmptyMode, string> = {
-  search: "No bots found.",
-  collection: "No bots created yet.",
+  search: "Nenhum bot encontrado.",
+  collection: "Nenhum bot criado ainda.",
 };
 
 export function BotsTableEmpty({

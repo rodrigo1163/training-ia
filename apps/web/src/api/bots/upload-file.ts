@@ -37,7 +37,7 @@ export async function uploadFile(
 
   await new Promise<void>((resolve, reject) => {
     const request = new XMLHttpRequest();
-    const fallbackMessage = `Unable to upload "${file.name}".`;
+    const fallbackMessage = `Não foi possível enviar "${file.name}".`;
 
     request.open(
       "POST",
@@ -66,11 +66,11 @@ export async function uploadFile(
       try {
         payload = JSON.parse(request.responseText) as UploadFileResponse;
       } catch {
-        reject(new Error(`The backend did not confirm "${file.name}" upload.`));
+        reject(new Error(`O servidor não confirmou o envio de "${file.name}".`));
         return;
       }
       if (!payload.documentId) {
-        reject(new Error(`The backend did not confirm "${file.name}" upload.`));
+        reject(new Error(`O servidor não confirmou o envio de "${file.name}".`));
         return;
       }
 

@@ -8,11 +8,11 @@ export async function fetchBots(orgSlug: string): Promise<Bot[]> {
     { credentials: "include" },
   );
 
-  if (!response.ok) throw new Error("Unable to load bots.");
+  if (!response.ok) throw new Error("Não foi possível carregar os bots.");
 
   const payload = (await response.json()) as BotsResponse;
   if (!Array.isArray(payload.bots)) {
-    throw new Error("The backend returned an invalid bot list.");
+    throw new Error("O servidor retornou uma lista de bots inválida.");
   }
 
   return payload.bots;

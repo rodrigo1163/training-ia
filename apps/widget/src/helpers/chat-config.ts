@@ -103,14 +103,14 @@ const defaultStyle: ResolvedBotStyle = {
 };
 
 export const defaultChatConfig: ResolvedChatConfig = {
-  inputPlaceholder: "Type your message...",
-  submitButtonText: "Send",
+  inputPlaceholder: "Digite sua mensagem...",
+  submitButtonText: "Enviar",
   showMessageTimestamps: false,
   starterQuestions: [],
   generateStarterQuestionsAfterResponse: false,
-  initialMessage: "Hello! 👋 How can I help you today?",
-  assistantName: "Virtual Assistant",
-  headerStatusText: "We are online",
+  initialMessage: "Olá! 👋 Como posso ajudar você hoje?",
+  assistantName: "Assistente virtual",
+  headerStatusText: "Estamos online",
   style: defaultStyle,
 };
 

@@ -42,7 +42,7 @@ export class UploadOrganizationLogoUseCase {
     if (!['image/png', 'image/jpeg', 'image/webp'].includes(contentType)) {
       return left(
         new InvalidAvatarFileError(
-          'Avatar must be a PNG, JPG, JPEG, or WebP image.',
+          'O logo deve ser uma imagem PNG, JPG, JPEG ou WebP.',
         ),
       );
     }
@@ -54,7 +54,7 @@ export class UploadOrganizationLogoUseCase {
       body.byteLength !== size
     ) {
       return left(
-        new InvalidAvatarFileError('Avatar files must be at most 2 MB.'),
+        new InvalidAvatarFileError('Os arquivos de logo devem ter no máximo 2 MB.'),
       );
     }
 

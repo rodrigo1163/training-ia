@@ -18,11 +18,11 @@ export async function uploadWebsite(
   );
 
   if (!response.ok) {
-    throw new Error("Unable to extract the website content.");
+    throw new Error("Não foi possível extrair o conteúdo do site.");
   }
 
   const payload = (await response.json()) as UploadFileResponse;
   if (!payload.documentId) {
-    throw new Error("The backend did not confirm the website extraction.");
+    throw new Error("O servidor não confirmou a extração do site.");
   }
 }

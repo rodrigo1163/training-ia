@@ -15,10 +15,10 @@ export async function removeAvatar(
     const payload = (await response.json().catch(() => null)) as {
       message?: string;
     } | null;
-    throw new Error(payload?.message ?? "Unable to remove the avatar.");
+    throw new Error(payload?.message ?? "Não foi possível remover o avatar.");
   }
 
   const payload = (await response.json()) as BotResponse;
-  if (!payload.bot) throw new Error("The backend returned an invalid bot.");
+  if (!payload.bot) throw new Error("O servidor retornou um bot inválido.");
   return payload.bot;
 }

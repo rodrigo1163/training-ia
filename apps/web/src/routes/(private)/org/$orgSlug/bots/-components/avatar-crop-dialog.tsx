@@ -180,14 +180,14 @@ export function AvatarCropDialog({
     <Dialog onOpenChange={onOpenChange} open={open}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>Crop avatar</DialogTitle>
+          <DialogTitle>Recortar avatar</DialogTitle>
           <DialogDescription>
-            Drag the image to position it inside the square.
+            Arraste a imagem para posicioná-la dentro do quadrado.
           </DialogDescription>
         </DialogHeader>
         <div className="flex flex-col items-center gap-4">
           <canvas
-            aria-label="Avatar crop area"
+            aria-label="Área de recorte do avatar"
             className="size-80 max-w-full cursor-move touch-none rounded-lg bg-muted object-contain"
             onPointerCancel={handlePointerUp}
             onPointerDown={handlePointerDown}
@@ -218,14 +218,14 @@ export function AvatarCropDialog({
             type="button"
             variant="outline"
           >
-            Cancel
+            Cancelar
           </Button>
           <Button
             disabled={!image || !imageUrl}
             onClick={handleCrop}
             type="button"
           >
-            Use avatar
+            Usar avatar
           </Button>
         </DialogFooter>
       </DialogContent>

@@ -33,7 +33,7 @@ const MAX_FILES = 5;
 const ACCEPTED_FILE_TYPES = ".pdf,.doc,.docx,.txt";
 function getErrorMessage(value: unknown) {
   if (value instanceof Error) return value.message;
-  return "Unable to upload the file.";
+  return "Não foi possível enviar o arquivo.";
 }
 
 type FileUploadProps = {
@@ -195,13 +195,13 @@ export function FileUpload({
     ).length;
     const failedUploads = results.length - successfulUploads;
     if (failedUploads === 0) {
-      toast.add({ title: "Files uploaded successfully.", type: "success" });
+      toast.add({ title: "Arquivos enviados com sucesso.", type: "success" });
       closeAfterUpload();
       return;
     }
 
     toast.add({
-      title: `${failedUploads} file(s) could not be uploaded.`,
+      title: `${failedUploads} arquivo(s) não puderam ser enviados.`,
       type: "error",
     });
   }
@@ -212,16 +212,16 @@ export function FileUpload({
         <DialogTrigger asChild>
           <Button onClick={onTrigger} type="button" variant="outline">
             <UploadIcon className="size-4 opacity-60" />
-            Upload files
+            Enviar arquivos
           </Button>
         </DialogTrigger>
       )}
       <DialogContent className="sm:max-w-lg">
         <DialogHeader>
-          <DialogTitle>Upload files</DialogTitle>
+          <DialogTitle>Enviar arquivos</DialogTitle>
           <DialogDescription>
-            Select up to {MAX_FILES} PDF, DOC, DOCX or TXT files to use as bot
-            data.
+            Selecione até {MAX_FILES} arquivos PDF, DOC, DOCX ou TXT para usar
+            como dados do bot.
           </DialogDescription>
         </DialogHeader>
 
@@ -242,7 +242,7 @@ export function FileUpload({
             >
               <input
                 {...getInputProps()}
-                aria-label="Upload files"
+                aria-label="Enviar arquivos"
                 className="sr-only"
                 disabled={isUploading}
               />
@@ -254,14 +254,14 @@ export function FileUpload({
                 >
                   <FileUpIcon className="size-4 opacity-60" />
                 </div>
-                <p className="mb-1.5 text-sm font-medium">File upload</p>
+                <p className="mb-1.5 text-sm font-medium">Envio de arquivos</p>
                 <p className="mb-2 text-xs text-muted-foreground">
-                  Drag or click to select
+                  Arraste ou clique para selecionar
                 </p>
                 <div className="flex flex-wrap justify-center gap-1 text-xs text-muted-foreground/70">
-                  <span>PDF, DOC, DOCX or TXT</span>
+                  <span>PDF, DOC, DOCX ou TXT</span>
                   <span>•</span>
-                  <span>Up to {formatBytes(MAX_SIZE)} per file</span>
+                  <span>Até {formatBytes(MAX_SIZE)} por arquivo</span>
                 </div>
               </div>
             </div>
@@ -308,12 +308,12 @@ export function FileUpload({
                               <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
                                 <div className="flex items-center gap-2">
                                   <LoaderCircleIcon className="size-3 animate-spin" />
-                                  <span>Uploading...</span>
+                                  <span>Enviando...</span>
                                 </div>
                                 <span>{fileState.progress}%</span>
                               </div>
                               <Progress
-                                aria-label={`Upload progress for ${selectedFile.file.name}`}
+                                aria-label={`Progresso do envio de ${selectedFile.file.name}`}
                                 value={fileState.progress}
                               />
                             </div>
@@ -322,7 +322,7 @@ export function FileUpload({
                           {isSuccess && (
                             <div className="mt-1 flex items-center gap-2 text-xs text-success">
                               <CheckCircle2Icon className="size-3" />
-                              <span>Uploaded successfully</span>
+                              <span>Enviado com sucesso</span>
                             </div>
                           )}
 
@@ -337,14 +337,14 @@ export function FileUpload({
 
                           {fileState.status === "ready" && (
                             <span className="mt-1 text-xs text-muted-foreground">
-                              Ready to upload
+                              Pronto para enviar
                             </span>
                           )}
                         </div>
                       </div>
 
                       <Button
-                        aria-label={`Remove ${selectedFile.file.name}`}
+                        aria-label={`Remover ${selectedFile.file.name}`}
                         className="-me-2 size-8 text-muted-foreground/80 hover:bg-transparent hover:text-foreground"
                         disabled={isUploading}
                         onClick={() => handleRemoveFile(selectedFile.id)}
@@ -376,13 +376,13 @@ export function FileUpload({
             type="button"
           >
             {isUploading
-              ? "Uploading..."
+              ? "Enviando..."
               : files.some(
                     (selectedFile) =>
                       uploadStates[selectedFile.id]?.status === "error",
                   )
-                ? "Retry failed files"
-                : "Upload files"}
+                ? "Tentar novamente os arquivos com falha"
+                : "Enviar arquivos"}
             {isUploading && <ButtonSpinner />}
           </Button>
         </DialogFooter>

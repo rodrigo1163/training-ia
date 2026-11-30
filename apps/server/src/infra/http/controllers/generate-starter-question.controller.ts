@@ -86,7 +86,7 @@ export class GenerateStarterQuestionController {
       }
 
       throw new BadGatewayException(
-        'The starter question could not be generated.',
+        'Não foi possível gerar a pergunta inicial.',
       );
     } finally {
       request.off('aborted', onClose);

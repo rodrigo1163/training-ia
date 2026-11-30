@@ -645,11 +645,11 @@ describe('Send bot message', () => {
     await collectEvents(validRequest());
 
     expect(chats.createdTurn?.initialMessage).toBe(
-      'Hello! 👋 How can I help you today?',
+      'Olá! 👋 Como posso ajudar você hoje?',
     );
     expect(chatModel.messages?.[1]).toEqual({
       role: 'assistant',
-      content: 'Hello! 👋 How can I help you today?',
+      content: 'Olá! 👋 Como posso ajudar você hoje?',
     });
   });
 
@@ -675,7 +675,7 @@ describe('Send bot message', () => {
     expect(chats.messages).not.toContainEqual(
       expect.objectContaining({
         role: 'ASSISTANT',
-        content: 'Hello! 👋 How can I help you today?',
+        content: 'Olá! 👋 Como posso ajudar você hoje?',
       }),
     );
   });
@@ -773,7 +773,7 @@ describe('Send bot message', () => {
       chats.messages.filter(
         (message) =>
           message.role === 'ASSISTANT' &&
-          message.content === 'Hello! 👋 How can I help you today?',
+          message.content === 'Olá! 👋 Como posso ajudar você hoje?',
       ),
     ).toHaveLength(1);
   });
@@ -855,7 +855,7 @@ describe('Send bot message', () => {
       type: 'error',
       data: {
         code: 'generation_failed',
-        message: 'The response could not be generated.',
+        message: 'Não foi possível gerar a resposta.',
       },
     });
   });
@@ -884,7 +884,7 @@ describe('Send bot message', () => {
         type: 'error',
         data: {
           code: 'generation_failed',
-          message: 'The response could not be generated.',
+          message: 'Não foi possível gerar a resposta.',
         },
       },
     ]);
@@ -900,13 +900,13 @@ describe('Send bot message', () => {
       type: 'error',
       data: {
         code: 'generation_failed',
-        message: 'The response could not be generated.',
+        message: 'Não foi possível gerar a resposta.',
       },
     });
     expect(chats.failedAssistant).toEqual({
       assistantMessageId: expect.any(String),
       code: 'generation_failed',
-      message: 'The response could not be generated.',
+      message: 'Não foi possível gerar a resposta.',
     });
   });
 
@@ -932,7 +932,7 @@ describe('Send bot message', () => {
     expect(chats.failedAssistant).toEqual({
       assistantMessageId: expect.any(String),
       code: 'client_disconnected',
-      message: 'The client disconnected.',
+      message: 'O cliente se desconectou.',
     });
     expect(chats.completedAssistant).toBeNull();
   });

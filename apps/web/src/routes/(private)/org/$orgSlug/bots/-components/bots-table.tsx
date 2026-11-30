@@ -82,7 +82,7 @@ function BotRow({
     <>
       <TableRow
         aria-busy={isDeleting || undefined}
-        aria-label={`Open ${bot.name}`}
+        aria-label={`Abrir ${bot.name}`}
         className="cursor-pointer"
         onClick={openBot}
         onKeyDown={(event) => {
@@ -123,13 +123,13 @@ function BotRow({
         >
           <div className="flex items-center justify-end gap-1">
             <Button
-              aria-label={`Actions for ${bot.name}`}
+              aria-label={`Ações de ${bot.name}`}
               disabled={isDeleting || cannotDelete}
               onClick={() => setConfirmOpen(true)}
               size="icon-sm"
               title={
                 cannotDelete
-                  ? "Remove the PDFs before deleting the bot."
+                  ? "Remova os PDFs antes de excluir o bot."
                   : undefined
               }
               type="button"
@@ -143,13 +143,13 @@ function BotRow({
       <AlertDialog open={confirmOpen} onOpenChange={setConfirmOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete bot?</AlertDialogTitle>
+            <AlertDialogTitle>Excluir bot?</AlertDialogTitle>
             <AlertDialogDescription>
-              The bot &quot;{bot.name}&quot; will be permanently deleted.
+              O bot &quot;{bot.name}&quot; será excluído permanentemente.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel disabled={isDeleting}>Cancel</AlertDialogCancel>
+            <AlertDialogCancel disabled={isDeleting}>Cancelar</AlertDialogCancel>
             <AlertDialogAction
               disabled={isDeleting}
               onClick={() => {
@@ -158,7 +158,7 @@ function BotRow({
               }}
               variant="destructive"
             >
-              {isDeleting ? "Deleting..." : "Delete"}
+              {isDeleting ? "Excluindo..." : "Excluir"}
               {isDeleting && <ButtonSpinner />}
             </AlertDialogAction>
           </AlertDialogFooter>
@@ -193,7 +193,7 @@ function BotCard({
     <>
       <article
         aria-busy={isDeleting || undefined}
-        aria-label={`Open ${bot.name}`}
+        aria-label={`Abrir ${bot.name}`}
         className="min-w-0 overflow-hidden rounded-lg border bg-background p-4 transition-colors hover:bg-muted/30"
         onClick={openBot}
         onKeyDown={(event) => {
@@ -220,7 +220,7 @@ function BotCard({
             </span>
           </div>
           <Button
-            aria-label={`Actions for ${bot.name}`}
+            aria-label={`Ações de ${bot.name}`}
             className="shrink-0"
             disabled={isDeleting || cannotDelete}
             onClick={(event) => {
@@ -231,7 +231,7 @@ function BotCard({
             size="icon-sm"
             title={
               cannotDelete
-                ? "Remove the PDFs before deleting the bot."
+                ? "Remova os PDFs antes de excluir o bot."
                 : undefined
             }
             type="button"
@@ -254,7 +254,7 @@ function BotCard({
           </div>
           <div className="col-span-2 min-w-0">
             <span className="block text-xs text-muted-foreground">
-              Created at
+              Criado em
             </span>
             <span className="font-semibold">
               {dateFormatter.format(new Date(bot.createdAt))}
@@ -265,13 +265,13 @@ function BotCard({
       <AlertDialog open={confirmOpen} onOpenChange={setConfirmOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete bot?</AlertDialogTitle>
+            <AlertDialogTitle>Excluir bot?</AlertDialogTitle>
             <AlertDialogDescription>
-              The bot &quot;{bot.name}&quot; will be permanently deleted.
+              O bot &quot;{bot.name}&quot; será excluído permanentemente.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel disabled={isDeleting}>Cancel</AlertDialogCancel>
+            <AlertDialogCancel disabled={isDeleting}>Cancelar</AlertDialogCancel>
             <AlertDialogAction
               disabled={isDeleting}
               onClick={() => {
@@ -280,7 +280,7 @@ function BotCard({
               }}
               variant="destructive"
             >
-              {isDeleting ? "Deleting..." : "Delete"}
+              {isDeleting ? "Excluindo..." : "Excluir"}
               {isDeleting && <ButtonSpinner />}
             </AlertDialogAction>
           </AlertDialogFooter>
@@ -351,7 +351,7 @@ export function BotsTable({ orgSlug }: { orgSlug: string }) {
     deleteMutation.mutate(bot.slug, {
       onError: (error) => toast.add({ title: error.message, type: "error" }),
       onSuccess: () =>
-        toast.add({ title: "Bot deleted successfully.", type: "success" }),
+        toast.add({ title: "Bot excluído com sucesso.", type: "success" }),
     });
   }
 
@@ -400,24 +400,24 @@ export function BotsTable({ orgSlug }: { orgSlug: string }) {
               className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
             />
             <Input
-              aria-label="Search bots"
+              aria-label="Pesquisar bots"
               className="h-9 pl-9"
               onChange={(event) => {
                 setSearchTerm(event.target.value);
                 setPage(1);
               }}
-              placeholder="Search bots"
+              placeholder="Pesquisar bots"
               value={searchTerm}
             />
           </div>
           <div className="flex w-full items-center justify-start gap-2 sm:w-auto sm:justify-end">
             <div className="flex items-center gap-2">
               <label className="sr-only" htmlFor="bots-page-size">
-                Bots per page
+                Bots por página
               </label>
               <div className="relative">
                 <select
-                  aria-label="Bots per page"
+                  aria-label="Bots por página"
                   className="h-9 appearance-none rounded-md border border-input bg-transparent px-3 pr-8 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   id="bots-page-size"
                   onChange={(event) => {
@@ -445,10 +445,10 @@ export function BotsTable({ orgSlug }: { orgSlug: string }) {
               <TableRow>
                 <TableHead>Bot</TableHead>
                 <TableHead>Slug</TableHead>
-                <TableHead>Documents</TableHead>
-                <TableHead>Created at</TableHead>
+                <TableHead>Documentos</TableHead>
+                <TableHead>Criado em</TableHead>
                 <TableHead>
-                  <span className="sr-only">Actions</span>
+                  <span className="sr-only">Ações</span>
                 </TableHead>
               </TableRow>
             </TableHeader>
@@ -512,7 +512,7 @@ export function BotsTable({ orgSlug }: { orgSlug: string }) {
               <Skeleton className="h-4 w-40" />
               <div className="flex items-center justify-end gap-1">
                 <Button disabled size="sm" type="button" variant="ghost">
-                  Previous
+                      Anterior
                 </Button>
                 <Button disabled size="sm" type="button" variant="ghost">
                   1
@@ -524,19 +524,19 @@ export function BotsTable({ orgSlug }: { orgSlug: string }) {
                   3
                 </Button>
                 <Button disabled size="sm" type="button" variant="ghost">
-                  Next
+                      Próxima
                 </Button>
               </div>
             </>
           ) : (
             <>
               <span>
-                Showing {firstVisibleRow} to {lastVisibleRow} of {totalItems}{" "}
-                entries
+                Exibindo {firstVisibleRow} a {lastVisibleRow} de {totalItems}{" "}
+                itens
               </span>
               <div className="flex items-center justify-end gap-1">
                 <Button
-                  aria-label="Previous page"
+                  aria-label="Página anterior"
                   className="gap-1 text-muted-foreground"
                   disabled={currentPage === 1}
                   onClick={() => setPage((value) => Math.max(1, value - 1))}
@@ -545,7 +545,7 @@ export function BotsTable({ orgSlug }: { orgSlug: string }) {
                   variant="ghost"
                 >
                   <ChevronLeftIcon aria-hidden="true" />
-                  <span className="hidden sm:inline">Previous</span>
+                  <span className="hidden sm:inline">Anterior</span>
                 </Button>
                 {paginationPages.map((paginationPage, index) => {
                   const previousPage = paginationPages[index - 1];
@@ -561,7 +561,7 @@ export function BotsTable({ orgSlug }: { orgSlug: string }) {
                         aria-current={
                           paginationPage === currentPage ? "page" : undefined
                         }
-                        aria-label={`Page ${paginationPage}`}
+                        aria-label={`Página ${paginationPage}`}
                         className={
                           paginationPage === currentPage
                             ? "bg-foreground text-background hover:bg-foreground/90"
@@ -580,7 +580,7 @@ export function BotsTable({ orgSlug }: { orgSlug: string }) {
                   );
                 })}
                 <Button
-                  aria-label="Next page"
+                      aria-label="Próxima página"
                   className="gap-1 text-muted-foreground"
                   disabled={currentPage === totalPages}
                   onClick={() =>
@@ -590,7 +590,7 @@ export function BotsTable({ orgSlug }: { orgSlug: string }) {
                   type="button"
                   variant="ghost"
                 >
-                  <span className="hidden sm:inline">Next</span>
+                      <span className="hidden sm:inline">Próxima</span>
                   <ChevronRightIcon aria-hidden="true" />
                 </Button>
               </div>

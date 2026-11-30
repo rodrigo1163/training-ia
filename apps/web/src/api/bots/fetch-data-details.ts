@@ -33,7 +33,7 @@ export async function fetchDataDetails(
     { credentials: "include" },
   );
 
-  if (!response.ok) throw new Error("Unable to load the document details.");
+  if (!response.ok) throw new Error("Não foi possível carregar os detalhes do documento.");
 
   const payload = (await response.json()) as Partial<FetchDataDetails>;
   if (
@@ -45,7 +45,7 @@ export async function fetchDataDetails(
     !isFetchDataStatus(payload.status) ||
     typeof payload.lastUpdatedAt !== "string"
   ) {
-    throw new Error("The backend returned invalid document details.");
+    throw new Error("O servidor retornou detalhes de documento inválidos.");
   }
 
   return {

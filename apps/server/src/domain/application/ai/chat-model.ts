@@ -22,7 +22,7 @@ export class ChatModelUnavailableError extends Error {
     readonly model: ChatModelId,
     readonly cause?: unknown,
   ) {
-    super(`Chat model ${model} is temporarily unavailable.`);
+    super(`O modelo de chat ${model} está temporariamente indisponível.`);
     this.name = 'ChatModelUnavailableError';
   }
 }

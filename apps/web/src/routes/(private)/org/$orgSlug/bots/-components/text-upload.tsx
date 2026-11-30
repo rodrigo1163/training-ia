@@ -46,12 +46,12 @@ export function TextUpload({
       await mutation.mutateAsync({
         file: new File([text], "text.txt", { type: "text/plain" }),
       });
-      toast.add({ title: "Text uploaded successfully.", type: "success" });
+      toast.add({ title: "Texto enviado com sucesso.", type: "success" });
       setText("");
       setDialogOpen(false);
     } catch (error) {
       toast.add({
-        title: error instanceof Error ? error.message : "Unable to upload the text.",
+        title: error instanceof Error ? error.message : "Não foi possível enviar o texto.",
         type: "error",
       });
     }
@@ -69,21 +69,21 @@ export function TextUpload({
         <DialogTrigger asChild>
           <Button onClick={onTrigger} type="button" variant="outline">
             <TypeIcon className="size-4 opacity-60" />
-            Text upload
+            Enviar texto
           </Button>
         </DialogTrigger>
       )}
       <DialogContent className="min-h-[520px] max-h-[calc(100dvh-2rem)] max-w-4xl gap-4 overflow-hidden p-6 sm:max-h-[calc(100dvh-4rem)] sm:max-w-3xl">
         <DialogHeader>
-          <DialogTitle>Text upload</DialogTitle>
+          <DialogTitle>Enviar texto</DialogTitle>
           <DialogDescription>
-            Type or paste the text to use as bot data.
+            Digite ou cole o texto que será usado como dado do bot.
           </DialogDescription>
         </DialogHeader>
         <div className="flex flex-col gap-2">
           <div className="flex items-center gap-2 text-sm font-medium">
             <FileTextIcon className="size-4 opacity-60" />
-            Text content
+            Conteúdo do texto
           </div>
           <DocumentTextEditor
             hasEmptyTextError={false}
@@ -103,7 +103,7 @@ export function TextUpload({
             onClick={() => void handleUpload()}
             type="button"
           >
-            {mutation.isPending ? "Uploading..." : "Upload text"}
+            {mutation.isPending ? "Enviando..." : "Enviar texto"}
             {mutation.isPending && <ButtonSpinner />}
           </Button>
         </DialogFooter>

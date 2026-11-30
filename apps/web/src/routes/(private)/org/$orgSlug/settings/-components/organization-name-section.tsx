@@ -20,8 +20,8 @@ const organizationNameSchema = z.object({
   name: z
     .string()
     .trim()
-    .min(2, { error: "Enter at least 2 characters." })
-    .max(80, { error: "Use at most 80 characters." }),
+    .min(2, { error: "Digite pelo menos 2 caracteres." })
+    .max(80, { error: "Use no máximo 80 caracteres." }),
 });
 
 type OrganizationNameValues = z.infer<typeof organizationNameSchema>;
@@ -53,7 +53,7 @@ export function OrganizationNameSection({
       { name: values.name.trim(), organizationId },
       {
         onSuccess: () => {
-          toast.add({ title: "Organization name updated.", type: "success" });
+          toast.add({ title: "Nome da organização atualizado.", type: "success" });
         },
         onError: (error) => {
           toast.add({ title: error.message, type: "error" });
@@ -66,10 +66,10 @@ export function OrganizationNameSection({
     <section className="rounded-xl border border-border bg-card p-6 text-card-foreground shadow-sm">
       <div className="mb-6">
         <h2 className="flex items-center gap-2 text-base font-semibold">
-          Organization name
+          Nome da organização
         </h2>
         <p className="mt-1 text-sm text-muted-foreground">
-          Choose the name shown throughout the application.
+          Escolha o nome exibido em toda a aplicação.
         </p>
       </div>
 
@@ -79,17 +79,17 @@ export function OrganizationNameSection({
           name="name"
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor={field.name}>Organization name</FieldLabel>
+              <FieldLabel htmlFor={field.name}>Nome da organização</FieldLabel>
               <Input
                 {...field}
                 aria-invalid={fieldState.invalid}
                 autoComplete="organization"
                 id={field.name}
                 maxLength={80}
-                placeholder="Your organization"
+              placeholder="Sua organização"
               />
               <FieldDescription>
-                This name is shown throughout the application.
+                Este nome é exibido em toda a aplicação.
               </FieldDescription>
               {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
             </Field>
@@ -102,13 +102,13 @@ export function OrganizationNameSection({
           >
             {updateOrganizationNameMutation.isPending ? (
               <>
-                Saving...
+                Salvando...
                 <ButtonSpinner />
               </>
             ) : (
               <>
                 <SaveIcon />
-                Save name
+            Salvar nome
               </>
             )}
           </Button>

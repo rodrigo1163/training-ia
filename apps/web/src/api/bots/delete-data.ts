@@ -10,5 +10,5 @@ export async function deleteData(
     { credentials: "include", method: "DELETE" },
   );
 
-  if (!response.ok) throw new Error("Unable to delete the document.");
+  if (!response.ok) throw new Error("Não foi possível excluir o documento.");
 }

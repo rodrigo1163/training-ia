@@ -26,10 +26,10 @@ export async function uploadAvatar(
       // Some NestJS errors, including an unmatched route, are plain text.
     }
 
-    throw new Error(message || "Unable to upload the avatar.");
+    throw new Error(message || "Não foi possível enviar o avatar.");
   }
 
   const payload = (await response.json()) as BotResponse;
-  if (!payload.bot) throw new Error("The backend returned an invalid bot.");
+  if (!payload.bot) throw new Error("O servidor retornou um bot inválido.");
   return payload.bot;
 }

@@ -25,7 +25,7 @@ const publishBodySchema = z.object({
         .url()
         .refine(
           (origin) => ['http:', 'https:'].includes(new URL(origin).protocol),
-          { message: 'Origin must use HTTP or HTTPS.' },
+          { message: 'A origem deve usar HTTP ou HTTPS.' },
         ),
     )
     .max(20)

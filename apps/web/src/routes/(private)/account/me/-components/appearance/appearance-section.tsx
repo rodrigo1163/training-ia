@@ -5,9 +5,9 @@ import { useTheme, type Theme } from "@/components/theme-provider";
 import { Field, FieldDescription } from "@training-ia/ui/components/ui/field";
 
 const themeOptions: Array<{ value: Theme; label: string }> = [
-  { value: "system", label: "System" },
-  { value: "dark", label: "Dark" },
-  { value: "light", label: "Light" },
+  { value: "system", label: "Sistema" },
+  { value: "dark", label: "Escuro" },
+  { value: "light", label: "Claro" },
 ];
 
 function ThemePreview({ theme }: { theme: Theme }) {
@@ -121,18 +121,18 @@ export function AppearanceSection() {
       <div className="mb-6">
         <h2 className="flex items-center gap-2 text-base font-semibold">
           <PaletteIcon className="size-4 text-muted-foreground" />
-          Appearance
+          Aparência
         </h2>
         <p className="mt-1 text-sm text-muted-foreground">
-          Choose how Training IA should look on this device.
+          Escolha como o Training IA deve aparecer neste dispositivo.
         </p>
       </div>
 
       <Field className="gap-3">
         <fieldset className="space-y-3">
-          <legend className="text-sm font-medium">Theme mode</legend>
+          <legend className="text-sm font-medium">Modo do tema</legend>
           <div
-            aria-label="Theme mode"
+            aria-label="Modo do tema"
             className="grid w-full max-w-2xl grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3"
             role="radiogroup"
           >
@@ -188,7 +188,7 @@ export function AppearanceSection() {
           </div>
         </fieldset>
         <FieldDescription>
-          System follows your device preference automatically.
+            O sistema segue automaticamente a preferência do seu dispositivo.
         </FieldDescription>
       </Field>
     </section>

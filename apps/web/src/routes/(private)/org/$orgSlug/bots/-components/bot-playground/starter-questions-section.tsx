@@ -24,9 +24,9 @@ export function StarterQuestionsSection({
     <section className="mt-6 rounded-lg border bg-card p-6">
       <div className="flex items-center justify-between gap-4">
         <div>
-          <h3 className="font-medium">Starter questions</h3>
+          <h3 className="font-medium">Perguntas iniciais</h3>
           <p className="mt-1 text-sm text-muted-foreground">
-            Add up to three unique questions shown in the initial state.
+            Adicione até três perguntas únicas exibidas no estado inicial.
           </p>
         </div>
         <Button
@@ -35,7 +35,7 @@ export function StarterQuestionsSection({
           type="button"
           variant="outline"
         >
-          Add question
+          Adicionar pergunta
         </Button>
       </div>
 
@@ -50,12 +50,12 @@ export function StarterQuestionsSection({
             >
               <Input
                 {...form.register(`starterQuestions.${index}.value`)}
-                aria-label={`Starter question ${index + 1}`}
+                aria-label={`Pergunta inicial ${index + 1}`}
                 aria-invalid={Boolean(
                   form.formState.errors.starterQuestions?.[index]?.value,
                 )}
                 disabled={isSaving}
-                placeholder={`Question ${index + 1}`}
+                placeholder={`Pergunta ${index + 1}`}
               />
               {form.formState.errors.starterQuestions?.[index]?.value && (
                 <FieldError
@@ -64,7 +64,7 @@ export function StarterQuestionsSection({
               )}
             </Field>
             <Button
-              aria-label={`Remove starter question ${index + 1}`}
+              aria-label={`Remover pergunta inicial ${index + 1}`}
               disabled={isSaving}
               onClick={() => remove(index)}
               size="icon-sm"
@@ -87,7 +87,7 @@ export function StarterQuestionsSection({
           }
           type="submit"
         >
-          {isSaving ? "Saving..." : "Save changes"}
+          {isSaving ? "Salvando..." : "Salvar alterações"}
           {isSaving && <ButtonSpinner />}
         </Button>
       </div>

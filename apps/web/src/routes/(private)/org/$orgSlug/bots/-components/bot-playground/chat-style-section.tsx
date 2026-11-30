@@ -30,17 +30,17 @@ type PaletteColorField = keyof ChatColorPalette;
 type PaletteColorPath = `style.colors.${ChatTheme}.${PaletteColorField}`;
 
 const shadowLabels: Record<(typeof chatShadowOptions)[number], string> = {
-  none: "None",
-  sm: "Small",
-  md: "Medium",
-  lg: "Large",
-  "2xl": "Extra large",
+  none: "Nenhuma",
+  sm: "Pequena",
+  md: "Média",
+  lg: "Grande",
+  "2xl": "Extra grande",
 };
 
 const positionLabels: Record<(typeof floatingPositionOptions)[number], string> =
   {
-    "bottom-right": "Bottom right",
-    "bottom-left": "Bottom left",
+    "bottom-right": "Inferior direito",
+    "bottom-left": "Inferior esquerdo",
   };
 
 function StyleSlider({
@@ -86,7 +86,7 @@ function StyleSlider({
             value={[field.value]}
           />
           <p className="text-xs text-muted-foreground">
-            From {limits.min} to {limits.max} {unit}.
+            De {limits.min} a {limits.max} {unit}.
           </p>
         </Field>
       )}
@@ -108,10 +108,10 @@ export function ChatStyleSection({
   return (
     <section className="mt-6 rounded-lg border bg-card p-6">
       <div>
-        <h3 className="font-medium">Style</h3>
+        <h3 className="font-medium">Estilo</h3>
         <p className="mt-1 text-sm text-muted-foreground">
-          Adjust the chat layout, component colors, and floating button
-          position.
+          Ajuste o layout do chat, as cores dos componentes e a posição do
+          botão flutuante.
         </p>
       </div>
 
@@ -119,7 +119,7 @@ export function ChatStyleSection({
         <StyleSlider
           control={form.control}
           disabled={isSaving}
-          label="Chat width"
+          label="Largura do chat"
           limits={CHAT_STYLE_LIMITS.chatWidth}
           name="chatWidth"
           unit="px"
@@ -127,7 +127,7 @@ export function ChatStyleSection({
         <StyleSlider
           control={form.control}
           disabled={isSaving}
-          label="Chat height"
+          label="Altura do chat"
           limits={CHAT_STYLE_LIMITS.chatHeight}
           name="chatHeight"
           unit="px"
@@ -135,7 +135,7 @@ export function ChatStyleSection({
         <StyleSlider
           control={form.control}
           disabled={isSaving}
-          label="Chat corner radius"
+          label="Raio dos cantos do chat"
           limits={CHAT_STYLE_LIMITS.chatRadius}
           name="chatRadius"
           unit="px"
@@ -143,7 +143,7 @@ export function ChatStyleSection({
         <StyleSlider
           control={form.control}
           disabled={isSaving}
-          label="Message corner radius"
+          label="Raio dos cantos das mensagens"
           limits={CHAT_STYLE_LIMITS.messageRadius}
           name="messageRadius"
           unit="px"
@@ -154,7 +154,7 @@ export function ChatStyleSection({
           name="chatShadow"
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor={field.name}>Chat shadow</FieldLabel>
+              <FieldLabel htmlFor={field.name}>Sombra do chat</FieldLabel>
               <Select
                 disabled={isSaving}
                 onValueChange={field.onChange}
@@ -166,7 +166,7 @@ export function ChatStyleSection({
                   onBlur={field.onBlur}
                   ref={field.ref}
                 >
-                  <SelectValue placeholder="Select a shadow" />
+                  <SelectValue placeholder="Selecione uma sombra" />
                 </SelectTrigger>
                 <SelectContent>
                   {chatShadowOptions.map((option) => (
@@ -186,7 +186,7 @@ export function ChatStyleSection({
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid}>
               <FieldLabel htmlFor={field.name}>
-                Floating button position
+                Posição do botão flutuante
               </FieldLabel>
               <Select
                 disabled={isSaving}
@@ -199,7 +199,7 @@ export function ChatStyleSection({
                   onBlur={field.onBlur}
                   ref={field.ref}
                 >
-                  <SelectValue placeholder="Select a position" />
+                  <SelectValue placeholder="Selecione uma posição" />
                 </SelectTrigger>
                 <SelectContent>
                   {floatingPositionOptions.map((option) => (
@@ -210,7 +210,7 @@ export function ChatStyleSection({
                 </SelectContent>
               </Select>
               <p className="text-xs text-muted-foreground">
-                This setting applies to the floating widget only.
+                Esta configuração se aplica somente ao widget flutuante.
               </p>
             </Field>
           )}
@@ -219,9 +219,9 @@ export function ChatStyleSection({
 
       <div className="mt-6">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <h4 className="text-sm font-medium">Component colors</h4>
+          <h4 className="text-sm font-medium">Cores dos componentes</h4>
           <div className="flex items-center gap-2">
-            <span className="text-xs text-muted-foreground">Theme:</span>
+            <span className="text-xs text-muted-foreground">Tema:</span>
             {(["light", "dark"] as const).map((theme) => (
               <Button
                 aria-pressed={paletteTheme === theme}
@@ -232,7 +232,7 @@ export function ChatStyleSection({
                 type="button"
                 variant={paletteTheme === theme ? "default" : "outline"}
               >
-                {theme === "light" ? "Light" : "Dark"}
+                {theme === "light" ? "Claro" : "Escuro"}
               </Button>
             ))}
           </div>
@@ -240,21 +240,21 @@ export function ChatStyleSection({
         <div className="grid min-w-0 gap-5 md:grid-cols-2">
           {(
             [
-              ["chatBackgroundColor", "Chat background"],
-              ["headerFooterBackgroundColor", "Header background"],
-              ["footerBackgroundColor", "Footer background"],
-              ["inputBackgroundColor", "Input background"],
-              ["inputTextColor", "Input text"],
-              ["starterQuestionsTextColor", "Suggestions text"],
-              ["assistantMessageTextColor", "Assistant message text"],
-              ["userMessageTextColor", "User message text"],
+              ["chatBackgroundColor", "Fundo do chat"],
+              ["headerFooterBackgroundColor", "Fundo do cabeçalho"],
+              ["footerBackgroundColor", "Fundo do rodapé"],
+              ["inputBackgroundColor", "Fundo do campo de entrada"],
+              ["inputTextColor", "Texto do campo de entrada"],
+              ["starterQuestionsTextColor", "Texto das sugestões"],
+              ["assistantMessageTextColor", "Texto da mensagem do assistente"],
+              ["userMessageTextColor", "Texto da mensagem do usuário"],
               [
                 "assistantMessageBackgroundColor",
-                "Assistant message background",
+                "Fundo da mensagem do assistente",
               ],
-              ["userMessageBackgroundColor", "User message background"],
-              ["launcherBackgroundColor", "Floating button background"],
-              ["chatBorderColor", "Chat border color"],
+              ["userMessageBackgroundColor", "Fundo da mensagem do usuário"],
+              ["launcherBackgroundColor", "Fundo do botão flutuante"],
+              ["chatBorderColor", "Cor da borda do chat"],
             ] as const
           ).map(([field, label]) => (
             <Controller
@@ -283,23 +283,23 @@ export function ChatStyleSection({
                   )}
                   {field === "starterQuestionsTextColor" && (
                     <p className="text-xs text-muted-foreground">
-                      Suggestions keep a transparent background.
+                      As sugestões mantêm o fundo transparente.
                     </p>
                   )}
                   {field === "footerBackgroundColor" && (
                     <p className="text-xs text-muted-foreground">
-                      Leave empty to use the header background color.
+                      Deixe vazio para usar a cor de fundo do cabeçalho.
                     </p>
                   )}
                   {field === "chatBorderColor" && (
                     <p className="text-xs text-muted-foreground">
-                      Used for the chat frame, message bubbles, suggestions, and input border.
+                      Usada no contorno do chat, balões de mensagem, sugestões e borda do campo de entrada.
                     </p>
                   )}
                   {(field === "assistantMessageTextColor" ||
                     field === "userMessageTextColor") && (
                     <p className="text-xs text-muted-foreground">
-                      Leave empty to choose a readable text color automatically.
+                      Deixe vazio para escolher automaticamente uma cor de texto legível.
                     </p>
                   )}
                 </Field>
@@ -316,7 +316,7 @@ export function ChatStyleSection({
           }
           type="submit"
         >
-          {isSaving ? "Saving..." : "Save changes"}
+          {isSaving ? "Salvando..." : "Salvar alterações"}
           {isSaving && <ButtonSpinner />}
         </Button>
       </div>

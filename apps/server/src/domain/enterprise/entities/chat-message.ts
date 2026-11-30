@@ -29,7 +29,7 @@ export interface ChatMessageProps {
 
 export class InvalidChatMessageTransitionError extends Error {
   constructor(from: ChatMessageStatus, to: ChatMessageStatus) {
-    super(`Cannot transition chat message from ${from} to ${to}.`);
+    super(`Não é possível mudar a mensagem de chat de ${from} para ${to}.`);
   }
 }
 
