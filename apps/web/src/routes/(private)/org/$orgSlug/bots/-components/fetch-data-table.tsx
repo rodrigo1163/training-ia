@@ -105,7 +105,7 @@ function DataRow({
           onClick={(event) => event.stopPropagation()}
         >
           <Checkbox
-            aria-label={`Select ${item.url}`}
+            aria-label={`Selecionar ${item.url}`}
             checked={isSelected}
             disabled={isDeleting}
             onCheckedChange={(checked) => onSelectChange(checked === true)}
@@ -148,7 +148,7 @@ function DataRow({
         >
           <div className="flex items-center justify-end gap-1">
             <Button
-              aria-label={`Delete ${item.url}`}
+              aria-label={`Excluir ${item.url}`}
               disabled={isDeleting}
               onClick={() => setIsDeleteDialogOpen(true)}
               size="icon-sm"
@@ -170,14 +170,13 @@ function DataRow({
       >
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete document?</AlertDialogTitle>
+            <AlertDialogTitle>Excluir documento?</AlertDialogTitle>
             <AlertDialogDescription>
-              This action will delete the file &quot;{item.url}&quot;
-              permanently.
+              Esta ação excluirá permanentemente o arquivo &quot;{item.url}&quot;.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel disabled={isDeleting}>Cancel</AlertDialogCancel>
+            <AlertDialogCancel disabled={isDeleting}>Cancelar</AlertDialogCancel>
             <AlertDialogAction
               disabled={isDeleting}
               onClick={() => {
@@ -186,7 +185,7 @@ function DataRow({
               }}
               variant="destructive"
             >
-              {isDeleting ? "Deleting..." : "Delete"}
+              {isDeleting ? "Excluindo..." : "Excluir"}
               {isDeleting && <ButtonSpinner />}
             </AlertDialogAction>
           </AlertDialogFooter>
@@ -258,7 +257,7 @@ function DocumentCard({
         <div className="flex min-w-0 items-start gap-3">
           <div className="pt-1" onClick={(event) => event.stopPropagation()}>
             <Checkbox
-              aria-label={`Select ${item.url}`}
+              aria-label={`Selecionar ${item.url}`}
               checked={isSelected}
               disabled={isDeleting}
               onCheckedChange={(checked) => onSelectChange(checked === true)}
@@ -287,7 +286,7 @@ function DocumentCard({
           </button>
 
           <Button
-            aria-label={`Delete ${item.url}`}
+            aria-label={`Excluir ${item.url}`}
             className="shrink-0"
             disabled={isDeleting}
             onClick={(event) => {
@@ -322,14 +321,13 @@ function DocumentCard({
       >
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete document?</AlertDialogTitle>
+            <AlertDialogTitle>Excluir documento?</AlertDialogTitle>
             <AlertDialogDescription>
-              This action will delete the file &quot;{item.url}&quot;
-              permanently.
+              Esta ação excluirá permanentemente o arquivo &quot;{item.url}&quot;.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel disabled={isDeleting}>Cancel</AlertDialogCancel>
+            <AlertDialogCancel disabled={isDeleting}>Cancelar</AlertDialogCancel>
             <AlertDialogAction
               disabled={isDeleting}
               onClick={() => {
@@ -338,7 +336,7 @@ function DocumentCard({
               }}
               variant="destructive"
             >
-              {isDeleting ? "Deleting..." : "Delete"}
+              {isDeleting ? "Excluindo..." : "Excluir"}
               {isDeleting && <ButtonSpinner />}
             </AlertDialogAction>
           </AlertDialogFooter>
@@ -452,7 +450,7 @@ export function FetchDataTable({
         setSelectedDocumentId(null);
         setSelectedDocumentIds(new Set());
         toast.add({
-          title: "Document deleted successfully.",
+          title: "Documento excluído com sucesso.",
           type: "success",
         });
       },
@@ -464,7 +462,7 @@ export function FetchDataTable({
       onError: (error) => toast.add({ title: error.message, type: "error" }),
       onSuccess: () =>
         toast.add({
-          title: "Document text updated successfully.",
+          title: "Texto do documento atualizado com sucesso.",
           type: "success",
         }),
     });
@@ -476,7 +474,7 @@ export function FetchDataTable({
       onSuccess: () => {
         setSelectedDocumentIds(new Set());
         toast.add({
-          title: "Documents deleted successfully.",
+          title: "Documentos excluídos com sucesso.",
           type: "success",
         });
       },
@@ -504,7 +502,7 @@ export function FetchDataTable({
                   className="mb-1 block text-sm font-medium text-muted-foreground"
                   htmlFor="documents-search"
                 >
-                  Search documents
+                  Pesquisar documentos
                 </label>
                 <div className="relative">
                   <SearchIcon
@@ -518,7 +516,7 @@ export function FetchDataTable({
                       setSearchTerm(event.target.value);
                       setPage(1);
                     }}
-                    placeholder="Search documents"
+                    placeholder="Pesquisar documentos"
                     value={searchTerm}
                   />
                 </div>
@@ -534,7 +532,7 @@ export function FetchDataTable({
                   value={String(pageSize)}
                 >
                   <SelectTrigger
-                    aria-label="Documents per page"
+                    aria-label="Documentos por página"
                     className="w-20"
                   >
                     <SelectValue />
@@ -557,7 +555,7 @@ export function FetchDataTable({
                   variant="destructive"
                 >
                   <Trash2Icon aria-hidden="true" />
-                  Delete selected
+                  Excluir selecionados
                 </Button>
               )}
             </div>
@@ -568,7 +566,7 @@ export function FetchDataTable({
                 <TableRow>
                   <TableHead className="w-10">
                     <Checkbox
-                      aria-label="Select all documents"
+                      aria-label="Selecionar todos os documentos"
                       checked={
                         allDocumentsSelected
                           ? true
@@ -604,11 +602,11 @@ export function FetchDataTable({
                       }}
                     />
                   </TableHead>
-                  <TableHead>Document</TableHead>
-                  <TableHead>Size</TableHead>
+                  <TableHead>Documento</TableHead>
+                  <TableHead>Tamanho</TableHead>
                   <TableHead>Status</TableHead>
                   <TableHead>
-                    <span className="sr-only">Actions</span>
+                    <span className="sr-only">Ações</span>
                   </TableHead>
                 </TableRow>
               </TableHeader>
@@ -703,7 +701,7 @@ export function FetchDataTable({
                   <Skeleton className="h-4 w-24" />
                   <div className="flex items-center justify-end gap-1">
                     <Button disabled size="sm" type="button" variant="ghost">
-                      Previous
+                      Anterior
                     </Button>
                     <Button disabled size="sm" type="button" variant="ghost">
                       1
@@ -715,7 +713,7 @@ export function FetchDataTable({
                       3
                     </Button>
                     <Button disabled size="sm" type="button" variant="ghost">
-                      Next
+                      Próxima
                     </Button>
                   </div>
                 </div>
@@ -723,14 +721,14 @@ export function FetchDataTable({
             ) : (
               <>
                 <span>
-                  Showing {firstVisibleRow} to {lastVisibleRow} of {totalItems}{" "}
-                  entries
+                  Exibindo {firstVisibleRow} a {lastVisibleRow} de {totalItems}{" "}
+                  itens
                 </span>
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
-                  <span>Total size: {formatDocumentBytes(totalSize)}</span>
+                  <span>Tamanho total: {formatDocumentBytes(totalSize)}</span>
                   <div className="flex items-center justify-end gap-1">
                     <Button
-                      aria-label="Previous page"
+                      aria-label="Página anterior"
                       className="gap-1 text-muted-foreground"
                       disabled={currentPage === 1}
                       onClick={() => setPage((value) => Math.max(1, value - 1))}
@@ -739,7 +737,7 @@ export function FetchDataTable({
                       variant="ghost"
                     >
                       <ChevronLeftIcon aria-hidden="true" />
-                      <span className="hidden sm:inline">Previous</span>
+                      <span className="hidden sm:inline">Anterior</span>
                     </Button>
                     {paginationPages.map((paginationPage, index) => {
                       const previousPage = paginationPages[index - 1];
@@ -762,7 +760,7 @@ export function FetchDataTable({
                                 ? "page"
                                 : undefined
                             }
-                            aria-label={`Page ${paginationPage}`}
+                            aria-label={`Página ${paginationPage}`}
                             className={
                               paginationPage === currentPage
                                 ? "bg-foreground text-background hover:bg-foreground/90"
@@ -783,7 +781,7 @@ export function FetchDataTable({
                       );
                     })}
                     <Button
-                      aria-label="Next page"
+                      aria-label="Próxima página"
                       className="gap-1 text-muted-foreground"
                       disabled={currentPage === totalPages}
                       onClick={() =>
@@ -793,7 +791,7 @@ export function FetchDataTable({
                       type="button"
                       variant="ghost"
                     >
-                      <span className="hidden sm:inline">Next</span>
+                      <span className="hidden sm:inline">Próxima</span>
                       <ChevronRightIcon aria-hidden="true" />
                     </Button>
                   </div>
@@ -809,16 +807,15 @@ export function FetchDataTable({
       >
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete selected documents?</AlertDialogTitle>
+            <AlertDialogTitle>Excluir documentos selecionados?</AlertDialogTitle>
             <AlertDialogDescription>
-              This action will permanently delete {selectedCount}{" "}
-              {selectedCount === 1 ? "Document selected" : "Documents selected"}
-              .
+              Esta ação excluirá permanentemente {selectedCount}{" "}
+              {selectedCount === 1 ? "documento selecionado" : "documentos selecionados"}.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel disabled={bulkDeleteMutation.isPending}>
-              Cancel
+              Cancelar
             </AlertDialogCancel>
             <AlertDialogAction
               disabled={bulkDeleteMutation.isPending}
@@ -828,7 +825,7 @@ export function FetchDataTable({
               }}
               variant="destructive"
             >
-              {bulkDeleteMutation.isPending ? "Deleting..." : "Delete"}
+              {bulkDeleteMutation.isPending ? "Excluindo..." : "Excluir"}
               {bulkDeleteMutation.isPending && <ButtonSpinner />}
             </AlertDialogAction>
           </AlertDialogFooter>

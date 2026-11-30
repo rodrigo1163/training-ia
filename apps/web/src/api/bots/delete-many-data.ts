@@ -16,6 +16,6 @@ export async function deleteManyData(
   );
 
   if (!response.ok) {
-    throw new Error("Unable to delete the selected documents.");
+    throw new Error("Não foi possível excluir os documentos selecionados.");
   }
 }

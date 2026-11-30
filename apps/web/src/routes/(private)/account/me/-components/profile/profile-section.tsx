@@ -63,7 +63,7 @@ export function ProfileSection({ image, name }: ProfileSectionProps) {
     uploadAvatarMutation.mutate(file, {
       onSuccess: (result) => {
         setAvatarUrl(result.imageUrl);
-        toast.add({ title: "Avatar updated.", type: "success" });
+        toast.add({ title: "Avatar atualizado.", type: "success" });
       },
       onError: (error) => {
         toast.add({ title: error.message, type: "error" });
@@ -82,10 +82,10 @@ export function ProfileSection({ image, name }: ProfileSectionProps) {
       <div className="mb-6">
         <h2 className="flex items-center gap-2 text-base font-semibold">
           <ImagePlusIcon className="size-4 text-muted-foreground" />
-          Profile
+          Perfil
         </h2>
         <p className="mt-1 text-sm text-muted-foreground">
-          Update your profile avatar.
+          Atualize o avatar do seu perfil.
         </p>
       </div>
 
@@ -94,7 +94,7 @@ export function ProfileSection({ image, name }: ProfileSectionProps) {
           <div
             aria-describedby="profile-avatar-upload-help"
             aria-disabled={isBusy}
-            aria-label="Change profile avatar"
+            aria-label="Alterar avatar do perfil"
             className="group relative size-full cursor-pointer rounded-full outline-none ring-1 ring-border transition focus-visible:ring-2 focus-visible:ring-ring aria-disabled:pointer-events-none aria-disabled:cursor-wait aria-disabled:opacity-60 data-[dragging=true]:ring-4 data-[dragging=true]:ring-primary"
             data-dragging={isDragging || undefined}
             onClick={() => {
@@ -130,19 +130,19 @@ export function ProfileSection({ image, name }: ProfileSectionProps) {
           </div>
         </div>
         <div>
-          <p className="text-sm font-medium">Profile avatar</p>
+          <p className="text-sm font-medium">Avatar do perfil</p>
           <p
             className="mt-1 text-xs text-muted-foreground"
             id="profile-avatar-upload-help"
           >
-            Click the avatar or drop an image onto it to change it. PNG, JPG or
-            WebP up to 2 MB.
+            Clique no avatar ou arraste uma imagem sobre ele para alterá-lo.
+            PNG, JPG ou WebP de até 2 MB.
           </p>
         </div>
 
         <input
           {...getInputProps({
-            "aria-label": "Upload profile avatar",
+            "aria-label": "Enviar avatar do perfil",
             className: "sr-only",
             disabled: isBusy,
           })}

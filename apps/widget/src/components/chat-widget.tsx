@@ -220,7 +220,7 @@ export function ChatWidget(props: ChatWidgetProps) {
                   color: headerForeground,
                 }}
               >
-                Clear
+                Limpar
               </Button>
             )}
             {!isInline && (
@@ -230,7 +230,7 @@ export function ChatWidget(props: ChatWidgetProps) {
                 variant="ghost"
                 size="icon"
                 onClick={() => setIsOpen(false)}
-                aria-label="Close conversation"
+                aria-label="Fechar conversa"
                 style={{
                   color: headerForeground,
                 }}
@@ -248,7 +248,7 @@ export function ChatWidget(props: ChatWidgetProps) {
             <MessageScroller.Root className="relative flex min-h-0 flex-1 flex-col overflow-hidden">
               <MessageScroller.Viewport
                 className="flex min-h-0 flex-1 flex-col overflow-y-auto data-[pending-scroll]:invisible"
-                aria-label="Conversation messages"
+                aria-label="Mensagens da conversa"
               >
                 <MessageScroller.Content className="flex min-h-full flex-col gap-3 p-4">
                   {state.messages.map((message) => (
@@ -333,18 +333,18 @@ export function ChatWidget(props: ChatWidgetProps) {
                                 className="text-xs opacity-70"
                                 style={{ color: chatForeground }}
                               >
-                                Response stopped.
+                                Resposta interrompida.
                               </span>
                             )
                           )}
                           {message.stopped &&
                             message.content &&
-                            message.content !== "Response stopped." && (
+                            message.content !== "Resposta interrompida." && (
                               <span
                                 className="mt-2 block text-xs opacity-70"
                                 style={{ color: chatForeground }}
                               >
-                                Response stopped.
+                                Resposta interrompida.
                               </span>
                             )}
                           {config.showMessageTimestamps &&
@@ -413,7 +413,7 @@ export function ChatWidget(props: ChatWidgetProps) {
               type="text"
               className="chat-widget-input h-10 min-w-0 flex-1 rounded-md border px-3 text-sm placeholder:text-inherit focus-visible:ring-[3px] focus-visible:ring-current/50"
               placeholder={config.inputPlaceholder}
-              aria-label="Your message"
+              aria-label="Sua mensagem"
               value={input}
               onChange={(event) => setInput(event.target.value)}
               style={{
@@ -428,7 +428,7 @@ export function ChatWidget(props: ChatWidgetProps) {
               disabled={!state.isGenerating && !input.trim()}
               onClick={state.isGenerating ? handleStopMessage : undefined}
               aria-label={
-                state.isGenerating ? "Stop generating response" : "Send message"
+                state.isGenerating ? "Parar de gerar resposta" : "Enviar mensagem"
               }
               style={{
                 backgroundColor: actionBackground,
@@ -457,7 +457,7 @@ export function ChatWidget(props: ChatWidgetProps) {
               color: footerForeground,
             }}
           >
-            Powered by your chatbot
+            Desenvolvido com seu chatbot
           </footer>
         </section>
       )}
@@ -474,7 +474,7 @@ export function ChatWidget(props: ChatWidgetProps) {
           }}
           size="icon"
           onClick={() => setIsOpen((previous) => !previous)}
-          aria-label={isOpen ? "Close chatbot" : "Open chatbot"}
+          aria-label={isOpen ? "Fechar chatbot" : "Abrir chatbot"}
           aria-expanded={isOpen}
         >
           {isOpen ? "✕" : "💬"}

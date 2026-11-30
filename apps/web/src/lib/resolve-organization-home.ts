@@ -13,7 +13,7 @@ export async function resolveOrganizationHome(
 
   if (error) {
     throw new Error(
-      error.message ?? 'Unable to load organizations.',
+      error.message ?? 'Não foi possível carregar as organizações.',
     )
   }
 
@@ -37,7 +37,7 @@ export async function resolveOrganizationHome(
     if (setActiveResult.error) {
       throw new Error(
         setActiveResult.error.message ??
-          'Unable to activate the organization.',
+          'Não foi possível ativar a organização.',
       )
     }
   }

@@ -72,7 +72,9 @@ export class GenerateStarterQuestionController {
           throw new BadRequestException(error.message);
         }
 
-        throw new BadRequestException();
+        throw new BadRequestException(
+          'Não foi possível processar a pergunta inicial.',
+        );
       }
 
       return result.value;
@@ -86,7 +88,7 @@ export class GenerateStarterQuestionController {
       }
 
       throw new BadGatewayException(
-        'The starter question could not be generated.',
+        'Não foi possível gerar a pergunta inicial.',
       );
     } finally {
       request.off('aborted', onClose);

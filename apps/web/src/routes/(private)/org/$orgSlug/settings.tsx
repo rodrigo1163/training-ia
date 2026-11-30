@@ -4,7 +4,7 @@ import { OrganizationNameSection } from "./settings/-components/organization-nam
 import { OrganizationLogoSection } from "./settings/-components/organization-logo/organization-logo-section";
 
 export const Route = createFileRoute("/(private)/org/$orgSlug/settings")({
-  head: () => ({ meta: [{ title: "Organization settings | Training IA" }] }),
+  head: () => ({ meta: [{ title: "Configurações da organização | Training IA" }] }),
   component: OrganizationSettingsPage,
 });
 
@@ -16,13 +16,13 @@ function OrganizationSettingsPage() {
     <main className="mx-auto w-full max-w-3xl">
       <header className="mb-8">
         <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-          Organization
+          Organização
         </p>
         <h1 className="text-2xl font-semibold tracking-tight">
-          Organization settings
+          Configurações da organização
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          Manage the details of your organization.
+          Gerencie os dados da sua organização.
         </p>
       </header>
 

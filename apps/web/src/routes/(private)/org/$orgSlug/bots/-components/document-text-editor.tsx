@@ -127,35 +127,35 @@ function EditorToolbar({
   return (
     <TooltipProvider>
       <div
-        aria-label="Text formatting toolbar"
+        aria-label="Barra de formatação de texto"
         className="flex shrink-0 flex-wrap items-center gap-1 border-b px-2 py-2"
         role="toolbar"
       >
         <ToolbarToggle
           disabled={disabled}
           icon={BoldIcon}
-          label="Bold"
+          label="Negrito"
           onToggle={() => editor?.chain().focus().toggleBold().run()}
           pressed={editor?.isActive("bold") ?? false}
         />
         <ToolbarToggle
           disabled={disabled}
           icon={ItalicIcon}
-          label="Italic"
+          label="Itálico"
           onToggle={() => editor?.chain().focus().toggleItalic().run()}
           pressed={editor?.isActive("italic") ?? false}
         />
         <ToolbarToggle
           disabled={disabled}
           icon={StrikethroughIcon}
-          label="Strikethrough"
+          label="Tachado"
           onToggle={() => editor?.chain().focus().toggleStrike().run()}
           pressed={editor?.isActive("strike") ?? false}
         />
         <ToolbarToggle
           disabled={disabled}
           icon={CodeIcon}
-          label="Inline code"
+          label="Código em linha"
           onToggle={() => editor?.chain().focus().toggleCode().run()}
           pressed={editor?.isActive("code") ?? false}
         />
@@ -165,21 +165,21 @@ function EditorToolbar({
         <ToolbarToggle
           disabled={disabled}
           icon={ListIcon}
-          label="Bulleted list"
+          label="Lista com marcadores"
           onToggle={() => editor?.chain().focus().toggleBulletList().run()}
           pressed={editor?.isActive("bulletList") ?? false}
         />
         <ToolbarToggle
           disabled={disabled}
           icon={ListOrderedIcon}
-          label="Numbered list"
+          label="Lista numerada"
           onToggle={() => editor?.chain().focus().toggleOrderedList().run()}
           pressed={editor?.isActive("orderedList") ?? false}
         />
         <ToolbarToggle
           disabled={disabled}
           icon={CodeIcon}
-          label="Code block"
+          label="Bloco de código"
           onToggle={() => editor?.chain().focus().toggleCodeBlock().run()}
           pressed={editor?.isActive("codeBlock") ?? false}
         />
@@ -189,13 +189,13 @@ function EditorToolbar({
         <ToolbarButton
           disabled={disabled || !(editor?.can().undo() ?? false)}
           icon={Undo2Icon}
-          label="Undo"
+          label="Desfazer"
           onClick={() => editor?.chain().focus().undo().run()}
         />
         <ToolbarButton
           disabled={disabled || !(editor?.can().redo() ?? false)}
           icon={Redo2Icon}
-          label="Redo"
+          label="Refazer"
           onClick={() => editor?.chain().focus().redo().run()}
         />
       </div>
@@ -229,7 +229,7 @@ export function DocumentTextEditor({
         "aria-invalid": String(hasEmptyTextError),
         "aria-label":
           ariaLabel ??
-          (readOnly ? "Document Markdown preview" : "Document Markdown"),
+          (readOnly ? "Pré-visualização do Markdown do documento" : "Markdown do documento"),
       },
     },
     onUpdate: ({ editor: currentEditor }) => {
@@ -347,7 +347,7 @@ export function DocumentTextEditor({
           role="alert"
           className="mt-2 border-t px-4 py-2 text-sm text-destructive"
         >
-          The document Markdown cannot be empty.
+          O Markdown do documento não pode ficar vazio.
         </p>
       )}
     </div>

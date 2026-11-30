@@ -19,17 +19,17 @@ export function RootError({ error, reset }: ErrorComponentProps) {
     <ErrorLayout>
       <div role="alert" className="text-center">
         <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">
-          500 - Server Error
+          500 - Erro do servidor
         </h1>
         <h2 className="mt-6 text-2xl font-semibold tracking-tight">
-          Something went wrong
+          Algo deu errado
         </h2>
         <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-muted-foreground sm:text-base">
           The server encountered an error. Please try again later or contact
           support if the issue persists.
         </p>
         <Button className="mt-8" onClick={reset} type="button">
-          Try again
+          Tentar novamente
         </Button>
 
         {env.NODE_ENV === 'development' ? (

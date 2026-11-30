@@ -50,14 +50,14 @@ export function ChatAvatarPicker({
       setError(
         validationError instanceof Error
           ? validationError.message
-          : "Unable to read this avatar.",
+          : "Não foi possível ler este avatar.",
       );
     }
   }
 
   function handleCroppedAvatar(nextFile: File) {
     if (nextFile.size > AVATAR_MAX_FILE_SIZE) {
-      setError("Avatar files must be at most 2 MB.");
+      setError("Os arquivos de avatar devem ter no máximo 2 MB.");
       return;
     }
     setFile(null);
@@ -65,7 +65,7 @@ export function ChatAvatarPicker({
     uploadMutation.mutate(nextFile, {
       onError: (mutationError) => setError(mutationError.message),
       onSuccess: () =>
-        toast.add({ title: "Avatar updated successfully.", type: "success" }),
+        toast.add({ title: "Avatar atualizado com sucesso.", type: "success" }),
     });
   }
 
@@ -73,14 +73,14 @@ export function ChatAvatarPicker({
     removeMutation.mutate(undefined, {
       onError: (mutationError) => setError(mutationError.message),
       onSuccess: () =>
-        toast.add({ title: "Avatar removed successfully.", type: "success" }),
+        toast.add({ title: "Avatar removido com sucesso.", type: "success" }),
     });
   }
 
   return (
     <div className="space-y-3">
       <p className="text-sm text-muted-foreground">
-        Optional PNG, JPG, JPEG, or WebP image up to 2 MB.
+        Imagem opcional PNG, JPG, JPEG ou WebP de até 2 MB.
       </p>
       <div className="flex flex-wrap items-center gap-3">
         <Avatar className="size-16 border">
@@ -105,10 +105,10 @@ export function ChatAvatarPicker({
           >
             <UploadIcon aria-hidden="true" />
             {isPending
-              ? "Uploading..."
+              ? "Enviando..."
               : bot.style.avatarUrl
-                ? "Replace avatar"
-                : "Upload avatar"}
+                ? "Substituir avatar"
+                : "Enviar avatar"}
             {isPending && <ButtonSpinner />}
           </Button>
           {bot.style.avatarUrl && (
@@ -119,7 +119,7 @@ export function ChatAvatarPicker({
               variant="ghost"
             >
               <Trash2Icon aria-hidden="true" />
-              Remove
+              Remover
             </Button>
           )}
         </div>

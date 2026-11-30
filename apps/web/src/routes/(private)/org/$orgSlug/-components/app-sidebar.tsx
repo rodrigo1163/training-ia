@@ -23,7 +23,7 @@ const navMain = [
     title: "Menu",
     items: [
       {
-        title: "Dashboard",
+        title: "Painel",
         to: "/org/$orgSlug/dashboard" as const,
       },
       {
@@ -36,10 +36,10 @@ const navMain = [
 
 const navSecondary = [
   {
-    title: "Settings",
+    title: "Configurações",
     items: [
       {
-        title: "Organization settings",
+        title: "Configurações da organização",
         to: "/org/$orgSlug/settings" as const,
         icon: Settings2Icon,
       },

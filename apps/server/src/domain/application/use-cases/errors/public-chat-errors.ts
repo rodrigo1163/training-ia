@@ -2,23 +2,23 @@ import type { UseCaseError } from '@/core/errors/use-case-error';
 import { CHAT_LIMIT_ERROR_CODES, type ChatLimitErrorCode } from '@training-ia/contracts';
 
 export class PublicChatNotFoundError extends Error implements UseCaseError {
-  constructor() { super('Chat deployment or conversation not found.'); }
+  constructor() { super('Publicação do chat ou conversa não encontrada.'); }
 }
 
 export class OriginNotAllowedError extends Error implements UseCaseError {
-  constructor() { super('This origin is not allowed to use the chatbot.'); }
+  constructor() { super('Esta origem não tem permissão para usar o chatbot.'); }
 }
 
 export class InvalidStarterQuestionError extends Error implements UseCaseError {
-  constructor() { super('The starter question request is invalid.'); }
+  constructor() { super('A solicitação de pergunta inicial é inválida.'); }
 }
 
 export class DuplicateChatMessageError extends Error implements UseCaseError {
-  constructor() { super('This client message has already been sent.'); }
+  constructor() { super('Esta mensagem do cliente já foi enviada.'); }
 }
 
 export class ConversationBusyError extends Error implements UseCaseError {
-  constructor() { super('The conversation already has a response in progress.'); }
+  constructor() { super('A conversa já possui uma resposta em andamento.'); }
 }
 
 export class ChatLimitReachedError extends Error implements UseCaseError {

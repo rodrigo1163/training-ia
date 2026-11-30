@@ -25,7 +25,7 @@ export async function uploadAvatar(file: File): Promise<UploadAvatarResponse> {
       // Some NestJS errors, including an unmatched route, are plain text.
     }
 
-    throw new Error(message || "Unable to upload the avatar.");
+    throw new Error(message || "Não foi possível enviar o avatar.");
   }
 
   return (await response.json()) as UploadAvatarResponse;

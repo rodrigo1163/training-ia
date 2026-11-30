@@ -19,13 +19,13 @@ export function OrganizationsEmpty() {
         <section className="rounded-md border border-border bg-card p-6 text-card-foreground shadow-sm sm:p-8">
           <header>
             <p className="mb-2 text-xs font-semibold uppercase text-muted-foreground">
-              Organization
+              Organização
             </p>
             <h1 className="text-2xl font-semibold tracking-normal">
-              No organizations yet
+              Nenhuma organização ainda
             </h1>
             <p className="mt-2 text-sm leading-6 text-muted-foreground">
-              Create your first organization to access the dashboard.
+              Crie sua primeira organização para acessar o painel.
             </p>
           </header>
 
@@ -37,7 +37,7 @@ export function OrganizationsEmpty() {
             type="button"
           >
             <ArrowRightIcon />
-            Create organization
+            Criar organização
           </Button>
         </section>
       </div>

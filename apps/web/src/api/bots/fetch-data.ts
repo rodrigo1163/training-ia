@@ -34,22 +34,22 @@ export async function fetchData(
     { credentials: "include" },
   );
 
-  if (!response.ok) throw new Error("Unable to load the bot data.");
+  if (!response.ok) throw new Error("Não foi possível carregar os dados do bot.");
 
   const payload = (await response.json()) as FetchDataPayload;
 
   if (!Array.isArray(payload.documents)) {
-    throw new Error("The backend returned an invalid data list.");
+    throw new Error("O servidor retornou uma lista de dados inválida.");
   }
   if (typeof payload.totalSize !== "number") {
-    throw new Error("The backend returned an invalid total size.");
+    throw new Error("O servidor retornou um tamanho total inválido.");
   }
   if (
     typeof payload.pagination?.page !== "number" ||
     typeof payload.pagination.pageSize !== "number" ||
     typeof payload.pagination.totalItems !== "number"
   ) {
-    throw new Error("The backend returned invalid pagination.");
+    throw new Error("O servidor retornou uma paginação inválida.");
   }
   if (
     payload.documents.some(
@@ -62,7 +62,7 @@ export async function fetchData(
         typeof document.lastUpdatedAt !== "string",
     )
   ) {
-    throw new Error("The backend returned invalid document data.");
+    throw new Error("O servidor retornou dados de documento inválidos.");
   }
 
   return {

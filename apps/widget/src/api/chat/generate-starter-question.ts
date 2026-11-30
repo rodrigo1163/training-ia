@@ -36,7 +36,7 @@ export async function generateStarterQuestion(
     } | null;
     throw new StarterQuestionRequestError(
       response.status,
-      payload?.message ?? "Unable to generate a starter question.",
+      payload?.message ?? "Não foi possível gerar uma pergunta inicial.",
     );
   }
 
@@ -44,7 +44,7 @@ export async function generateStarterQuestion(
   if (typeof payload.question !== "string" && payload.question !== null) {
     throw new StarterQuestionRequestError(
       502,
-      "The backend returned an invalid starter question.",
+      "O backend retornou uma pergunta inicial inválida.",
     );
   }
 

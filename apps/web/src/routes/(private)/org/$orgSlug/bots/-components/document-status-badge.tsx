@@ -4,25 +4,25 @@ import type { FetchDataItem } from "@/api/bots/types";
 
 export const documentStatusConfig = {
   PENDING: {
-    label: "Processing",
+    label: "Processando",
     showSpinner: true,
     className:
       "bg-orange-100 text-orange-600 dark:bg-amber-950/60 dark:text-amber-400",
   },
   PROCESSING: {
-    label: "Processing",
+    label: "Processando",
     showSpinner: true,
     className:
       "bg-orange-100 text-orange-600 dark:bg-amber-950/60 dark:text-amber-400",
   },
   READY: {
-    label: "Active",
+    label: "Ativo",
     showSpinner: false,
     className:
       "bg-emerald-100 text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-400",
   },
   FAILED: {
-    label: "Failed",
+    label: "Falhou",
     showSpinner: false,
     className: "bg-red-100 text-red-600 dark:bg-red-950/60 dark:text-red-400",
   },

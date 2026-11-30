@@ -18,17 +18,17 @@ import { Input } from '@training-ia/ui/components/ui/input'
 import { authClient } from '@/lib/auth-client'
 
 const signUpSchema = z.object({
-  name: z.string().trim().min(2, { error: 'Enter your name.' }),
-  email: z.email({ error: 'Enter a valid email address.' }),
+  name: z.string().trim().min(2, { error: 'Digite seu nome.' }),
+  email: z.email({ error: 'Digite um endereço de e-mail válido.' }),
   password: z
     .string()
-    .min(8, { error: 'Password must be at least 8 characters.' }),
+    .min(8, { error: 'A senha deve ter pelo menos 8 caracteres.' }),
 })
 
 type SignUpValues = z.infer<typeof signUpSchema>
 
 export const Route = createFileRoute('/(public)/sign-up')({
-  head: () => ({ meta: [{ title: 'Create account | Training IA' }] }),
+  head: () => ({ meta: [{ title: 'Criar conta | Training IA' }] }),
   component: SignUpPage,
 })
 
@@ -49,7 +49,7 @@ function SignUpPage() {
       const result = await authClient.signUp.email(values)
 
       if (result.error) {
-        throw new Error(result.error.message ?? 'Unable to authenticate.')
+        throw new Error(result.error.message ?? 'Não foi possível autenticar.')
       }
 
       return result.data
@@ -77,13 +77,13 @@ function SignUpPage() {
         <section className="rounded-md border border-border bg-card p-6 text-card-foreground shadow-sm sm:p-8">
           <header className="mb-7">
             <p className="mb-2 text-xs font-semibold uppercase text-muted-foreground">
-              New account
+              Nova conta
             </p>
             <h1 className="text-2xl font-semibold tracking-normal">
-              Create your access
+              Crie seu acesso
             </h1>
             <p className="mt-2 text-sm leading-6 text-muted-foreground">
-              Fill in your details to get started.
+              Preencha seus dados para começar.
             </p>
           </header>
 
@@ -98,14 +98,14 @@ function SignUpPage() {
                 name="name"
                 render={({ field, fieldState }) => (
                   <Field data-invalid={fieldState.invalid}>
-                    <FieldLabel htmlFor={field.name}>Name</FieldLabel>
+                    <FieldLabel htmlFor={field.name}>Nome</FieldLabel>
                     <Input
                       {...field}
                       aria-invalid={fieldState.invalid}
                       autoComplete="name"
                       className="h-11"
                       id={field.name}
-                      placeholder="Your name"
+                      placeholder="Seu nome"
                       type="text"
                     />
                     {fieldState.invalid && (
@@ -120,7 +120,7 @@ function SignUpPage() {
                 name="email"
                 render={({ field, fieldState }) => (
                   <Field data-invalid={fieldState.invalid}>
-                    <FieldLabel htmlFor={field.name}>Email</FieldLabel>
+                    <FieldLabel htmlFor={field.name}>E-mail</FieldLabel>
                     <Input
                       {...field}
                       aria-invalid={fieldState.invalid}
@@ -142,14 +142,14 @@ function SignUpPage() {
                 name="password"
                 render={({ field, fieldState }) => (
                   <Field data-invalid={fieldState.invalid}>
-                    <FieldLabel htmlFor={field.name}>Password</FieldLabel>
+                    <FieldLabel htmlFor={field.name}>Senha</FieldLabel>
                     <PasswordInput
                       {...field}
                       aria-invalid={fieldState.invalid}
                       autoComplete="new-password"
                       className="h-11"
                       id={field.name}
-                      placeholder="At least 8 characters"
+                      placeholder="Pelo menos 8 caracteres"
                     />
                     {fieldState.invalid && (
                       <FieldError errors={[fieldState.error]} />
@@ -171,13 +171,13 @@ function SignUpPage() {
               >
                 {signUpMutation.isPending ? (
                   <>
-                    Please wait...
+                    Aguarde...
                     <ButtonSpinner />
                   </>
                 ) : (
                   <>
                     <ArrowRightIcon />
-                    Create account
+                    Criar conta
                   </>
                 )}
               </Button>
@@ -185,12 +185,12 @@ function SignUpPage() {
           </form>
 
           <p className="mt-6 text-center text-sm text-muted-foreground">
-            Already have an account?{' '}
+            Já tem uma conta?{' '}
             <Link
               className="font-semibold text-primary underline-offset-4 hover:underline"
               to="/sign-in"
             >
-              Sign in
+              Entrar
             </Link>
           </p>
         </section>

@@ -23,7 +23,7 @@ export class GetPublicUserAvatarController {
         key,
       )
     ) {
-      throw new NotFoundException();
+      throw new NotFoundException('Avatar do usuário não encontrado.');
     }
 
     try {
@@ -32,7 +32,7 @@ export class GetPublicUserAvatarController {
         type: object.contentType ?? 'image/webp',
       });
     } catch {
-      throw new NotFoundException();
+      throw new NotFoundException('Avatar do usuário não encontrado.');
     }
   }
 }

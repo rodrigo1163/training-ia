@@ -17,7 +17,7 @@ export async function publishDeployment(
     },
   );
 
-  if (!response.ok) throw new Error("Unable to save the bot deployment.");
+  if (!response.ok) throw new Error("Não foi possível salvar a publicação do bot.");
 
   const payload = (await response.json()) as DeploymentResponse;
   return payload.deployment;

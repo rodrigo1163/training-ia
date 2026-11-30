@@ -16,13 +16,13 @@ export async function createBot(orgSlug: string, name: string): Promise<Bot> {
   if (!response.ok) {
     throw new Error(
       response.status === 409
-        ? "A bot with this name already exists."
-        : "Unable to create the bot.",
+        ? "Já existe um bot com este nome."
+        : "Não foi possível criar o bot.",
     );
   }
 
   const payload = (await response.json()) as BotResponse;
-  if (!payload.bot) throw new Error("The backend returned an invalid bot.");
+  if (!payload.bot) throw new Error("O backend retornou um bot inválido.");
 
   return payload.bot;
 }

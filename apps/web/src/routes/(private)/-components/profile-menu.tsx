@@ -28,7 +28,7 @@ export function ProfileMenu() {
       sideOffset={8}
       trigger={
         <button
-          aria-label="Open profile"
+          aria-label="Abrir perfil"
           className="relative inline-flex size-9 items-center justify-center rounded-full bg-muted text-xs font-semibold text-foreground outline-none ring-offset-background transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring"
           type="button"
         >
@@ -62,7 +62,7 @@ export function UserMenu({
       const result = await authClient.signOut();
 
       if (result.error) {
-        throw new Error(result.error.message ?? "Unable to sign out.");
+        throw new Error(result.error.message ?? "Não foi possível sair.");
       }
     },
     onSuccess: async () => {
@@ -102,7 +102,7 @@ export function UserMenu({
           onSelect={() => navigate({ to: "/account/me" })}
         >
           <CircleUserRoundIcon />
-          Account
+          Conta
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem
@@ -111,7 +111,7 @@ export function UserMenu({
           onSelect={() => signOutMutation.mutate()}
         >
           <LogOutIcon />
-          {signOutMutation.isPending ? "Signing out..." : "Sign out"}
+          {signOutMutation.isPending ? "Saindo..." : "Sair"}
           {signOutMutation.isPending && <ButtonSpinner />}
         </DropdownMenuItem>
       </DropdownMenuContent>

@@ -41,7 +41,7 @@ describe('chat model catalog', () => {
         model: 'provider/unknown-model',
       }),
     ).toMatchObject({
-      message: 'model must be one of the allowed chat models.',
+      message: 'model deve ser um dos modelos de chat permitidos.',
     });
   });
 
@@ -54,7 +54,7 @@ describe('chat model catalog', () => {
         model: STARTER_QUESTIONS_MODEL_ID,
       }),
     ).toMatchObject({
-      message: 'model must be one of the allowed chat models.',
+      message: 'model deve ser um dos modelos de chat permitidos.',
     });
   });
 });

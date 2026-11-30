@@ -12,8 +12,8 @@ export async function deleteBot(
   if (!response.ok) {
     throw new Error(
       response.status === 409
-        ? "Remove the PDFs before deleting this bot."
-        : "Unable to delete the bot.",
+        ? "Remova os PDFs antes de excluir este bot."
+        : "Não foi possível excluir o bot.",
     );
   }
 }

@@ -42,7 +42,7 @@ function CodeBlock({ value }: { value: string }) {
   return (
     <div className="relative overflow-hidden rounded-md bg-[#292c3f] p-5 text-xs leading-5 text-slate-100 shadow-sm">
       <Button
-        aria-label={copied ? "Code copied" : "Copy code"}
+        aria-label={copied ? "Código copiado" : "Copiar código"}
         className="absolute top-2 right-2 text-slate-300 hover:bg-white/10 hover:text-white"
         onClick={copy}
         size="icon-sm"
@@ -115,10 +115,10 @@ export function BotEmbed({
       <form noValidate onSubmit={form.handleSubmit(onSubmit)}>
         <section className="rounded-lg border bg-card p-6">
           <div>
-            <h3 className="font-medium">Allowed origins</h3>
+            <h3 className="font-medium">Origens permitidas</h3>
             <p className="mt-1 text-sm text-muted-foreground">
-              Optional. Leave empty to allow this bot on any website, or add
-              origins to restrict access.
+              Opcional. Deixe vazio para permitir este bot em qualquer site ou
+              adicione origens para restringir o acesso.
             </p>
           </div>
 
@@ -130,7 +130,7 @@ export function BotEmbed({
                     className="text-sm font-medium"
                     htmlFor={`allowed-origin-${field.id}`}
                   >
-                    Allowed origin {index + 1}
+                    Origem permitida {index + 1}
                   </label>
                   <div className="flex min-w-0 items-center gap-2">
                     <Input
@@ -140,7 +140,7 @@ export function BotEmbed({
                       {...form.register(`origins.${index}.value`)}
                     />
                     <Button
-                      aria-label={`Remove allowed origin ${index + 1}`}
+                      aria-label={`Remover origem permitida ${index + 1}`}
                       disabled={
                         originsMutation.isPending || fields.length === 1
                       }
@@ -156,7 +156,7 @@ export function BotEmbed({
               ))}
             </div>
             <p className="mt-2 text-xs text-muted-foreground">
-              Enter one HTTP(S) origin per field.
+              Digite uma origem HTTP(S) por campo.
             </p>
             <Button
               className="mt-4"
@@ -166,7 +166,7 @@ export function BotEmbed({
               variant="outline"
             >
               <PlusIcon aria-hidden="true" />
-              Add origin
+              Adicionar origem
             </Button>
             {originsMutation.isError && (
               <p className="mt-2 text-sm text-destructive">
@@ -179,10 +179,10 @@ export function BotEmbed({
                 type="submit"
               >
                 {originsMutation.isPending
-                  ? "Saving..."
+                  ? "Salvando..."
                   : query.data
-                    ? "Save origins"
-                    : "Publish bot"}
+                    ? "Salvar origens"
+                    : "Publicar bot"}
                 {originsMutation.isPending && <ButtonSpinner />}
               </Button>
             </div>
@@ -192,9 +192,9 @@ export function BotEmbed({
 
       <section className="rounded-lg border bg-card p-6">
         <div>
-          <h3 className="font-medium">Deployment status</h3>
+          <h3 className="font-medium">Status da publicação</h3>
           <p className="mt-1 text-sm text-muted-foreground">
-            Control the bot's availability on websites.
+            Controle a disponibilidade do bot em sites.
           </p>
         </div>
 
@@ -209,16 +209,16 @@ export function BotEmbed({
             >
               {query.data
                 ? query.data.status === "ACTIVE"
-                  ? "Active"
-                  : "Inactive"
-                : "Not published"}
+                  ? "Ativo"
+                  : "Inativo"
+                : "Não publicado"}
             </span>
             <p className="mt-2 text-sm text-muted-foreground">
               {query.data
                 ? query.data.status === "ACTIVE"
-                  ? "The bot is available for use."
-                  : "The bot is temporarily unavailable."
-                : "Publish the bot to make it available on other websites."}
+                  ? "O bot está disponível para uso."
+                  : "O bot está temporariamente indisponível."
+                : "Publique o bot para disponibilizá-lo em outros sites."}
             </p>
           </div>
 
@@ -229,7 +229,7 @@ export function BotEmbed({
               type="button"
               variant="outline"
             >
-              {query.data.status === "ACTIVE" ? "Deactivate" : "Reactivate"}
+              {query.data.status === "ACTIVE" ? "Desativar" : "Reativar"}
               {statusMutation.isPending && <ButtonSpinner />}
             </Button>
           )}
@@ -238,9 +238,9 @@ export function BotEmbed({
 
       <section className="rounded-lg border bg-card p-6">
         <div>
-          <h3 className="font-medium">Widget installation</h3>
+          <h3 className="font-medium">Instalação do widget</h3>
           <p className="mt-1 text-sm text-muted-foreground">
-            Add the chatbot to your client application code.
+            Adicione o chatbot ao código da sua aplicação cliente.
           </p>
         </div>
 
@@ -248,14 +248,13 @@ export function BotEmbed({
           {query.data ? (
             <>
               <p className="mb-3 text-sm text-muted-foreground">
-                Paste this script before the closing body tag.
+                Cole este script antes da tag de fechamento do body.
               </p>
               <CodeBlock value={snippet} />
             </>
           ) : (
             <p className="rounded-md border border-dashed p-4 text-sm text-muted-foreground">
-              The installation script will be generated after the bot is
-              published.
+              O script de instalação será gerado depois que o bot for publicado.
             </p>
           )}
         </div>

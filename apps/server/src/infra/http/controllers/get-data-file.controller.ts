@@ -43,7 +43,7 @@ export class GetDataFileController {
         case StorageDownloadError:
           throw new NotFoundException(error.message);
         default:
-          throw new NotFoundException();
+          throw new NotFoundException('Arquivo do documento não encontrado.');
       }
     }
 

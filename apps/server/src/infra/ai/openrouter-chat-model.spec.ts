@@ -3,7 +3,7 @@ import {
   STARTER_QUESTIONS_MODEL_ID,
 } from '@training-ia/contracts';
 import type { EnvService } from '@/infra/env/env.service';
-import { OpenRouterChatModelFactory } from './openrouter-chat-model';
+import { OpenRouterChatModelFactory } from './openrouter/openrouter-chat-model';
 
 describe('OpenRouterChatModelFactory', () => {
   it('caches models by model and generation parameters', () => {

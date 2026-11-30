@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/(private)/org/$orgSlug/dashboard")({
-  head: () => ({ meta: [{ title: "Dashboard | Training IA" }] }),
+  head: () => ({ meta: [{ title: "Painel | Training IA" }] }),
   component: DashboardPage,
 });
 

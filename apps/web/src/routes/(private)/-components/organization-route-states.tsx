@@ -8,20 +8,20 @@ export function OrganizationRoutePending({
 }) {
   return (
     <main
-      aria-label="Loading organizations"
+      aria-label="Carregando organizações"
       className="grid min-h-svh place-items-center bg-muted px-4 py-10"
     >
       <section className="w-full max-w-[27rem] rounded-md border border-border bg-card p-6 shadow-sm sm:p-8">
         {variant === "organizations" ? (
           <header>
             <p className="mb-2 text-xs font-semibold uppercase text-muted-foreground">
-              Organization
+              Organização
             </p>
             <h1 className="text-2xl font-semibold tracking-normal">
-              Your organizations
+              Suas organizações
             </h1>
             <p className="mt-2 text-sm leading-6 text-muted-foreground">
-              Choose an organization to access the dashboard.
+              Escolha uma organização para acessar o painel.
             </p>
           </header>
         ) : (
@@ -36,7 +36,7 @@ export function OrganizationRoutePending({
           <Skeleton className="h-16 w-full rounded-md" />
           {variant === "organizations" ? (
             <Button disabled className="h-11 w-full" type="button" variant="outline">
-              Add organization
+              Adicionar organização
             </Button>
           ) : (
             <Skeleton className="h-11 w-full rounded-md" />

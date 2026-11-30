@@ -15,19 +15,19 @@ export function validateChatGenerationConfig(
 
   if (!definition || definition.purpose !== 'chat') {
     return new InvalidChatConfigError(
-      `model must be one of the allowed chat models.`,
+      `model deve ser um dos modelos de chat permitidos.`,
     );
   }
 
   if (config.temperature !== null && !definition.supportsTemperature) {
     return new InvalidChatConfigError(
-      `temperature is not supported by model ${model}.`,
+      `O modelo ${model} não suporta temperature.`,
     );
   }
 
   if (config.maxTokens !== null && !definition.supportsMaxTokens) {
     return new InvalidChatConfigError(
-      `maxTokens is not supported by model ${model}.`,
+      `O modelo ${model} não suporta maxTokens.`,
     );
   }
 
@@ -37,7 +37,7 @@ export function validateChatGenerationConfig(
     config.maxTokens > definition.maxTokens
   ) {
     return new InvalidChatConfigError(
-      `maxTokens must be at most ${definition.maxTokens} for model ${model}.`,
+      `maxTokens deve ser no máximo ${definition.maxTokens} para o modelo ${model}.`,
     );
   }
 

@@ -34,7 +34,7 @@ export const Route = createFileRoute("/(private)/org/$orgSlug")({
 
     if (error) {
       throw new Error(
-        error.message ?? "Unable to load organizations.",
+        error.message ?? "Não foi possível carregar as organizações.",
       );
     }
 
@@ -64,7 +64,7 @@ export const Route = createFileRoute("/(private)/org/$orgSlug")({
       if (setActiveResult.error) {
         throw new Error(
           setActiveResult.error.message ??
-          "Unable to activate the organization.",
+          "Não foi possível ativar a organização.",
         );
       }
     }
@@ -100,7 +100,7 @@ function DashboardHeader() {
   return (
     <header className="flex h-14 shrink-0 items-center border-b border-border bg-background px-3 sm:px-4">
       <SidebarTrigger
-        aria-label="Open or close sidebar"
+            aria-label="Abrir ou fechar a barra lateral"
         className="size-9 shrink-0 rounded-lg text-muted-foreground hover:bg-accent hover:text-accent-foreground"
       />
       <DashboardBreadcrumb />
@@ -152,8 +152,8 @@ function DashboardBreadcrumb() {
     : pathname.includes("/bots")
       ? [{ label: "Bots" }]
       : pathname.includes("/settings")
-        ? [{ label: "Organization settings" }]
-        : [{ label: "Dashboard" }];
+        ? [{ label: "Configurações da organização" }]
+        : [{ label: "Painel" }];
 
   return (
     <Breadcrumb className="ml-2 min-w-0">

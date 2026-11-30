@@ -14,9 +14,9 @@ export function ChatAvatarSection({
   return (
     <section className="rounded-lg border bg-card p-6">
       <div>
-        <h3 className="font-medium">Chat avatar</h3>
+        <h3 className="font-medium">Avatar do chat</h3>
         <p className="mt-1 text-sm text-muted-foreground">
-          Choose the image shown next to the assistant messages.
+          Escolha a imagem exibida ao lado das mensagens do assistente.
         </p>
       </div>
       <div className="mt-6">

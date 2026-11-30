@@ -21,7 +21,7 @@ export function AccountPageError({
           aria-hidden="true"
           className="mx-auto size-10 text-destructive"
         />
-        <h1 className="mt-4 text-lg font-semibold">Unable to load account</h1>
+        <h1 className="mt-4 text-lg font-semibold">Não foi possível carregar a conta</h1>
         <p className="mx-auto mt-2 max-w-md text-sm text-muted-foreground">
           {message ?? "We could not load your account preferences."}
         </p>
@@ -31,7 +31,7 @@ export function AccountPageError({
           type="button"
           variant="outline"
         >
-          Try again
+          Tentar novamente
         </Button>
       </section>
     </main>

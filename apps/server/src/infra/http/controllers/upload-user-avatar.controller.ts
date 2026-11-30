@@ -33,7 +33,7 @@ export class UploadUserAvatarController {
     @Req() request: Request,
     @Res({ passthrough: true }) response: Response,
   ) {
-    if (!file) throw new BadRequestException('Avatar file is required.');
+    if (!file) throw new BadRequestException('O arquivo de avatar é obrigatório.');
 
     const result = await this.uploadAvatar.execute({
       body: file.buffer,
@@ -49,7 +49,7 @@ export class UploadUserAvatarController {
         throw new BadRequestException(error.message);
       }
 
-      throw new BadRequestException('Unable to upload the avatar.');
+      throw new BadRequestException('Não foi possível enviar o avatar.');
     }
 
     forwardSessionCookie(result.value.headers, response);

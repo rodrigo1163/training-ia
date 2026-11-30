@@ -42,7 +42,7 @@ export class GetPublicChatConfigController {
         throw new NotFoundException(error.message);
       }
 
-      throw new NotFoundException();
+      throw new NotFoundException('Configuração do chat não encontrada.');
     }
 
     return {

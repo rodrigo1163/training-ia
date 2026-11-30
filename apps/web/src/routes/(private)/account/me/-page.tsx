@@ -13,11 +13,11 @@ export function AccountPage() {
     <main className="mx-auto w-full max-w-3xl">
       <header className="mb-8">
         <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-          Account
+          Conta
         </p>
-        <h1 className="text-2xl font-semibold tracking-tight">Preferences</h1>
+        <h1 className="text-2xl font-semibold tracking-tight">Preferências</h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          Manage your profile and application appearance.
+          Gerencie seu perfil e a aparência da aplicação.
         </p>
       </header>
 

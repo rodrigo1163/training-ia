@@ -34,12 +34,12 @@ export function AccountSidebar() {
           type="button"
         >
           <ArrowLeftIcon className="size-4" />
-          Back to dashboard
+          Voltar ao painel
         </button>
       </SidebarHeader>
       <SidebarContent>
         <SidebarGroup>
-          <SidebarGroupLabel>Preferences</SidebarGroupLabel>
+          <SidebarGroupLabel>Preferências</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
               <SidebarMenuItem>
@@ -49,7 +49,7 @@ export function AccountSidebar() {
                 >
                   <Link to="/account/me">
                     <SlidersHorizontalIcon />
-                    Preferences
+                    Preferências
                   </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>
@@ -60,7 +60,7 @@ export function AccountSidebar() {
                 >
                   <Link to="/account/security">
                     <KeyRoundIcon />
-                    Security
+                    Segurança
                   </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>

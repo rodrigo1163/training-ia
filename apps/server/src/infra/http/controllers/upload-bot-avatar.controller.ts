@@ -36,7 +36,7 @@ export class UploadBotAvatarController {
     @Param('botSlug') botSlug: string,
     @OrganizationMemberContext() organizationMember: OrganizationMember,
   ) {
-    if (!file) throw new BadRequestException('Avatar file is required.');
+    if (!file) throw new BadRequestException('O arquivo de avatar é obrigatório.');
 
     const result = await this.uploadAvatar.execute({
       organizationMember,
@@ -54,7 +54,7 @@ export class UploadBotAvatarController {
       if (error instanceof InvalidAvatarFileError) {
         throw new BadRequestException(error.message);
       }
-      throw new BadRequestException('Unable to upload the avatar.');
+      throw new BadRequestException('Não foi possível enviar o avatar.');
     }
 
     return { bot: BotPresenter.toHTTP(result.value.bot) };

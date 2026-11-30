@@ -7,7 +7,7 @@ export type BotDeploymentStatus = (typeof botDeploymentStatuses)[number];
 
 export class InvalidAllowedOriginsError extends Error {
   constructor() {
-    super('Allowed origins must contain at most 20 unique HTTP(S) origins.');
+    super('As origens permitidas devem conter no máximo 20 origens HTTP(S) únicas.');
   }
 }
 

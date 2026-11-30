@@ -14,7 +14,7 @@ export const Route = createRootRoute({
     const { data: session, error } = await authClient.getSession();
 
     if (error) {
-      throw new Error(error.message ?? "Unable to load your session.");
+      throw new Error(error.message ?? "Não foi possível carregar sua sessão.");
     }
 
     return { session };

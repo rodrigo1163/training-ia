@@ -140,7 +140,7 @@ function validateNullableNumber(
     value > options.max
   ) {
     return new InvalidBotStyleError(
-      `${field} must be an integer between ${options.min} and ${options.max}.`,
+      `${field} deve ser um número inteiro entre ${options.min} e ${options.max}.`,
     );
   }
 
@@ -151,14 +151,14 @@ export function validateBotStyle(style: BotStyle): InvalidBotStyleError | null {
   if (style.avatarUrl !== null) {
     if (typeof style.avatarUrl !== 'string' || style.avatarUrl.length > 2000) {
       return new InvalidBotStyleError(
-        'avatarUrl must be at most 2000 characters.',
+        'avatarUrl deve ter no máximo 2000 caracteres.',
       );
     }
 
     try {
       new URL(style.avatarUrl);
     } catch {
-      return new InvalidBotStyleError('avatarUrl must be a valid URL.');
+      return new InvalidBotStyleError('avatarUrl deve ser uma URL válida.');
     }
   }
 
@@ -170,7 +170,7 @@ export function validateBotStyle(style: BotStyle): InvalidBotStyleError | null {
         (typeof value !== 'string' || !colorPattern.test(value))
       ) {
         return new InvalidBotStyleError(
-          `${theme}.${field} must be a valid CSS color.`,
+          `${theme}.${field} deve ser uma cor CSS válida.`,
         );
       }
     }
@@ -192,7 +192,7 @@ export function validateBotStyle(style: BotStyle): InvalidBotStyleError | null {
       0
   ) {
     return new InvalidBotStyleError(
-      'launcherSize must be 48, 52, 56, 60, 64, 68, or 72 px.',
+      'launcherSize deve ser 48, 52, 56, 60, 64, 68 ou 72 px.',
     );
   }
 
@@ -200,14 +200,14 @@ export function validateBotStyle(style: BotStyle): InvalidBotStyleError | null {
     style.launcherIcon !== null &&
     !launcherIcons.includes(style.launcherIcon)
   ) {
-    return new InvalidBotStyleError('launcherIcon must be a valid icon.');
+    return new InvalidBotStyleError('launcherIcon deve ser um ícone válido.');
   }
   if (
     style.chatFontFamily !== null &&
     !chatFontFamilies.includes(style.chatFontFamily)
   ) {
     return new InvalidBotStyleError(
-      'chatFontFamily must be a valid font family.',
+      'chatFontFamily deve ser uma família de fontes válida.',
     );
   }
   if (
@@ -215,18 +215,18 @@ export function validateBotStyle(style: BotStyle): InvalidBotStyleError | null {
     !chatMessageFontSizes.includes(style.chatMessageFontSize)
   ) {
     return new InvalidBotStyleError(
-      'chatMessageFontSize must be a valid font size.',
+      'chatMessageFontSize deve ser um tamanho de fonte válido.',
     );
   }
   if (style.chatShadow !== null && !chatShadows.includes(style.chatShadow)) {
-    return new InvalidBotStyleError('chatShadow must be a valid shadow.');
+    return new InvalidBotStyleError('chatShadow deve ser uma sombra válida.');
   }
   if (
     style.floatingPosition !== null &&
     !floatingPositions.includes(style.floatingPosition)
   ) {
     return new InvalidBotStyleError(
-      'floatingPosition must be a valid position.',
+      'floatingPosition deve ser uma posição válida.',
     );
   }
 

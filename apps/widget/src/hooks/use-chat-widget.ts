@@ -12,10 +12,10 @@ import {
 import type { ChatWidgetProps } from "../types/chat";
 
 const loadingMessages = [
-  "Generating response...",
-  "Analyzing your question...",
-  "Checking the required information...",
-  "Finalizing your response...",
+  "Gerando resposta...",
+  "Analisando sua pergunta...",
+  "Verificando as informações necessárias...",
+  "Finalizando sua resposta...",
 ] as const;
 
 export function useChatWidget({
@@ -234,7 +234,7 @@ export function useChatWidget({
           message:
             error instanceof Error
               ? error.message
-              : "Unable to get a response.",
+              : "Não foi possível obter uma resposta.",
         });
       }
     } finally {

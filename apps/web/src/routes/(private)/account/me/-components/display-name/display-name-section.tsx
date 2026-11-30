@@ -43,7 +43,7 @@ export function DisplayNameSection({ name }: DisplayNameSectionProps) {
   function onSubmit(values: DisplayNameValues) {
     updateDisplayNameMutation.mutate(values.name.trim(), {
       onSuccess: () => {
-        toast.add({ title: "Name updated.", type: "success" });
+        toast.add({ title: "Nome atualizado.", type: "success" });
       },
       onError: (error) => {
         toast.add({ title: error.message, type: "error" });
@@ -56,7 +56,7 @@ export function DisplayNameSection({ name }: DisplayNameSectionProps) {
       <div className="mb-6">
         <h2 className="flex items-center gap-2 text-base font-semibold">
           <CircleUserRoundIcon className="size-4 text-muted-foreground" />
-          Display name
+          Nome de exibição
         </h2>
         <p className="mt-1 text-sm text-muted-foreground">
           Choose the name shown throughout the application.
@@ -69,13 +69,13 @@ export function DisplayNameSection({ name }: DisplayNameSectionProps) {
           name="name"
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor={field.name}>Display name</FieldLabel>
+              <FieldLabel htmlFor={field.name}>Nome de exibição</FieldLabel>
               <Input
                 {...field}
                 aria-invalid={fieldState.invalid}
                 autoComplete="name"
                 id={field.name}
-                placeholder="Your name"
+              placeholder="Seu nome"
               />
               <FieldDescription>
                 This name is shown throughout the application.
@@ -91,13 +91,13 @@ export function DisplayNameSection({ name }: DisplayNameSectionProps) {
           >
             {updateDisplayNameMutation.isPending ? (
               <>
-                Saving...
+                Salvando...
                 <ButtonSpinner />
               </>
             ) : (
               <>
                 <SaveIcon />
-                Save name
+            Salvar nome
               </>
             )}
           </Button>

@@ -45,7 +45,7 @@ export function WebsiteUpload({
   function handleSubmit() {
     if (!isValidWebsiteUrl(url)) {
       setValidationError(
-        "Enter a valid URL starting with http:// or https://.",
+        "Digite uma URL válida começando com http:// ou https://.",
       );
       return;
     }
@@ -54,7 +54,7 @@ export function WebsiteUpload({
     mutation.mutate(url.trim(), {
       onError: (error) => toast.add({ title: error.message, type: "error" }),
       onSuccess: () => {
-        toast.add({ title: "Website extracted successfully.", type: "success" });
+        toast.add({ title: "Site extraído com sucesso.", type: "success" });
         setUrl("");
         setValidationError(null);
         setDialogOpen(false);
@@ -77,20 +77,20 @@ export function WebsiteUpload({
         <DialogTrigger asChild>
           <Button type="button" variant="outline">
             <GlobeIcon className="size-4 opacity-60" />
-            Website upload
+            Enviar site
           </Button>
         </DialogTrigger>
       )}
       <DialogContent className="sm:max-w-lg">
         <DialogHeader>
-          <DialogTitle>Website upload</DialogTitle>
+          <DialogTitle>Enviar site</DialogTitle>
           <DialogDescription>
-            Enter the website URL to extract the page's text content.
+            Digite a URL do site para extrair o conteúdo textual da página.
           </DialogDescription>
         </DialogHeader>
         <div className="flex flex-col gap-2">
           <label className="text-sm font-medium" htmlFor="website-url">
-            Website URL
+            URL do site
           </label>
           <Input
             aria-invalid={validationError ? true : undefined}

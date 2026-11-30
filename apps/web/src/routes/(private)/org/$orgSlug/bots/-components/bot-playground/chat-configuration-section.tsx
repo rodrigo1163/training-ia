@@ -22,9 +22,9 @@ export function ChatConfigurationSection({
   return (
     <section className="mt-6 rounded-lg border bg-card p-6">
       <div>
-        <h3 className="font-medium">Chat configuration</h3>
+        <h3 className="font-medium">Configuração do chat</h3>
         <p className="mt-1 text-sm text-muted-foreground">
-          Changes are saved when you click Save changes.
+          As alterações são salvas quando você clica em Salvar alterações.
         </p>
       </div>
 
@@ -33,43 +33,43 @@ export function ChatConfigurationSection({
           className="space-y-2 text-sm font-medium"
           htmlFor="header-status"
         >
-          Header status
+          Status do cabeçalho
           <Input
             {...form.register("headerStatusText")}
             disabled={isSaving}
             id="header-status"
             maxLength={CHAT_CONFIG_TEXT_LIMITS.headerStatusText}
-            placeholder="We are online"
+            placeholder="Estamos online"
           />
         </label>
         <label
           className="space-y-2 text-sm font-medium"
           htmlFor="input-placeholder"
         >
-          Input placeholder
+          Placeholder da entrada
           <Input
             {...form.register("inputPlaceholder")}
             disabled={isSaving}
             id="input-placeholder"
             maxLength={CHAT_CONFIG_TEXT_LIMITS.inputPlaceholder}
-            placeholder="Type your message..."
+            placeholder="Digite sua mensagem..."
           />
         </label>
         <label className="space-y-2 text-sm font-medium" htmlFor="submit-text">
-          Submit button text
+          Texto do botão de envio
           <Input
             {...form.register("submitButtonText")}
             disabled={isSaving}
             id="submit-text"
             maxLength={CHAT_CONFIG_TEXT_LIMITS.submitButtonText}
-            placeholder="Send"
+            placeholder="Enviar"
           />
         </label>
         <label
           className="space-y-2 text-sm font-medium md:col-span-2"
           htmlFor="initial-message"
         >
-          Initial message
+          Mensagem inicial
           <Textarea
             {...form.register("initialMessage")}
             disabled={isSaving}
@@ -95,7 +95,7 @@ export function ChatConfigurationSection({
                 id="show-timestamps"
                 onCheckedChange={(checked) => field.onChange(checked === true)}
               />
-              Show message timestamps
+              Mostrar horários das mensagens
             </label>
           )}
         />
@@ -108,7 +108,7 @@ export function ChatConfigurationSection({
           }
           type="submit"
         >
-          {isSaving ? "Saving..." : "Save changes"}
+          {isSaving ? "Salvando..." : "Salvar alterações"}
           {isSaving && <ButtonSpinner />}
         </Button>
       </div>

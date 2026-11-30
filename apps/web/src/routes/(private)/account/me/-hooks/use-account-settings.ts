@@ -26,11 +26,11 @@ function isAccountAvatarContentType(
 
 function validateAvatarFile(file: File): AccountAvatarContentType {
   if (!isAccountAvatarContentType(file.type)) {
-    throw new Error("Avatar must be a PNG, JPG, JPEG, or WebP image.");
+    throw new Error("O avatar deve ser uma imagem PNG, JPG, JPEG ou WebP.");
   }
 
   if (file.size <= 0 || file.size > ACCOUNT_AVATAR_MAX_SIZE) {
-    throw new Error("Avatar files must be at most 2 MB.");
+    throw new Error("Os arquivos de avatar devem ter no máximo 2 MB.");
   }
 
   return file.type;
@@ -44,7 +44,7 @@ export function useUpdateDisplayNameMutation() {
       const result = await authClient.updateUser({ name });
 
       if (result.error) {
-        throw new Error(result.error.message ?? "Unable to update your name.");
+        throw new Error(result.error.message ?? "Não foi possível atualizar seu nome.");
       }
     },
     onSuccess: () => router.invalidate({ sync: true }),

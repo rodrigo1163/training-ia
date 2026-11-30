@@ -71,7 +71,7 @@ export function OrganizationLogoSection({
     uploadLogoMutation.mutate(file, {
       onSuccess: (result) => {
         setLogoUrl(result.logoUrl);
-        toast.add({ title: "Organization logo updated.", type: "success" });
+        toast.add({ title: "Logo da organização atualizado.", type: "success" });
       },
       onError: (error) => {
         toast.add({ title: error.message, type: "error" });
@@ -90,10 +90,10 @@ export function OrganizationLogoSection({
       <div className="mb-6">
         <h2 className="flex items-center gap-2 text-base font-semibold">
           <ImagePlusIcon className="size-4 text-muted-foreground" />
-          Organization
+          Organização
         </h2>
         <p className="mt-1 text-sm text-muted-foreground">
-          Update your organization logo.
+          Atualize o logotipo da sua organização.
         </p>
       </div>
 
@@ -102,7 +102,7 @@ export function OrganizationLogoSection({
           <div
             aria-describedby="organization-logo-upload-help"
             aria-disabled={isBusy}
-            aria-label="Change organization logo"
+            aria-label="Alterar logo da organização"
             className="group relative size-full cursor-pointer rounded-full outline-none ring-1 ring-border transition focus-visible:ring-2 focus-visible:ring-ring aria-disabled:pointer-events-none aria-disabled:cursor-wait aria-disabled:opacity-60 data-[dragging=true]:ring-4 data-[dragging=true]:ring-primary"
             data-dragging={isDragging || undefined}
             onClick={() => {
@@ -138,19 +138,19 @@ export function OrganizationLogoSection({
           </div>
         </div>
         <div>
-          <p className="text-sm font-medium">Organization logo</p>
+          <p className="text-sm font-medium">Logo da organização</p>
           <p
             className="mt-1 text-xs text-muted-foreground"
             id="organization-logo-upload-help"
           >
-            Click the logo or drop an image onto it to change it. PNG, JPG or
-            WebP up to 2 MB.
+            Clique no logotipo ou arraste uma imagem sobre ele para alterá-lo.
+            PNG, JPG ou WebP de até 2 MB.
           </p>
         </div>
 
         <input
           {...getInputProps({
-            "aria-label": "Upload organization logo",
+            "aria-label": "Enviar logotipo da organização",
             className: "sr-only",
             disabled: isBusy,
           })}

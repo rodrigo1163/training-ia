@@ -11,9 +11,9 @@ type FetchDataEmptyProps = {
 };
 
 const messages: Record<FetchDataEmptyMode, string> = {
-  search: "No documents found.",
-  collection: "No documents added yet.",
-  page: "No documents on this page.",
+  search: "Nenhum documento encontrado.",
+  collection: "Nenhum documento adicionado ainda.",
+  page: "Nenhum documento nesta página.",
 };
 
 export function FetchDataEmpty({

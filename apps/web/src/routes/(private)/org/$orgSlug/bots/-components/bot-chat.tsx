@@ -195,9 +195,9 @@ export function BotChat({
   if (query.data.status !== "ACTIVE") {
     return (
       <ChatUnavailable
-        action={{ label: "Manage publication", onClick: onOpenEmbed }}
-        description="Reactivate the bot in Embed to start testing conversations."
-        title="The chatbot is inactive"
+        action={{ label: "Gerenciar publicação", onClick: onOpenEmbed }}
+        description="Reative o bot em Incorporação para começar a testar conversas."
+        title="O chatbot está inativo"
       />
     );
   }
@@ -222,7 +222,7 @@ export function BotChat({
       />
       {isWidgetScriptLoading && (
         <div aria-live="polite" className="absolute inset-0" role="status">
-          <span className="sr-only">Loading chat preview.</span>
+          <span className="sr-only">Carregando pré-visualização do chat.</span>
           <DeploymentSkeleton variant="chat" />
         </div>
       )}
@@ -230,11 +230,11 @@ export function BotChat({
         <div className="absolute inset-0">
           <ChatUnavailable
             action={{
-              label: "Try again",
+              label: "Tentar novamente",
               onClick: () => setScriptAttempt((attempt) => attempt + 1),
             }}
-            description="The chat preview could not be loaded. Check your connection and try again."
-            title="Unable to load the chat preview"
+            description="Não foi possível carregar a pré-visualização do chat. Verifique sua conexão e tente novamente."
+            title="Não foi possível carregar a pré-visualização do chat"
           />
         </div>
       )}

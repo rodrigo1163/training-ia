@@ -46,10 +46,10 @@ export function AiConfigurationSection({
   return (
     <section className="mt-6 rounded-lg border bg-card p-6">
       <div>
-        <h3 className="font-medium">AI configuration</h3>
+        <h3 className="font-medium">Configuração de IA</h3>
         <p className="mt-1 text-sm text-muted-foreground">
-          Configure the model and generation parameters used by this bot.
-          Changes are saved when you click Save changes.
+          Configure o modelo e os parâmetros de geração usados por este bot.
+          As alterações são salvas quando você clica em Salvar alterações.
         </p>
       </div>
 
@@ -59,7 +59,7 @@ export function AiConfigurationSection({
           name="model"
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor={field.name}>Model</FieldLabel>
+              <FieldLabel htmlFor={field.name}>Modelo</FieldLabel>
               <Select
                 disabled={isSaving}
                 onValueChange={(value) => {
@@ -81,7 +81,7 @@ export function AiConfigurationSection({
                   onBlur={field.onBlur}
                   ref={field.ref}
                 >
-                  <SelectValue placeholder="Select a model" />
+                  <SelectValue placeholder="Selecione um modelo" />
                 </SelectTrigger>
                 <SelectContent>
                   {chatModelDefinitions.map((model) => (
@@ -108,7 +108,7 @@ export function AiConfigurationSection({
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid}>
               <div className="flex items-center justify-between gap-3">
-                <FieldLabel htmlFor={field.name}>Temperature</FieldLabel>
+              <FieldLabel htmlFor={field.name}>Temperatura</FieldLabel>
                 <span className="text-xs font-medium tabular-nums text-muted-foreground">
                   {field.value === null
                     ? "Model default"
@@ -117,7 +117,7 @@ export function AiConfigurationSection({
               </div>
               <Slider
                 aria-invalid={fieldState.invalid}
-                aria-label="Temperature"
+                aria-label="Temperatura"
                 disabled={
                   isSaving || !primaryModelDefinition.supportsTemperature
                 }
@@ -134,7 +134,7 @@ export function AiConfigurationSection({
               />
               <div className="flex items-start justify-between gap-3">
                 <p className="text-xs text-muted-foreground">
-                  Optional. Drag to choose a value from 0 to 2.
+                  Opcional. Arraste para escolher um valor de 0 a 2.
                 </p>
                 {field.value !== null && (
                   <Button
@@ -168,7 +168,7 @@ export function AiConfigurationSection({
             return (
               <Field data-invalid={fieldState.invalid}>
                 <div className="flex items-center justify-between gap-3">
-                  <FieldLabel htmlFor={field.name}>Max tokens</FieldLabel>
+                  <FieldLabel htmlFor={field.name}>Máximo de tokens</FieldLabel>
                   <span className="text-xs font-medium tabular-nums text-muted-foreground">
                     {field.value === null
                       ? "Model default"
@@ -177,7 +177,7 @@ export function AiConfigurationSection({
                 </div>
                 <Slider
                   aria-invalid={fieldState.invalid}
-                  aria-label="Max tokens"
+                  aria-label="Máximo de tokens"
                   disabled={
                     isSaving || !primaryModelDefinition.supportsMaxTokens
                   }
@@ -194,7 +194,7 @@ export function AiConfigurationSection({
                 />
                 <div className="flex items-start justify-between gap-3">
                   <p className="text-xs text-muted-foreground">
-                    Optional. Drag to choose up to{" "}
+                    Opcional. Arraste para definir até{" "}
                     {maxTokensLimit.toLocaleString()} tokens.
                   </p>
                   {field.value !== null && (
@@ -228,7 +228,7 @@ export function AiConfigurationSection({
                 htmlFor="generate-starters"
               >
                 <Checkbox
-                  aria-label="Generate starter questions after a response"
+                  aria-label="Gerar perguntas iniciais após uma resposta"
                   checked={field.value}
                   disabled={isSaving}
                   id="generate-starters"
@@ -236,11 +236,11 @@ export function AiConfigurationSection({
                     field.onChange(checked === true)
                   }
                 />
-                Generate starter questions after a response
+                Gerar perguntas iniciais após uma resposta
               </label>
               <p className="ml-6 text-xs text-muted-foreground">
-                Suggestions use the {suggestionsModel?.label ?? "configured"}{" "}
-                model and remain controlled by the backend.
+                As sugestões usam o modelo {suggestionsModel?.label ?? "configurado"}{" "}
+                e continuam sob controle do backend.
               </p>
             </div>
           )}
@@ -248,10 +248,10 @@ export function AiConfigurationSection({
       </div>
 
       <div className="mt-6">
-        <h4 className="mb-1 text-sm font-medium">Usage limits</h4>
+        <h4 className="mb-1 text-sm font-medium">Limites de uso</h4>
         <p className="mb-3 text-xs text-muted-foreground">
-          Leave a field empty to allow unlimited messages. Values are saved
-          when you click Save changes.
+          Deixe um campo vazio para permitir mensagens ilimitadas. Os valores
+          são salvos quando você clica em Salvar alterações.
         </p>
         <div className="grid min-w-0 gap-5 md:grid-cols-2">
           <Controller
@@ -261,17 +261,17 @@ export function AiConfigurationSection({
               <Field data-invalid={fieldState.invalid}>
                 <div className="flex items-center justify-between gap-3">
                   <FieldLabel htmlFor={field.name}>
-                    Max messages per day
+                    Máximo de mensagens por dia
                   </FieldLabel>
                   <span className="text-xs font-medium tabular-nums text-muted-foreground">
                     {field.value === null
-                      ? "Unlimited"
+                      ? "Ilimitado"
                       : field.value.toLocaleString()}
                   </span>
                 </div>
                 <Slider
                   aria-invalid={fieldState.invalid}
-                  aria-label="Max messages per day"
+                  aria-label="Máximo de mensagens por dia"
                   disabled={isSaving}
                   id={field.name}
                   max={MAX_CHAT_MESSAGE_LIMIT}
@@ -286,7 +286,7 @@ export function AiConfigurationSection({
                 />
                 <div className="flex items-start justify-between gap-3">
                   <p className="text-xs text-muted-foreground">
-                    Optional. Drag to set a daily limit up to{" "}
+                    Opcional. Arraste para definir um limite diário de até{" "}
                     {MAX_CHAT_MESSAGE_LIMIT.toLocaleString()}.
                   </p>
                   {field.value !== null && (
@@ -298,7 +298,7 @@ export function AiConfigurationSection({
                       type="button"
                       variant="ghost"
                     >
-                      Unlimited
+                      Ilimitado
                     </Button>
                   )}
                 </div>
@@ -315,17 +315,17 @@ export function AiConfigurationSection({
               <Field data-invalid={fieldState.invalid}>
                 <div className="flex items-center justify-between gap-3">
                   <FieldLabel htmlFor={field.name}>
-                    Max user messages per conversation
+                    Máximo de mensagens do usuário por conversa
                   </FieldLabel>
                   <span className="text-xs font-medium tabular-nums text-muted-foreground">
                     {field.value === null
-                      ? "Unlimited"
+                      ? "Ilimitado"
                       : field.value.toLocaleString()}
                   </span>
                 </div>
                 <Slider
                   aria-invalid={fieldState.invalid}
-                  aria-label="Max user messages per conversation"
+                  aria-label="Máximo de mensagens do usuário por conversa"
                   disabled={isSaving}
                   id={field.name}
                   max={MAX_CHAT_MESSAGE_LIMIT}
@@ -340,7 +340,7 @@ export function AiConfigurationSection({
                 />
                 <div className="flex items-start justify-between gap-3">
                   <p className="text-xs text-muted-foreground">
-                    Optional. Drag to set a conversation limit up to{" "}
+                    Opcional. Arraste para definir um limite por conversa de até{" "}
                     {MAX_CHAT_MESSAGE_LIMIT.toLocaleString()}.
                   </p>
                   {field.value !== null && (
@@ -352,7 +352,7 @@ export function AiConfigurationSection({
                       type="button"
                       variant="ghost"
                     >
-                      Unlimited
+                      Ilimitado
                     </Button>
                   )}
                 </div>
@@ -372,7 +372,7 @@ export function AiConfigurationSection({
           }
           type="submit"
         >
-          {isSaving ? "Saving..." : "Save changes"}
+          {isSaving ? "Salvando..." : "Salvar alterações"}
           {isSaving && <ButtonSpinner />}
         </Button>
       </div>

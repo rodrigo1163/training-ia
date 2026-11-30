@@ -100,7 +100,7 @@ test("keeps the generic fallback when an error response is not JSON", async () =
 
   assert.equal(error.status, 500);
   assert.equal(error.code, undefined);
-  assert.equal(error.message, "Unable to send the message.");
+  assert.equal(error.message, "Não foi possível enviar a mensagem.");
 });
 
 test("keeps the API message without classifying an error that has no code", async () => {

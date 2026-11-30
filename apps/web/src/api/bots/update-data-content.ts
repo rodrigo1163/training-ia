@@ -16,5 +16,5 @@ export async function updateDataContent(
     },
   );
 
-  if (!response.ok) throw new Error("Unable to update the document text.");
+  if (!response.ok) throw new Error("Não foi possível atualizar o texto do documento.");
 }

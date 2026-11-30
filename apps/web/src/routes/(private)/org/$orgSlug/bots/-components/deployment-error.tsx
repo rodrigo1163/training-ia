@@ -11,13 +11,13 @@ export function DeploymentError({
 }: DeploymentErrorProps) {
   return (
     <div className="flex min-h-[32rem] w-full flex-col items-center justify-center gap-3 rounded-lg border border-dashed px-6 text-center">
-      <h2 className="font-medium">Unable to load the deployment</h2>
+      <h2 className="font-medium">Não foi possível carregar a publicação</h2>
       <p className="max-w-md text-sm text-muted-foreground">
-        We couldn&apos;t load the bot publication settings. Please try again.
+        Não foi possível carregar as configurações de publicação do bot. Tente novamente.
       </p>
       <div className="mt-2 flex flex-wrap justify-center gap-2">
         <Button onClick={() => void onRetry()} size="sm" type="button">
-          Try again
+          Tentar novamente
         </Button>
         {onOpenEmbed && (
           <Button
@@ -26,7 +26,7 @@ export function DeploymentError({
             type="button"
             variant="outline"
           >
-            Open Embed
+            Abrir incorporação
           </Button>
         )}
       </div>

@@ -37,13 +37,13 @@ export function UploadActions({
               type="button"
             >
               <PlusIcon className="size-4" />
-              Add document
+              Adicionar documento
             </Button>
           }
         />
         <PopoverPanel align="end" className="w-64">
           <div className="flex flex-col gap-2">
-            <p className="text-sm font-medium">Choose the upload type</p>
+            <p className="text-sm font-medium">Escolha o tipo de envio</p>
             <div className="flex flex-col gap-2">
               <Button
                 onClick={() => selectUpload("file")}
@@ -51,7 +51,7 @@ export function UploadActions({
                 variant="outline"
               >
                 <FileUpIcon className="size-4 opacity-60" />
-                File upload
+                Enviar arquivo
               </Button>
               <Button
                 onClick={() => selectUpload("text")}
@@ -59,7 +59,7 @@ export function UploadActions({
                 variant="outline"
               >
                 <TypeIcon className="size-4 opacity-60" />
-                Text upload
+                Enviar texto
               </Button>
               <Button
                 onClick={() => selectUpload("website")}
@@ -67,7 +67,7 @@ export function UploadActions({
                 variant="outline"
               >
                 <GlobeIcon className="size-4 opacity-60" />
-                Website upload
+                Enviar site
               </Button>
             </div>
           </div>

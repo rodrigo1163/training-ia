@@ -17,10 +17,10 @@ export async function editBot(
     },
   );
 
-  if (!response.ok) throw new Error("Unable to save the bot settings.");
+  if (!response.ok) throw new Error("Não foi possível salvar as configurações do bot.");
 
   const payload = (await response.json()) as BotResponse;
-  if (!payload.bot) throw new Error("The backend returned an invalid bot.");
+  if (!payload.bot) throw new Error("O servidor retornou um bot inválido.");
 
   return payload.bot;
 }

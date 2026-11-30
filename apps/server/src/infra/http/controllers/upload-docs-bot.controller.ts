@@ -37,7 +37,7 @@ export class UploadDocsBotController {
   ) {
     if (!files || files.length === 0) {
       throw new BadRequestException(
-        `You can upload between 1 and ${MAX_DOC_FILES} documents`,
+        `Você pode enviar entre 1 e ${MAX_DOC_FILES} documentos`,
       );
     }
 

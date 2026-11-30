@@ -1,11 +1,11 @@
 import { Skeleton } from "@training-ia/ui/components/ui/skeleton";
 import { Button } from "@training-ia/ui/components/ui/button";
 
-const detailLabels = ["ID:", "Title:", "Url:", "Status:"];
+const detailLabels = ["ID:", "Título:", "URL:", "Status:"];
 
 export function DocumentDetailsSkeleton() {
   return (
-    <div aria-label="Loading source details" className="mt-4 space-y-3">
+    <div aria-label="Carregando detalhes da fonte" className="mt-4 space-y-3">
       <div className="border-y">
         {["w-3/4", "w-2/3", "w-full", "w-20"].map((width, index) => (
           <div
@@ -22,14 +22,14 @@ export function DocumentDetailsSkeleton() {
       <div className="mt-4 flex items-center justify-between gap-3">
         <div className="flex items-center gap-1">
           <Button disabled size="sm" type="button" variant="outline">
-            Preview
+            Visualizar
           </Button>
           <Button disabled size="sm" type="button" variant="outline">
-            Edit Markdown
+            Editar Markdown
           </Button>
         </div>
         <Button disabled size="sm" type="button" variant="destructive">
-          Delete
+          Excluir
         </Button>
       </div>
       <div className="mt-3 h-[min(65vh,calc(100dvh-22rem))] space-y-3 rounded-lg border bg-muted/20 p-4 sm:h-[min(65vh,calc(100dvh-26rem))]">

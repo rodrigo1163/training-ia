@@ -50,7 +50,7 @@ export function OrganizationSwitcher() {
 
       if (result.error) {
         throw new Error(
-          result.error.message ?? "Unable to switch organization.",
+          result.error.message ?? "Não foi possível trocar de organização.",
         );
       }
 
@@ -110,7 +110,7 @@ export function OrganizationSwitcher() {
             sideOffset={4}
           >
             <DropdownMenuLabel className="text-xs text-muted-foreground">
-              Organizations
+              Organizações
             </DropdownMenuLabel>
             {previewOrganizations.map((organization) => (
               <DropdownMenuItem
@@ -142,7 +142,7 @@ export function OrganizationSwitcher() {
                 <ListIcon className="size-4" />
               </div>
               <div className="font-medium text-muted-foreground">
-                Organizations
+                Organizações
               </div>
             </DropdownMenuItem>
             <DropdownMenuItem
@@ -153,7 +153,7 @@ export function OrganizationSwitcher() {
                 <PlusIcon className="size-4" />
               </div>
               <div className="font-medium text-muted-foreground">
-                Add organization
+                Adicionar organização
               </div>
             </DropdownMenuItem>
           </DropdownMenuContent>

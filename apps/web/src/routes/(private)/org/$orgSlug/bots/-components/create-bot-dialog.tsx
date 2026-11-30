@@ -33,7 +33,7 @@ export function CreateBotDialog({ orgSlug }: { orgSlug: string }) {
       onSuccess: async (bot) => {
         setOpen(false);
         setName("");
-        toast.add({ title: "Bot created successfully.", type: "success" });
+        toast.add({ title: "Bot criado com sucesso.", type: "success" });
         await navigate({
           to: "/org/$orgSlug/bots/$botSlug",
           params: { orgSlug, botSlug: bot.slug },
@@ -52,19 +52,19 @@ export function CreateBotDialog({ orgSlug }: { orgSlug: string }) {
       <DialogTrigger asChild>
         <Button type="button">
           <PlusIcon aria-hidden="true" />
-          Add bot
+          Adicionar bot
         </Button>
       </DialogTrigger>
       <DialogContent>
         <form className="grid gap-4" onSubmit={handleSubmit}>
           <DialogHeader>
-            <DialogTitle>Create bot</DialogTitle>
+            <DialogTitle>Criar bot</DialogTitle>
             <DialogDescription>
-              Give your bot a name. Its address will be generated automatically.
+              Dê um nome ao seu bot. O endereço será gerado automaticamente.
             </DialogDescription>
           </DialogHeader>
           <div className="grid gap-2">
-            <Label htmlFor="bot-name">Name</Label>
+            <Label htmlFor="bot-name">Nome</Label>
             <Input
               autoFocus
               disabled={mutation.isPending}
@@ -87,7 +87,7 @@ export function CreateBotDialog({ orgSlug }: { orgSlug: string }) {
               }
               type="submit"
             >
-              {mutation.isPending ? "Creating..." : "Create bot"}
+              {mutation.isPending ? "Criando..." : "Criar bot"}
               {mutation.isPending && <ButtonSpinner />}
             </Button>
           </DialogFooter>
