@@ -21,6 +21,7 @@ import { ScrollArea } from "@training-ia/ui/components/ui/scroll-area";
 
 import { ChatHistoryEmpty } from "./chat-history-empty";
 import { ChatHistoryError } from "./chat-history-error";
+import { ChatMarkdown } from "./chat-markdown";
 import {
   ChatHistorySkeleton,
   ChatMessagesSkeleton,
@@ -143,7 +144,7 @@ function ConversationItem({
         </span>
         <span className="mt-1 block max-w-full min-w-0 truncate text-xs text-muted-foreground">
           {lastMessage?.role === "USER" ? "Você: " : "Bot: "}
-          {preview}
+          <ChatMarkdown compact content={preview} />
         </span>
       </span>
     </button>
@@ -176,7 +177,7 @@ function MessageBubble({ message }: { message: ChatHistoryMessage }) {
             : "rounded-bl-sm bg-muted"
         } ${message.status === "FAILED" ? "border border-destructive/40" : ""}`}
       >
-        <p className="whitespace-pre-wrap break-words">{content}</p>
+        <ChatMarkdown content={content} />
         <span
           className={`mt-1 block text-[10px] ${
             isUser ? "text-primary-foreground/70" : "text-muted-foreground"
