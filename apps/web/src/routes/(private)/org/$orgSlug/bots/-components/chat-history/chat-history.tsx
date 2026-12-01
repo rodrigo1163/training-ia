@@ -123,7 +123,7 @@ function ConversationItem({
   return (
     <button
       aria-current={isSelected ? "true" : undefined}
-      className={`flex w-full items-start gap-2.5 rounded-lg p-2.5 text-left transition-colors hover:bg-accent sm:gap-3 sm:p-3 ${
+      className={`flex min-w-0 w-full max-w-full items-start gap-2.5 overflow-hidden rounded-lg p-2.5 text-left transition-colors hover:bg-accent sm:gap-3 sm:p-3 ${
         isSelected ? "bg-accent" : ""
       }`}
       onClick={onSelect}
@@ -132,8 +132,8 @@ function ConversationItem({
       <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
         <Globe2Icon aria-hidden="true" className="size-4" />
       </span>
-      <span className="min-w-0 flex-1">
-        <span className="flex items-center justify-between gap-2">
+      <span className="w-0 min-w-0 flex-1 overflow-hidden">
+        <span className="flex min-w-0 items-center justify-between gap-2">
           <span className="truncate text-sm font-medium">
             {getOriginLabel(conversation.origin)}
           </span>
@@ -141,7 +141,7 @@ function ConversationItem({
             {formatDate(conversation.lastMessageAt)}
           </span>
         </span>
-        <span className="mt-1 block truncate text-xs text-muted-foreground">
+        <span className="mt-1 block max-w-full min-w-0 truncate text-xs text-muted-foreground">
           {lastMessage?.role === "USER" ? "Você: " : "Bot: "}
           {preview}
         </span>
@@ -204,7 +204,7 @@ function ConversationList({
   onConversationChange: (conversationId: string) => void;
 }) {
   return (
-    <div className="space-y-1 p-2">
+    <div className="min-w-0 space-y-1 overflow-hidden p-2">
       {conversations.map((conversation) => (
         <ConversationItem
           conversation={conversation}
@@ -300,7 +300,7 @@ export function ChatHistory({
             <ChatHistoryHeader
               totalItems={conversationsQuery.data.pagination.totalItems}
             />
-            <ScrollArea className="min-h-0 flex-1">
+            <ScrollArea className="min-h-0 min-w-0 flex-1">
               {conversations.length === 0 ? (
                 <ChatHistoryEmpty mode="conversations" />
               ) : (
