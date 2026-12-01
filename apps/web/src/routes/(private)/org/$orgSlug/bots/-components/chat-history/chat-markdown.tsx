@@ -17,6 +17,9 @@ const compactComponents: Components = {
   ol: ({ children }) => <span>{children}</span>,
   p: ({ children }) => <span>{children} </span>,
   pre: ({ children }) => <span>{children} </span>,
+  strong: ({ children }) => (
+    <strong className="font-semibold">{children}</strong>
+  ),
   ul: ({ children }) => <span>{children}</span>,
 };
 
