@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { getRouteApi, useNavigate } from "@tanstack/react-router";
+import { useCallback, useEffect, useState } from "react";
 import { Globe2Icon } from "lucide-react";
 
 import {
@@ -19,19 +20,14 @@ import { ConversationList } from "./component/conversation-list";
 import { MessageBubble } from "./component/message-bubble";
 import { getOriginLabel } from "./helpers/chat-history-formatters";
 
-type ChatHistoryProps = {
-  orgSlug: string;
-  botSlug: string;
-  conversationId?: string;
-  onConversationChange: (conversationId: string | undefined) => void;
-};
+const botDetailsRouteApi = getRouteApi(
+  "/(private)/org/$orgSlug/bots/$botSlug",
+);
 
-export function ChatHistory({
-  orgSlug,
-  botSlug,
-  conversationId,
-  onConversationChange,
-}: ChatHistoryProps) {
+export function ChatHistory() {
+  const { orgSlug, botSlug } = botDetailsRouteApi.useParams();
+  const { conversationId } = botDetailsRouteApi.useSearch();
+  const navigate = useNavigate();
   const [conversationPage, setConversationPage] = useState(1);
   const [messagePage, setMessagePage] = useState(1);
   const conversationsQuery = useChatConversationsQuery(
@@ -49,6 +45,21 @@ export function ChatHistory({
   const selectedConversation = conversations.find(
     (conversation) => conversation.id === conversationId,
   );
+  const handleConversationChange = useCallback(
+    async (nextConversationId: string | undefined) => {
+      await navigate({
+        params: { botSlug, orgSlug },
+        replace: true,
+        search: (previous) => ({
+          ...previous,
+          conversationId: nextConversationId,
+          tab: "history",
+        }),
+        to: "/org/$orgSlug/bots/$botSlug",
+      });
+    },
+    [botSlug, navigate, orgSlug],
+  );
 
   useEffect(() => {
     setConversationPage(1);
@@ -62,18 +73,18 @@ export function ChatHistory({
     if (!conversationsQuery.isSuccess) return;
 
     if (conversations.length === 0) {
-      if (conversationId) onConversationChange(undefined);
+      if (conversationId) void handleConversationChange(undefined);
       return;
     }
 
     if (!conversationId) {
-      onConversationChange(conversations[0].id);
+      void handleConversationChange(conversations[0].id);
     }
   }, [
     conversationId,
     conversations,
     conversationsQuery.isSuccess,
-    onConversationChange,
+    handleConversationChange,
   ]);
 
   if (conversationsQuery.isPending) {
@@ -102,7 +113,7 @@ export function ChatHistory({
                 <ConversationList
                   conversationId={conversationId}
                   conversations={conversations}
-                  onConversationChange={onConversationChange}
+                  onConversationChange={handleConversationChange}
                 />
               )}
             </ScrollArea>

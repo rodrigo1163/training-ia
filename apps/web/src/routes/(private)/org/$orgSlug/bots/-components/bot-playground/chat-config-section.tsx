@@ -1,3 +1,4 @@
+import { getRouteApi } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -31,6 +32,10 @@ import {
   type ChatConfigFormValues,
 } from "./form-utils";
 
+const botDetailsRouteApi = getRouteApi(
+  "/(private)/org/$orgSlug/bots/$botSlug",
+);
+
 function normalizePalette(
   palette: ChatConfigFormValues["style"]["colors"]["light"],
 ) {
@@ -60,23 +65,20 @@ function getLiveStyle(
 
 export function ChatConfigSection({
   bot,
-  botSlug,
   isOtherMutationPending,
   onLiveChatConfigChange,
   onPaletteThemeChange,
   onSavingChange,
-  orgSlug,
   paletteTheme,
 }: {
   bot: Bot;
-  botSlug: string;
   isOtherMutationPending: boolean;
   onLiveChatConfigChange: (config: ChatWidgetConfig) => void;
   onPaletteThemeChange: (theme: ChatTheme) => void;
   onSavingChange: (isSaving: boolean) => void;
-  orgSlug: string;
   paletteTheme: ChatTheme;
 }) {
+  const { botSlug, orgSlug } = botDetailsRouteApi.useParams();
   const chatConfigMutation = useEditChatConfigMutation(orgSlug, botSlug);
   const chatForm = useForm<ChatConfigFormValues>({
     defaultValues: getChatConfigValues(bot.chatConfig, bot.style),
@@ -228,7 +230,7 @@ export function ChatConfigSection({
 
   return (
     <form noValidate onSubmit={chatForm.handleSubmit(onSubmit)}>
-      <ChatAvatarSection bot={bot} botSlug={botSlug} orgSlug={orgSlug} />
+      <ChatAvatarSection bot={bot} />
       <ChatConfigurationSection form={chatForm} isSaving={isSaving} />
       <StarterQuestionsSection form={chatForm} isSaving={isSaving} />
       <ChatStyleSection

@@ -1,3 +1,4 @@
+import { getRouteApi } from "@tanstack/react-router";
 import { useCallback, useState } from "react";
 import {
   AlertCircleIcon,
@@ -31,14 +32,16 @@ import { toast } from "@training-ia/ui/components/ui/toast";
 const MAX_SIZE = 10 * 1024 * 1024;
 const MAX_FILES = 5;
 const ACCEPTED_FILE_TYPES = ".pdf,.doc,.docx,.txt";
+const botDetailsRouteApi = getRouteApi(
+  "/(private)/org/$orgSlug/bots/$botSlug",
+);
+
 function getErrorMessage(value: unknown) {
   if (value instanceof Error) return value.message;
   return "Não foi possível enviar o arquivo.";
 }
 
 type FileUploadProps = {
-  orgSlug: string;
-  botSlug: string;
   onTrigger?: () => void;
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
@@ -46,13 +49,12 @@ type FileUploadProps = {
 };
 
 export function FileUpload({
-  orgSlug,
-  botSlug,
   onTrigger,
   open: controlledOpen,
   onOpenChange,
   hideTrigger = false,
 }: FileUploadProps) {
+  const { orgSlug, botSlug } = botDetailsRouteApi.useParams();
   const [internalOpen, setInternalOpen] = useState(false);
   const [uploadStates, setUploadStates] = useState<
     Record<string, FileUploadState>

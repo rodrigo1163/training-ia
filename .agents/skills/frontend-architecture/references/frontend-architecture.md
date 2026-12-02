@@ -65,6 +65,14 @@ Hooks de roteamento e UI, como `useMatchRoute`, não pertencem à camada de serv
 
 SDKs externos, como Better Auth, permanecem em seus próprios clientes até que uma migração explícita seja solicitada. Essa regra evita misturar operações do SDK com a camada de API HTTP da aplicação.
 
+## Estado da URL e parâmetros de rota
+
+Parâmetros de rota e search params validados são estado da URL, não estado comum de componente. Componentes exclusivos de uma rota que dependem desses valores devem lê-los diretamente por uma API tipada da rota, usando `getRouteApi(...).useParams()` e `getRouteApi(...).useSearch()`.
+
+Não repasse por props parâmetros ou search params inalterados apenas para propagar o estado da URL da rota para seus filhos. Um componente específico da rota pode usar `useNavigate` para atualizar diretamente os search params relacionados.
+
+Mantenha props para valores derivados, dados locais, ações explícitas ou componentes genéricos/reutilizáveis fora daquela rota. Cada componente específico da rota pode chamar `getRouteApi(...)` diretamente; não crie um helper pai apenas para evitar repetir o caminho da rota.
+
 Não é necessário criar pastas vazias antecipadamente. Crie a pasta quando houver código daquela responsabilidade.
 
 ## Estados de consultas assincronas

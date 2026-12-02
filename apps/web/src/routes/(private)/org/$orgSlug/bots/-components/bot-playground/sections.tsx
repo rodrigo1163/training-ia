@@ -18,7 +18,6 @@ import type {
 
 type BotPlaygroundSectionsProps = {
   bot: Bot;
-  botSlug: string;
   behaviorForm: UseFormReturn<BehaviorFormValues>;
   informationForm: UseFormReturn<InformationFormValues>;
   instructionsForm: UseFormReturn<InstructionsFormValues>;
@@ -31,12 +30,10 @@ type BotPlaygroundSectionsProps = {
   onLiveChatConfigChange: (config: ChatWidgetConfig) => void;
   onPaletteThemeChange: (theme: ChatTheme) => void;
   paletteTheme: ChatTheme;
-  orgSlug: string;
 };
 
 export function BotPlaygroundSections({
   bot,
-  botSlug,
   behaviorForm,
   informationForm,
   instructionsForm,
@@ -49,7 +46,6 @@ export function BotPlaygroundSections({
   onLiveChatConfigChange,
   onPaletteThemeChange,
   paletteTheme,
-  orgSlug,
 }: BotPlaygroundSectionsProps) {
   return (
     <div className="min-w-0 space-y-6">
@@ -70,12 +66,10 @@ export function BotPlaygroundSections({
       />
       <ChatConfigSection
         bot={bot}
-        botSlug={botSlug}
         isOtherMutationPending={isOtherMutationPending}
         onLiveChatConfigChange={onLiveChatConfigChange}
         onPaletteThemeChange={onPaletteThemeChange}
         onSavingChange={onChatConfigSavingChange}
-        orgSlug={orgSlug}
         paletteTheme={paletteTheme}
       />
     </div>

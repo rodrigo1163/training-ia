@@ -1,3 +1,4 @@
+import { getRouteApi } from "@tanstack/react-router";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { Button } from "@training-ia/ui/components/ui/button";
@@ -12,6 +13,9 @@ import { DeploymentError } from "./deployment-error";
 import { DeploymentSkeleton } from "./deployment-skeleton";
 
 const WIDGET_SCRIPT_URL = env.VITE_WIDGET_SCRIPT_URL;
+const botDetailsRouteApi = getRouteApi(
+  "/(private)/org/$orgSlug/bots/$botSlug",
+);
 
 function ChatUnavailable({
   action,
@@ -37,17 +41,14 @@ function ChatUnavailable({
 
 export function BotChat({
   onOpenEmbed,
-  orgSlug,
-  botSlug,
   chatConfig,
   previewTheme,
 }: {
   onOpenEmbed: () => Promise<void>;
-  orgSlug: string;
-  botSlug: string;
   chatConfig: ChatWidgetConfig;
   previewTheme: ChatTheme;
 }) {
+  const { orgSlug, botSlug } = botDetailsRouteApi.useParams();
   const containerRef = useRef<HTMLDivElement>(null);
   const chatConfigRef = useRef(chatConfig);
   const previewThemeRef = useRef(previewTheme);

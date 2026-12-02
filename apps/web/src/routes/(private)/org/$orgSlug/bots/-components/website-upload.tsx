@@ -1,3 +1,4 @@
+import { getRouteApi } from "@tanstack/react-router";
 import { useState } from "react";
 import { GlobeIcon } from "lucide-react";
 
@@ -17,19 +18,20 @@ import {
 import { Input } from "@training-ia/ui/components/ui/input";
 import { toast } from "@training-ia/ui/components/ui/toast";
 
+const botDetailsRouteApi = getRouteApi(
+  "/(private)/org/$orgSlug/bots/$botSlug",
+);
+
 export function WebsiteUpload({
-  orgSlug,
-  botSlug,
   open: controlledOpen,
   onOpenChange,
   hideTrigger = false,
 }: {
-  orgSlug: string;
-  botSlug: string;
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
   hideTrigger?: boolean;
 }) {
+  const { orgSlug, botSlug } = botDetailsRouteApi.useParams();
   const [internalOpen, setInternalOpen] = useState(false);
   const [url, setUrl] = useState("");
   const [validationError, setValidationError] = useState<string | null>(null);

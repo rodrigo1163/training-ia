@@ -30,6 +30,15 @@ For server communication in frontend applications, also follow these boundaries:
 - External SDKs such as Better Auth remain in their existing clients until an explicit migration is requested.
 - `packages/ui` must not contain application-specific API modules.
 
+## URL state and route parameters
+
+- Route path parameters and validated search parameters are URL state, not ordinary component state.
+- Components that are exclusively owned by a route and need URL state should read it directly through a typed route API, such as `getRouteApi(...).useParams()` and `getRouteApi(...).useSearch()`.
+- Do not pass unchanged route parameters or search parameters through props merely to propagate URL state from the route component to its route-scoped children.
+- A route-scoped component that owns URL-driven behavior may use `useNavigate` to update the corresponding route search parameters directly.
+- Keep props for derived values, explicit actions, component-local data, or components that are generic/reusable outside that route.
+- Route-scoped components may call `getRouteApi(...)` directly in each file; do not create a parent route API helper merely to propagate URL state. Only introduce a helper when it provides a clear, material benefit beyond avoiding a repeated route path.
+
 For every asynchronous query that renders server data, the consuming feature must provide both states explicitly:
 
 - a loading state built with the project's `Skeleton` component;

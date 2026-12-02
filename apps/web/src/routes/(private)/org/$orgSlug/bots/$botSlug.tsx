@@ -1,5 +1,5 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useCallback, useEffect } from "react";
+import { useEffect } from "react";
 
 import { useBotQuery } from "@/hooks/use-bots";
 
@@ -44,7 +44,7 @@ export const Route = createFileRoute("/(private)/org/$orgSlug/bots/$botSlug")({
 
 function BotDetailsPage() {
   const { orgSlug, botSlug } = Route.useParams();
-  const { conversationId, tab } = Route.useSearch();
+  const { tab } = Route.useSearch();
   const activeTab = tab ?? "data";
   const navigate = useNavigate();
   const query = useBotQuery(orgSlug, botSlug);
@@ -74,22 +74,6 @@ function BotDetailsPage() {
   };
 
   const handleOpenEmbed = () => setActiveTab("embed");
-  const handleConversationChange = useCallback(
-    async (nextConversationId: string | undefined) => {
-      await navigate({
-        params: { botSlug, orgSlug },
-        replace: true,
-        search: (previous) => ({
-          ...previous,
-          conversationId: nextConversationId,
-          tab: "history",
-        }),
-        to: "/org/$orgSlug/bots/$botSlug",
-      });
-    },
-    [botSlug, navigate, orgSlug],
-  );
-
   if (query.isPending) {
     return <BotDetailsSkeleton tab={activeTab} />;
   }
@@ -123,10 +107,8 @@ function BotDetailsPage() {
           value="data"
         >
           <FetchDataTable
-            botSlug={botSlug}
-            orgSlug={orgSlug}
             tabs={null}
-            uploadAction={<UploadActions botSlug={botSlug} orgSlug={orgSlug} />}
+            uploadAction={<UploadActions />}
           />
         </TabsContent>
 
@@ -137,27 +119,20 @@ function BotDetailsPage() {
           {query.data && (
             <BotPlayground
               bot={query.data}
-              botSlug={botSlug}
               onOpenEmbed={handleOpenEmbed}
-              orgSlug={orgSlug}
             />
           )}
         </TabsContent>
 
         <TabsContent className="mt-4 min-h-0 min-w-0 flex-1" value="embed">
-          {query.data && <BotEmbed botSlug={botSlug} orgSlug={orgSlug} />}
+          {query.data && <BotEmbed />}
         </TabsContent>
 
         <TabsContent
           className="mt-4 flex min-h-[34rem] min-w-0 flex-1 overflow-visible"
           value="history"
         >
-          <ChatHistory
-            botSlug={botSlug}
-            conversationId={conversationId}
-            onConversationChange={handleConversationChange}
-            orgSlug={orgSlug}
-          />
+          <ChatHistory />
         </TabsContent>
       </Tabs>
     </div>

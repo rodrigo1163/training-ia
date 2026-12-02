@@ -1,3 +1,4 @@
+import { getRouteApi } from "@tanstack/react-router";
 import {
   CheckIcon,
   CopyIcon,
@@ -17,6 +18,10 @@ import {
 } from "@/hooks/use-deployment";
 import { DeploymentError } from "./deployment-error";
 import { DeploymentSkeleton } from "./deployment-skeleton";
+
+const botDetailsRouteApi = getRouteApi(
+  "/(private)/org/$orgSlug/bots/$botSlug",
+);
 
 const WIDGET_SCRIPT_URL = env.VITE_WIDGET_SCRIPT_URL;
 
@@ -56,13 +61,8 @@ function CodeBlock({ value }: { value: string }) {
   );
 }
 
-export function BotEmbed({
-  orgSlug,
-  botSlug,
-}: {
-  orgSlug: string;
-  botSlug: string;
-}) {
+export function BotEmbed() {
+  const { orgSlug, botSlug } = botDetailsRouteApi.useParams();
   const query = useDeploymentQuery(orgSlug, botSlug);
   const form = useForm<OriginsFormValues>({
     defaultValues: getOriginValues(),
