@@ -1,61 +1,105 @@
+import { useEffect, useState } from "react";
 import { getRouteApi, useNavigate } from "@tanstack/react-router";
+import { CalendarDays } from "lucide-react";
 
-import { Input } from "@training-ia/ui/components/ui/input";
-import { Label } from "@training-ia/ui/components/ui/label";
+import { Button } from "@training-ia/ui/components/ui/button";
+import type { DateRange } from "@training-ia/ui/components/ui/calendar";
+import { Calendar } from "@training-ia/ui/components/ui/calendar";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@training-ia/ui/components/ui/popover";
 
-import { getAnalyticsPeriod } from "../../-helpers/bot-analytics";
+import {
+  formatDateInput,
+  getAnalyticsPeriod,
+} from "../../-helpers/bot-analytics";
 
 const botDetailsRouteApi = getRouteApi(
   "/(private)/org/$orgSlug/bots/$botSlug",
 );
+
+function parseDateInput(value: string) {
+  const [year, month, day] = value.split("-").map(Number);
+  return new Date(year, month - 1, day);
+}
+
+function formatDateRange(range: DateRange | undefined) {
+  if (!range?.from) return "Selecione o período";
+
+  const formatter = new Intl.DateTimeFormat("pt-BR", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+  });
+  const from = formatter.format(range.from);
+
+  if (!range.to) return `${from} - ...`;
+
+  return `${from} - ${formatter.format(range.to)}`;
+}
 
 export function BotAnalyticsFilters() {
   const { orgSlug, botSlug } = botDetailsRouteApi.useParams();
   const { from: searchFrom, to: searchTo } = botDetailsRouteApi.useSearch();
   const navigate = useNavigate();
   const period = getAnalyticsPeriod(searchFrom, searchTo);
+  const [open, setOpen] = useState(false);
+  const [range, setRange] = useState<DateRange | undefined>({
+    from: parseDateInput(period.from),
+    to: parseDateInput(period.to),
+  });
 
-  const updatePeriod = async (key: "from" | "to", value: string) => {
+  useEffect(() => {
+    setRange({
+      from: parseDateInput(period.from),
+      to: parseDateInput(period.to),
+    });
+  }, [period.from, period.to]);
+
+  const updatePeriod = async (nextRange: DateRange | undefined) => {
+    setRange(nextRange);
+
+    const { from, to } = nextRange ?? {};
+    if (!from || !to) return;
+
     await navigate({
       params: { botSlug, orgSlug },
       replace: true,
       search: (previous) => ({
         ...previous,
         tab: "analytics",
-        [key]: value,
+        from: formatDateInput(from),
+        to: formatDateInput(to),
       }),
       to: "/org/$orgSlug/bots/$botSlug",
     });
+    setOpen(false);
   };
 
   return (
-    <div className="flex flex-col gap-3 rounded-lg border bg-card p-4 sm:flex-row sm:items-end sm:justify-between">
-      <div>
-        <h2 className="font-medium">Período</h2>
-        <p className="text-sm text-muted-foreground">
-          Selecione o intervalo usado para calcular as métricas.
-        </p>
-      </div>
-      <div className="grid w-full gap-3 sm:w-auto sm:grid-cols-2">
-        <div className="grid gap-2">
-          <Label htmlFor="analytics-from">Data inicial</Label>
-          <Input
-            id="analytics-from"
-            onChange={(event) => void updatePeriod("from", event.target.value)}
-            type="date"
-            value={period.from}
+    <div className="flex justify-end">
+      <Popover onOpenChange={setOpen} open={open}>
+        <PopoverTrigger asChild>
+          <Button
+            className="w-full justify-start text-left font-normal sm:w-auto sm:min-w-64"
+            variant="outline"
+          >
+            <CalendarDays />
+            <span className="truncate">{formatDateRange(range)}</span>
+          </Button>
+        </PopoverTrigger>
+        <PopoverContent align="end" className="w-auto p-0">
+          <Calendar
+            defaultMonth={range?.from}
+            mode="range"
+            numberOfMonths={2}
+            onSelect={updatePeriod}
+            selected={range}
           />
-        </div>
-        <div className="grid gap-2">
-          <Label htmlFor="analytics-to">Data final</Label>
-          <Input
-            id="analytics-to"
-            onChange={(event) => void updatePeriod("to", event.target.value)}
-            type="date"
-            value={period.to}
-          />
-        </div>
-      </div>
+        </PopoverContent>
+      </Popover>
     </div>
   );
 }

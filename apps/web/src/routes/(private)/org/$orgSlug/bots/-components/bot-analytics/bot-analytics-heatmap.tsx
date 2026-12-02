@@ -57,9 +57,6 @@ function QuestionHeatmapChart({ cells }: { cells: BotAnalyticsHeatmapCell[] }) {
     <div className="rounded-lg border bg-card p-4 sm:p-5">
       <div>
         <h2 className="font-medium">Perguntas por dia e horário</h2>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Veja em quais horários os usuários mais enviam perguntas.
-        </p>
       </div>
       <ChartContainer
         className="mt-5 h-auto min-h-0 w-full overflow-x-auto aspect-auto"
@@ -126,9 +123,6 @@ function QuestionHeatmapSkeleton() {
   return (
     <div className="rounded-lg border bg-card p-4 sm:p-5">
       <h2 className="font-medium">Perguntas por dia e horário</h2>
-      <p className="mt-1 text-sm text-muted-foreground">
-        Veja em quais horários os usuários mais enviam perguntas.
-      </p>
       <div className="mt-5 space-y-2">
         {Array.from({ length: 7 }, (_, row) => (
           <div className="grid grid-cols-12 gap-1" key={row}>

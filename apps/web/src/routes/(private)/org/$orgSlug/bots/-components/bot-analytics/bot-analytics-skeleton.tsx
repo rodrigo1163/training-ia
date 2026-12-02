@@ -21,23 +21,8 @@ function HeatmapSkeleton() {
 export function BotAnalyticsSkeleton() {
   return (
     <div aria-label="Carregando análises" className="space-y-4">
-      <div className="flex flex-col gap-3 rounded-lg border bg-card p-4 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <h2 className="font-medium">Período</h2>
-          <p className="text-sm text-muted-foreground">
-            Selecione o intervalo usado para calcular as métricas.
-          </p>
-        </div>
-        <div className="grid w-full gap-3 sm:w-auto sm:grid-cols-2">
-          <div className="grid gap-2">
-            <span className="text-sm font-medium">Data inicial</span>
-            <Skeleton className="h-9 w-full sm:w-40" />
-          </div>
-          <div className="grid gap-2">
-            <span className="text-sm font-medium">Data final</span>
-            <Skeleton className="h-9 w-full sm:w-40" />
-          </div>
-        </div>
+      <div className="flex justify-end">
+        <Skeleton className="h-9 w-full sm:w-64" />
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
         {Array.from({ length: 2 }, (_, index) => (
