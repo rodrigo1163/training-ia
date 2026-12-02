@@ -34,7 +34,7 @@ export function ChatHistorySkeleton() {
   return (
     <div
       aria-label="Carregando histórico de conversas"
-      className="grid min-h-[34rem] min-w-0 flex-1 grid-cols-1 grid-rows-[14rem_minmax(0,1fr)] overflow-hidden rounded-lg border bg-card md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:grid-rows-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,3fr)]"
+      className="grid h-[min(40rem,calc(100dvh-16rem))] min-h-0 w-full min-w-0 grid-cols-1 grid-rows-[minmax(10rem,35%)_minmax(0,1fr)] overflow-hidden rounded-lg border bg-card md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:grid-rows-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,3fr)]"
     >
       <aside className="flex min-h-0 min-w-0 flex-col border-b md:border-b-0 md:border-r">
         <div className="flex h-14 shrink-0 items-center justify-between border-b px-3 sm:h-16 sm:px-4">

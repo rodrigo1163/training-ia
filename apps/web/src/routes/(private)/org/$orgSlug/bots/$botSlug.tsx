@@ -35,7 +35,7 @@ export const Route = createFileRoute("/(private)/org/$orgSlug/bots/$botSlug")({
           : "data",
     conversationId:
       typeof search.conversationId === "string" &&
-      search.conversationId.length > 0
+        search.conversationId.length > 0
         ? search.conversationId
         : undefined,
   }),
@@ -129,7 +129,7 @@ function BotDetailsPage() {
         </TabsContent>
 
         <TabsContent
-          className="mt-4 flex min-h-[34rem] min-w-0 flex-1 overflow-visible"
+          className="mt-4 flex min-h-0 w-full min-w-0 flex-none overflow-hidden"
           value="history"
         >
           <ChatHistory />
