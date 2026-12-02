@@ -1,31 +1,23 @@
 import { useEffect, useState } from "react";
-import {
-  BotIcon,
-  ChevronLeftIcon,
-  ChevronRightIcon,
-  Globe2Icon,
-  UserIcon,
-} from "lucide-react";
+import { Globe2Icon } from "lucide-react";
 
-import type {
-  ChatHistoryConversation,
-  ChatHistoryMessage,
-  ChatHistoryPagination,
-} from "@/api/bots/types";
 import {
   useChatConversationsQuery,
   useChatMessagesQuery,
 } from "../../-hooks/use-chat-history";
-import { Button } from "@training-ia/ui/components/ui/button";
 import { ScrollArea } from "@training-ia/ui/components/ui/scroll-area";
 
-import { ChatHistoryEmpty } from "./chat-history-empty";
-import { ChatHistoryError } from "./chat-history-error";
-import { ChatMarkdown } from "./chat-markdown";
+import { ChatHistoryEmpty } from "./component/chat-history-empty";
+import { ChatHistoryError } from "./component/chat-history-error";
+import { ChatHistoryHeader } from "./component/chat-history-header";
 import {
   ChatHistorySkeleton,
   ChatMessagesSkeleton,
-} from "./chat-history-skeleton";
+} from "./component/chat-history-skeleton";
+import { ChatHistoryPagination } from "./component/chat-history-pagination";
+import { ConversationList } from "./component/conversation-list";
+import { MessageBubble } from "./component/message-bubble";
+import { getOriginLabel } from "./helpers/chat-history-formatters";
 
 type ChatHistoryProps = {
   orgSlug: string;
@@ -33,204 +25,6 @@ type ChatHistoryProps = {
   conversationId?: string;
   onConversationChange: (conversationId: string | undefined) => void;
 };
-
-function formatDate(value: string) {
-  return new Intl.DateTimeFormat("pt-BR", {
-    day: "2-digit",
-    month: "2-digit",
-    year: "numeric",
-  }).format(new Date(value));
-}
-
-function formatTime(value: string) {
-  return new Intl.DateTimeFormat("pt-BR", {
-    hour: "2-digit",
-    minute: "2-digit",
-  }).format(new Date(value));
-}
-
-function getOriginLabel(origin: string) {
-  try {
-    return new URL(origin).hostname;
-  } catch {
-    return origin;
-  }
-}
-
-function Pagination({
-  pagination,
-  onPageChange,
-}: {
-  pagination: ChatHistoryPagination;
-  onPageChange: (page: number) => void;
-}) {
-  const totalPages = Math.max(
-    1,
-    Math.ceil(pagination.totalItems / pagination.pageSize),
-  );
-
-  return (
-    <div className="flex flex-wrap items-center justify-between gap-2 border-t px-3 py-2 text-xs text-muted-foreground">
-      <span className="shrink-0">
-        {pagination.totalItems} {pagination.totalItems === 1 ? "item" : "itens"}
-      </span>
-      {totalPages > 1 && (
-        <div className="flex items-center gap-1">
-          <Button
-            aria-label="Página anterior"
-            disabled={pagination.page === 1}
-            onClick={() => onPageChange(pagination.page - 1)}
-            size="icon-xs"
-            type="button"
-            variant="ghost"
-          >
-            <ChevronLeftIcon aria-hidden="true" />
-          </Button>
-          <span className="min-w-10 text-center">
-            {pagination.page}/{totalPages}
-          </span>
-          <Button
-            aria-label="Próxima página"
-            disabled={pagination.page === totalPages}
-            onClick={() => onPageChange(pagination.page + 1)}
-            size="icon-xs"
-            type="button"
-            variant="ghost"
-          >
-            <ChevronRightIcon aria-hidden="true" />
-          </Button>
-        </div>
-      )}
-    </div>
-  );
-}
-
-function ConversationItem({
-  conversation,
-  isSelected,
-  onSelect,
-}: {
-  conversation: ChatHistoryConversation;
-  isSelected: boolean;
-  onSelect: () => void;
-}) {
-  const lastMessage = conversation.lastMessage;
-  const preview =
-    lastMessage?.content.trim() ||
-    (lastMessage?.status === "FAILED"
-      ? "Falha ao gerar resposta."
-      : "Sem conteúdo");
-
-  return (
-    <button
-      aria-current={isSelected ? "true" : undefined}
-      className={`flex min-w-0 w-full max-w-full items-start gap-2.5 overflow-hidden rounded-lg p-2.5 text-left transition-colors hover:bg-accent sm:gap-3 sm:p-3 ${
-        isSelected ? "bg-accent" : ""
-      }`}
-      onClick={onSelect}
-      type="button"
-    >
-      <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-        <Globe2Icon aria-hidden="true" className="size-4" />
-      </span>
-      <span className="w-0 min-w-0 flex-1 overflow-hidden">
-        <span className="flex min-w-0 items-center justify-between gap-2">
-          <span className="truncate text-sm font-medium">
-            {getOriginLabel(conversation.origin)}
-          </span>
-          <span className="shrink-0 text-[11px] text-muted-foreground">
-            {formatDate(conversation.lastMessageAt)}
-          </span>
-        </span>
-        <span className="mt-1 block max-w-full min-w-0 truncate text-xs text-muted-foreground">
-          {lastMessage?.role === "USER" ? "Você: " : "Bot: "}
-          <ChatMarkdown compact content={preview} />
-        </span>
-      </span>
-    </button>
-  );
-}
-
-function MessageBubble({ message }: { message: ChatHistoryMessage }) {
-  const isUser = message.role === "USER";
-  const content =
-    message.content.trim() ||
-    (message.status === "FAILED"
-      ? (message.errorMessage ?? "Não foi possível gerar a resposta.")
-      : message.status === "PENDING" || message.status === "STREAMING"
-        ? "Gerando resposta..."
-        : "Sem conteúdo");
-
-  return (
-    <div
-      className={`flex min-w-0 gap-2 ${isUser ? "justify-end" : "justify-start"}`}
-    >
-      {!isUser && (
-        <span className="mt-1 flex size-7 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-          <BotIcon aria-hidden="true" className="size-3.5" />
-        </span>
-      )}
-      <div
-        className={`max-w-[82%] rounded-2xl px-3 py-2 text-sm shadow-xs sm:px-4 sm:py-2.5 ${
-          isUser
-            ? "rounded-br-sm bg-primary text-primary-foreground"
-            : "rounded-bl-sm bg-muted"
-        } ${message.status === "FAILED" ? "border border-destructive/40" : ""}`}
-      >
-        <ChatMarkdown content={content} />
-        <span
-          className={`mt-1 block text-[10px] ${
-            isUser ? "text-primary-foreground/70" : "text-muted-foreground"
-          }`}
-        >
-          {formatTime(message.createdAt)}
-        </span>
-      </div>
-      {isUser && (
-        <span className="mt-1 flex size-7 shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground">
-          <UserIcon aria-hidden="true" className="size-3.5" />
-        </span>
-      )}
-    </div>
-  );
-}
-
-function ConversationList({
-  conversations,
-  conversationId,
-  onConversationChange,
-}: {
-  conversations: ChatHistoryConversation[];
-  conversationId?: string;
-  onConversationChange: (conversationId: string) => void;
-}) {
-  return (
-    <div className="min-w-0 space-y-1 overflow-hidden p-2">
-      {conversations.map((conversation) => (
-        <ConversationItem
-          conversation={conversation}
-          isSelected={conversation.id === conversationId}
-          key={conversation.id}
-          onSelect={() => onConversationChange(conversation.id)}
-        />
-      ))}
-    </div>
-  );
-}
-
-function ChatHistoryHeader({ totalItems }: { totalItems: number }) {
-  return (
-    <div className="flex h-14 shrink-0 items-center justify-between border-b px-3 sm:h-16 sm:px-4">
-      <div>
-        <h2 className="text-sm font-semibold">Histórico</h2>
-        <p className="text-xs text-muted-foreground">Conversas recentes</p>
-      </div>
-      <span className="rounded-full bg-muted px-2 py-0.5 text-xs text-muted-foreground">
-        {totalItems}
-      </span>
-    </div>
-  );
-}
 
 export function ChatHistory({
   orgSlug,
@@ -301,7 +95,7 @@ export function ChatHistory({
             <ChatHistoryHeader
               totalItems={conversationsQuery.data.pagination.totalItems}
             />
-            <ScrollArea className="min-h-0 min-w-0 flex-1">
+            <ScrollArea className="h-full">
               {conversations.length === 0 ? (
                 <ChatHistoryEmpty mode="conversations" />
               ) : (
@@ -313,7 +107,7 @@ export function ChatHistory({
               )}
             </ScrollArea>
             {conversations.length > 0 && (
-              <Pagination
+              <ChatHistoryPagination
                 onPageChange={setConversationPage}
                 pagination={conversationsQuery.data.pagination}
               />
@@ -367,7 +161,7 @@ export function ChatHistory({
         {conversationId &&
           messagesQuery.isSuccess &&
           messagesQuery.data.messages.length > 0 && (
-            <Pagination
+            <ChatHistoryPagination
               onPageChange={setMessagePage}
               pagination={messagesQuery.data.pagination}
             />

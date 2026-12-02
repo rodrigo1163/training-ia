@@ -3,7 +3,7 @@ import { Button } from "@training-ia/ui/components/ui/button";
 import { Frame } from "@training-ia/ui/components/ui/frame";
 
 import { DeploymentSkeleton } from "./deployment-skeleton";
-import { ChatHistorySkeleton } from "./chat-history/chat-history-skeleton";
+import { ChatHistorySkeleton } from "./chat-history/component/chat-history-skeleton";
 
 type BotDetailsTab = "data" | "embed" | "playground" | "history";
 
