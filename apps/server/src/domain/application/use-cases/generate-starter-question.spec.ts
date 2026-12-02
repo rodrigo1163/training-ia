@@ -83,27 +83,42 @@ function makeMessage(input: {
 }
 
 class FakeDeploymentRepository implements BotDeploymentRepository {
-  deployment: BotDeployment | null = BotDeployment.create({
-    botId,
-    publicKey: 'public-key',
-    allowedOrigins: [origin],
-  }, deploymentId);
+  deployment: BotDeployment | null = BotDeployment.create(
+    {
+      botId,
+      publicKey: 'public-key',
+      allowedOrigins: [origin],
+    },
+    deploymentId,
+  );
 
-  async findByBotId() { return this.deployment; }
-  async findByPublicKey() { return this.deployment; }
-  async create() { }
-  async update() { }
+  async findByBotId() {
+    return this.deployment;
+  }
+  async findByPublicKey() {
+    return this.deployment;
+  }
+  async create() {}
+  async update() {}
 }
 
 class FakeBotRepository implements BotRepository {
   bot: Bot | null = makeBot();
 
-  async create() { }
-  async update() { }
-  async findManyByOrgId() { return this.bot ? [this.bot] : []; }
-  async findById() { return this.bot; }
-  async findBySlugAndOrgId() { return this.bot; }
-  async deleteIfEmpty() { return false; }
+  async create() {}
+  async update() {}
+  async findManyByOrgId() {
+    return this.bot ? [this.bot] : [];
+  }
+  async findById() {
+    return this.bot;
+  }
+  async findBySlugAndOrgId() {
+    return this.bot;
+  }
+  async deleteIfEmpty() {
+    return false;
+  }
 }
 
 class FakeChatRepository implements ChatRepository {
@@ -134,17 +149,32 @@ class FakeChatRepository implements ChatRepository {
     limit: number;
   } | null = null;
 
-  async findConversationByIdAndDeploymentId() { return this.conversation; }
+  async findConversationByIdAndDeploymentId() {
+    return this.conversation;
+  }
+  async findManyConversationSummariesByDeploymentId() {
+    return { items: [], totalItems: 0 };
+  }
+  async findManyMessagesByConversationId() {
+    return { items: [], totalItems: 0 };
+  }
 
-  async findMessageByIdAndConversationId(id: string, conversationIdValue: string) {
+  async findMessageByIdAndConversationId(
+    id: string,
+    conversationIdValue: string,
+  ) {
     return id === currentMessageId.toString() &&
       conversationIdValue === conversationId.toString()
       ? this.currentMessage
       : null;
   }
 
-  async findMessageByClientMessageId() { return null; }
-  async hasActiveAssistant() { return false; }
+  async findMessageByClientMessageId() {
+    return null;
+  }
+  async hasActiveAssistant() {
+    return false;
+  }
   async createTurn(_input: CreateChatTurnInput): Promise<CreatedChatTurn> {
     throw new Error('Not used by this test.');
   }
@@ -162,28 +192,38 @@ class FakeChatRepository implements ChatRepository {
     return this.history;
   }
 
-  async markAssistantStreaming() { }
-  async completeAssistant(_input: CompleteAssistantInput) { }
-  async failAssistant() { }
+  async markAssistantStreaming() {}
+  async completeAssistant(_input: CompleteAssistantInput) {}
+  async failAssistant() {}
 }
 
 class FakeGeneratedQuestionRepository extends GeneratedStarterQuestionRepository {
   questions: GeneratedStarterQuestion[] = [];
   created: CreateGeneratedStarterQuestionInput[] = [];
 
-  async findByBotId() { return this.questions; }
+  async findByBotId() {
+    return this.questions;
+  }
 
-  async findByBotIdForConversation() { return this.questions; }
+  async findByBotIdForConversation() {
+    return this.questions;
+  }
 
   async findByIdempotencyKey(_botId: string, idempotencyKey: string) {
-    return this.questions.find(
-      (question) => question.idempotencyKey === idempotencyKey,
-    ) ?? null;
+    return (
+      this.questions.find(
+        (question) => question.idempotencyKey === idempotencyKey,
+      ) ?? null
+    );
   }
 
   async create(input: CreateGeneratedStarterQuestionInput) {
     this.created.push(input);
-    if (this.questions.some((question) => question.normalizedText === input.normalizedText)) {
+    if (
+      this.questions.some(
+        (question) => question.normalizedText === input.normalizedText,
+      )
+    ) {
       return null;
     }
 
@@ -197,7 +237,7 @@ class FakeGeneratedQuestionRepository extends GeneratedStarterQuestionRepository
     return question;
   }
 
-  async markUsed() { }
+  async markUsed() {}
 }
 
 class FakeGeneratedQuestionUsageRepository extends GeneratedStarterQuestionUsageRepository {
@@ -267,7 +307,9 @@ class FakeChatModel extends ChatModel {
 class FakeChatModelFactory extends ChatModelFactory {
   configs: ChatGenerationConfig[] = [];
 
-  constructor(private readonly model: FakeChatModel) { super(); }
+  constructor(private readonly model: FakeChatModel) {
+    super();
+  }
 
   create(config: ChatGenerationConfig) {
     this.configs.push(config);
@@ -305,13 +347,15 @@ describe('Generate starter question', () => {
     generatedQuestions = new FakeGeneratedQuestionRepository();
     questionUsages = new FakeGeneratedQuestionUsageRepository();
     knowledge = new FakeKnowledgeRetriever();
-    knowledge.chunks = [KnowledgeChunkValueObject.create({
-      documentId: 'document-1',
-      chunkId: 'chunk-1',
-      documentName: 'Support guide',
-      text: 'O atendimento ocorre de segunda a sexta.',
-      score: 0.9,
-    })];
+    knowledge.chunks = [
+      KnowledgeChunkValueObject.create({
+        documentId: 'document-1',
+        chunkId: 'chunk-1',
+        documentName: 'Support guide',
+        text: 'O atendimento ocorre de segunda a sexta.',
+        score: 0.9,
+      }),
+    ];
     model = new FakeChatModel();
     modelFactory = new FakeChatModelFactory(model);
     sut = new GenerateStarterQuestionUseCase(
@@ -336,11 +380,13 @@ describe('Generate starter question', () => {
       query: ' Como   funciona? ',
       limit: 5,
     });
-    expect(modelFactory.configs).toEqual([{
-      model: STARTER_QUESTIONS_MODEL_ID,
-      temperature: 0.7,
-      maxTokens: 120,
-    }]);
+    expect(modelFactory.configs).toEqual([
+      {
+        model: STARTER_QUESTIONS_MODEL_ID,
+        temperature: 0.7,
+        maxTokens: 120,
+      },
+    ]);
     expect(model.streamCalls).toBe(1);
     expect(model.messages).toEqual([
       expect.objectContaining({ role: 'system' }),
@@ -352,17 +398,21 @@ describe('Generate starter question', () => {
       'O atendimento ocorre de segunda a sexta.',
     );
     expect(model.messages?.[0]?.content).toContain('Como funciona?');
-    expect(generatedQuestions.created).toEqual([{
-      botId: botId.toString(),
-      idempotencyKey: createStarterQuestionIdempotencyKey({
+    expect(generatedQuestions.created).toEqual([
+      {
         botId: botId.toString(),
-        conversationId: conversationId.toString(),
-        userMessageId: currentMessageId.toString(),
-        slot: 0,
-      }),
-      originalText: 'Qual é o prazo de atendimento?',
-      normalizedText: normalizeStarterQuestion('Qual é o prazo de atendimento?'),
-    }]);
+        idempotencyKey: createStarterQuestionIdempotencyKey({
+          botId: botId.toString(),
+          conversationId: conversationId.toString(),
+          userMessageId: currentMessageId.toString(),
+          slot: 0,
+        }),
+        originalText: 'Qual é o prazo de atendimento?',
+        normalizedText: normalizeStarterQuestion(
+          'Qual é o prazo de atendimento?',
+        ),
+      },
+    ]);
   });
 
   it('returns the persisted question without generating it again for the same request', async () => {
@@ -406,7 +456,9 @@ describe('Generate starter question', () => {
         botId,
         idempotencyKey: 'existing-question',
         originalText: 'Qual é o prazo de atendimento?',
-        normalizedText: normalizeStarterQuestion('Qual é o prazo de atendimento?'),
+        normalizedText: normalizeStarterQuestion(
+          'Qual é o prazo de atendimento?',
+        ),
       }),
     );
     model.chunks = [{ content: '  QUAL   É O PRAZO DE ATENDIMENTO?  ' }];

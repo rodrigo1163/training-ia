@@ -1,3 +1,4 @@
+import { getRouteApi } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
 import {
   ChevronLeftIcon,
@@ -54,6 +55,10 @@ import {
   TableRow,
 } from "@training-ia/ui/components/ui/table";
 
+const botDetailsRouteApi = getRouteApi(
+  "/(private)/org/$orgSlug/bots/$botSlug",
+);
+
 function getPaginationPages(totalPages: number, currentPage: number) {
   if (totalPages <= 5) {
     return Array.from({ length: totalPages }, (_, index) => index + 1);
@@ -68,8 +73,6 @@ function getPaginationPages(totalPages: number, currentPage: number) {
 }
 
 type FetchDataTableProps = {
-  orgSlug: string;
-  botSlug: string;
   tabs: ReactNode;
   uploadAction: ReactNode;
 };
@@ -366,11 +369,10 @@ function LoadingCards() {
 }
 
 export function FetchDataTable({
-  orgSlug,
-  botSlug,
   tabs,
   uploadAction,
 }: FetchDataTableProps) {
+  const { orgSlug, botSlug } = botDetailsRouteApi.useParams();
   const [selectedDocumentIds, setSelectedDocumentIds] = useState<Set<string>>(
     new Set(),
   );

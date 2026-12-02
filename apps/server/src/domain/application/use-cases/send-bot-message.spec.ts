@@ -1,7 +1,4 @@
-
-import {
-  DEFAULT_CHAT_MODEL_ID,
-} from '@training-ia/contracts';
+import { DEFAULT_CHAT_MODEL_ID } from '@training-ia/contracts';
 import {
   ChatModel,
   ChatModelFactory,
@@ -111,17 +108,17 @@ class FakeBotDeploymentRepository implements BotDeploymentRepository {
     return this.deployment;
   }
 
-  async create() { }
+  async create() {}
 
-  async update() { }
+  async update() {}
 }
 
 class FakeBotRepository implements BotRepository {
   bot: Bot | null = null;
 
-  async create() { }
+  async create() {}
 
-  async update() { }
+  async update() {}
 
   async findManyByOrgId() {
     return this.bot ? [this.bot] : [];
@@ -143,11 +140,19 @@ class FakeBotRepository implements BotRepository {
 class FakeGeneratedStarterQuestionRepository extends GeneratedStarterQuestionRepository {
   questions: GeneratedStarterQuestionType[] = [];
 
-  async findByBotId() { return this.questions; }
-  async findByBotIdForConversation() { return this.questions; }
-  async findByIdempotencyKey() { return null; }
-  async create() { return null; }
-  async markUsed() { }
+  async findByBotId() {
+    return this.questions;
+  }
+  async findByBotIdForConversation() {
+    return this.questions;
+  }
+  async findByIdempotencyKey() {
+    return null;
+  }
+  async create() {
+    return null;
+  }
+  async markUsed() {}
 }
 
 class FakeGeneratedStarterQuestionUsageRepository extends GeneratedStarterQuestionUsageRepository {
@@ -157,7 +162,9 @@ class FakeGeneratedStarterQuestionUsageRepository extends GeneratedStarterQuesti
     conversationId: string;
   }> = [];
 
-  async findByConversationId() { return this.usages; }
+  async findByConversationId() {
+    return this.usages;
+  }
   async recordShown(input: {
     generatedStarterQuestionId: string;
     conversationId: string;
@@ -209,10 +216,15 @@ class FakeChatRepository implements ChatRepository {
     return this.conversation;
   }
 
-  async findMessageByIdAndConversationId(
-    id: string,
-    conversationId: string,
-  ) {
+  async findManyConversationSummariesByDeploymentId() {
+    return { items: [], totalItems: 0 };
+  }
+
+  async findManyMessagesByConversationId() {
+    return { items: [], totalItems: 0 };
+  }
+
+  async findMessageByIdAndConversationId(id: string, conversationId: string) {
     return (
       this.messages.find(
         (message) =>
@@ -248,11 +260,11 @@ class FakeChatRepository implements ChatRepository {
     const initialAssistantMessage = input.conversationId
       ? null
       : makeMessage({
-        conversationId: conversation.id,
-        role: 'ASSISTANT',
-        status: 'COMPLETED',
-        content: input.initialMessage,
-      });
+          conversationId: conversation.id,
+          role: 'ASSISTANT',
+          status: 'COMPLETED',
+          content: input.initialMessage,
+        });
     const userMessage = makeMessage({
       conversationId: conversation.id,
       role: 'USER',
@@ -296,7 +308,7 @@ class FakeChatRepository implements ChatRepository {
       .slice(-limit);
   }
 
-  async markAssistantStreaming() { }
+  async markAssistantStreaming() {}
 
   async completeAssistant(input: CompleteAssistantInput) {
     this.completedAssistant = input;
@@ -358,7 +370,9 @@ class FakeChatModelFactory extends ChatModelFactory {
 
   create(config: ChatGenerationConfig) {
     this.configs.push(config);
-    return this.models.get(config.model ?? DEFAULT_CHAT_MODEL_ID) ?? this.chatModel;
+    return (
+      this.models.get(config.model ?? DEFAULT_CHAT_MODEL_ID) ?? this.chatModel
+    );
   }
 }
 
@@ -598,10 +612,12 @@ describe('Send bot message', () => {
       displayedStarterQuestions: [question.originalText],
     });
 
-    expect(questionUsages.shownCalls).toEqual([{
-      generatedStarterQuestionId: question.id.toString(),
-      conversationId: 'new-conversation',
-    }]);
+    expect(questionUsages.shownCalls).toEqual([
+      {
+        generatedStarterQuestionId: question.id.toString(),
+        conversationId: 'new-conversation',
+      },
+    ]);
   });
 
   it('persists the initial assistant message and includes it in the first prompt', async () => {
@@ -613,11 +629,13 @@ describe('Send bot message', () => {
 
     await collectEvents(validRequest());
 
-    expect(chats.messages.map((message) => ({
-      role: message.role,
-      status: message.status,
-      content: message.content,
-    }))).toEqual([
+    expect(
+      chats.messages.map((message) => ({
+        role: message.role,
+        status: message.status,
+        content: message.content,
+      })),
+    ).toEqual([
       {
         role: 'ASSISTANT',
         status: 'COMPLETED',
@@ -721,9 +739,9 @@ describe('Send bot message', () => {
       excludedMessageId: expect.any(String),
     });
     expect(chats.recentMessagesInput?.excludedMessageId).toBe(
-      chats.messages.find(
-        (message) => message.clientMessageId === 'client-message-1',
-      )?.id.toString(),
+      chats.messages
+        .find((message) => message.clientMessageId === 'client-message-1')
+        ?.id.toString(),
     );
   });
 
@@ -744,9 +762,9 @@ describe('Send bot message', () => {
       conversationId: conversationId.toString(),
     });
 
-    expect(chatModel.messages?.slice(1, -1).map((message) => message.content)).toEqual(
-      previousMessages.slice(1).map((message) => message.content),
-    );
+    expect(
+      chatModel.messages?.slice(1, -1).map((message) => message.content),
+    ).toEqual(previousMessages.slice(1).map((message) => message.content));
     expect(chatModel.messages?.slice(1, -1)).toHaveLength(20);
     expect(chatModel.messages?.at(-1)).toEqual({
       role: 'user',

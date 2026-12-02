@@ -4,12 +4,8 @@ import { ChatAvatarPicker } from "../chat-avatar-picker";
 
 export function ChatAvatarSection({
   bot,
-  botSlug,
-  orgSlug,
 }: {
   bot: Bot;
-  botSlug: string;
-  orgSlug: string;
 }) {
   return (
     <section className="rounded-lg border bg-card p-6">
@@ -20,7 +16,7 @@ export function ChatAvatarSection({
         </p>
       </div>
       <div className="mt-6">
-        <ChatAvatarPicker bot={bot} botSlug={botSlug} orgSlug={orgSlug} />
+        <ChatAvatarPicker bot={bot} />
       </div>
     </section>
   );

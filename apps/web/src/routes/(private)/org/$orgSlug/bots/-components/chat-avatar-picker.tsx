@@ -1,3 +1,4 @@
+import { getRouteApi } from "@tanstack/react-router";
 import { useRef, useState } from "react";
 import { BotIcon, Trash2Icon, UploadIcon } from "lucide-react";
 
@@ -21,15 +22,12 @@ import {
 } from "@training-ia/ui/components/ui/avatar";
 import { toast } from "@training-ia/ui/components/ui/toast";
 
-export function ChatAvatarPicker({
-  bot,
-  botSlug,
-  orgSlug,
-}: {
-  bot: Bot;
-  botSlug: string;
-  orgSlug: string;
-}) {
+const botDetailsRouteApi = getRouteApi(
+  "/(private)/org/$orgSlug/bots/$botSlug",
+);
+
+export function ChatAvatarPicker({ bot }: { bot: Bot }) {
+  const { botSlug, orgSlug } = botDetailsRouteApi.useParams();
   const inputRef = useRef<HTMLInputElement>(null);
   const [file, setFile] = useState<File | null>(null);
   const [error, setError] = useState<string | null>(null);

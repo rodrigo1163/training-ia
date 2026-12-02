@@ -7,6 +7,7 @@ import { BotDetailsError } from "./-components/bot-details-error";
 import { BotDetailsSkeleton } from "./-components/bot-details-skeleton";
 import { BotEmbed } from "./-components/bot-embed";
 import { BotPlayground } from "./-components/bot-playground/bot-playground";
+import { ChatHistory } from "./-components/chat-history/chat-history";
 import { FetchDataTable } from "./-components/fetch-data-table";
 import { UploadActions } from "./-components/upload-actions";
 import {
@@ -16,7 +17,7 @@ import {
   TabsTrigger,
 } from "@training-ia/ui/components/ui/tabs";
 
-const botTabs = ["data", "playground", "embed"] as const;
+const botTabs = ["data", "playground", "embed", "history"] as const;
 type BotTab = (typeof botTabs)[number];
 
 function isBotTab(value: unknown): value is BotTab {
@@ -25,13 +26,18 @@ function isBotTab(value: unknown): value is BotTab {
 
 export const Route = createFileRoute("/(private)/org/$orgSlug/bots/$botSlug")({
   head: () => ({ meta: [{ title: "Bot | Training IA" }] }),
-  validateSearch: (search): { tab?: BotTab } => ({
+  validateSearch: (search): { tab?: BotTab; conversationId?: string } => ({
     tab:
       search.tab === "chat"
         ? "playground"
         : isBotTab(search.tab)
           ? search.tab
           : "data",
+    conversationId:
+      typeof search.conversationId === "string" &&
+        search.conversationId.length > 0
+        ? search.conversationId
+        : undefined,
   }),
   component: BotDetailsPage,
 });
@@ -68,7 +74,6 @@ function BotDetailsPage() {
   };
 
   const handleOpenEmbed = () => setActiveTab("embed");
-
   if (query.isPending) {
     return <BotDetailsSkeleton tab={activeTab} />;
   }
@@ -90,10 +95,11 @@ function BotDetailsPage() {
         onValueChange={setActiveTab}
         value={activeTab}
       >
-        <TabsList className="grid w-full grid-cols-3">
+        <TabsList className="grid h-auto w-full grid-cols-2 sm:grid-cols-4">
           <TabsTrigger value="data">Dados</TabsTrigger>
           <TabsTrigger value="playground">Editor</TabsTrigger>
           <TabsTrigger value="embed">Incorporação</TabsTrigger>
+          <TabsTrigger value="history">Histórico</TabsTrigger>
         </TabsList>
 
         <TabsContent
@@ -101,10 +107,8 @@ function BotDetailsPage() {
           value="data"
         >
           <FetchDataTable
-            botSlug={botSlug}
-            orgSlug={orgSlug}
             tabs={null}
-            uploadAction={<UploadActions botSlug={botSlug} orgSlug={orgSlug} />}
+            uploadAction={<UploadActions />}
           />
         </TabsContent>
 
@@ -115,15 +119,20 @@ function BotDetailsPage() {
           {query.data && (
             <BotPlayground
               bot={query.data}
-              botSlug={botSlug}
               onOpenEmbed={handleOpenEmbed}
-              orgSlug={orgSlug}
             />
           )}
         </TabsContent>
 
         <TabsContent className="mt-4 min-h-0 min-w-0 flex-1" value="embed">
-          {query.data && <BotEmbed botSlug={botSlug} orgSlug={orgSlug} />}
+          {query.data && <BotEmbed />}
+        </TabsContent>
+
+        <TabsContent
+          className="mt-4 flex min-h-0 w-full min-w-0 flex-none overflow-hidden"
+          value="history"
+        >
+          <ChatHistory />
         </TabsContent>
       </Tabs>
     </div>

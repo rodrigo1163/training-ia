@@ -1,0 +1,61 @@
+import { FetchChatMessagesUseCase } from '@/domain/application/use-cases/fetch-chat-messages';
+import type { OrganizationMember } from '@/domain/enterprise/entities/organization-member';
+import { OrganizationMemberContext } from '@/infra/http/decorators/organization-member.decorator';
+import { OrganizationGuard } from '@/infra/http/guards/organization.guard';
+import { ChatHistoryPresenter } from '@/infra/http/presenters/chat-history-presenter';
+import {
+  Controller,
+  Get,
+  NotFoundException,
+  Param,
+  Query,
+  UseGuards,
+} from '@nestjs/common';
+import { z } from 'zod';
+import { ZodValidationPipe } from '@/infra/http/pipes/zod-validation-pipe';
+
+const fetchChatMessagesQuerySchema = z.object({
+  page: z.coerce.number().int().min(1).default(1),
+  pageSize: z.coerce.number().int().min(1).max(100).default(100),
+});
+type FetchChatMessagesQuery = z.infer<typeof fetchChatMessagesQuerySchema>;
+const queryValidationPipe = new ZodValidationPipe(fetchChatMessagesQuerySchema);
+
+@Controller(
+  'organization/:orgSlug/bots/:botSlug/conversations/:conversationId/messages',
+)
+@UseGuards(OrganizationGuard)
+export class FetchChatMessagesController {
+  constructor(private readonly fetchChatMessages: FetchChatMessagesUseCase) {}
+
+  @Get()
+  async handle(
+    @Param('botSlug') botSlug: string,
+    @Param('conversationId') conversationId: string,
+    @Query(queryValidationPipe) query: FetchChatMessagesQuery,
+    @OrganizationMemberContext() organizationMember: OrganizationMember,
+  ) {
+    const result = await this.fetchChatMessages.execute({
+      organizationMember,
+      botSlug,
+      conversationId,
+      pagination: {
+        page: query.page,
+        pageSize: query.pageSize,
+      },
+    });
+
+    if (result.isLeft()) {
+      throw new NotFoundException(result.value.message);
+    }
+
+    return {
+      messages: result.value.items.map(ChatHistoryPresenter.messageToHTTP),
+      pagination: {
+        page: query.page,
+        pageSize: query.pageSize,
+        totalItems: result.value.totalItems,
+      },
+    };
+  }
+}

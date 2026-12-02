@@ -10,13 +10,7 @@ import {
 } from "@/components/animate-ui/components/base/popover";
 import { useState } from "react";
 
-export function UploadActions({
-  orgSlug,
-  botSlug,
-}: {
-  orgSlug: string;
-  botSlug: string;
-}) {
+export function UploadActions() {
   const [open, setOpen] = useState(false);
   const [activeUpload, setActiveUpload] = useState<
     "file" | "text" | "website" | null
@@ -74,25 +68,19 @@ export function UploadActions({
         </PopoverPanel>
       </Popover>
       <FileUpload
-        botSlug={botSlug}
         hideTrigger
         onOpenChange={(nextOpen) => !nextOpen && setActiveUpload(null)}
         open={activeUpload === "file"}
-        orgSlug={orgSlug}
       />
       <TextUpload
-        botSlug={botSlug}
         hideTrigger
         onOpenChange={(nextOpen) => !nextOpen && setActiveUpload(null)}
         open={activeUpload === "text"}
-        orgSlug={orgSlug}
       />
       <WebsiteUpload
-        botSlug={botSlug}
         hideTrigger
         onOpenChange={(nextOpen) => !nextOpen && setActiveUpload(null)}
         open={activeUpload === "website"}
-        orgSlug={orgSlug}
       />
     </>
   );

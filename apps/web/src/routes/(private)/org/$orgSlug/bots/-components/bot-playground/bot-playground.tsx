@@ -1,3 +1,4 @@
+import { getRouteApi } from "@tanstack/react-router";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -27,6 +28,10 @@ import {
 } from "./form-utils";
 import { BotPlaygroundSections } from "./sections";
 
+const botDetailsRouteApi = getRouteApi(
+  "/(private)/org/$orgSlug/bots/$botSlug",
+);
+
 function getEditBotInput(
   bot: Bot,
   values: Partial<EditBotInput>,
@@ -43,15 +48,12 @@ function getEditBotInput(
 
 export function BotPlayground({
   bot,
-  botSlug,
   onOpenEmbed,
-  orgSlug,
 }: {
   bot: Bot;
-  botSlug: string;
   onOpenEmbed: () => Promise<void>;
-  orgSlug: string;
 }) {
+  const { botSlug, orgSlug } = botDetailsRouteApi.useParams();
   const [liveChatConfig, setLiveChatConfig] = useState<ChatWidgetConfig>({
     ...bot.chatConfig,
     style: bot.style,
@@ -179,7 +181,6 @@ export function BotPlayground({
         <BotPlaygroundSections
           behaviorForm={behaviorForm}
           bot={bot}
-          botSlug={botSlug}
           informationForm={informationForm}
           instructionsForm={instructionsForm}
           isAnyMutationPending={isAnyMutationPending}
@@ -191,7 +192,6 @@ export function BotPlayground({
           onLiveChatConfigChange={handleLiveChatConfigChange}
           onPaletteThemeChange={setPaletteTheme}
           paletteTheme={paletteTheme}
-          orgSlug={orgSlug}
         />
       </div>
 
@@ -199,11 +199,9 @@ export function BotPlayground({
         <div className="min-w-0 lg:min-h-[32rem]">
           <div className="w-full">
             <BotChat
-              botSlug={botSlug}
               chatConfig={liveChatConfig}
               previewTheme={paletteTheme}
               onOpenEmbed={onOpenEmbed}
-              orgSlug={orgSlug}
             />
           </div>
         </div>

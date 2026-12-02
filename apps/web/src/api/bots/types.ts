@@ -1,7 +1,4 @@
-import type {
-  BotStyle,
-  ChatModelId,
-} from "@training-ia/contracts";
+import type { BotStyle, ChatModelId } from "@training-ia/contracts";
 
 export type {
   BotStyle,
@@ -145,4 +142,43 @@ export type DocumentStatusUpdatedEvent = {
   documentId: string;
   status: "READY" | "FAILED";
   updatedAt: string;
+};
+
+export type ChatHistoryMessage = {
+  id: string;
+  conversationId: string;
+  role: "USER" | "ASSISTANT";
+  status: "PENDING" | "STREAMING" | "COMPLETED" | "FAILED";
+  content: string;
+  model: string | null;
+  errorCode: string | null;
+  errorMessage: string | null;
+  createdAt: string;
+  updatedAt: string | null;
+};
+
+export type ChatHistoryConversation = {
+  id: string;
+  origin: string;
+  userMessageCount: number;
+  lastMessageAt: string;
+  createdAt: string;
+  updatedAt: string | null;
+  lastMessage: ChatHistoryMessage | null;
+};
+
+export type ChatHistoryPagination = {
+  page: number;
+  pageSize: number;
+  totalItems: number;
+};
+
+export type ChatHistoryConversationsResponse = {
+  conversations: ChatHistoryConversation[];
+  pagination: ChatHistoryPagination;
+};
+
+export type ChatHistoryMessagesResponse = {
+  messages: ChatHistoryMessage[];
+  pagination: ChatHistoryPagination;
 };

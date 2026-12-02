@@ -1,3 +1,4 @@
+import { getRouteApi } from "@tanstack/react-router";
 import { useState } from "react";
 import { FileTextIcon, TypeIcon } from "lucide-react";
 
@@ -16,21 +17,22 @@ import {
 } from "@training-ia/ui/components/ui/dialog";
 import { toast } from "@training-ia/ui/components/ui/toast";
 
+const botDetailsRouteApi = getRouteApi(
+  "/(private)/org/$orgSlug/bots/$botSlug",
+);
+
 export function TextUpload({
-  orgSlug,
-  botSlug,
   onTrigger,
   open: controlledOpen,
   onOpenChange,
   hideTrigger = false,
 }: {
-  orgSlug: string;
-  botSlug: string;
   onTrigger?: () => void;
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
   hideTrigger?: boolean;
 }) {
+  const { orgSlug, botSlug } = botDetailsRouteApi.useParams();
   const [internalOpen, setInternalOpen] = useState(false);
   const open = controlledOpen ?? internalOpen;
   const [text, setText] = useState("");

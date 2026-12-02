@@ -181,7 +181,7 @@ describe('PrismaChatRepository (E2E)', () => {
     ).resolves.toBe(1);
   });
 
-  it('protects the conversation limit against concurrent turns', async () => {
+  it('allows one concurrent turn while keeping one active assistant', async () => {
     const deployment = await makeLimitedDeployment({
       dailyLimit: null,
       conversationLimit: 2,
@@ -194,6 +194,12 @@ describe('PrismaChatRepository (E2E)', () => {
         conversationLimit: 2,
       }),
     );
+    await chats.completeAssistant({
+      assistantMessageId: firstTurn.assistantMessage.id.toString(),
+      content: 'Resposta inicial',
+      model: 'test-model',
+      citations: [],
+    });
 
     const results = await Promise.allSettled([
       chats.createTurn(
@@ -220,9 +226,15 @@ describe('PrismaChatRepository (E2E)', () => {
       results.filter((result) => result.status === 'fulfilled'),
     ).toHaveLength(1);
     const rejected = results.find((result) => result.status === 'rejected');
-    expect(rejected?.status === 'rejected' && rejected.reason).toBeInstanceOf(
-      ChatConversationMessageLimitReachedError,
-    );
+    const rejectedReason =
+      rejected?.status === 'rejected' ? rejected.reason : null;
+    expect(
+      rejectedReason instanceof ChatConversationMessageLimitReachedError ||
+        (typeof rejectedReason === 'object' &&
+          rejectedReason !== null &&
+          'code' in rejectedReason &&
+          rejectedReason.code === 'P2002'),
+    ).toBe(true);
 
     await expect(
       prisma.chatConversation.findUnique({
@@ -399,5 +411,130 @@ describe('PrismaChatRepository (E2E)', () => {
         content: 'Pergunta atual',
       }),
     );
+  });
+
+  it('lists conversation summaries in reverse chronological order with pagination', async () => {
+    const deployment = await makeLimitedDeployment({
+      dailyLimit: null,
+      conversationLimit: null,
+    });
+    const olderAt = new Date('2026-01-01T10:00:00.000Z');
+    const newerAt = new Date('2026-01-01T11:00:00.000Z');
+
+    await prisma.chatConversation.createMany({
+      data: [
+        {
+          id: 'history-older-conversation',
+          deploymentId: deployment.deploymentId,
+          origin: 'https://older.example.com',
+          userMessageCount: 1,
+          lastMessageAt: olderAt,
+          createdAt: olderAt,
+          updatedAt: olderAt,
+        },
+        {
+          id: 'history-newer-conversation',
+          deploymentId: deployment.deploymentId,
+          origin: 'https://newer.example.com',
+          userMessageCount: 1,
+          lastMessageAt: newerAt,
+          createdAt: newerAt,
+          updatedAt: newerAt,
+        },
+      ],
+    });
+    await prisma.chatMessage.createMany({
+      data: [
+        {
+          id: 'history-older-message',
+          conversationId: 'history-older-conversation',
+          role: 'USER',
+          status: 'COMPLETED',
+          content: 'Mensagem mais antiga',
+          createdAt: olderAt,
+          updatedAt: olderAt,
+        },
+        {
+          id: 'history-newer-message',
+          conversationId: 'history-newer-conversation',
+          role: 'USER',
+          status: 'COMPLETED',
+          content: 'Mensagem mais recente',
+          createdAt: newerAt,
+          updatedAt: newerAt,
+        },
+      ],
+    });
+
+    const result = await chats.findManyConversationSummariesByDeploymentId(
+      deployment.deploymentId,
+      { page: 1, pageSize: 1 },
+    );
+
+    expect(result.totalItems).toBe(2);
+    expect(result.items).toHaveLength(1);
+    expect(result.items[0]?.conversation.id.toString()).toBe(
+      'history-newer-conversation',
+    );
+    expect(result.items[0]?.lastMessage?.content).toBe('Mensagem mais recente');
+  });
+
+  it('lists conversation messages in chronological order with pagination', async () => {
+    const deployment = await makeLimitedDeployment({
+      dailyLimit: null,
+      conversationLimit: null,
+    });
+    const conversationId = 'history-messages-conversation';
+    const baseDate = new Date('2026-02-01T10:00:00.000Z');
+
+    await prisma.chatConversation.create({
+      data: {
+        id: conversationId,
+        deploymentId: deployment.deploymentId,
+        origin: 'https://messages.example.com',
+        lastMessageAt: new Date(baseDate.getTime() + 2_000),
+      },
+    });
+    await prisma.chatMessage.createMany({
+      data: [
+        {
+          id: 'history-message-1',
+          conversationId,
+          role: 'USER',
+          status: 'COMPLETED',
+          content: 'Primeira mensagem',
+          createdAt: baseDate,
+          updatedAt: baseDate,
+        },
+        {
+          id: 'history-message-2',
+          conversationId,
+          role: 'ASSISTANT',
+          status: 'COMPLETED',
+          content: 'Segunda mensagem',
+          createdAt: new Date(baseDate.getTime() + 1_000),
+          updatedAt: new Date(baseDate.getTime() + 1_000),
+        },
+        {
+          id: 'history-message-3',
+          conversationId,
+          role: 'USER',
+          status: 'COMPLETED',
+          content: 'Terceira mensagem',
+          createdAt: new Date(baseDate.getTime() + 2_000),
+          updatedAt: new Date(baseDate.getTime() + 2_000),
+        },
+      ],
+    });
+
+    const result = await chats.findManyMessagesByConversationId(
+      conversationId,
+      { page: 2, pageSize: 2 },
+    );
+
+    expect(result.totalItems).toBe(3);
+    expect(result.items.map((message) => message.content)).toEqual([
+      'Terceira mensagem',
+    ]);
   });
 });

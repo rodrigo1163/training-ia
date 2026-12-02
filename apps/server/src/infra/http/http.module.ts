@@ -28,6 +28,8 @@ import { PublishBotDeploymentController } from './controllers/publish-bot-deploy
 import { SendBotMessageController } from './controllers/send-bot-message.controller';
 import { GenerateStarterQuestionController } from './controllers/generate-starter-question.controller';
 import { GetPublicChatConfigController } from './controllers/get-public-chat-config.controller';
+import { FetchChatConversationsController } from './controllers/fetch-chat-conversations.controller';
+import { FetchChatMessagesController } from './controllers/fetch-chat-messages.controller';
 import { UploadBotWebsiteController } from './controllers/upload-bot-website.controller';
 import { UploadPdfBotController } from './controllers/upload-pdf-bot.controller';
 import { UploadPdfsBotController } from './controllers/upload-pdfs-bot.controller';
@@ -51,6 +53,8 @@ import { PublishBotDeploymentUseCase } from '@/domain/application/use-cases/publ
 import { SendBotMessageUseCase } from '@/domain/application/use-cases/send-bot-message';
 import { GenerateStarterQuestionUseCase } from '@/domain/application/use-cases/generate-starter-question';
 import { GetPublicChatConfigUseCase } from '@/domain/application/use-cases/get-public-chat-config';
+import { FetchChatConversationsUseCase } from '@/domain/application/use-cases/fetch-chat-conversations';
+import { FetchChatMessagesUseCase } from '@/domain/application/use-cases/fetch-chat-messages';
 import { UploadBotWebsiteUseCase } from '@/domain/application/use-cases/upload-bot-website';
 import { UploadBotPdfUseCase } from '@/domain/application/use-cases/upload-bot-pdf';
 import { UploadBotPdfsUseCase } from '@/domain/application/use-cases/upload-bot-pdfs';
@@ -114,6 +118,8 @@ import { BetterAuthUserProfileUpdater } from '@/infra/auth/better-auth-user-prof
     SendBotMessageController,
     GenerateStarterQuestionController,
     GetPublicChatConfigController,
+    FetchChatConversationsController,
+    FetchChatMessagesController,
     UploadBotAvatarController,
     RemoveBotAvatarController,
     GetPublicChatAvatarController,
@@ -159,6 +165,8 @@ import { BetterAuthUserProfileUpdater } from '@/infra/auth/better-auth-user-prof
     SendBotMessageUseCase,
     GenerateStarterQuestionUseCase,
     GetPublicChatConfigUseCase,
+    FetchChatConversationsUseCase,
+    FetchChatMessagesUseCase,
     OrganizationGuard,
   ],
 })

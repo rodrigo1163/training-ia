@@ -1,7 +1,14 @@
 import { UniqueEntityId } from '@/core/entities/unique-entity-id';
 import { ChatConversation } from '@/domain/enterprise/entities/chat-conversation';
-import { ChatMessage, type ChatPageContext } from '@/domain/enterprise/entities/chat-message';
-import type { ChatConversation as PrismaChatConversation, ChatMessage as PrismaChatMessage } from '../../../../../prisma/generated/prisma/client';
+import {
+  ChatMessage,
+  type ChatPageContext,
+} from '@/domain/enterprise/entities/chat-message';
+import type { ChatConversationSummary } from '@/domain/application/repositories/chat-repository';
+import type {
+  ChatConversation as PrismaChatConversation,
+  ChatMessage as PrismaChatMessage,
+} from '../../../../../prisma/generated/prisma/client';
 
 export class PrismaChatMapper {
   static conversationToDomain(raw: PrismaChatConversation): ChatConversation {
@@ -37,5 +44,16 @@ export class PrismaChatMapper {
       },
       new UniqueEntityId(raw.id),
     );
+  }
+
+  static conversationSummaryToDomain(
+    raw: PrismaChatConversation & { messages: PrismaChatMessage[] },
+  ): ChatConversationSummary {
+    return {
+      conversation: PrismaChatMapper.conversationToDomain(raw),
+      lastMessage: raw.messages[0]
+        ? PrismaChatMapper.messageToDomain(raw.messages[0])
+        : null,
+    };
   }
 }
