@@ -4,8 +4,14 @@ import { Frame } from "@training-ia/ui/components/ui/frame";
 
 import { DeploymentSkeleton } from "./deployment-skeleton";
 import { ChatHistorySkeleton } from "./chat-history/component/chat-history-skeleton";
+import { BotAnalyticsSkeleton } from "./bot-analytics/bot-analytics-skeleton";
 
-type BotDetailsTab = "data" | "embed" | "playground" | "history";
+type BotDetailsTab =
+  | "data"
+  | "embed"
+  | "playground"
+  | "history"
+  | "analytics";
 
 function SkeletonField({
   label,
@@ -194,6 +200,7 @@ function TabContentSkeleton({ tab }: { tab: BotDetailsTab }) {
   if (tab === "embed") return <DeploymentSkeleton variant="embed" />;
   if (tab === "playground") return <PlaygroundTabSkeleton />;
   if (tab === "history") return <ChatHistorySkeleton />;
+  if (tab === "analytics") return <BotAnalyticsSkeleton />;
   return <DataTabSkeleton />;
 }
 
@@ -211,8 +218,8 @@ export function BotDetailsSkeleton({ tab }: { tab: BotDetailsTab }) {
       </div>
 
       <div className="min-h-0 min-w-0 flex-1 space-y-4">
-        <div className="grid h-10 w-full grid-cols-4 gap-1 rounded-md bg-muted p-1">
-          {(["data", "playground", "embed", "history"] as const).map(
+        <div className="grid h-10 w-full grid-cols-2 gap-1 rounded-md bg-muted p-1 sm:grid-cols-5">
+          {(["data", "playground", "embed", "history", "analytics"] as const).map(
             (value) => (
               <span
                 className={`flex items-center justify-center rounded-sm px-3 text-sm ${
@@ -226,6 +233,8 @@ export function BotDetailsSkeleton({ tab }: { tab: BotDetailsTab }) {
                   ? "Data"
                   : value === "playground"
                     ? "Playground"
+                    : value === "analytics"
+                      ? "Analytics"
                     : value === "embed"
                       ? "Embed"
                       : "Histórico"}

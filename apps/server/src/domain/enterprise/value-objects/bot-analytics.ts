@@ -1,0 +1,98 @@
+import { ValueObject } from '@/core/entities/value-object';
+
+export type BotAnalyticsWeekday = 0 | 1 | 2 | 3 | 4 | 5 | 6;
+
+export interface BotAnalyticsHeatmapCell {
+  weekday: BotAnalyticsWeekday;
+  hour: number;
+  count: number;
+}
+
+export interface BotAnalyticsProps {
+  conversationCount: number;
+  assistantResponseCount: number;
+  questionHeatmap: Array<{
+    weekday: number;
+    hour: number;
+    count: number;
+  }>;
+}
+
+export class InvalidBotAnalyticsError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = 'InvalidBotAnalyticsError';
+  }
+}
+
+export class BotAnalytics extends ValueObject<BotAnalyticsProps> {
+  get conversationCount() {
+    return this.props.conversationCount;
+  }
+
+  get assistantResponseCount() {
+    return this.props.assistantResponseCount;
+  }
+
+  get questionHeatmap(): BotAnalyticsHeatmapCell[] {
+    return this.props.questionHeatmap as BotAnalyticsHeatmapCell[];
+  }
+
+  static create(props: BotAnalyticsProps) {
+    assertCount(props.conversationCount, 'conversationCount');
+    assertCount(props.assistantResponseCount, 'assistantResponseCount');
+
+    const normalizedCounts = new Map<string, number>();
+
+    for (const cell of props.questionHeatmap) {
+      assertWeekday(cell.weekday);
+      assertHour(cell.hour);
+      assertCount(cell.count, 'questionHeatmap.count');
+
+      const key = `${cell.weekday}:${cell.hour}`;
+      normalizedCounts.set(
+        key,
+        (normalizedCounts.get(key) ?? 0) + cell.count,
+      );
+    }
+
+    const questionHeatmap: BotAnalyticsHeatmapCell[] = [];
+    for (let weekday = 0; weekday <= 6; weekday += 1) {
+      for (let hour = 0; hour <= 23; hour += 1) {
+        questionHeatmap.push({
+          weekday: weekday as BotAnalyticsWeekday,
+          hour,
+          count: normalizedCounts.get(`${weekday}:${hour}`) ?? 0,
+        });
+      }
+    }
+
+    return new BotAnalytics({
+      conversationCount: props.conversationCount,
+      assistantResponseCount: props.assistantResponseCount,
+      questionHeatmap,
+    });
+  }
+}
+
+function assertCount(value: number, field: string) {
+  if (!Number.isInteger(value) || value < 0) {
+    throw new InvalidBotAnalyticsError(
+      `${field} must be a non-negative integer.`,
+    );
+  }
+}
+
+function assertWeekday(value: number): asserts value is BotAnalyticsWeekday {
+  if (!Number.isInteger(value) || value < 0 || value > 6) {
+    throw new InvalidBotAnalyticsError(
+      'The weekday must be between 0 and 6.',
+    );
+  }
+}
+
+function assertHour(value: number) {
+  if (!Number.isInteger(value) || value < 0 || value > 23) {
+    throw new InvalidBotAnalyticsError('The hour must be between 0 and 23.');
+  }
+}

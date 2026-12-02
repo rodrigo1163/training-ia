@@ -1,0 +1,21 @@
+import type { BotAnalytics } from '@/domain/enterprise/value-objects/bot-analytics';
+
+export class BotAnalyticsPresenter {
+  static conversationCountToHTTP(conversationCount: number) {
+    return {
+      conversationCount,
+    };
+  }
+
+  static assistantResponseCountToHTTP(assistantResponseCount: number) {
+    return {
+      assistantResponseCount,
+    };
+  }
+
+  static questionHeatmapToHTTP(analytics: Pick<BotAnalytics, 'questionHeatmap'>) {
+    return {
+      questionHeatmap: analytics.questionHeatmap,
+    };
+  }
+}

@@ -8,6 +8,7 @@ import { BotDetailsSkeleton } from "./-components/bot-details-skeleton";
 import { BotEmbed } from "./-components/bot-embed";
 import { BotPlayground } from "./-components/bot-playground/bot-playground";
 import { ChatHistory } from "./-components/chat-history/chat-history";
+import { BotAnalytics } from "./-components/bot-analytics/bot-analytics";
 import { FetchDataTable } from "./-components/fetch-data-table";
 import { UploadActions } from "./-components/upload-actions";
 import {
@@ -17,8 +18,12 @@ import {
   TabsTrigger,
 } from "@training-ia/ui/components/ui/tabs";
 
-const botTabs = ["data", "playground", "embed", "history"] as const;
+const botTabs = ["data", "playground", "embed", "history", "analytics"] as const;
 type BotTab = (typeof botTabs)[number];
+
+function isDateSearchParam(value: unknown): value is string {
+  return typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value);
+}
 
 function isBotTab(value: unknown): value is BotTab {
   return typeof value === "string" && botTabs.includes(value as BotTab);
@@ -26,7 +31,12 @@ function isBotTab(value: unknown): value is BotTab {
 
 export const Route = createFileRoute("/(private)/org/$orgSlug/bots/$botSlug")({
   head: () => ({ meta: [{ title: "Bot | Training IA" }] }),
-  validateSearch: (search): { tab?: BotTab; conversationId?: string } => ({
+  validateSearch: (search): {
+    tab?: BotTab;
+    conversationId?: string;
+    from?: string;
+    to?: string;
+  } => ({
     tab:
       search.tab === "chat"
         ? "playground"
@@ -38,6 +48,8 @@ export const Route = createFileRoute("/(private)/org/$orgSlug/bots/$botSlug")({
         search.conversationId.length > 0
         ? search.conversationId
         : undefined,
+    from: isDateSearchParam(search.from) ? search.from : undefined,
+    to: isDateSearchParam(search.to) ? search.to : undefined,
   }),
   component: BotDetailsPage,
 });
@@ -95,11 +107,12 @@ function BotDetailsPage() {
         onValueChange={setActiveTab}
         value={activeTab}
       >
-        <TabsList className="grid h-auto w-full grid-cols-2 sm:grid-cols-4">
+        <TabsList className="grid h-auto w-full grid-cols-2 sm:grid-cols-5">
           <TabsTrigger value="data">Dados</TabsTrigger>
           <TabsTrigger value="playground">Editor</TabsTrigger>
           <TabsTrigger value="embed">Incorporação</TabsTrigger>
           <TabsTrigger value="history">Histórico</TabsTrigger>
+          <TabsTrigger value="analytics">Analytics</TabsTrigger>
         </TabsList>
 
         <TabsContent
@@ -133,6 +146,13 @@ function BotDetailsPage() {
           value="history"
         >
           <ChatHistory />
+        </TabsContent>
+
+        <TabsContent
+          className="mt-4 flex min-h-0 w-full min-w-0 flex-col gap-4"
+          value="analytics"
+        >
+          <BotAnalytics />
         </TabsContent>
       </Tabs>
     </div>

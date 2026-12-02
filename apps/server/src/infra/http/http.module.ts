@@ -30,6 +30,9 @@ import { GenerateStarterQuestionController } from './controllers/generate-starte
 import { GetPublicChatConfigController } from './controllers/get-public-chat-config.controller';
 import { FetchChatConversationsController } from './controllers/fetch-chat-conversations.controller';
 import { FetchChatMessagesController } from './controllers/fetch-chat-messages.controller';
+import { GetBotConversationAnalyticsController } from './controllers/get-bot-conversation-analytics.controller';
+import { GetBotAssistantResponseAnalyticsController } from './controllers/get-bot-assistant-response-analytics.controller';
+import { GetBotQuestionHeatmapController } from './controllers/get-bot-question-heatmap.controller';
 import { UploadBotWebsiteController } from './controllers/upload-bot-website.controller';
 import { UploadPdfBotController } from './controllers/upload-pdf-bot.controller';
 import { UploadPdfsBotController } from './controllers/upload-pdfs-bot.controller';
@@ -55,6 +58,9 @@ import { GenerateStarterQuestionUseCase } from '@/domain/application/use-cases/g
 import { GetPublicChatConfigUseCase } from '@/domain/application/use-cases/get-public-chat-config';
 import { FetchChatConversationsUseCase } from '@/domain/application/use-cases/fetch-chat-conversations';
 import { FetchChatMessagesUseCase } from '@/domain/application/use-cases/fetch-chat-messages';
+import { GetBotConversationAnalyticsUseCase } from '@/domain/application/use-cases/get-bot-conversation-analytics';
+import { GetBotAssistantResponseAnalyticsUseCase } from '@/domain/application/use-cases/get-bot-assistant-response-analytics';
+import { GetBotQuestionHeatmapUseCase } from '@/domain/application/use-cases/get-bot-question-heatmap';
 import { UploadBotWebsiteUseCase } from '@/domain/application/use-cases/upload-bot-website';
 import { UploadBotPdfUseCase } from '@/domain/application/use-cases/upload-bot-pdf';
 import { UploadBotPdfsUseCase } from '@/domain/application/use-cases/upload-bot-pdfs';
@@ -120,6 +126,9 @@ import { BetterAuthUserProfileUpdater } from '@/infra/auth/better-auth-user-prof
     GetPublicChatConfigController,
     FetchChatConversationsController,
     FetchChatMessagesController,
+    GetBotConversationAnalyticsController,
+    GetBotAssistantResponseAnalyticsController,
+    GetBotQuestionHeatmapController,
     UploadBotAvatarController,
     RemoveBotAvatarController,
     GetPublicChatAvatarController,
@@ -167,6 +176,9 @@ import { BetterAuthUserProfileUpdater } from '@/infra/auth/better-auth-user-prof
     GetPublicChatConfigUseCase,
     FetchChatConversationsUseCase,
     FetchChatMessagesUseCase,
+    GetBotConversationAnalyticsUseCase,
+    GetBotAssistantResponseAnalyticsUseCase,
+    GetBotQuestionHeatmapUseCase,
     OrganizationGuard,
   ],
 })

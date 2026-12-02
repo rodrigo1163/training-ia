@@ -3,6 +3,7 @@ import { EnvModule } from '@/infra/env/env.module'
 import { BotDeploymentRepository } from '@/domain/application/repositories/bot-deployment-repository'
 import { BotRepository } from '@/domain/application/repositories/bot-repository'
 import { ChatRepository } from '@/domain/application/repositories/chat-repository'
+import { BotAnalyticsRepository } from '@/domain/application/repositories/bot-analytics-repository'
 import { GeneratedStarterQuestionRepository } from '@/domain/application/repositories/generated-starter-question-repository'
 import { GeneratedStarterQuestionUsageRepository } from '@/domain/application/repositories/generated-starter-question-usage-repository'
 import { DocumentRepository } from '@/domain/application/repositories/document-repository'
@@ -14,6 +15,7 @@ import { PrismaService } from './prisma/prisma.service'
 import { PrismaBotDeploymentRepository } from './prisma/repositories/prisma-bot-deployment-repository'
 import { PrismaBotRepository } from './prisma/repositories/prisma-bot-repository'
 import { PrismaChatRepository } from './prisma/repositories/prisma-chat-repository'
+import { PrismaBotAnalyticsRepository } from './prisma/repositories/prisma-bot-analytics-repository'
 import { PrismaGeneratedStarterQuestionRepository } from './prisma/repositories/prisma-generated-starter-question-repository'
 import { PrismaGeneratedStarterQuestionUsageRepository } from './prisma/repositories/prisma-generated-starter-question-usage-repository'
 import { PrismaDocumentRepository } from './prisma/repositories/prisma-document-repository'
@@ -29,6 +31,7 @@ import { PrismaKnowledgeRepository } from './prisma/repositories/prisma-knowledg
     PrismaBotDeploymentRepository,
     PrismaBotRepository,
     PrismaChatRepository,
+    PrismaBotAnalyticsRepository,
     PrismaGeneratedStarterQuestionRepository,
     PrismaGeneratedStarterQuestionUsageRepository,
     PrismaDocumentRepository,
@@ -47,6 +50,10 @@ import { PrismaKnowledgeRepository } from './prisma/repositories/prisma-knowledg
     {
       provide: ChatRepository,
       useExisting: PrismaChatRepository,
+    },
+    {
+      provide: BotAnalyticsRepository,
+      useExisting: PrismaBotAnalyticsRepository,
     },
     {
       provide: GeneratedStarterQuestionRepository,
@@ -82,6 +89,7 @@ import { PrismaKnowledgeRepository } from './prisma/repositories/prisma-knowledg
     BotDeploymentRepository,
     BotRepository,
     ChatRepository,
+    BotAnalyticsRepository,
     GeneratedStarterQuestionRepository,
     GeneratedStarterQuestionUsageRepository,
     DocumentRepository,
