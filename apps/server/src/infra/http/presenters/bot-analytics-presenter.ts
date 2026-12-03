@@ -26,4 +26,12 @@ export class BotAnalyticsPresenter {
       questionWeekdays: analytics.questionWeekdays,
     };
   }
+
+  static questionTimelineToHTTP(
+    analytics: Pick<BotAnalytics, 'questionTimeline'>,
+  ) {
+    return {
+      questionTimeline: analytics.questionTimeline,
+    };
+  }
 }

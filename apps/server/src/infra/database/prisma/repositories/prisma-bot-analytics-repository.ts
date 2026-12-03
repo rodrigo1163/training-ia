@@ -17,6 +17,10 @@ type WeekdayRow = {
   weekday: number | bigint;
   count: number | bigint;
 };
+type TimelineRow = {
+  date: string;
+  count: number | bigint;
+};
 
 @Injectable()
 export class PrismaBotAnalyticsRepository implements BotAnalyticsRepository {
@@ -112,6 +116,38 @@ export class PrismaBotAnalyticsRepository implements BotAnalyticsRepository {
         count: toNumber(row.count),
       })),
     }).questionWeekdays;
+  }
+
+  async findQuestionTimeline(input: FindBotAnalyticsInput) {
+    const tables = this.tables();
+    const rows = await this.prisma.$queryRaw<TimelineRow[]>(Prisma.sql`
+      SELECT
+        TO_CHAR(
+          (message."createdAt" AT TIME ZONE ${input.timezone})::date,
+          'YYYY-MM-DD'
+        ) AS "date",
+        COUNT(*)::bigint AS "count"
+      FROM ${tables.message} AS message
+      INNER JOIN ${tables.conversation} AS conversation
+        ON conversation."id" = message."conversationId"
+      INNER JOIN ${tables.deployment} AS deployment
+        ON deployment."id" = conversation."deploymentId"
+      WHERE deployment."botId" = ${input.botId}
+        AND message."role" = 'USER'
+        AND ${createdAtBetween('message', input)}
+      GROUP BY 1
+      ORDER BY 1
+    `);
+
+    return BotAnalytics.create({
+      conversationCount: 0,
+      assistantResponseCount: 0,
+      questionHeatmap: [],
+      questionTimeline: rows.map((row) => ({
+        date: row.date,
+        count: toNumber(row.count),
+      })),
+    }).questionTimeline;
   }
 
   private tables() {

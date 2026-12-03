@@ -34,6 +34,7 @@ import { GetBotConversationAnalyticsController } from './controllers/get-bot-con
 import { GetBotAssistantResponseAnalyticsController } from './controllers/get-bot-assistant-response-analytics.controller';
 import { GetBotQuestionHeatmapController } from './controllers/get-bot-question-heatmap.controller';
 import { GetBotQuestionWeekdaysController } from './controllers/get-bot-question-weekdays.controller';
+import { GetBotQuestionTimelineController } from './controllers/get-bot-question-timeline.controller';
 import { UploadBotWebsiteController } from './controllers/upload-bot-website.controller';
 import { UploadPdfBotController } from './controllers/upload-pdf-bot.controller';
 import { UploadPdfsBotController } from './controllers/upload-pdfs-bot.controller';
@@ -63,6 +64,7 @@ import { GetBotConversationAnalyticsUseCase } from '@/domain/application/use-cas
 import { GetBotAssistantResponseAnalyticsUseCase } from '@/domain/application/use-cases/get-bot-assistant-response-analytics';
 import { GetBotQuestionHeatmapUseCase } from '@/domain/application/use-cases/get-bot-question-heatmap';
 import { GetBotQuestionWeekdaysUseCase } from '@/domain/application/use-cases/get-bot-question-weekdays';
+import { GetBotQuestionTimelineUseCase } from '@/domain/application/use-cases/get-bot-question-timeline';
 import { UploadBotWebsiteUseCase } from '@/domain/application/use-cases/upload-bot-website';
 import { UploadBotPdfUseCase } from '@/domain/application/use-cases/upload-bot-pdf';
 import { UploadBotPdfsUseCase } from '@/domain/application/use-cases/upload-bot-pdfs';
@@ -132,6 +134,7 @@ import { BetterAuthUserProfileUpdater } from '@/infra/auth/better-auth-user-prof
     GetBotAssistantResponseAnalyticsController,
     GetBotQuestionHeatmapController,
     GetBotQuestionWeekdaysController,
+    GetBotQuestionTimelineController,
     UploadBotAvatarController,
     RemoveBotAvatarController,
     GetPublicChatAvatarController,
@@ -183,6 +186,7 @@ import { BetterAuthUserProfileUpdater } from '@/infra/auth/better-auth-user-prof
     GetBotAssistantResponseAnalyticsUseCase,
     GetBotQuestionHeatmapUseCase,
     GetBotQuestionWeekdaysUseCase,
+    GetBotQuestionTimelineUseCase,
     OrganizationGuard,
   ],
 })

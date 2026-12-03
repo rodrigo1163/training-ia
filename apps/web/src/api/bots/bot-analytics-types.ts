@@ -14,3 +14,8 @@ export type BotAnalyticsWeekdayCount = {
   weekday: 0 | 1 | 2 | 3 | 4 | 5 | 6;
   count: number;
 };
+
+export type BotAnalyticsTimelinePoint = {
+  date: string;
+  count: number;
+};

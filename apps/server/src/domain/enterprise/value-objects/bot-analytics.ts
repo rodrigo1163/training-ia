@@ -13,6 +13,11 @@ export interface BotAnalyticsWeekdayCount {
   count: number;
 }
 
+export interface BotAnalyticsTimelinePoint {
+  date: string;
+  count: number;
+}
+
 export interface BotAnalyticsProps {
   conversationCount: number;
   assistantResponseCount: number;
@@ -23,6 +28,10 @@ export interface BotAnalyticsProps {
   }>;
   questionWeekdays?: Array<{
     weekday: number;
+    count: number;
+  }>;
+  questionTimeline?: Array<{
+    date: string;
     count: number;
   }>;
 }
@@ -49,6 +58,10 @@ export class BotAnalytics extends ValueObject<BotAnalyticsProps> {
 
   get questionWeekdays(): BotAnalyticsWeekdayCount[] {
     return this.props.questionWeekdays as BotAnalyticsWeekdayCount[];
+  }
+
+  get questionTimeline(): BotAnalyticsTimelinePoint[] {
+    return this.props.questionTimeline as BotAnalyticsTimelinePoint[];
   }
 
   static create(props: BotAnalyticsProps) {
@@ -109,11 +122,27 @@ export class BotAnalytics extends ValueObject<BotAnalyticsProps> {
       });
     }
 
+    const normalizedTimeline = new Map<string, number>();
+    for (const timelinePoint of props.questionTimeline ?? []) {
+      assertDate(timelinePoint.date);
+      assertCount(timelinePoint.count, 'questionTimeline.count');
+      normalizedTimeline.set(
+        timelinePoint.date,
+        (normalizedTimeline.get(timelinePoint.date) ?? 0) +
+          timelinePoint.count,
+      );
+    }
+
+    const questionTimeline: BotAnalyticsTimelinePoint[] = [...normalizedTimeline]
+      .sort(([firstDate], [secondDate]) => firstDate.localeCompare(secondDate))
+      .map(([date, count]) => ({ date, count }));
+
     return new BotAnalytics({
       conversationCount: props.conversationCount,
       assistantResponseCount: props.assistantResponseCount,
       questionHeatmap,
       questionWeekdays,
+      questionTimeline,
     });
   }
 }
@@ -137,5 +166,13 @@ function assertWeekday(value: number): asserts value is BotAnalyticsWeekday {
 function assertHour(value: number) {
   if (!Number.isInteger(value) || value < 0 || value > 23) {
     throw new InvalidBotAnalyticsError('The hour must be between 0 and 23.');
+  }
+}
+
+function assertDate(value: string) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+    throw new InvalidBotAnalyticsError(
+      'The timeline date must use the YYYY-MM-DD format.',
+    );
   }
 }

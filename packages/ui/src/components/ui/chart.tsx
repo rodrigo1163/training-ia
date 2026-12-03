@@ -1,15 +1,19 @@
 import * as React from "react"
 import * as RechartsPrimitive from "recharts"
 import {
+  Area,
+  AreaChart,
   Bar,
   BarChart,
   CartesianGrid,
+  LabelList,
   PolarAngleAxis,
   PolarGrid,
   Radar,
   RadarChart,
   ResponsiveContainer,
   XAxis,
+  YAxis,
 } from "recharts"
 
 import { cn } from "../../lib/utils"
@@ -100,17 +104,21 @@ function useChart() {
 }
 
 export {
+  Area,
+  AreaChart,
   Bar,
   BarChart,
   CartesianGrid,
   ChartContainer,
   ChartLegend,
   ChartTooltip,
+  LabelList,
   PolarAngleAxis,
   PolarGrid,
   Radar,
   RadarChart,
   ResponsiveContainer,
   XAxis,
+  YAxis,
   useChart,
 }
