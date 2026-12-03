@@ -55,4 +55,32 @@ describe('Get bot question timeline (E2E)', () => {
       { date: '2026-11-10', count: 1 },
     ]);
   });
+
+  test('groups a UTC timestamp by the local date in the requested timezone', async () => {
+    await prisma.chatMessage.create({
+      data: {
+        id: 'analytics-question-timeline-manaus-edge-question',
+        conversationId: 'analytics-question-timeline-conversation',
+        role: 'USER',
+        status: 'COMPLETED',
+        content: 'Mensagem enviada às 22h em Manaus.',
+        createdAt: new Date('2026-12-03T02:00:00.000Z'),
+      },
+    });
+
+    const response = await auth.agent
+      .get(
+        `/organization/${auth.organization.slug}/bots/${botSlug}/analytics/question-timeline`,
+      )
+      .query({
+        from: '2026-12-02',
+        to: '2026-12-02',
+        timezone: 'America/Manaus',
+      })
+      .expect(200);
+
+    expect(response.body.questionTimeline).toEqual([
+      { date: '2026-12-02', count: 1 },
+    ]);
+  });
 });

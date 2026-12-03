@@ -63,8 +63,8 @@ export class PrismaBotAnalyticsRepository implements BotAnalyticsRepository {
     const tables = this.tables();
     const rows = await this.prisma.$queryRaw<HeatmapRow[]>(Prisma.sql`
       SELECT
-        EXTRACT(DOW FROM message."createdAt" AT TIME ZONE ${input.timezone})::int AS "weekday",
-        EXTRACT(HOUR FROM message."createdAt" AT TIME ZONE ${input.timezone})::int AS "hour",
+        EXTRACT(DOW FROM ${createdAtInTimezone('message', input.timezone)})::int AS "weekday",
+        EXTRACT(HOUR FROM ${createdAtInTimezone('message', input.timezone)})::int AS "hour",
         COUNT(*)::bigint AS "count"
       FROM ${tables.message} AS message
       INNER JOIN ${tables.conversation} AS conversation
@@ -93,7 +93,7 @@ export class PrismaBotAnalyticsRepository implements BotAnalyticsRepository {
     const tables = this.tables();
     const rows = await this.prisma.$queryRaw<WeekdayRow[]>(Prisma.sql`
       SELECT
-        EXTRACT(DOW FROM message."createdAt" AT TIME ZONE ${input.timezone})::int AS "weekday",
+        EXTRACT(DOW FROM ${createdAtInTimezone('message', input.timezone)})::int AS "weekday",
         COUNT(*)::bigint AS "count"
       FROM ${tables.message} AS message
       INNER JOIN ${tables.conversation} AS conversation
@@ -123,7 +123,7 @@ export class PrismaBotAnalyticsRepository implements BotAnalyticsRepository {
     const rows = await this.prisma.$queryRaw<TimelineRow[]>(Prisma.sql`
       SELECT
         TO_CHAR(
-          (message."createdAt" AT TIME ZONE ${input.timezone})::date,
+          (${createdAtInTimezone('message', input.timezone)})::date,
           'YYYY-MM-DD'
         ) AS "date",
         COUNT(*)::bigint AS "count"
@@ -170,11 +170,21 @@ function createdAtBetween(
   input: FindBotAnalyticsInput,
 ) {
   return Prisma.sql`
-    ${Prisma.raw(alias)}."createdAt" >=
+    ${createdAtAsUtc(alias)} >=
       (CAST(${input.from} AS DATE) AT TIME ZONE ${input.timezone})
-    AND ${Prisma.raw(alias)}."createdAt" <
+    AND ${createdAtAsUtc(alias)} <
       ((CAST(${input.to} AS DATE) + INTERVAL '1 day') AT TIME ZONE ${input.timezone})
   `;
+}
+
+function createdAtAsUtc(alias: string) {
+  // Prisma maps PostgreSQL TIMESTAMP(3) to Date while the column does not
+  // retain a timezone. The application persists UTC wall-clock values there.
+  return Prisma.sql`(${Prisma.raw(alias)}."createdAt" AT TIME ZONE 'UTC')`;
+}
+
+function createdAtInTimezone(alias: string, timezone: string) {
+  return Prisma.sql`(${createdAtAsUtc(alias)} AT TIME ZONE ${timezone})`;
 }
 
 function tableReference(schema: string | undefined, tableName: string) {
