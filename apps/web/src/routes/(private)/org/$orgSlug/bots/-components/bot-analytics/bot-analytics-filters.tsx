@@ -75,7 +75,6 @@ export function BotAnalyticsFilters() {
       }),
       to: "/org/$orgSlug/bots/$botSlug",
     });
-    setOpen(false);
   };
 
   return (
