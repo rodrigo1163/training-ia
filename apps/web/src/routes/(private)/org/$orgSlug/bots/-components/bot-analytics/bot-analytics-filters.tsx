@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { getRouteApi, useNavigate } from "@tanstack/react-router";
-import { CalendarDays } from "lucide-react";
+import { CalendarDays, RotateCcw } from "lucide-react";
 
 import { Button } from "@training-ia/ui/components/ui/button";
 import type { DateRange } from "@training-ia/ui/components/ui/calendar";
@@ -45,6 +45,7 @@ export function BotAnalyticsFilters() {
   const { from: searchFrom, to: searchTo } = botDetailsRouteApi.useSearch();
   const navigate = useNavigate();
   const period = getAnalyticsPeriod(searchFrom, searchTo);
+  const initialPeriod = getAnalyticsPeriod(undefined, undefined);
   const [open, setOpen] = useState(false);
   const [range, setRange] = useState<DateRange | undefined>({
     from: parseDateInput(period.from),
@@ -77,6 +78,13 @@ export function BotAnalyticsFilters() {
     });
   };
 
+  const resetPeriod = async () => {
+    await updatePeriod({
+      from: parseDateInput(initialPeriod.from),
+      to: parseDateInput(initialPeriod.to),
+    });
+  };
+
   return (
     <div className="flex justify-end">
       <Popover onOpenChange={setOpen} open={open}>
@@ -97,6 +105,17 @@ export function BotAnalyticsFilters() {
             onSelect={updatePeriod}
             selected={range}
           />
+          <div className="border-t p-3">
+            <Button
+              className="w-full"
+              onClick={resetPeriod}
+              type="button"
+              variant="ghost"
+            >
+              <RotateCcw />
+              Resetar período
+            </Button>
+          </div>
         </PopoverContent>
       </Popover>
     </div>
