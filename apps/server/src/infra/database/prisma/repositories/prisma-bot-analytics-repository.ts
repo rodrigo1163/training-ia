@@ -13,6 +13,10 @@ type HeatmapRow = {
   hour: number | bigint;
   count: number | bigint;
 };
+type WeekdayRow = {
+  weekday: number | bigint;
+  count: number | bigint;
+};
 
 @Injectable()
 export class PrismaBotAnalyticsRepository implements BotAnalyticsRepository {
@@ -79,6 +83,35 @@ export class PrismaBotAnalyticsRepository implements BotAnalyticsRepository {
         count: toNumber(row.count),
       })),
     }).questionHeatmap;
+  }
+
+  async findQuestionWeekdays(input: FindBotAnalyticsInput) {
+    const tables = this.tables();
+    const rows = await this.prisma.$queryRaw<WeekdayRow[]>(Prisma.sql`
+      SELECT
+        EXTRACT(DOW FROM message."createdAt" AT TIME ZONE ${input.timezone})::int AS "weekday",
+        COUNT(*)::bigint AS "count"
+      FROM ${tables.message} AS message
+      INNER JOIN ${tables.conversation} AS conversation
+        ON conversation."id" = message."conversationId"
+      INNER JOIN ${tables.deployment} AS deployment
+        ON deployment."id" = conversation."deploymentId"
+      WHERE deployment."botId" = ${input.botId}
+        AND message."role" = 'USER'
+        AND ${createdAtBetween('message', input)}
+      GROUP BY 1
+      ORDER BY 1
+    `);
+
+    return BotAnalytics.create({
+      conversationCount: 0,
+      assistantResponseCount: 0,
+      questionHeatmap: [],
+      questionWeekdays: rows.map((row) => ({
+        weekday: toNumber(row.weekday),
+        count: toNumber(row.count),
+      })),
+    }).questionWeekdays;
   }
 
   private tables() {

@@ -4,7 +4,8 @@ import { useEffect } from "react";
 import { getAnalyticsPeriod } from "../../-helpers/bot-analytics";
 
 import { BotAnalyticsFilters } from "./bot-analytics-filters";
-import { BotAnalyticsHeatmap } from "./bot-analytics-heatmap";
+import { BotAnalyticsHourlyBar } from "./bot-analytics-hourly-bar";
+import { BotAnalyticsWeekdayRadar } from "./bot-analytics-weekday-radar";
 import { BotAssistantResponseAnalyticsCard } from "./bot-assistant-response-analytics-card";
 import { BotConversationAnalyticsCard } from "./bot-conversation-analytics-card";
 
@@ -51,7 +52,10 @@ export function BotAnalytics() {
         <BotConversationAnalyticsCard />
         <BotAssistantResponseAnalyticsCard />
       </div>
-      <BotAnalyticsHeatmap />
+      <div className="grid gap-4 lg:grid-cols-2">
+        <BotAnalyticsHourlyBar />
+        <BotAnalyticsWeekdayRadar />
+      </div>
     </div>
   );
 }

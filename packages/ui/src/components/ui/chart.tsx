@@ -1,5 +1,16 @@
 import * as React from "react"
 import * as RechartsPrimitive from "recharts"
+import {
+  Bar,
+  BarChart,
+  CartesianGrid,
+  PolarAngleAxis,
+  PolarGrid,
+  Radar,
+  RadarChart,
+  ResponsiveContainer,
+  XAxis,
+} from "recharts"
 
 import { cn } from "../../lib/utils"
 
@@ -89,8 +100,17 @@ function useChart() {
 }
 
 export {
+  Bar,
+  BarChart,
+  CartesianGrid,
   ChartContainer,
   ChartLegend,
   ChartTooltip,
+  PolarAngleAxis,
+  PolarGrid,
+  Radar,
+  RadarChart,
+  ResponsiveContainer,
+  XAxis,
   useChart,
 }

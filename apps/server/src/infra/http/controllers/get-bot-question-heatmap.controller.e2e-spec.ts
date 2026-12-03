@@ -44,7 +44,11 @@ describe('Get bot question heatmap (E2E)', () => {
       .get(
         `/organization/${auth.organization.slug}/bots/${botSlug}/analytics/question-heatmap`,
       )
-      .query({ from: '2026-11-10', to: '2026-11-10', timezone: 'America/Manaus' })
+      .query({
+        from: '2026-11-10',
+        to: '2026-11-10',
+        timezone: 'America/Manaus',
+      })
       .expect(200);
 
     expect(response.body.questionHeatmap).toHaveLength(168);

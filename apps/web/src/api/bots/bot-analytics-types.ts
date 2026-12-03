@@ -9,3 +9,8 @@ export type BotAnalyticsHeatmapCell = {
   hour: number;
   count: number;
 };
+
+export type BotAnalyticsWeekdayCount = {
+  weekday: 0 | 1 | 2 | 3 | 4 | 5 | 6;
+  count: number;
+};

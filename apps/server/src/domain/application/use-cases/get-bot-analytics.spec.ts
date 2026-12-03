@@ -15,6 +15,7 @@ import {
 } from './get-bot-conversation-analytics';
 import type { BotAnalyticsRequest } from './helpers/bot-analytics-query';
 import { GetBotQuestionHeatmapUseCase } from './get-bot-question-heatmap';
+import { GetBotQuestionWeekdaysUseCase } from './get-bot-question-weekdays';
 
 class InMemoryBotAnalyticsRepository implements BotAnalyticsRepository {
   input: FindBotAnalyticsInput | null = null;
@@ -36,6 +37,16 @@ class InMemoryBotAnalyticsRepository implements BotAnalyticsRepository {
       assistantResponseCount: 0,
       questionHeatmap: [{ weekday: 2, hour: 8, count: 2 }],
     }).questionHeatmap;
+  }
+
+  async findQuestionWeekdays(input: FindBotAnalyticsInput) {
+    this.input = input;
+    return BotAnalytics.create({
+      conversationCount: 0,
+      assistantResponseCount: 0,
+      questionHeatmap: [],
+      questionWeekdays: [{ weekday: 2, count: 2 }],
+    }).questionWeekdays;
   }
 }
 
@@ -106,6 +117,25 @@ describe('Bot analytics use cases', () => {
       result.value.questionHeatmap.find(
         (cell) => cell.weekday === 2 && cell.hour === 8,
       )?.count,
+    ).toBe(2);
+  });
+
+  it('returns question counts by weekday', async () => {
+    const bots = new InMemoryBotRepository();
+    const analytics = new InMemoryBotAnalyticsRepository();
+    const bot = makeBot({ orgId: new UniqueEntityId('org-1') });
+    await bots.create(bot);
+
+    const result = await new GetBotQuestionWeekdaysUseCase(
+      bots,
+      analytics,
+    ).execute(request(bot.slug.value));
+
+    expect(result.isRight()).toBe(true);
+    if (result.isLeft()) throw result.value;
+    expect(result.value.questionWeekdays).toHaveLength(7);
+    expect(
+      result.value.questionWeekdays.find((day) => day.weekday === 2)?.count,
     ).toBe(2);
   });
 

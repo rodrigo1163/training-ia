@@ -8,12 +8,21 @@ export interface BotAnalyticsHeatmapCell {
   count: number;
 }
 
+export interface BotAnalyticsWeekdayCount {
+  weekday: BotAnalyticsWeekday;
+  count: number;
+}
+
 export interface BotAnalyticsProps {
   conversationCount: number;
   assistantResponseCount: number;
   questionHeatmap: Array<{
     weekday: number;
     hour: number;
+    count: number;
+  }>;
+  questionWeekdays?: Array<{
+    weekday: number;
     count: number;
   }>;
 }
@@ -36,6 +45,10 @@ export class BotAnalytics extends ValueObject<BotAnalyticsProps> {
 
   get questionHeatmap(): BotAnalyticsHeatmapCell[] {
     return this.props.questionHeatmap as BotAnalyticsHeatmapCell[];
+  }
+
+  get questionWeekdays(): BotAnalyticsWeekdayCount[] {
+    return this.props.questionWeekdays as BotAnalyticsWeekdayCount[];
   }
 
   static create(props: BotAnalyticsProps) {
@@ -67,10 +80,40 @@ export class BotAnalytics extends ValueObject<BotAnalyticsProps> {
       }
     }
 
+    const normalizedWeekdayCounts = new Map<number, number>();
+    if (props.questionWeekdays) {
+      for (const weekdayCount of props.questionWeekdays) {
+        assertWeekday(weekdayCount.weekday);
+        assertCount(weekdayCount.count, 'questionWeekdays.count');
+
+        normalizedWeekdayCounts.set(
+          weekdayCount.weekday,
+          (normalizedWeekdayCounts.get(weekdayCount.weekday) ?? 0) +
+            weekdayCount.count,
+        );
+      }
+    } else {
+      for (const cell of questionHeatmap) {
+        normalizedWeekdayCounts.set(
+          cell.weekday,
+          (normalizedWeekdayCounts.get(cell.weekday) ?? 0) + cell.count,
+        );
+      }
+    }
+
+    const questionWeekdays: BotAnalyticsWeekdayCount[] = [];
+    for (let weekday = 0; weekday <= 6; weekday += 1) {
+      questionWeekdays.push({
+        weekday: weekday as BotAnalyticsWeekday,
+        count: normalizedWeekdayCounts.get(weekday) ?? 0,
+      });
+    }
+
     return new BotAnalytics({
       conversationCount: props.conversationCount,
       assistantResponseCount: props.assistantResponseCount,
       questionHeatmap,
+      questionWeekdays,
     });
   }
 }

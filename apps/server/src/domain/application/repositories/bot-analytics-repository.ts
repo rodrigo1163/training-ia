@@ -15,4 +15,7 @@ export abstract class BotAnalyticsRepository {
   abstract findQuestionHeatmap(
     input: FindBotAnalyticsInput,
   ): Promise<BotAnalytics['questionHeatmap']>;
+  abstract findQuestionWeekdays(
+    input: FindBotAnalyticsInput,
+  ): Promise<BotAnalytics['questionWeekdays']>;
 }

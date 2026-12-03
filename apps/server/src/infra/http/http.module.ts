@@ -33,6 +33,7 @@ import { FetchChatMessagesController } from './controllers/fetch-chat-messages.c
 import { GetBotConversationAnalyticsController } from './controllers/get-bot-conversation-analytics.controller';
 import { GetBotAssistantResponseAnalyticsController } from './controllers/get-bot-assistant-response-analytics.controller';
 import { GetBotQuestionHeatmapController } from './controllers/get-bot-question-heatmap.controller';
+import { GetBotQuestionWeekdaysController } from './controllers/get-bot-question-weekdays.controller';
 import { UploadBotWebsiteController } from './controllers/upload-bot-website.controller';
 import { UploadPdfBotController } from './controllers/upload-pdf-bot.controller';
 import { UploadPdfsBotController } from './controllers/upload-pdfs-bot.controller';
@@ -61,6 +62,7 @@ import { FetchChatMessagesUseCase } from '@/domain/application/use-cases/fetch-c
 import { GetBotConversationAnalyticsUseCase } from '@/domain/application/use-cases/get-bot-conversation-analytics';
 import { GetBotAssistantResponseAnalyticsUseCase } from '@/domain/application/use-cases/get-bot-assistant-response-analytics';
 import { GetBotQuestionHeatmapUseCase } from '@/domain/application/use-cases/get-bot-question-heatmap';
+import { GetBotQuestionWeekdaysUseCase } from '@/domain/application/use-cases/get-bot-question-weekdays';
 import { UploadBotWebsiteUseCase } from '@/domain/application/use-cases/upload-bot-website';
 import { UploadBotPdfUseCase } from '@/domain/application/use-cases/upload-bot-pdf';
 import { UploadBotPdfsUseCase } from '@/domain/application/use-cases/upload-bot-pdfs';
@@ -129,6 +131,7 @@ import { BetterAuthUserProfileUpdater } from '@/infra/auth/better-auth-user-prof
     GetBotConversationAnalyticsController,
     GetBotAssistantResponseAnalyticsController,
     GetBotQuestionHeatmapController,
+    GetBotQuestionWeekdaysController,
     UploadBotAvatarController,
     RemoveBotAvatarController,
     GetPublicChatAvatarController,
@@ -179,6 +182,7 @@ import { BetterAuthUserProfileUpdater } from '@/infra/auth/better-auth-user-prof
     GetBotConversationAnalyticsUseCase,
     GetBotAssistantResponseAnalyticsUseCase,
     GetBotQuestionHeatmapUseCase,
+    GetBotQuestionWeekdaysUseCase,
     OrganizationGuard,
   ],
 })

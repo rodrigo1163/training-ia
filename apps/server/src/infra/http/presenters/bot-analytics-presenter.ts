@@ -18,4 +18,12 @@ export class BotAnalyticsPresenter {
       questionHeatmap: analytics.questionHeatmap,
     };
   }
+
+  static questionWeekdaysToHTTP(
+    analytics: Pick<BotAnalytics, 'questionWeekdays'>,
+  ) {
+    return {
+      questionWeekdays: analytics.questionWeekdays,
+    };
+  }
 }
