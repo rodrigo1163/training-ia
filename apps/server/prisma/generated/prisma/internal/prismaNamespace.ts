@@ -2644,14 +2644,14 @@ export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaM
  * Reference to a field of type 'PaymentProviderType'
  */
 export type EnumPaymentProviderTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PaymentProviderType'>
-
+    
 
 
 /**
  * Reference to a field of type 'PaymentProviderType[]'
  */
 export type ListEnumPaymentProviderTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PaymentProviderType[]'>
-
+    
 
 
 /**
