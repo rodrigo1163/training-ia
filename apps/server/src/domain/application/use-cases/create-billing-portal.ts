@@ -1,13 +1,13 @@
 import { Injectable } from '@nestjs/common';
 import { BillingPortalUnavailableError } from '../billing/errors';
 import { OrganizationBillingRepository } from '../billing/billing-repository';
-import { StripeBilling } from '../billing/stripe-billing';
+import { PaymentProvider } from '../payments/payment-provider';
 
 @Injectable()
 export class CreateBillingPortalUseCase {
   constructor(
     private readonly billing: OrganizationBillingRepository,
-    private readonly stripe: StripeBilling,
+    private readonly payments: PaymentProvider,
   ) {}
 
   async execute(organizationId: string) {
@@ -16,7 +16,7 @@ export class CreateBillingPortalUseCase {
       throw new BillingPortalUnavailableError();
     }
 
-    return this.stripe.createPortalSession({
+    return this.payments.createPortalSession({
       customerId: current.stripeCustomerId,
     });
   }

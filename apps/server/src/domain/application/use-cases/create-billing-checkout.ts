@@ -1,8 +1,10 @@
 import { Injectable } from '@nestjs/common';
 import { BillingSubscriptionAlreadyExistsError, BillingTrialAlreadyUsedError } from '../billing/errors';
 import { OrganizationBillingRepository } from '../billing/billing-repository';
-import { StripeBilling } from '../billing/stripe-billing';
+import { PaymentProvider } from '../payments/payment-provider';
 import type { BillingInterval, BillingPlan } from '../../enterprise/value-objects/billing-plan';
+
+const BILLING_TRIAL_DAYS = 7;
 
 export interface CreateBillingCheckoutRequest {
   organizationId: string;
@@ -14,7 +16,7 @@ export interface CreateBillingCheckoutRequest {
 export class CreateBillingCheckoutUseCase {
   constructor(
     private readonly billing: OrganizationBillingRepository,
-    private readonly stripe: StripeBilling,
+    private readonly payments: PaymentProvider,
   ) {}
 
   async execute(input: CreateBillingCheckoutRequest) {
@@ -48,19 +50,20 @@ export class CreateBillingCheckoutUseCase {
 
     let customerId = current.stripeCustomerId;
     if (!customerId) {
-      const customer = await this.stripe.createCustomer({
+      const customer = await this.payments.createCustomer({
         organizationId: input.organizationId,
       });
       customerId = customer.id;
       await this.billing.updateCustomerId(input.organizationId, customerId);
     }
 
-    const session = await this.stripe.createCheckoutSession({
+    const session = await this.payments.createCheckoutSession({
       customerId,
-      priceId: this.stripe.getPriceId(input.plan, input.interval),
+      plan: input.plan,
+      interval: input.interval,
       organizationId: input.organizationId,
       intentId: intent.intentId,
-      includeTrial: intent.includeTrial,
+      trialDays: intent.includeTrial ? BILLING_TRIAL_DAYS : null,
       idempotencyKey: `checkout:${input.organizationId}:${intent.intentId}`,
     });
 

@@ -2,7 +2,7 @@ import { BadRequestException, Controller, Headers, Post, RawBodyRequest, Req } f
 import type { Request } from 'express';
 import { AllowAnonymous } from '@thallesp/nestjs-better-auth';
 import { HandleStripeWebhookUseCase } from '@/domain/application/use-cases/handle-stripe-webhook';
-import { StripeWebhookSignatureError } from '@/infra/billing/stripe/stripe-billing.service';
+import { InvalidWebhookSignatureError } from '@/domain/application/payments/errors/invalid-webhook-signature-error';
 
 @Controller('webhooks/stripe')
 @AllowAnonymous()
@@ -21,7 +21,7 @@ export class StripeWebhookController {
     try {
       return await this.handleWebhook.execute(request.rawBody, signature);
     } catch (error) {
-      if (!(error instanceof StripeWebhookSignatureError)) throw error;
+      if (!(error instanceof InvalidWebhookSignatureError)) throw error;
       throw new BadRequestException(
         error instanceof Error ? error.message : 'Webhook Stripe inválido.',
       );

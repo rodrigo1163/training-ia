@@ -1,14 +1,14 @@
 import { BillingPortalUnavailableError } from '../billing/errors';
 import { makeOrganizationBilling } from '../../../../test/factories/make-organization-billing';
 import { InMemoryOrganizationBillingRepository } from '../../../../test/repositories/in-memory-organization-billing-repository';
-import { FakeStripeBilling } from '../../../../test/stubs/fake-stripe-billing';
+import { FakePaymentProvider } from '../../../../test/stubs/fake-payment-provider';
 import { CreateBillingPortalUseCase } from './create-billing-portal';
 
 describe('CreateBillingPortalUseCase', () => {
   it('rejects when billing has no Stripe customer', async () => {
     const result = new CreateBillingPortalUseCase(
       new InMemoryOrganizationBillingRepository(),
-      new FakeStripeBilling(),
+      new FakePaymentProvider(),
     );
 
     await expect(result.execute('org-1')).rejects.toBeInstanceOf(
@@ -19,7 +19,7 @@ describe('CreateBillingPortalUseCase', () => {
   it('creates a portal session for the organization customer', async () => {
     const billing = new InMemoryOrganizationBillingRepository();
     billing.items.set('org-1', makeOrganizationBilling({ stripeCustomerId: 'customer-1' }));
-    const stripe = new FakeStripeBilling();
+    const stripe = new FakePaymentProvider();
 
     const result = await new CreateBillingPortalUseCase(billing, stripe).execute('org-1');
 

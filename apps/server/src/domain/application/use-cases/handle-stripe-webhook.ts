@@ -1,21 +1,22 @@
 import { Injectable } from '@nestjs/common';
 import { BillingPolicy } from '../billing/billing-policy';
 import { OrganizationBillingRepository, type SubscriptionSnapshot } from '../billing/billing-repository';
-import { StripeBilling } from '../billing/stripe-billing';
+import { PaymentProvider } from '../payments/payment-provider';
+import type { PaymentEvent, PaymentSubscription } from '../payments/payment-provider';
 import { BillingWebhookRepository } from '../billing/webhook-repository';
 import { isBillingInterval, isBillingPlan, isBillingSubscriptionStatus } from '../../enterprise/value-objects/billing-plan';
 
 @Injectable()
 export class HandleStripeWebhookUseCase {
   constructor(
-    private readonly stripe: StripeBilling,
+    private readonly payments: PaymentProvider,
     private readonly billing: OrganizationBillingRepository,
     private readonly events: BillingWebhookRepository,
     private readonly policy: BillingPolicy,
   ) {}
 
   async execute(rawBody: Buffer, signature: string) {
-    const event = await this.stripe.constructEvent(rawBody, signature);
+    const event = await this.payments.parseWebhookEvent(rawBody, signature);
     const registration = await this.events.register({
       eventId: event.id,
       type: event.type,
@@ -45,7 +46,7 @@ export class HandleStripeWebhookUseCase {
       }
 
       const subscription = event.subscriptionId
-        ? await this.stripe.retrieveSubscription(event.subscriptionId)
+        ? await this.payments.retrieveSubscription(event.subscriptionId)
         : null;
       if (!subscription && !isSubscriptionLifecycleEvent(event.type)) {
         await this.events.markProcessed(event.id);
@@ -85,8 +86,8 @@ export class HandleStripeWebhookUseCase {
 
   private buildSnapshot(
     current: Awaited<ReturnType<OrganizationBillingRepository['ensureForOrganization']>>,
-    event: Awaited<ReturnType<StripeBilling['constructEvent']>>,
-    subscription: Awaited<ReturnType<StripeBilling['retrieveSubscription']>>,
+    event: PaymentEvent,
+    subscription: PaymentSubscription | null,
   ): SubscriptionSnapshot {
     if (!subscription) {
       return {

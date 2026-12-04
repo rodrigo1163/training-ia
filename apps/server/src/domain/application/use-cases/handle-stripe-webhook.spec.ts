@@ -1,7 +1,7 @@
 import { UniqueEntityId } from '@/core/entities/unique-entity-id';
 import { makeOrganizationBilling } from '../../../../test/factories/make-organization-billing';
 import { InMemoryOrganizationBillingRepository } from '../../../../test/repositories/in-memory-organization-billing-repository';
-import { FakeStripeBilling } from '../../../../test/stubs/fake-stripe-billing';
+import { FakePaymentProvider } from '../../../../test/stubs/fake-payment-provider';
 import { BillingWebhookRepository } from '../billing/webhook-repository';
 import { HandleStripeWebhookUseCase } from './handle-stripe-webhook';
 
@@ -25,7 +25,7 @@ class InMemoryBillingWebhookRepository extends BillingWebhookRepository {
 
 describe('HandleStripeWebhookUseCase', () => {
   it('acknowledges duplicate processed events without applying them again', async () => {
-    const stripe = new FakeStripeBilling();
+    const stripe = new FakePaymentProvider();
     const billing = new InMemoryOrganizationBillingRepository();
     const events = new InMemoryBillingWebhookRepository();
     events.registration = 'processed';
@@ -42,7 +42,7 @@ describe('HandleStripeWebhookUseCase', () => {
   });
 
   it('loads the current subscription, applies its snapshot, and marks the event processed', async () => {
-    const stripe = new FakeStripeBilling();
+    const stripe = new FakePaymentProvider();
     stripe.subscription = {
       id: 'subscription-1',
       customerId: 'customer-1',
@@ -92,7 +92,7 @@ describe('HandleStripeWebhookUseCase', () => {
   });
 
   it('marks unknown organization events as ignored and processed', async () => {
-    const stripe = new FakeStripeBilling();
+    const stripe = new FakePaymentProvider();
     stripe.event = { ...stripe.event, organizationId: null, customerId: 'unknown-customer' };
     const billing = new InMemoryOrganizationBillingRepository();
     const events = new InMemoryBillingWebhookRepository();

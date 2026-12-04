@@ -3,8 +3,9 @@ import { Test } from '@nestjs/testing';
 import Stripe from 'stripe';
 import { vi } from 'vitest';
 import { AppModule } from '@/infra/app.module';
-import { StripeBilling, type StripeSubscription } from '@/domain/application/billing/stripe-billing';
-import { StripeBillingService } from '@/infra/billing/stripe/stripe-billing.service';
+import { PaymentProvider } from '@/domain/application/payments/payment-provider';
+import type { PaymentSubscription } from '@/domain/application/payments/payment-provider';
+import { StripePaymentProvider } from '@/infra/payments/stripe/stripe-payment-provider';
 import { EnvService } from '@/infra/env/env.service';
 import { PrismaService } from '@/infra/database/prisma/prisma.service';
 import {
@@ -24,7 +25,7 @@ describe('Billing flow (E2E)', () => {
   let auth: AuthenticatedTestContext;
   let prisma: PrismaService;
 
-  const webhookAdapter = new StripeBillingService({
+  const webhookAdapter = new StripePaymentProvider({
     get: (key: string) => {
       if (key === 'STRIPE_SECRET_KEY') return 'sk_test_billing_e2e_only';
       if (key === 'STRIPE_WEBHOOK_SECRET') return webhookSecret;
@@ -35,7 +36,6 @@ describe('Billing flow (E2E)', () => {
   const trialEnd = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
   const periodEnd = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000);
   const stripeBilling = {
-    getPriceId: vi.fn(() => 'price_standard_month_e2e'),
     createCustomer: vi.fn(async () => ({ id: customerId })),
     createCheckoutSession: vi.fn(async () => ({
       id: checkoutSessionId,
@@ -43,7 +43,7 @@ describe('Billing flow (E2E)', () => {
       expiresAt: new Date(Date.now() + 60 * 60 * 1000),
     })),
     createPortalSession: vi.fn(async () => ({ url: 'https://billing.stripe.com/p/session/e2e' })),
-    retrieveSubscription: vi.fn(async (): Promise<StripeSubscription> => ({
+    retrieveSubscription: vi.fn(async (): Promise<PaymentSubscription> => ({
       id: subscriptionId,
       customerId,
       priceId: 'price_standard_month_e2e',
@@ -56,14 +56,14 @@ describe('Billing flow (E2E)', () => {
       cancelAtPeriodEnd: false,
       canceledAt: null,
     })),
-    cancelSubscription: vi.fn(async () => {}),
-    constructEvent: (rawBody: Buffer, signature: string) =>
-      webhookAdapter.constructEvent(rawBody, signature),
-  } satisfies StripeBilling;
+    cancelSubscriptionImmediately: vi.fn(async () => {}),
+    parseWebhookEvent: (rawBody: Buffer, signature: string) =>
+      webhookAdapter.parseWebhookEvent(rawBody, signature),
+  } satisfies PaymentProvider;
 
   beforeAll(async () => {
     const moduleRef = await Test.createTestingModule({ imports: [AppModule] })
-      .overrideProvider(StripeBilling)
+      .overrideProvider(PaymentProvider)
       .useValue(stripeBilling)
       .compile();
 
@@ -101,8 +101,9 @@ describe('Billing flow (E2E)', () => {
       expect.objectContaining({
         customerId,
         organizationId: auth.organization.id,
-        priceId: 'price_standard_month_e2e',
-        includeTrial: true,
+        plan: 'standard',
+        interval: 'month',
+        trialDays: 7,
         idempotencyKey: expect.stringContaining(auth.organization.id),
       }),
     );

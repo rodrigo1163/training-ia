@@ -89,7 +89,7 @@ import { UserProfileUpdater } from '@/domain/application/auth/user-profile-updat
 import { UploadUserAvatarUseCase } from '@/domain/application/use-cases/upload-user-avatar';
 import { UploadOrganizationLogoUseCase } from '@/domain/application/use-cases/upload-organization-logo';
 import { BetterAuthUserProfileUpdater } from '@/infra/auth/better-auth-user-profile-updater';
-import { StripeModule } from '@/infra/billing/stripe/stripe.module';
+import { StripeModule } from '@/infra/payments/stripe/stripe.module';
 import { EnvModule } from '@/infra/env/env.module';
 import { EnvService } from '@/infra/env/env.service';
 import { BillingPolicy } from '@/domain/application/billing/billing-policy';

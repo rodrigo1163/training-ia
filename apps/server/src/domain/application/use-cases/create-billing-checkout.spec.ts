@@ -5,7 +5,7 @@ import {
 } from '../billing/errors';
 import { makeOrganizationBilling } from '../../../../test/factories/make-organization-billing';
 import { InMemoryOrganizationBillingRepository } from '../../../../test/repositories/in-memory-organization-billing-repository';
-import { FakeStripeBilling } from '../../../../test/stubs/fake-stripe-billing';
+import { FakePaymentProvider } from '../../../../test/stubs/fake-payment-provider';
 import { CreateBillingCheckoutUseCase } from './create-billing-checkout';
 
 describe('CreateBillingCheckoutUseCase', () => {
@@ -16,9 +16,9 @@ describe('CreateBillingCheckoutUseCase', () => {
       stripeSubscriptionId: 'subscription-1',
       subscriptionStatus: 'active',
     }));
-    const stripe = new FakeStripeBilling();
+    const payments = new FakePaymentProvider();
 
-    await expect(new CreateBillingCheckoutUseCase(billing, stripe).execute({
+    await expect(new CreateBillingCheckoutUseCase(billing, payments).execute({
       organizationId: 'org-1',
       plan: 'basic',
       interval: 'month',
@@ -36,42 +36,43 @@ describe('CreateBillingCheckoutUseCase', () => {
       existingSessionId: 'session-existing',
       existingSessionUrl: 'https://stripe.example/existing',
     };
-    const stripe = new FakeStripeBilling();
+    const payments = new FakePaymentProvider();
 
-    const result = await new CreateBillingCheckoutUseCase(billing, stripe).execute({
+    const result = await new CreateBillingCheckoutUseCase(billing, payments).execute({
       organizationId: 'org-1',
       plan: 'basic',
       interval: 'month',
     });
 
     expect(result).toEqual({ url: 'https://stripe.example/existing', reused: true });
-    expect(stripe.createdCustomers).toHaveLength(0);
-    expect(stripe.checkoutSessions).toHaveLength(0);
+    expect(payments.createdCustomers).toHaveLength(0);
+    expect(payments.checkoutSessions).toHaveLength(0);
   });
 
   it('creates a customer and checkout session, then stores the session details', async () => {
     const billing = new InMemoryOrganizationBillingRepository();
     billing.nextIntent.includeTrial = false;
-    const stripe = new FakeStripeBilling();
+    const payments = new FakePaymentProvider();
 
-    const result = await new CreateBillingCheckoutUseCase(billing, stripe).execute({
+    const result = await new CreateBillingCheckoutUseCase(billing, payments).execute({
       organizationId: 'org-1',
       plan: 'standard',
       interval: 'year',
     });
 
-    expect(result).toEqual({ url: stripe.checkoutSession.url, reused: false });
-    expect(stripe.createdCustomers).toEqual([{ organizationId: 'org-1' }]);
+    expect(result).toEqual({ url: payments.checkoutSession.url, reused: false });
+    expect(payments.createdCustomers).toEqual([{ organizationId: 'org-1' }]);
     expect(billing.updatedCustomers).toEqual([
       { organizationId: 'org-1', customerId: 'customer-created' },
     ]);
-    expect(stripe.checkoutSessions).toEqual([
+    expect(payments.checkoutSessions).toEqual([
       {
         customerId: 'customer-created',
-        priceId: 'price-standard-year',
+        plan: 'standard',
+        interval: 'year',
         organizationId: 'org-1',
         intentId: 'intent-1',
-        includeTrial: false,
+        trialDays: null,
         idempotencyKey: 'checkout:org-1:intent-1',
       },
     ]);
@@ -80,12 +81,25 @@ describe('CreateBillingCheckoutUseCase', () => {
         organizationId: 'org-1',
         details: {
           intentId: 'intent-1',
-          sessionId: stripe.checkoutSession.id,
-          url: stripe.checkoutSession.url,
-          expiresAt: stripe.checkoutSession.expiresAt,
+          sessionId: payments.checkoutSession.id,
+          url: payments.checkoutSession.url,
+          expiresAt: payments.checkoutSession.expiresAt,
         },
       },
     ]);
+  });
+
+  it('passes the configured seven-day trial when the reservation allows it', async () => {
+    const billing = new InMemoryOrganizationBillingRepository();
+    const payments = new FakePaymentProvider();
+
+    await new CreateBillingCheckoutUseCase(billing, payments).execute({
+      organizationId: 'org-1',
+      plan: 'basic',
+      interval: 'month',
+    });
+
+    expect(payments.checkoutSessions[0]?.trialDays).toBe(7);
   });
 
   it('rejects a trial after the organization already used it', async () => {
@@ -94,14 +108,14 @@ describe('CreateBillingCheckoutUseCase', () => {
       organizationId: new UniqueEntityId('org-1'),
       trialUsedAt: new Date('2026-01-01T00:00:00.000Z'),
     }));
-    const stripe = new FakeStripeBilling();
+    const payments = new FakePaymentProvider();
 
-    await expect(new CreateBillingCheckoutUseCase(billing, stripe).execute({
+    await expect(new CreateBillingCheckoutUseCase(billing, payments).execute({
       organizationId: 'org-1',
       plan: 'basic',
       interval: 'month',
     })).rejects.toBeInstanceOf(BillingTrialAlreadyUsedError);
-    expect(stripe.createdCustomers).toHaveLength(0);
-    expect(stripe.checkoutSessions).toHaveLength(0);
+    expect(payments.createdCustomers).toHaveLength(0);
+    expect(payments.checkoutSessions).toHaveLength(0);
   });
 });
