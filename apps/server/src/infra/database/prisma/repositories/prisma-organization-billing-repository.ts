@@ -8,11 +8,11 @@ import {
 } from '../../../../../prisma/generated/prisma/enums';
 import { UniqueEntityId } from '@/core/entities/unique-entity-id';
 import { OrganizationBillingRepository, type CheckoutIntentReservation, type CheckoutSessionDetails, type SubscriptionSnapshot } from '@/domain/application/billing/billing-repository';
-import type { BillingInterval, BillingPlan, BillingSubscriptionStatus } from '@/domain/enterprise/value-objects/billing-plan';
+import type { BillingInterval, BillingPlanCode, BillingSubscriptionStatus } from '@/domain/enterprise/value-objects/billing-plan';
 import { PrismaService } from '../prisma.service';
 import { PrismaOrganizationBillingMapper } from '../mappers/prisma-organization-billing-mapper';
 
-const planToPrisma = (value: BillingPlan | null) =>
+const planToPrisma = (value: BillingPlanCode | null) =>
   value ? value.toUpperCase() as keyof typeof PrismaBillingPlan : null;
 
 const intervalToPrisma = (value: BillingInterval | null) =>
@@ -75,7 +75,7 @@ export class PrismaOrganizationBillingRepository extends OrganizationBillingRepo
 
   async reserveCheckoutIntent(input: {
     organizationId: string;
-    plan: BillingPlan;
+    plan: BillingPlanCode;
     interval: BillingInterval;
     now: Date;
     expiresAt: Date;
@@ -122,7 +122,7 @@ export class PrismaOrganizationBillingRepository extends OrganizationBillingRepo
         return {
           intentId: current.activeCheckoutIntentId ?? '',
           includeTrial: current.activeCheckoutIncludeTrial,
-          plan: current.activeCheckoutPlan?.toLowerCase() as BillingPlan,
+          plan: current.activeCheckoutPlan?.toLowerCase() as BillingPlanCode,
           interval: current.activeCheckoutInterval?.toLowerCase() as BillingInterval,
           existingSessionId: current.activeCheckoutSessionId,
           existingSessionUrl: current.activeCheckoutUrl,

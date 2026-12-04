@@ -1,6 +1,6 @@
 import type {
   BillingInterval,
-  BillingPlan,
+  BillingPlanCode,
 } from '../../enterprise/value-objects/billing-plan';
 
 export interface CreateCustomerInput {
@@ -15,7 +15,7 @@ export interface PaymentCustomer {
 
 export interface CreateCheckoutInput {
   customerId: string;
-  plan: Exclude<BillingPlan, 'free'>;
+  plan: Exclude<BillingPlanCode, 'free'>;
   interval: BillingInterval;
   organizationId: string;
   intentId: string;
@@ -41,7 +41,7 @@ export interface PaymentSubscription {
   id: string;
   customerId: string;
   priceId: string | null;
-  plan: BillingPlan | null;
+  plan: BillingPlanCode | null;
   interval: BillingInterval | null;
   status: string;
   trialEnd: Date | null;

@@ -1,14 +1,14 @@
 import type { OrganizationBilling } from '../../enterprise/entities/organization-billing';
 import type {
   BillingInterval,
-  BillingPlan,
+  BillingPlanCode,
   BillingSubscriptionStatus,
 } from '../../enterprise/value-objects/billing-plan';
 
 export interface CheckoutIntentReservation {
   intentId: string;
   includeTrial: boolean;
-  plan: BillingPlan;
+  plan: BillingPlanCode;
   interval: BillingInterval;
   existingSessionId: string | null;
   existingSessionUrl: string | null;
@@ -25,7 +25,7 @@ export interface SubscriptionSnapshot {
   organizationId: string;
   stripeCustomerId: string | null;
   stripeSubscriptionId: string | null;
-  plan: BillingPlan | null;
+  plan: BillingPlanCode | null;
   interval: BillingInterval | null;
   status: BillingSubscriptionStatus | null;
   trialEndsAt: Date | null;
@@ -57,7 +57,7 @@ export abstract class OrganizationBillingRepository {
 
   abstract reserveCheckoutIntent(input: {
     organizationId: string;
-    plan: BillingPlan;
+    plan: BillingPlanCode;
     interval: BillingInterval;
     now: Date;
     expiresAt: Date;

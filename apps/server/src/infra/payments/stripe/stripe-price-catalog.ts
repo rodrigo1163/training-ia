@@ -1,7 +1,7 @@
 import type { EnvService } from '@/infra/env/env.service';
-import type { BillingInterval, BillingPlan } from '@/domain/enterprise/value-objects/billing-plan';
+import type { BillingInterval, BillingPlanCode } from '@/domain/enterprise/value-objects/billing-plan';
 
-type PriceMap = Record<BillingPlan, Record<BillingInterval, string>>;
+type PriceMap = Record<BillingPlanCode, Record<BillingInterval, string>>;
 
 export class StripePriceCatalog {
   private readonly prices: PriceMap;
@@ -16,7 +16,7 @@ export class StripePriceCatalog {
     };
   }
 
-  resolvePriceId(plan: BillingPlan, interval: BillingInterval): string {
+  resolvePriceId(plan: BillingPlanCode, interval: BillingInterval): string {
     const priceId = this.prices[plan][interval];
     if (!priceId) {
       throw new Error(`Price ID não configurado para ${plan}/${interval}.`);
@@ -24,8 +24,8 @@ export class StripePriceCatalog {
     return priceId;
   }
 
-  identifyPrice(priceId: string): { plan: BillingPlan; interval: BillingInterval } | null {
-    for (const plan of Object.keys(this.prices) as BillingPlan[]) {
+  identifyPrice(priceId: string): { plan: BillingPlanCode; interval: BillingInterval } | null {
+    for (const plan of Object.keys(this.prices) as BillingPlanCode[]) {
       for (const interval of ['month', 'year'] as const) {
         if (this.prices[plan][interval] === priceId) return { plan, interval };
       }

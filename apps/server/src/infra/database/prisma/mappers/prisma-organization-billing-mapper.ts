@@ -2,13 +2,13 @@ import { UniqueEntityId } from '@/core/entities/unique-entity-id';
 import { OrganizationBilling } from '@/domain/enterprise/entities/organization-billing';
 import type {
   BillingInterval,
-  BillingPlan,
+  BillingPlanCode,
   BillingSubscriptionStatus,
 } from '@/domain/enterprise/value-objects/billing-plan';
 import type { OrganizationBilling as PrismaOrganizationBilling } from '../../../../../prisma/generated/prisma/client';
 
-const planToDomain = (value: string | null): BillingPlan | null =>
-  value ? value.toLowerCase() as BillingPlan : null;
+const planToDomain = (value: string | null): BillingPlanCode | null =>
+  value ? value.toLowerCase() as BillingPlanCode : null;
 
 const intervalToDomain = (value: string | null): BillingInterval | null =>
   value ? value.toLowerCase() as BillingInterval : null;

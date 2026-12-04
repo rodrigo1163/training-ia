@@ -2,7 +2,7 @@ import { Entity } from '@/core/entities/entity';
 import { UniqueEntityId } from '@/core/entities/unique-entity-id';
 import type {
   BillingInterval,
-  BillingPlan,
+  BillingPlanCode,
   BillingSubscriptionStatus,
 } from '../value-objects/billing-plan';
 
@@ -10,7 +10,7 @@ export interface OrganizationBillingProps {
   organizationId: UniqueEntityId;
   stripeCustomerId: string | null;
   stripeSubscriptionId: string | null;
-  contractedPlan: BillingPlan | null;
+  contractedPlan: BillingPlanCode | null;
   billingInterval: BillingInterval | null;
   subscriptionStatus: BillingSubscriptionStatus | null;
   trialUsedAt: Date | null;
@@ -26,7 +26,7 @@ export interface OrganizationBillingProps {
   activeCheckoutIntentId: string | null;
   activeCheckoutSessionId: string | null;
   activeCheckoutUrl: string | null;
-  activeCheckoutPlan: BillingPlan | null;
+  activeCheckoutPlan: BillingPlanCode | null;
   activeCheckoutInterval: BillingInterval | null;
   activeCheckoutExpiresAt: Date | null;
   activeCheckoutIncludeTrial: boolean;

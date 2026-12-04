@@ -2,13 +2,13 @@ import { Injectable } from '@nestjs/common';
 import { BillingSubscriptionAlreadyExistsError, BillingTrialAlreadyUsedError } from '../billing/errors';
 import { OrganizationBillingRepository } from '../billing/billing-repository';
 import { PaymentProvider } from '../payments/payment-provider';
-import type { BillingInterval, BillingPlan } from '../../enterprise/value-objects/billing-plan';
+import type { BillingInterval, BillingPlanCode } from '../../enterprise/value-objects/billing-plan';
 
 const BILLING_TRIAL_DAYS = 7;
 
 export interface CreateBillingCheckoutRequest {
   organizationId: string;
-  plan: Exclude<BillingPlan, 'free'>;
+  plan: Exclude<BillingPlanCode, 'free'>;
   interval: BillingInterval;
 }
 

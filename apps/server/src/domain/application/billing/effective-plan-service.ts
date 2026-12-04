@@ -3,12 +3,12 @@ import { OrganizationBillingRepository } from './billing-repository';
 import {
   getBillingPlanDefinition,
   type BillingFeature,
-  type BillingPlan,
+  type BillingPlanCode,
 } from '../../enterprise/value-objects/billing-plan';
 
 export interface EffectivePlan {
-  plan: BillingPlan;
-  contractedPlan: BillingPlan | null;
+  plan: BillingPlanCode;
+  contractedPlan: BillingPlanCode | null;
   status: string | null;
   trialEndsAt: Date | null;
   currentPeriodEnd: Date | null;

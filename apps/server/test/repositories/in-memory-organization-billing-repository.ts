@@ -5,7 +5,7 @@ import type {
   SubscriptionSnapshot,
 } from '../../src/domain/application/billing/billing-repository';
 import type { OrganizationBilling } from '../../src/domain/enterprise/entities/organization-billing';
-import type { BillingInterval, BillingPlan } from '../../src/domain/enterprise/value-objects/billing-plan';
+import type { BillingInterval, BillingPlanCode } from '../../src/domain/enterprise/value-objects/billing-plan';
 import { makeOrganizationBilling } from '../factories/make-organization-billing';
 import { UniqueEntityId } from '../../src/core/entities/unique-entity-id';
 
@@ -13,7 +13,7 @@ export class InMemoryOrganizationBillingRepository extends OrganizationBillingRe
   readonly items = new Map<string, OrganizationBilling>();
   readonly checkoutReservations: Array<{
     organizationId: string;
-    plan: BillingPlan;
+    plan: BillingPlanCode;
     interval: BillingInterval;
     now: Date;
     expiresAt: Date;
@@ -57,7 +57,7 @@ export class InMemoryOrganizationBillingRepository extends OrganizationBillingRe
 
   async reserveCheckoutIntent(input: {
     organizationId: string;
-    plan: BillingPlan;
+    plan: BillingPlanCode;
     interval: BillingInterval;
     now: Date;
     expiresAt: Date;
