@@ -81,6 +81,10 @@ export class PrismaOrganizationBillingRepository extends OrganizationBillingRepo
     expiresAt: Date;
   }): Promise<CheckoutIntentReservation> {
     await this.ensureForOrganization(input.organizationId, input.now);
+    const schema = this.prisma.databaseSchema ?? 'public';
+    const billingTable = Prisma.raw(
+      `"${schema.replaceAll('"', '""')}"."organization_billing"`,
+    );
     return this.prisma.$transaction(async (transaction) => {
       const rows = await transaction.$queryRaw<
         Array<{
@@ -100,7 +104,7 @@ export class PrismaOrganizationBillingRepository extends OrganizationBillingRepo
           "activeCheckoutUrl", "activeCheckoutExpiresAt", "activeCheckoutStatus",
           "activeCheckoutPlan", "activeCheckoutInterval", "activeCheckoutIncludeTrial",
           "trialUsedAt"
-        FROM "organization_billing"
+        FROM ${billingTable}
         WHERE "organizationId" = ${input.organizationId}
         FOR UPDATE
       `);
