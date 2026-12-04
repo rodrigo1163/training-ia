@@ -15,6 +15,8 @@ import {
   isBillingPlan,
   isBillingSubscriptionStatus,
 } from '../../enterprise/value-objects/billing-plan';
+import { BillingEventPublisher } from '../messaging/billing-publisher';
+import { GetBillingUseCase, toBillingEventBilling } from './get-billing';
 
 @Injectable()
 export class HandleStripeWebhookUseCase {
@@ -23,6 +25,8 @@ export class HandleStripeWebhookUseCase {
     private readonly billing: OrganizationBillingRepository,
     private readonly events: BillingWebhookRepository,
     private readonly policy: BillingPolicy,
+    private readonly billingEvents: BillingEventPublisher,
+    private readonly getBilling: GetBillingUseCase,
   ) {}
 
   async execute(rawBody: Buffer, signature: string) {
@@ -71,7 +75,16 @@ export class HandleStripeWebhookUseCase {
       const snapshot = this.buildSnapshot(current, event, subscription);
 
       await this.billing.applySubscriptionSnapshot(snapshot);
+      const projection = await this.getBilling.getProjection(
+        current.organizationId.toString(),
+      );
       await this.events.markProcessed('stripe', event.id);
+
+      await this.billingEvents.publish({
+        organizationId: current.organizationId.toString(),
+        billing: toBillingEventBilling(projection),
+      });
+
       return { received: true, duplicate: false };
     } catch (error) {
       await this.events.markFailed(

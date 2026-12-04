@@ -13,11 +13,11 @@ export class CreateBillingPortalController {
 
   @Post()
   async handle(
-    @Param('orgSlug') _orgSlug: string,
+    @Param('orgSlug') orgSlug: string,
     @OrganizationMemberContext() member: OrganizationMember,
   ) {
     try {
-      return await this.createPortal.execute(member.orgId.toString());
+      return await this.createPortal.execute(member.orgId.toString(), orgSlug);
     } catch (error) {
       if (error instanceof BillingPortalUnavailableError) {
         throw new BadRequestException({ code: 'billing_portal_unavailable', message: error.message });

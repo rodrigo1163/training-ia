@@ -9,3 +9,10 @@ export {
   type DocumentStatusEvent,
   type ProcessedDocumentStatus,
 } from './document-status'
+export {
+  BILLING_UPDATED_CHANNEL,
+  billingEventSchema,
+  billingProjectionSchema,
+  type BillingEvent,
+  type BillingEventBilling,
+} from './billing'

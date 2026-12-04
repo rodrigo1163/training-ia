@@ -22,7 +22,7 @@ export class CreateBillingCheckoutController {
 
   @Post()
   async handle(
-    @Param('orgSlug') _orgSlug: string,
+    @Param('orgSlug') orgSlug: string,
     @Body(bodyPipe) body: Body,
     @OrganizationMemberContext() member: OrganizationMember,
   ) {
@@ -31,6 +31,7 @@ export class CreateBillingCheckoutController {
         organizationId: member.orgId.toString(),
         plan: body.plan,
         interval: body.interval,
+        organizationSlug: orgSlug,
       });
     } catch (error) {
       if (error instanceof BillingSubscriptionAlreadyExistsError) {

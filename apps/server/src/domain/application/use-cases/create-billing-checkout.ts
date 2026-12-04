@@ -16,6 +16,7 @@ export interface CreateBillingCheckoutRequest {
   organizationId: string;
   plan: Exclude<BillingPlanCode, 'free'>;
   interval: BillingInterval;
+  organizationSlug?: string;
 }
 
 @Injectable()
@@ -74,6 +75,9 @@ export class CreateBillingCheckoutUseCase {
       intentId: intent.intentId,
       trialDays: intent.includeTrial ? BILLING_TRIAL_DAYS : null,
       idempotencyKey: `checkout:${input.organizationId}:${intent.intentId}`,
+      ...(input.organizationSlug
+        ? { organizationSlug: input.organizationSlug }
+        : {}),
     });
 
     await this.billing.attachCheckoutSession(input.organizationId, {

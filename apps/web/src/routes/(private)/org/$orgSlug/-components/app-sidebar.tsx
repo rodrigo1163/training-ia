@@ -3,7 +3,7 @@ import { Link, getRouteApi, useMatchRoute } from "@tanstack/react-router";
 
 import { OrganizationSwitcher } from "./organization-switcher";
 import { cn } from "@/lib/utils";
-import { Settings2Icon } from "lucide-react";
+import { CreditCardIcon, Settings2Icon } from "lucide-react";
 import {
   Sidebar,
   SidebarContent,
@@ -38,6 +38,11 @@ const navSecondary = [
   {
     title: "Configurações",
     items: [
+      {
+        title: "Billing",
+        to: "/org/$orgSlug/billing" as const,
+        icon: CreditCardIcon,
+      },
       {
         title: "Organização",
         to: "/org/$orgSlug/settings" as const,

@@ -1,10 +1,19 @@
 import type { EnvService } from '@/infra/env/env.service';
-import type { BillingInterval, BillingPlanCode } from '@/domain/enterprise/value-objects/billing-plan';
+import type {
+  BillingInterval,
+  BillingPlanCode,
+} from '@/domain/enterprise/value-objects/billing-plan';
+import type {
+  PaidBillingPlanCode,
+  PaymentPlanPrices,
+} from '@/domain/application/payments/payment-provider';
+import type Stripe from 'stripe';
 
 type PriceMap = Record<BillingPlanCode, Record<BillingInterval, string>>;
 
 export class StripePriceCatalog {
   private readonly prices: PriceMap;
+  private cachedPlanPrices: Promise<PaymentPlanPrices> | null = null;
 
   constructor(env: EnvService) {
     this.prices = {
@@ -31,5 +40,62 @@ export class StripePriceCatalog {
       }
     }
     return null;
+  }
+
+  getPriceId(plan: PaidBillingPlanCode, interval: BillingInterval): string {
+    return this.resolvePriceId(plan, interval);
+  }
+
+  getPlanPrices(client: Stripe): Promise<PaymentPlanPrices> {
+    if (!this.cachedPlanPrices) {
+      this.cachedPlanPrices = this.fetchPlanPrices(client).catch((error) => {
+        this.cachedPlanPrices = null;
+        throw error;
+      });
+    }
+
+    return this.cachedPlanPrices;
+  }
+
+  private async fetchPlanPrices(client: Stripe): Promise<PaymentPlanPrices> {
+    const plans = ['basic', 'standard', 'premium', 'enterprise'] as const;
+    const prices = await Promise.all(
+      plans.flatMap((plan) =>
+        (['month', 'year'] as const).map(async (interval) => {
+          const price = await client.prices.retrieve(
+            this.getPriceId(plan, interval),
+          );
+
+          if (
+            price.unit_amount === null ||
+            price.recurring?.interval !== interval
+          ) {
+            throw new Error(`Preço Stripe inválido para ${plan}/${interval}.`);
+          }
+
+          return {
+            plan,
+            interval,
+            price: {
+              amount: price.unit_amount,
+              currency: price.currency,
+            },
+          };
+        }),
+      ),
+    );
+
+    return prices.reduce<PaymentPlanPrices>(
+      (catalog, item) => {
+        catalog[item.plan][item.interval] = item.price;
+        return catalog;
+      },
+      {
+        basic: {} as PaymentPlanPrices['basic'],
+        standard: {} as PaymentPlanPrices['standard'],
+        premium: {} as PaymentPlanPrices['premium'],
+        enterprise: {} as PaymentPlanPrices['enterprise'],
+      },
+    );
   }
 }

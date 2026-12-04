@@ -23,6 +23,7 @@ export interface CreateCheckoutInput {
   intentId: string;
   trialDays: number | null;
   idempotencyKey: string;
+  organizationSlug?: string;
 }
 
 export interface PaymentCheckoutSession {
@@ -33,11 +34,23 @@ export interface PaymentCheckoutSession {
 
 export interface CreatePortalInput {
   customerId: string;
+  organizationSlug?: string;
 }
 
 export interface PaymentPortalSession {
   url: string;
 }
+
+export interface PaymentPrice {
+  amount: number;
+  currency: string;
+}
+
+export type PaidBillingPlanCode = Exclude<BillingPlanCode, 'free'>;
+export type PaymentPlanPrices = Record<
+  PaidBillingPlanCode,
+  Record<BillingInterval, PaymentPrice>
+>;
 
 export interface PaymentSubscription {
   id: string;
@@ -65,6 +78,8 @@ export interface PaymentEvent {
 }
 
 export abstract class PaymentProvider {
+  abstract getPlanPrices(): Promise<PaymentPlanPrices>;
+
   abstract createCustomer(input: CreateCustomerInput): Promise<PaymentCustomer>;
 
   abstract createCheckoutSession(

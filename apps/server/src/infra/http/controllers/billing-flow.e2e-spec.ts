@@ -61,6 +61,24 @@ describe('Billing flow (E2E)', () => {
     cancelSubscriptionImmediately: vi.fn(async () => {}),
     parseWebhookEvent: (rawBody: Buffer, signature: string) =>
       webhookAdapter.parseWebhookEvent(rawBody, signature),
+    getPlanPrices: vi.fn(async () => ({
+      basic: {
+        month: { amount: 1000, currency: 'brl' },
+        year: { amount: 10000, currency: 'brl' },
+      },
+      standard: {
+        month: { amount: 2000, currency: 'brl' },
+        year: { amount: 20000, currency: 'brl' },
+      },
+      premium: {
+        month: { amount: 3000, currency: 'brl' },
+        year: { amount: 30000, currency: 'brl' },
+      },
+      enterprise: {
+        month: { amount: 4000, currency: 'brl' },
+        year: { amount: 40000, currency: 'brl' },
+      },
+    })),
   } satisfies PaymentProvider;
 
   beforeAll(async () => {
@@ -117,6 +135,9 @@ describe('Billing flow (E2E)', () => {
     );
     expect(beforeCompletion.trialUsedAt).toBeNull();
 
+    const billingEvents = openBillingEvents(auth.agent, `${path}/events`);
+    await billingEvents.connected;
+
     const payload = JSON.stringify({
       id: webhookEventId,
       object: 'event',
@@ -152,6 +173,19 @@ describe('Billing flow (E2E)', () => {
       .send(payload)
       .expect(201);
     expect(webhook.body).toEqual({ received: true, duplicate: false });
+
+    const billingEvent = await billingEvents.updated;
+    expect(billingEvent).toMatchObject({
+      type: 'billing.updated',
+      organizationId: auth.organization.id,
+      billing: {
+        effectivePlan: 'standard',
+        contractedPlan: 'standard',
+        status: 'trialing',
+        billingInterval: 'month',
+        limits: { maxBots: 2, maxSources: 570, monthlyMessages: 1500 },
+      },
+    });
 
     const billing = await auth.agent.get(path).expect(200);
     expect(billing.body).toMatchObject({
@@ -195,3 +229,72 @@ describe('Billing flow (E2E)', () => {
     expect(stripeBilling.createCheckoutSession).toHaveBeenCalledTimes(1);
   });
 });
+
+function openBillingEvents(
+  agent: AuthenticatedTestContext['agent'],
+  path: string,
+) {
+  let connectedResolve!: () => void;
+  let connectedReject!: (error: Error) => void;
+  let updatedResolve!: (event: unknown) => void;
+  let updatedReject!: (error: Error) => void;
+  let settled = false;
+
+  const connected = new Promise<void>((resolve, reject) => {
+    connectedResolve = resolve;
+    connectedReject = reject;
+  });
+  const updated = new Promise<unknown>((resolve, reject) => {
+    updatedResolve = resolve;
+    updatedReject = reject;
+  });
+  const eventRequest = agent.get(path).buffer(false);
+
+  eventRequest.on('response', (response) => {
+    response.setEncoding('utf8');
+    let buffer = '';
+
+    response.on('data', (chunk: string) => {
+      buffer += chunk;
+      const frames = buffer.split(/\r?\n\r?\n/);
+      buffer = frames.pop() ?? '';
+
+      for (const frame of frames) {
+        const eventType = frame.match(/^event: (.+)$/m)?.[1];
+        const data = frame.match(/^data: (.+)$/m)?.[1];
+        if (!eventType || !data) continue;
+
+        let payload: unknown;
+        try {
+          payload = JSON.parse(data) as unknown;
+        } catch {
+          continue;
+        }
+
+        if (eventType === 'connected') {
+          connectedResolve();
+        }
+        if (eventType === 'billing.updated' && !settled) {
+          settled = true;
+          updatedResolve(payload);
+          eventRequest.abort();
+        }
+      }
+    });
+    response.on('error', (error: Error) => {
+      if (!settled) {
+        connectedReject(error);
+        updatedReject(error);
+      }
+    });
+  });
+
+  eventRequest.end((error: Error | null) => {
+    if (error && !settled) {
+      connectedReject(error);
+      updatedReject(error);
+    }
+  });
+
+  return { connected, updated };
+}

@@ -20,6 +20,7 @@ import { Route as publicSignUpRouteImport } from './routes/(public)/sign-up'
 import { Route as privateAccountMeRouteImport } from './routes/(private)/account/me'
 import { Route as privateAccountSecurityRouteImport } from './routes/(private)/account/security'
 import { Route as privateOrgOrgSlugRouteRouteImport } from './routes/(private)/org/$orgSlug/route'
+import { Route as privateOrgOrgSlugBillingRouteImport } from './routes/(private)/org/$orgSlug/billing'
 import { Route as privateOrgOrgSlugDashboardRouteImport } from './routes/(private)/org/$orgSlug/dashboard'
 import { Route as privateOrgOrgSlugSettingsRouteImport } from './routes/(private)/org/$orgSlug/settings'
 import { Route as privateOrgOrgSlugBotsIndexRouteImport } from './routes/(private)/org/$orgSlug/bots/index'
@@ -79,6 +80,12 @@ const privateOrgOrgSlugRouteRoute = privateOrgOrgSlugRouteRouteImport.update({
   path: '/org/$orgSlug',
   getParentRoute: () => privateRouteRoute,
 } as any)
+const privateOrgOrgSlugBillingRoute =
+  privateOrgOrgSlugBillingRouteImport.update({
+    id: '/billing',
+    path: '/billing',
+    getParentRoute: () => privateOrgOrgSlugRouteRoute,
+  } as any)
 const privateOrgOrgSlugDashboardRoute =
   privateOrgOrgSlugDashboardRouteImport.update({
     id: '/dashboard',
@@ -114,6 +121,7 @@ export interface FileRoutesByFullPath {
   '/org/$orgSlug': typeof privateOrgOrgSlugRouteRouteWithChildren
   '/account/me': typeof privateAccountMeRoute
   '/account/security': typeof privateAccountSecurityRoute
+  '/org/$orgSlug/billing': typeof privateOrgOrgSlugBillingRoute
   '/org/$orgSlug/dashboard': typeof privateOrgOrgSlugDashboardRoute
   '/org/$orgSlug/settings': typeof privateOrgOrgSlugSettingsRoute
   '/org/$orgSlug/bots/$botSlug': typeof privateOrgOrgSlugBotsBotSlugRoute
@@ -129,6 +137,7 @@ export interface FileRoutesByTo {
   '/org/$orgSlug': typeof privateOrgOrgSlugRouteRouteWithChildren
   '/account/me': typeof privateAccountMeRoute
   '/account/security': typeof privateAccountSecurityRoute
+  '/org/$orgSlug/billing': typeof privateOrgOrgSlugBillingRoute
   '/org/$orgSlug/dashboard': typeof privateOrgOrgSlugDashboardRoute
   '/org/$orgSlug/settings': typeof privateOrgOrgSlugSettingsRoute
   '/org/$orgSlug/bots/$botSlug': typeof privateOrgOrgSlugBotsBotSlugRoute
@@ -147,6 +156,7 @@ export interface FileRoutesById {
   '/(private)/org/$orgSlug': typeof privateOrgOrgSlugRouteRouteWithChildren
   '/(private)/account/me': typeof privateAccountMeRoute
   '/(private)/account/security': typeof privateAccountSecurityRoute
+  '/(private)/org/$orgSlug/billing': typeof privateOrgOrgSlugBillingRoute
   '/(private)/org/$orgSlug/dashboard': typeof privateOrgOrgSlugDashboardRoute
   '/(private)/org/$orgSlug/settings': typeof privateOrgOrgSlugSettingsRoute
   '/(private)/org/$orgSlug/bots/$botSlug': typeof privateOrgOrgSlugBotsBotSlugRoute
@@ -164,6 +174,7 @@ export interface FileRouteTypes {
     | '/org/$orgSlug'
     | '/account/me'
     | '/account/security'
+    | '/org/$orgSlug/billing'
     | '/org/$orgSlug/dashboard'
     | '/org/$orgSlug/settings'
     | '/org/$orgSlug/bots/$botSlug'
@@ -179,6 +190,7 @@ export interface FileRouteTypes {
     | '/org/$orgSlug'
     | '/account/me'
     | '/account/security'
+    | '/org/$orgSlug/billing'
     | '/org/$orgSlug/dashboard'
     | '/org/$orgSlug/settings'
     | '/org/$orgSlug/bots/$botSlug'
@@ -196,6 +208,7 @@ export interface FileRouteTypes {
     | '/(private)/org/$orgSlug'
     | '/(private)/account/me'
     | '/(private)/account/security'
+    | '/(private)/org/$orgSlug/billing'
     | '/(private)/org/$orgSlug/dashboard'
     | '/(private)/org/$orgSlug/settings'
     | '/(private)/org/$orgSlug/bots/$botSlug'
@@ -287,6 +300,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof privateOrgOrgSlugRouteRouteImport
       parentRoute: typeof privateRouteRoute
     }
+    '/(private)/org/$orgSlug/billing': {
+      id: '/(private)/org/$orgSlug/billing'
+      path: '/billing'
+      fullPath: '/org/$orgSlug/billing'
+      preLoaderRoute: typeof privateOrgOrgSlugBillingRouteImport
+      parentRoute: typeof privateOrgOrgSlugRouteRoute
+    }
     '/(private)/org/$orgSlug/dashboard': {
       id: '/(private)/org/$orgSlug/dashboard'
       path: '/dashboard'
@@ -332,6 +352,7 @@ const privateAccountRouteRouteWithChildren =
   privateAccountRouteRoute._addFileChildren(privateAccountRouteRouteChildren)
 
 interface privateOrgOrgSlugRouteRouteChildren {
+  privateOrgOrgSlugBillingRoute: typeof privateOrgOrgSlugBillingRoute
   privateOrgOrgSlugDashboardRoute: typeof privateOrgOrgSlugDashboardRoute
   privateOrgOrgSlugSettingsRoute: typeof privateOrgOrgSlugSettingsRoute
   privateOrgOrgSlugBotsBotSlugRoute: typeof privateOrgOrgSlugBotsBotSlugRoute
@@ -340,6 +361,7 @@ interface privateOrgOrgSlugRouteRouteChildren {
 
 const privateOrgOrgSlugRouteRouteChildren: privateOrgOrgSlugRouteRouteChildren =
   {
+    privateOrgOrgSlugBillingRoute: privateOrgOrgSlugBillingRoute,
     privateOrgOrgSlugDashboardRoute: privateOrgOrgSlugDashboardRoute,
     privateOrgOrgSlugSettingsRoute: privateOrgOrgSlugSettingsRoute,
     privateOrgOrgSlugBotsBotSlugRoute: privateOrgOrgSlugBotsBotSlugRoute,

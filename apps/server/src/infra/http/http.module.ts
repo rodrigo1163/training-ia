@@ -14,6 +14,7 @@ import { DeleteBotController } from './controllers/delete-bot.controller';
 import { DeleteDataController } from './controllers/delete-data.controller';
 import { DeleteManyDataController } from './controllers/delete-many-data.controller';
 import { DocumentStatusEventsController } from './controllers/document-status-events.controller';
+import { BillingEventsController } from './controllers/billing-events.controller';
 import { EditBotController } from './controllers/edit-bot.controller';
 import { EditBotChatConfigController } from './controllers/edit-bot-chat-config.controller';
 import { EditBotDeploymentController } from './controllers/edit-bot-deployment.controller';
@@ -99,11 +100,13 @@ import { CreateBillingCheckoutUseCase } from '@/domain/application/use-cases/cre
 import { CreateBillingPortalUseCase } from '@/domain/application/use-cases/create-billing-portal';
 import { GetBillingUseCase } from '@/domain/application/use-cases/get-billing';
 import { HandleStripeWebhookUseCase } from '@/domain/application/use-cases/handle-stripe-webhook';
+import { GetBillingPlansUseCase } from '@/domain/application/use-cases/get-billing-plans';
 import { OrganizationOwnerGuard } from './guards/organization-owner.guard';
 import { EntitlementGuard } from './guards/entitlement.guard';
 import { CreateBillingCheckoutController } from './controllers/create-billing-checkout.controller';
 import { CreateBillingPortalController } from './controllers/create-billing-portal.controller';
 import { GetBillingController } from './controllers/get-billing.controller';
+import { GetBillingPlansController } from './controllers/get-billing-plans.controller';
 import { StripeWebhookController } from './controllers/stripe-webhook.controller';
 import { GetPublicUserAvatarUseCase } from '@/domain/application/use-cases/get-public-user-avatar';
 import { GetPublicOrganizationLogoUseCase } from '@/domain/application/use-cases/get-public-organization-logo';
@@ -131,6 +134,7 @@ import { GetPublicOrganizationLogoUseCase } from '@/domain/application/use-cases
     UploadBotWebsiteController,
     FetchDataController,
     DocumentStatusEventsController,
+    BillingEventsController,
     GetDocumentDetailsController,
     GetDataFileController,
     EditDocumentTextController,
@@ -165,6 +169,7 @@ import { GetPublicOrganizationLogoUseCase } from '@/domain/application/use-cases
     CreateBillingCheckoutController,
     CreateBillingPortalController,
     GetBillingController,
+    GetBillingPlansController,
     StripeWebhookController,
   ],
   providers: [
@@ -220,6 +225,7 @@ import { GetPublicOrganizationLogoUseCase } from '@/domain/application/use-cases
     CreateBillingPortalUseCase,
     GetBillingUseCase,
     HandleStripeWebhookUseCase,
+    GetBillingPlansUseCase,
     GetPublicUserAvatarUseCase,
     GetPublicOrganizationLogoUseCase,
     {

@@ -9,6 +9,7 @@ import type {
   PaymentCheckoutSession,
   PaymentCustomer,
   PaymentEvent,
+  PaymentPlanPrices,
   PaymentPortalSession,
   PaymentSubscription,
 } from '@/domain/application/payments/payment-provider';
@@ -44,6 +45,10 @@ export class StripePaymentProvider extends PaymentProvider {
     this.priceCatalog = new StripePriceCatalog(env);
   }
 
+  async getPlanPrices(): Promise<PaymentPlanPrices> {
+    return this.priceCatalog.getPlanPrices(this.getClient());
+  }
+
   async createCustomer(input: CreateCustomerInput): Promise<PaymentCustomer> {
     const customer = await this.getClient().customers.create(
       {
@@ -71,7 +76,9 @@ export class StripePaymentProvider extends PaymentProvider {
   async createPortalSession(input: CreatePortalInput): Promise<PaymentPortalSession> {
     const session = await this.getClient().billingPortal.sessions.create({
       customer: input.customerId,
-      return_url: this.env.get('STRIPE_PORTAL_RETURN_URL'),
+      return_url: input.organizationSlug
+        ? this.billingUrl(input.organizationSlug)
+        : this.env.get('STRIPE_PORTAL_RETURN_URL'),
     });
 
     return { url: session.url };
@@ -142,9 +149,28 @@ export class StripePaymentProvider extends PaymentProvider {
         checkoutIntentId: input.intentId,
       },
       client_reference_id: input.organizationId,
-      success_url: this.env.get('STRIPE_CHECKOUT_SUCCESS_URL'),
-      cancel_url: this.env.get('STRIPE_CHECKOUT_CANCEL_URL'),
+      success_url: input.organizationSlug
+        ? this.billingUrl(input.organizationSlug, 'success')
+        : this.env.get('STRIPE_CHECKOUT_SUCCESS_URL'),
+      cancel_url: input.organizationSlug
+        ? this.billingUrl(input.organizationSlug, 'cancelled')
+        : this.env.get('STRIPE_CHECKOUT_CANCEL_URL'),
     };
+  }
+
+  private billingUrl(
+    organizationSlug: string,
+    checkoutState?: 'success' | 'cancelled',
+  ): string {
+    const url = new URL(
+      `${this.env.get('CLIENT_ORIGIN').replace(/\/$/, '')}/org/${encodeURIComponent(organizationSlug)}/billing`,
+    );
+
+    if (checkoutState) {
+      url.searchParams.set('checkout', checkoutState);
+    }
+
+    return url.toString();
   }
 
   private getClient(): Stripe {

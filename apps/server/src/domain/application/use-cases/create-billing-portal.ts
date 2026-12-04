@@ -10,7 +10,7 @@ export class CreateBillingPortalUseCase {
     private readonly payments: PaymentProvider,
   ) {}
 
-  async execute(organizationId: string) {
+  async execute(organizationId: string, organizationSlug?: string) {
     const current = await this.billing.findByOrganizationId(organizationId);
     if (!current?.stripeCustomerId) {
       throw new BillingPortalUnavailableError();
@@ -18,6 +18,7 @@ export class CreateBillingPortalUseCase {
 
     return this.payments.createPortalSession({
       customerId: current.stripeCustomerId,
+      ...(organizationSlug ? { organizationSlug } : {}),
     });
   }
 }

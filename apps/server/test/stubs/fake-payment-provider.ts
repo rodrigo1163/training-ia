@@ -4,6 +4,7 @@ import type {
   CreatePortalInput,
   PaymentCheckoutSession,
   PaymentEvent,
+  PaymentPlanPrices,
   PaymentSubscription,
 } from '../../src/domain/application/payments/payment-provider';
 import { PaymentProvider } from '../../src/domain/application/payments/payment-provider';
@@ -29,6 +30,29 @@ export class FakePaymentProvider implements PaymentProvider {
     subscriptionId: 'subscription-1',
     customerId: 'customer-1',
   };
+
+  planPrices: PaymentPlanPrices = {
+    basic: {
+      month: { amount: 1000, currency: 'brl' },
+      year: { amount: 10000, currency: 'brl' },
+    },
+    standard: {
+      month: { amount: 2000, currency: 'brl' },
+      year: { amount: 20000, currency: 'brl' },
+    },
+    premium: {
+      month: { amount: 3000, currency: 'brl' },
+      year: { amount: 30000, currency: 'brl' },
+    },
+    enterprise: {
+      month: { amount: 4000, currency: 'brl' },
+      year: { amount: 40000, currency: 'brl' },
+    },
+  };
+
+  async getPlanPrices() {
+    return this.planPrices;
+  }
 
   async createCustomer(input: CreateCustomerInput) {
     this.createdCustomers.push(input);
