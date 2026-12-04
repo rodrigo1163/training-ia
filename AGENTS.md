@@ -19,6 +19,7 @@
 - Siga os padroes ja existentes antes de criar novas abstracoes.
 - Mantenha componentes React pequenos, legiveis e focados.
 - Nao adicione novas bibliotecas sem necessidade real.
+- Ao retornar o resultado principal de uma funcao, atribua-o primeiro a uma variavel local com nome claro e depois retorne essa variavel. Evite retornar diretamente uma chamada ou expressao; em funcoes assincronas, atribua o resultado de `await` a uma variavel antes do `return`.
 
 ## Git
 - Antes de commit, rode `pnpm check-types` e `pnpm build` quando a mudanca afetar codigo.
