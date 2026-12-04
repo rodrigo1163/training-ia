@@ -7,6 +7,7 @@ import {
   type DownloadObjectResult,
   type UploadParams,
 } from '@/domain/application/storage/uploader';
+import { GetPublicOrganizationLogoUseCase } from '@/domain/application/use-cases/get-public-organization-logo';
 import { GetPublicOrganizationLogoController } from './get-public-organization-logo.controller';
 
 class StubUploader extends Uploader {
@@ -29,7 +30,7 @@ class StubUploader extends Uploader {
 describe('Get public organization logo controller', () => {
   it('returns a streamable file for a valid organization logo key', async () => {
     const controller = new GetPublicOrganizationLogoController(
-      new StubUploader(),
+      new GetPublicOrganizationLogoUseCase(new StubUploader()),
     );
 
     const result = await controller.handle(

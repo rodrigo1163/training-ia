@@ -1,0 +1,107 @@
+import { UniqueEntityId } from '@/core/entities/unique-entity-id';
+import {
+  BillingSubscriptionAlreadyExistsError,
+  BillingTrialAlreadyUsedError,
+} from '../billing/errors';
+import { makeOrganizationBilling } from '../../../../test/factories/make-organization-billing';
+import { InMemoryOrganizationBillingRepository } from '../../../../test/repositories/in-memory-organization-billing-repository';
+import { FakeStripeBilling } from '../../../../test/stubs/fake-stripe-billing';
+import { CreateBillingCheckoutUseCase } from './create-billing-checkout';
+
+describe('CreateBillingCheckoutUseCase', () => {
+  it('rejects checkout when the organization already has a manageable subscription', async () => {
+    const billing = new InMemoryOrganizationBillingRepository();
+    billing.items.set('org-1', makeOrganizationBilling({
+      organizationId: new UniqueEntityId('org-1'),
+      stripeSubscriptionId: 'subscription-1',
+      subscriptionStatus: 'active',
+    }));
+    const stripe = new FakeStripeBilling();
+
+    await expect(new CreateBillingCheckoutUseCase(billing, stripe).execute({
+      organizationId: 'org-1',
+      plan: 'basic',
+      interval: 'month',
+    })).rejects.toBeInstanceOf(BillingSubscriptionAlreadyExistsError);
+    expect(billing.checkoutReservations).toHaveLength(0);
+  });
+
+  it('reuses an open checkout session', async () => {
+    const billing = new InMemoryOrganizationBillingRepository();
+    billing.nextIntent = {
+      intentId: 'intent-existing',
+      includeTrial: false,
+      plan: 'basic',
+      interval: 'month',
+      existingSessionId: 'session-existing',
+      existingSessionUrl: 'https://stripe.example/existing',
+    };
+    const stripe = new FakeStripeBilling();
+
+    const result = await new CreateBillingCheckoutUseCase(billing, stripe).execute({
+      organizationId: 'org-1',
+      plan: 'basic',
+      interval: 'month',
+    });
+
+    expect(result).toEqual({ url: 'https://stripe.example/existing', reused: true });
+    expect(stripe.createdCustomers).toHaveLength(0);
+    expect(stripe.checkoutSessions).toHaveLength(0);
+  });
+
+  it('creates a customer and checkout session, then stores the session details', async () => {
+    const billing = new InMemoryOrganizationBillingRepository();
+    billing.nextIntent.includeTrial = false;
+    const stripe = new FakeStripeBilling();
+
+    const result = await new CreateBillingCheckoutUseCase(billing, stripe).execute({
+      organizationId: 'org-1',
+      plan: 'standard',
+      interval: 'year',
+    });
+
+    expect(result).toEqual({ url: stripe.checkoutSession.url, reused: false });
+    expect(stripe.createdCustomers).toEqual([{ organizationId: 'org-1' }]);
+    expect(billing.updatedCustomers).toEqual([
+      { organizationId: 'org-1', customerId: 'customer-created' },
+    ]);
+    expect(stripe.checkoutSessions).toEqual([
+      {
+        customerId: 'customer-created',
+        priceId: 'price-standard-year',
+        organizationId: 'org-1',
+        intentId: 'intent-1',
+        includeTrial: false,
+        idempotencyKey: 'checkout:org-1:intent-1',
+      },
+    ]);
+    expect(billing.attachedSessions).toEqual([
+      {
+        organizationId: 'org-1',
+        details: {
+          intentId: 'intent-1',
+          sessionId: stripe.checkoutSession.id,
+          url: stripe.checkoutSession.url,
+          expiresAt: stripe.checkoutSession.expiresAt,
+        },
+      },
+    ]);
+  });
+
+  it('rejects a trial after the organization already used it', async () => {
+    const billing = new InMemoryOrganizationBillingRepository();
+    billing.items.set('org-1', makeOrganizationBilling({
+      organizationId: new UniqueEntityId('org-1'),
+      trialUsedAt: new Date('2026-01-01T00:00:00.000Z'),
+    }));
+    const stripe = new FakeStripeBilling();
+
+    await expect(new CreateBillingCheckoutUseCase(billing, stripe).execute({
+      organizationId: 'org-1',
+      plan: 'basic',
+      interval: 'month',
+    })).rejects.toBeInstanceOf(BillingTrialAlreadyUsedError);
+    expect(stripe.createdCustomers).toHaveLength(0);
+    expect(stripe.checkoutSessions).toHaveLength(0);
+  });
+});

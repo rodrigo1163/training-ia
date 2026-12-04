@@ -1,0 +1,29 @@
+import { BillingPortalUnavailableError } from '../billing/errors';
+import { makeOrganizationBilling } from '../../../../test/factories/make-organization-billing';
+import { InMemoryOrganizationBillingRepository } from '../../../../test/repositories/in-memory-organization-billing-repository';
+import { FakeStripeBilling } from '../../../../test/stubs/fake-stripe-billing';
+import { CreateBillingPortalUseCase } from './create-billing-portal';
+
+describe('CreateBillingPortalUseCase', () => {
+  it('rejects when billing has no Stripe customer', async () => {
+    const result = new CreateBillingPortalUseCase(
+      new InMemoryOrganizationBillingRepository(),
+      new FakeStripeBilling(),
+    );
+
+    await expect(result.execute('org-1')).rejects.toBeInstanceOf(
+      BillingPortalUnavailableError,
+    );
+  });
+
+  it('creates a portal session for the organization customer', async () => {
+    const billing = new InMemoryOrganizationBillingRepository();
+    billing.items.set('org-1', makeOrganizationBilling({ stripeCustomerId: 'customer-1' }));
+    const stripe = new FakeStripeBilling();
+
+    const result = await new CreateBillingPortalUseCase(billing, stripe).execute('org-1');
+
+    expect(result).toEqual({ url: 'https://stripe.example/portal' });
+    expect(stripe.portalCustomers).toEqual(['customer-1']);
+  });
+});

@@ -105,6 +105,8 @@ import { CreateBillingCheckoutController } from './controllers/create-billing-ch
 import { CreateBillingPortalController } from './controllers/create-billing-portal.controller';
 import { GetBillingController } from './controllers/get-billing.controller';
 import { StripeWebhookController } from './controllers/stripe-webhook.controller';
+import { GetPublicUserAvatarUseCase } from '@/domain/application/use-cases/get-public-user-avatar';
+import { GetPublicOrganizationLogoUseCase } from '@/domain/application/use-cases/get-public-organization-logo';
 
 @Module({
   imports: [
@@ -218,6 +220,8 @@ import { StripeWebhookController } from './controllers/stripe-webhook.controller
     CreateBillingPortalUseCase,
     GetBillingUseCase,
     HandleStripeWebhookUseCase,
+    GetPublicUserAvatarUseCase,
+    GetPublicOrganizationLogoUseCase,
     {
       provide: BillingPolicy,
       inject: [EnvService],

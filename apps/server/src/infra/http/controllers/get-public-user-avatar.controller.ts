@@ -7,32 +7,24 @@ import {
   StreamableFile,
 } from '@nestjs/common';
 import { AllowAnonymous } from '@thallesp/nestjs-better-auth';
-import { Uploader } from '@/domain/application/storage/uploader';
+import { GetPublicUserAvatarUseCase } from '@/domain/application/use-cases/get-public-user-avatar';
 
 @Controller('public/account/avatar')
 @AllowAnonymous()
 export class GetPublicUserAvatarController {
-  constructor(private readonly uploader: Uploader) {}
+  constructor(private readonly getAvatar: GetPublicUserAvatarUseCase) {}
 
   @Get()
   @Header('Cache-Control', 'public, max-age=31536000, immutable')
   async handle(@Query('key') key: string | undefined) {
-    if (
-      !key ||
-      !/^user-avatars\/[A-Za-z0-9_-]+\/[A-Za-z0-9_-]+\.(?:png|jpe?g|webp)$/.test(
-        key,
-      )
-    ) {
+    const result = await this.getAvatar.execute(key);
+
+    if (result.isLeft()) {
       throw new NotFoundException('Avatar do usuário não encontrado.');
     }
 
-    try {
-      const object = await this.uploader.download({ key });
-      return new StreamableFile(object.body, {
-        type: object.contentType ?? 'image/webp',
-      });
-    } catch {
-      throw new NotFoundException('Avatar do usuário não encontrado.');
-    }
+    return new StreamableFile(result.value.body, {
+      type: result.value.contentType ?? 'image/webp',
+    });
   }
 }
