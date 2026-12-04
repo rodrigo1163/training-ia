@@ -9,6 +9,7 @@ import { DocumentRepository } from '../repositories/document-repository';
 import { Uploader } from '../storage/uploader';
 import { InvalidDocumentSizeError } from './errors/invalid-document-size-error';
 import { InvalidDocumentTypeError } from './errors/invalid-document-type-error';
+import { QuotaService } from '../billing/quota-service';
 
 const DOCX_CONTENT_TYPE =
   'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
@@ -40,6 +41,7 @@ export class UploadBotDocxsUseCase {
     private readonly documentsRepository: DocumentRepository,
     private readonly uploader: Uploader,
     private readonly botsRepository: BotRepository,
+    private readonly quotas?: QuotaService,
   ) { }
 
   async execute({
@@ -68,16 +70,18 @@ export class UploadBotDocxsUseCase {
     const uploadedKeys: string[] = [];
 
     try {
-      for (const [index, document] of documents.entries()) {
-        await this.uploader.upload({
-          key: document.storageKey,
-          contentType: document.contentType,
-          body: files[index].body,
-        });
-        uploadedKeys.push(document.storageKey);
+      const operation = async () => {
+        for (const [index, document] of documents.entries()) {
+          await this.uploader.upload({ key: document.storageKey, contentType: document.contentType, body: files[index].body });
+          uploadedKeys.push(document.storageKey);
+        }
+        await this.documentsRepository.createMany(documents);
+      };
+      if (this.quotas) {
+        await this.quotas.withSourceReservation({ organizationId: organizationMember.orgId.toString(), storageKeys: documents.map((document) => document.storageKey), operation });
+      } else {
+        await operation();
       }
-
-      await this.documentsRepository.createMany(documents);
     } catch (error) {
       await Promise.allSettled(
         uploadedKeys.map((key) => this.uploader.deleteObject({ key })),

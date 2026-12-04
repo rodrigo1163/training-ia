@@ -1,0 +1,85 @@
+import type { OrganizationBilling } from '../../enterprise/entities/organization-billing';
+import type {
+  BillingInterval,
+  BillingPlan,
+  BillingSubscriptionStatus,
+} from '../../enterprise/value-objects/billing-plan';
+
+export interface CheckoutIntentReservation {
+  intentId: string;
+  includeTrial: boolean;
+  plan: BillingPlan;
+  interval: BillingInterval;
+  existingSessionId: string | null;
+  existingSessionUrl: string | null;
+}
+
+export interface CheckoutSessionDetails {
+  intentId: string;
+  sessionId: string;
+  url: string;
+  expiresAt: Date;
+}
+
+export interface SubscriptionSnapshot {
+  organizationId: string;
+  stripeCustomerId: string | null;
+  stripeSubscriptionId: string | null;
+  plan: BillingPlan | null;
+  interval: BillingInterval | null;
+  status: BillingSubscriptionStatus | null;
+  trialEndsAt: Date | null;
+  currentPeriodStart: Date | null;
+  currentPeriodEnd: Date | null;
+  cancelAtPeriodEnd: boolean;
+  pastDueSince: Date | null;
+  gracePeriodEndsAt: Date | null;
+  eventCreatedAt: Date;
+}
+
+export abstract class OrganizationBillingRepository {
+  abstract ensureForOrganization(
+    organizationId: string,
+    anchorAt?: Date,
+  ): Promise<OrganizationBilling>;
+
+  abstract findByOrganizationId(
+    organizationId: string,
+  ): Promise<OrganizationBilling | null>;
+
+  abstract findByStripeCustomerId(
+    stripeCustomerId: string,
+  ): Promise<OrganizationBilling | null>;
+
+  abstract findByStripeSubscriptionId(
+    stripeSubscriptionId: string,
+  ): Promise<OrganizationBilling | null>;
+
+  abstract reserveCheckoutIntent(input: {
+    organizationId: string;
+    plan: BillingPlan;
+    interval: BillingInterval;
+    now: Date;
+    expiresAt: Date;
+  }): Promise<CheckoutIntentReservation>;
+
+  abstract attachCheckoutSession(
+    organizationId: string,
+    details: CheckoutSessionDetails,
+  ): Promise<void>;
+
+  abstract markCheckoutCompleted(
+    organizationId: string,
+    stripeCustomerId: string,
+    stripeSubscriptionId: string,
+  ): Promise<void>;
+
+  abstract applySubscriptionSnapshot(
+    snapshot: SubscriptionSnapshot,
+  ): Promise<OrganizationBilling>;
+
+  abstract updateCustomerId(
+    organizationId: string,
+    stripeCustomerId: string,
+  ): Promise<void>;
+}

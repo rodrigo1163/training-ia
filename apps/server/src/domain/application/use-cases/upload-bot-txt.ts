@@ -9,6 +9,7 @@ import { BotRepository } from '../repositories/bot-repository';
 import { Uploader } from '../storage/uploader';
 import { InvalidDocumentSizeError } from './errors/invalid-document-size-error';
 import { InvalidDocumentTypeError } from './errors/invalid-document-type-error';
+import { QuotaService } from '../billing/quota-service';
 
 const MAX_TXT_SIZE = 10 * 1024 * 1024;
 
@@ -34,6 +35,7 @@ export class UploadBotTxtUseCase {
     private readonly documentsRepository: DocumentRepository,
     private readonly uploader: Uploader,
     private readonly botsRepository: BotRepository,
+    private readonly quotas?: QuotaService,
   ) { }
 
   async execute({
@@ -79,12 +81,15 @@ export class UploadBotTxtUseCase {
 
     document.startProcessing();
 
-    await this.uploader.upload({
-      key: storageKey,
-      contentType: 'text/plain',
-      body,
-    });
-    await this.documentsRepository.create(document);
+    const operation = async () => {
+      await this.uploader.upload({ key: storageKey, contentType: 'text/plain', body });
+      await this.documentsRepository.create(document);
+    };
+    if (this.quotas) {
+      await this.quotas.withSourceReservation({ organizationId: organizationMember.orgId.toString(), storageKeys: [storageKey], operation });
+    } else {
+      await operation();
+    }
 
     return right({ document });
   }

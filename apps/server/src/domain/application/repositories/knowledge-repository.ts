@@ -5,6 +5,7 @@ export interface FindRelevantKnowledgeChunksInput {
   embedding: number[];
   model: string;
   limit: number;
+  documentIds?: string[];
 }
 
 export abstract class KnowledgeRepository {

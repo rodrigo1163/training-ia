@@ -106,6 +106,16 @@ export class PrismaDocumentRepository implements DocumentRepository {
     return result._sum.size ?? 0;
   }
 
+  async findOldestIdsByOrganizationId(organizationId: string, limit: number) {
+    const documents = await this.prisma.document.findMany({
+      where: { bot: { organizationId } },
+      orderBy: [{ createdAt: 'asc' }, { id: 'asc' }],
+      take: limit,
+      select: { id: true },
+    });
+    return documents.map((document) => document.id);
+  }
+
   private buildListWhere(
     botId: string,
     search?: string,

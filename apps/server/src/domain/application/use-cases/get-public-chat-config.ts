@@ -7,6 +7,7 @@ import type { Bot } from '../../enterprise/entities/bot';
 import { ChatRepository } from '../repositories/chat-repository';
 import { GeneratedStarterQuestionRepository } from '../repositories/generated-starter-question-repository';
 import { selectStarterQuestions } from './select-starter-questions';
+import { EffectivePlanService } from '../billing/effective-plan-service';
 
 type GetPublicChatConfigUseCaseResponse = Either<
   PublicChatNotFoundError,
@@ -20,6 +21,7 @@ export class GetPublicChatConfigUseCase {
     private readonly bots: BotRepository,
     private readonly chats: ChatRepository,
     private readonly generatedQuestions: GeneratedStarterQuestionRepository,
+    private readonly effectivePlans?: EffectivePlanService,
   ) {}
 
   async execute(input: {
@@ -37,6 +39,16 @@ export class GetPublicChatConfigUseCase {
     const bot = await this.bots.findById(deployment.botId.toString());
 
     if (!bot) return left(new PublicChatNotFoundError());
+
+    if (this.effectivePlans) {
+      const plan = await this.effectivePlans.resolve(bot.orgId.toString());
+      const eligibleBots = (await this.bots.findManyByOrgId(bot.orgId.toString()))
+        .sort((leftBot, rightBot) => leftBot.createdAt.getTime() - rightBot.createdAt.getTime())
+        .slice(0, plan.limits.maxBots);
+      if (!eligibleBots.some((eligibleBot) => eligibleBot.id.equals(bot.id))) {
+        return left(new PublicChatNotFoundError());
+      }
+    }
 
     if (input.conversationId !== undefined) {
       const conversation = await this.chats.findConversationByIdAndDeploymentId(

@@ -1,0 +1,76 @@
+import { Injectable } from '@nestjs/common';
+import { BillingSubscriptionAlreadyExistsError, BillingTrialAlreadyUsedError } from '../billing/errors';
+import { OrganizationBillingRepository } from '../billing/billing-repository';
+import { StripeBilling } from '../billing/stripe-billing';
+import type { BillingInterval, BillingPlan } from '../../enterprise/value-objects/billing-plan';
+
+export interface CreateBillingCheckoutRequest {
+  organizationId: string;
+  plan: Exclude<BillingPlan, 'free'>;
+  interval: BillingInterval;
+}
+
+@Injectable()
+export class CreateBillingCheckoutUseCase {
+  constructor(
+    private readonly billing: OrganizationBillingRepository,
+    private readonly stripe: StripeBilling,
+  ) {}
+
+  async execute(input: CreateBillingCheckoutRequest) {
+    const current = await this.billing.ensureForOrganization(input.organizationId);
+
+    if (
+      current.stripeSubscriptionId &&
+      current.subscriptionStatus !== 'canceled' &&
+      current.subscriptionStatus !== 'incomplete_expired'
+    ) {
+      throw new BillingSubscriptionAlreadyExistsError();
+    }
+
+    const now = new Date();
+    const expiresAt = new Date(now.getTime() + 24 * 60 * 60 * 1000);
+    const intent = await this.billing.reserveCheckoutIntent({
+      organizationId: input.organizationId,
+      plan: input.plan,
+      interval: input.interval,
+      now,
+      expiresAt,
+    });
+
+    if (intent.existingSessionUrl) {
+      return { url: intent.existingSessionUrl, reused: true };
+    }
+
+    if (current.trialUsedAt !== null && intent.includeTrial) {
+      throw new BillingTrialAlreadyUsedError();
+    }
+
+    let customerId = current.stripeCustomerId;
+    if (!customerId) {
+      const customer = await this.stripe.createCustomer({
+        organizationId: input.organizationId,
+      });
+      customerId = customer.id;
+      await this.billing.updateCustomerId(input.organizationId, customerId);
+    }
+
+    const session = await this.stripe.createCheckoutSession({
+      customerId,
+      priceId: this.stripe.getPriceId(input.plan, input.interval),
+      organizationId: input.organizationId,
+      intentId: intent.intentId,
+      includeTrial: intent.includeTrial,
+      idempotencyKey: `checkout:${input.organizationId}:${intent.intentId}`,
+    });
+
+    await this.billing.attachCheckoutSession(input.organizationId, {
+      intentId: intent.intentId,
+      sessionId: session.id,
+      url: session.url,
+      expiresAt: session.expiresAt,
+    });
+
+    return { url: session.url, reused: false };
+  }
+}

@@ -1,0 +1,58 @@
+import { UniqueEntityId } from '@/core/entities/unique-entity-id';
+import { OrganizationBilling } from '@/domain/enterprise/entities/organization-billing';
+import type {
+  BillingInterval,
+  BillingPlan,
+  BillingSubscriptionStatus,
+} from '@/domain/enterprise/value-objects/billing-plan';
+import type { OrganizationBilling as PrismaOrganizationBilling } from '../../../../../prisma/generated/prisma/client';
+
+const planToDomain = (value: string | null): BillingPlan | null =>
+  value ? value.toLowerCase() as BillingPlan : null;
+
+const intervalToDomain = (value: string | null): BillingInterval | null =>
+  value ? value.toLowerCase() as BillingInterval : null;
+
+const statusToDomain = (value: string | null): BillingSubscriptionStatus | null =>
+  value ? value.toLowerCase() as BillingSubscriptionStatus : null;
+
+const checkoutStatusToDomain = (
+  value: string | null,
+): 'open' | 'completed' | 'expired' | 'canceled' | null =>
+  value ? value.toLowerCase() as 'open' | 'completed' | 'expired' | 'canceled' : null;
+
+export class PrismaOrganizationBillingMapper {
+  static toDomain(raw: PrismaOrganizationBilling) {
+    return OrganizationBilling.create(
+      {
+        organizationId: new UniqueEntityId(raw.organizationId),
+        stripeCustomerId: raw.stripeCustomerId,
+        stripeSubscriptionId: raw.stripeSubscriptionId,
+        contractedPlan: planToDomain(raw.contractedPlan),
+        billingInterval: intervalToDomain(raw.billingInterval),
+        subscriptionStatus: statusToDomain(raw.subscriptionStatus),
+        trialUsedAt: raw.trialUsedAt,
+        trialEndsAt: raw.trialEndsAt,
+        currentPeriodStart: raw.currentPeriodStart,
+        currentPeriodEnd: raw.currentPeriodEnd,
+        cancelAtPeriodEnd: raw.cancelAtPeriodEnd,
+        pastDueSince: raw.pastDueSince,
+        gracePeriodEndsAt: raw.gracePeriodEndsAt,
+        quotaAnchorAt: raw.quotaAnchorAt,
+        quotaAnchorDay: raw.quotaAnchorDay,
+        lastStripeEventCreatedAt: raw.lastStripeEventCreatedAt,
+        activeCheckoutIntentId: raw.activeCheckoutIntentId,
+        activeCheckoutSessionId: raw.activeCheckoutSessionId,
+        activeCheckoutUrl: raw.activeCheckoutUrl,
+        activeCheckoutPlan: planToDomain(raw.activeCheckoutPlan),
+        activeCheckoutInterval: intervalToDomain(raw.activeCheckoutInterval),
+        activeCheckoutExpiresAt: raw.activeCheckoutExpiresAt,
+        activeCheckoutIncludeTrial: raw.activeCheckoutIncludeTrial,
+        activeCheckoutStatus: checkoutStatusToDomain(raw.activeCheckoutStatus),
+        createdAt: raw.createdAt,
+        updatedAt: raw.updatedAt,
+      },
+      new UniqueEntityId(raw.id),
+    );
+  }
+}

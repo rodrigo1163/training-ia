@@ -7,5 +7,6 @@ export abstract class KnowledgeRetriever {
     botId: string;
     query: string;
     limit?: number;
+    documentIds?: string[];
   }): Promise<KnowledgeChunk[]>;
 }

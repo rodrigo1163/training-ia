@@ -43,6 +43,26 @@ export type Verification = Prisma.VerificationModel
  */
 export type Organization = Prisma.OrganizationModel
 /**
+ * Model OrganizationBilling
+ * 
+ */
+export type OrganizationBilling = Prisma.OrganizationBillingModel
+/**
+ * Model OrganizationQuotaPeriod
+ * 
+ */
+export type OrganizationQuotaPeriod = Prisma.OrganizationQuotaPeriodModel
+/**
+ * Model SourceQuotaReservation
+ * 
+ */
+export type SourceQuotaReservation = Prisma.SourceQuotaReservationModel
+/**
+ * Model BillingWebhookEvent
+ * 
+ */
+export type BillingWebhookEvent = Prisma.BillingWebhookEventModel
+/**
  * Model Bot
  * 
  */

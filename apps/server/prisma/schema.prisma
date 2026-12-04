@@ -82,8 +82,141 @@ model Organization {
   members     Member[]
   invitations Invitation[]
   bots        Bot[]
+  billing     OrganizationBilling?
 
   @@map("organization")
+}
+
+enum BillingPlan {
+  FREE
+  BASIC
+  STANDARD
+  PREMIUM
+  ENTERPRISE
+}
+
+enum BillingInterval {
+  MONTH
+  YEAR
+}
+
+enum BillingSubscriptionStatus {
+  TRIALING
+  ACTIVE
+  PAST_DUE
+  UNPAID
+  INCOMPLETE
+  INCOMPLETE_EXPIRED
+  PAUSED
+  CANCELED
+}
+
+enum CheckoutIntentStatus {
+  OPEN
+  COMPLETED
+  EXPIRED
+  CANCELED
+}
+
+enum SourceReservationStatus {
+  RESERVED
+  COMMITTED
+  RELEASED
+}
+
+enum BillingWebhookEventStatus {
+  RECEIVED
+  PROCESSING
+  PROCESSED
+  FAILED
+}
+
+model OrganizationBilling {
+  id                       String                    @id
+  organizationId           String                    @unique
+  stripeCustomerId         String?                   @unique
+  stripeSubscriptionId     String?                   @unique
+  contractedPlan           BillingPlan?
+  billingInterval          BillingInterval?
+  subscriptionStatus       BillingSubscriptionStatus?
+  trialUsedAt              DateTime?
+  trialEndsAt              DateTime?
+  currentPeriodStart       DateTime?
+  currentPeriodEnd         DateTime?
+  cancelAtPeriodEnd        Boolean                   @default(false)
+  pastDueSince             DateTime?
+  gracePeriodEndsAt        DateTime?
+  quotaAnchorAt            DateTime
+  quotaAnchorDay           Int
+  lastStripeEventCreatedAt DateTime?
+  activeCheckoutIntentId   String?                   @unique
+  activeCheckoutSessionId  String?                   @unique
+  activeCheckoutUrl        String?                   @db.Text
+  activeCheckoutPlan       BillingPlan?
+  activeCheckoutInterval   BillingInterval?
+  activeCheckoutExpiresAt  DateTime?
+  activeCheckoutIncludeTrial Boolean                 @default(false)
+  activeCheckoutStatus     CheckoutIntentStatus?
+  createdAt                DateTime                  @default(now())
+  updatedAt                DateTime                  @updatedAt
+  organization             Organization              @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  quotaPeriods             OrganizationQuotaPeriod[]
+  sourceReservations       SourceQuotaReservation[]
+
+  @@index([subscriptionStatus])
+  @@index([stripeCustomerId])
+  @@map("organization_billing")
+}
+
+model OrganizationQuotaPeriod {
+  id             String              @id
+  organizationId String
+  periodStart    DateTime
+  periodEnd      DateTime
+  messagesUsed   Int                 @default(0)
+  createdAt      DateTime            @default(now())
+  updatedAt      DateTime            @updatedAt
+  organization   OrganizationBilling @relation(fields: [organizationId], references: [organizationId], onDelete: Cascade)
+
+  @@unique([organizationId, periodStart, periodEnd])
+  @@index([organizationId, periodEnd])
+  @@map("organization_quota_period")
+}
+
+model SourceQuotaReservation {
+  id             String                  @id
+  organizationId String
+  quantity       Int
+  status         SourceReservationStatus @default(RESERVED)
+  storageKeys    String[]                @default([])
+  expiresAt      DateTime
+  createdAt      DateTime                @default(now())
+  updatedAt      DateTime                @updatedAt
+  committedAt    DateTime?
+  organization   OrganizationBilling     @relation(fields: [organizationId], references: [organizationId], onDelete: Cascade)
+
+  @@index([organizationId, status])
+  @@index([expiresAt, status])
+  @@map("source_quota_reservation")
+}
+
+model BillingWebhookEvent {
+  id             String                    @id
+  stripeEventId  String                    @unique
+  type           String
+  objectId       String?
+  organizationId String?
+  status         BillingWebhookEventStatus @default(RECEIVED)
+  attempts       Int                       @default(0)
+  lastError      String?                   @db.Text
+  receivedAt     DateTime                  @default(now())
+  processedAt    DateTime?
+  createdAt      DateTime                  @default(now())
+  updatedAt      DateTime                  @updatedAt
+
+  @@index([status, receivedAt])
+  @@index([organizationId, receivedAt])
+  @@map("billing_webhook_event")
 }
 
 enum BotPersonality {

@@ -1,0 +1,147 @@
+import { Injectable } from '@nestjs/common';
+import { BillingPolicy } from '../billing/billing-policy';
+import { OrganizationBillingRepository, type SubscriptionSnapshot } from '../billing/billing-repository';
+import { StripeBilling } from '../billing/stripe-billing';
+import { BillingWebhookRepository } from '../billing/webhook-repository';
+import { isBillingInterval, isBillingPlan, isBillingSubscriptionStatus } from '../../enterprise/value-objects/billing-plan';
+
+@Injectable()
+export class HandleStripeWebhookUseCase {
+  constructor(
+    private readonly stripe: StripeBilling,
+    private readonly billing: OrganizationBillingRepository,
+    private readonly events: BillingWebhookRepository,
+    private readonly policy: BillingPolicy,
+  ) {}
+
+  async execute(rawBody: Buffer, signature: string) {
+    const event = await this.stripe.constructEvent(rawBody, signature);
+    const registration = await this.events.register({
+      eventId: event.id,
+      type: event.type,
+      objectId: event.objectId,
+      receivedAt: event.createdAt,
+    });
+
+    if (registration === 'processed') return { received: true, duplicate: true };
+
+    try {
+      const current = await this.findBilling(event.organizationId, event.customerId, event.subscriptionId);
+      if (!current) {
+        await this.events.markProcessed(event.id);
+        return { received: true, ignored: true };
+      }
+
+      if (
+        event.type === 'checkout.session.completed' &&
+        event.customerId &&
+        event.subscriptionId
+      ) {
+        await this.billing.markCheckoutCompleted(
+          current.organizationId.toString(),
+          event.customerId,
+          event.subscriptionId,
+        );
+      }
+
+      const subscription = event.subscriptionId
+        ? await this.stripe.retrieveSubscription(event.subscriptionId)
+        : null;
+      if (!subscription && !isSubscriptionLifecycleEvent(event.type)) {
+        await this.events.markProcessed(event.id);
+        return { received: true, ignored: true };
+      }
+      const snapshot = this.buildSnapshot(current, event, subscription);
+
+      await this.billing.applySubscriptionSnapshot(snapshot);
+      await this.events.markProcessed(event.id);
+      return { received: true, duplicate: false };
+    } catch (error) {
+      await this.events.markFailed(
+        event.id,
+        error instanceof Error ? error.message : String(error),
+      );
+      throw error;
+    }
+  }
+
+  private async findBilling(
+    organizationId: string | null,
+    customerId: string | null,
+    subscriptionId: string | null,
+  ) {
+    if (organizationId) {
+      return this.billing.findByOrganizationId(organizationId);
+    }
+    if (subscriptionId) {
+      const billing = await this.billing.findByStripeSubscriptionId(subscriptionId);
+      if (billing) return billing;
+    }
+    if (customerId) {
+      return this.billing.findByStripeCustomerId(customerId);
+    }
+    return null;
+  }
+
+  private buildSnapshot(
+    current: Awaited<ReturnType<OrganizationBillingRepository['ensureForOrganization']>>,
+    event: Awaited<ReturnType<StripeBilling['constructEvent']>>,
+    subscription: Awaited<ReturnType<StripeBilling['retrieveSubscription']>>,
+  ): SubscriptionSnapshot {
+    if (!subscription) {
+      return {
+        organizationId: current.organizationId.toString(),
+        stripeCustomerId: event.customerId ?? current.stripeCustomerId,
+        stripeSubscriptionId: event.subscriptionId ?? current.stripeSubscriptionId,
+        plan: null,
+        interval: null,
+        status: 'canceled',
+        trialEndsAt: null,
+        currentPeriodStart: current.currentPeriodStart,
+        currentPeriodEnd: current.currentPeriodEnd,
+        cancelAtPeriodEnd: false,
+        pastDueSince: null,
+        gracePeriodEndsAt: null,
+        eventCreatedAt: event.createdAt,
+      };
+    }
+
+    if (!subscription.plan || !subscription.interval) {
+      throw new Error('O price da assinatura não está mapeado no catálogo local.');
+    }
+
+    const rawStatus = event.type === 'invoice.payment_failed'
+      ? 'past_due'
+      : subscription.status;
+    const status = isBillingSubscriptionStatus(rawStatus)
+      ? rawStatus
+      : 'incomplete';
+    const pastDueSince = status === 'past_due'
+      ? current.pastDueSince ?? event.createdAt
+      : null;
+    const gracePeriodEndsAt = pastDueSince
+      ? new Date(pastDueSince.getTime() + this.policy.pastDueGraceDays * 24 * 60 * 60 * 1000)
+      : null;
+
+    return {
+      organizationId: current.organizationId.toString(),
+      stripeCustomerId: subscription.customerId,
+      stripeSubscriptionId: subscription.id,
+      plan: isBillingPlan(subscription.plan) ? subscription.plan : null,
+      interval: isBillingInterval(subscription.interval) ? subscription.interval : null,
+      status,
+      trialEndsAt: subscription.trialEnd,
+      currentPeriodStart: subscription.currentPeriodStart,
+      currentPeriodEnd: subscription.currentPeriodEnd,
+      cancelAtPeriodEnd: subscription.cancelAtPeriodEnd,
+      pastDueSince,
+      gracePeriodEndsAt,
+      eventCreatedAt: event.createdAt,
+    };
+  }
+}
+
+function isSubscriptionLifecycleEvent(type: string) {
+  return type === 'customer.subscription.deleted' ||
+    type === 'customer.subscription.paused';
+}

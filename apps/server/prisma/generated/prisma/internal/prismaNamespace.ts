@@ -402,6 +402,10 @@ export const ModelName = {
   Account: 'Account',
   Verification: 'Verification',
   Organization: 'Organization',
+  OrganizationBilling: 'OrganizationBilling',
+  OrganizationQuotaPeriod: 'OrganizationQuotaPeriod',
+  SourceQuotaReservation: 'SourceQuotaReservation',
+  BillingWebhookEvent: 'BillingWebhookEvent',
   Bot: 'Bot',
   BotDeployment: 'BotDeployment',
   ChatConversation: 'ChatConversation',
@@ -431,7 +435,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "session" | "account" | "verification" | "organization" | "bot" | "botDeployment" | "chatConversation" | "chatDailyUsage" | "botGeneratedStarterQuestion" | "botGeneratedStarterQuestionUsage" | "chatMessage" | "chatMessageCitation" | "document" | "documentContent" | "documentChunk" | "documentChunkEmbedding" | "member" | "invitation"
+    modelProps: "user" | "session" | "account" | "verification" | "organization" | "organizationBilling" | "organizationQuotaPeriod" | "sourceQuotaReservation" | "billingWebhookEvent" | "bot" | "botDeployment" | "chatConversation" | "chatDailyUsage" | "botGeneratedStarterQuestion" | "botGeneratedStarterQuestionUsage" | "chatMessage" | "chatMessageCitation" | "document" | "documentContent" | "documentChunk" | "documentChunkEmbedding" | "member" | "invitation"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -802,6 +806,302 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.OrganizationCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.OrganizationCountAggregateOutputType> | number
+        }
+      }
+    }
+    OrganizationBilling: {
+      payload: Prisma.$OrganizationBillingPayload<ExtArgs>
+      fields: Prisma.OrganizationBillingFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.OrganizationBillingFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrganizationBillingPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.OrganizationBillingFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrganizationBillingPayload>
+        }
+        findFirst: {
+          args: Prisma.OrganizationBillingFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrganizationBillingPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.OrganizationBillingFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrganizationBillingPayload>
+        }
+        findMany: {
+          args: Prisma.OrganizationBillingFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrganizationBillingPayload>[]
+        }
+        create: {
+          args: Prisma.OrganizationBillingCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrganizationBillingPayload>
+        }
+        createMany: {
+          args: Prisma.OrganizationBillingCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.OrganizationBillingCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrganizationBillingPayload>[]
+        }
+        delete: {
+          args: Prisma.OrganizationBillingDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrganizationBillingPayload>
+        }
+        update: {
+          args: Prisma.OrganizationBillingUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrganizationBillingPayload>
+        }
+        deleteMany: {
+          args: Prisma.OrganizationBillingDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.OrganizationBillingUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.OrganizationBillingUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrganizationBillingPayload>[]
+        }
+        upsert: {
+          args: Prisma.OrganizationBillingUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrganizationBillingPayload>
+        }
+        aggregate: {
+          args: Prisma.OrganizationBillingAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateOrganizationBilling>
+        }
+        groupBy: {
+          args: Prisma.OrganizationBillingGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.OrganizationBillingGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.OrganizationBillingCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.OrganizationBillingCountAggregateOutputType> | number
+        }
+      }
+    }
+    OrganizationQuotaPeriod: {
+      payload: Prisma.$OrganizationQuotaPeriodPayload<ExtArgs>
+      fields: Prisma.OrganizationQuotaPeriodFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.OrganizationQuotaPeriodFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrganizationQuotaPeriodPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.OrganizationQuotaPeriodFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrganizationQuotaPeriodPayload>
+        }
+        findFirst: {
+          args: Prisma.OrganizationQuotaPeriodFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrganizationQuotaPeriodPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.OrganizationQuotaPeriodFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrganizationQuotaPeriodPayload>
+        }
+        findMany: {
+          args: Prisma.OrganizationQuotaPeriodFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrganizationQuotaPeriodPayload>[]
+        }
+        create: {
+          args: Prisma.OrganizationQuotaPeriodCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrganizationQuotaPeriodPayload>
+        }
+        createMany: {
+          args: Prisma.OrganizationQuotaPeriodCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.OrganizationQuotaPeriodCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrganizationQuotaPeriodPayload>[]
+        }
+        delete: {
+          args: Prisma.OrganizationQuotaPeriodDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrganizationQuotaPeriodPayload>
+        }
+        update: {
+          args: Prisma.OrganizationQuotaPeriodUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrganizationQuotaPeriodPayload>
+        }
+        deleteMany: {
+          args: Prisma.OrganizationQuotaPeriodDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.OrganizationQuotaPeriodUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.OrganizationQuotaPeriodUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrganizationQuotaPeriodPayload>[]
+        }
+        upsert: {
+          args: Prisma.OrganizationQuotaPeriodUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrganizationQuotaPeriodPayload>
+        }
+        aggregate: {
+          args: Prisma.OrganizationQuotaPeriodAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateOrganizationQuotaPeriod>
+        }
+        groupBy: {
+          args: Prisma.OrganizationQuotaPeriodGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.OrganizationQuotaPeriodGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.OrganizationQuotaPeriodCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.OrganizationQuotaPeriodCountAggregateOutputType> | number
+        }
+      }
+    }
+    SourceQuotaReservation: {
+      payload: Prisma.$SourceQuotaReservationPayload<ExtArgs>
+      fields: Prisma.SourceQuotaReservationFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SourceQuotaReservationFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SourceQuotaReservationPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SourceQuotaReservationFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SourceQuotaReservationPayload>
+        }
+        findFirst: {
+          args: Prisma.SourceQuotaReservationFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SourceQuotaReservationPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SourceQuotaReservationFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SourceQuotaReservationPayload>
+        }
+        findMany: {
+          args: Prisma.SourceQuotaReservationFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SourceQuotaReservationPayload>[]
+        }
+        create: {
+          args: Prisma.SourceQuotaReservationCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SourceQuotaReservationPayload>
+        }
+        createMany: {
+          args: Prisma.SourceQuotaReservationCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SourceQuotaReservationCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SourceQuotaReservationPayload>[]
+        }
+        delete: {
+          args: Prisma.SourceQuotaReservationDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SourceQuotaReservationPayload>
+        }
+        update: {
+          args: Prisma.SourceQuotaReservationUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SourceQuotaReservationPayload>
+        }
+        deleteMany: {
+          args: Prisma.SourceQuotaReservationDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SourceQuotaReservationUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SourceQuotaReservationUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SourceQuotaReservationPayload>[]
+        }
+        upsert: {
+          args: Prisma.SourceQuotaReservationUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SourceQuotaReservationPayload>
+        }
+        aggregate: {
+          args: Prisma.SourceQuotaReservationAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSourceQuotaReservation>
+        }
+        groupBy: {
+          args: Prisma.SourceQuotaReservationGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SourceQuotaReservationGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SourceQuotaReservationCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SourceQuotaReservationCountAggregateOutputType> | number
+        }
+      }
+    }
+    BillingWebhookEvent: {
+      payload: Prisma.$BillingWebhookEventPayload<ExtArgs>
+      fields: Prisma.BillingWebhookEventFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.BillingWebhookEventFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BillingWebhookEventPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.BillingWebhookEventFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BillingWebhookEventPayload>
+        }
+        findFirst: {
+          args: Prisma.BillingWebhookEventFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BillingWebhookEventPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.BillingWebhookEventFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BillingWebhookEventPayload>
+        }
+        findMany: {
+          args: Prisma.BillingWebhookEventFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BillingWebhookEventPayload>[]
+        }
+        create: {
+          args: Prisma.BillingWebhookEventCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BillingWebhookEventPayload>
+        }
+        createMany: {
+          args: Prisma.BillingWebhookEventCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.BillingWebhookEventCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BillingWebhookEventPayload>[]
+        }
+        delete: {
+          args: Prisma.BillingWebhookEventDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BillingWebhookEventPayload>
+        }
+        update: {
+          args: Prisma.BillingWebhookEventUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BillingWebhookEventPayload>
+        }
+        deleteMany: {
+          args: Prisma.BillingWebhookEventDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.BillingWebhookEventUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.BillingWebhookEventUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BillingWebhookEventPayload>[]
+        }
+        upsert: {
+          args: Prisma.BillingWebhookEventUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BillingWebhookEventPayload>
+        }
+        aggregate: {
+          args: Prisma.BillingWebhookEventAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateBillingWebhookEvent>
+        }
+        groupBy: {
+          args: Prisma.BillingWebhookEventGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BillingWebhookEventGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.BillingWebhookEventCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BillingWebhookEventCountAggregateOutputType> | number
         }
       }
     }
@@ -1951,6 +2251,85 @@ export const OrganizationScalarFieldEnum = {
 export type OrganizationScalarFieldEnum = (typeof OrganizationScalarFieldEnum)[keyof typeof OrganizationScalarFieldEnum]
 
 
+export const OrganizationBillingScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  stripeCustomerId: 'stripeCustomerId',
+  stripeSubscriptionId: 'stripeSubscriptionId',
+  contractedPlan: 'contractedPlan',
+  billingInterval: 'billingInterval',
+  subscriptionStatus: 'subscriptionStatus',
+  trialUsedAt: 'trialUsedAt',
+  trialEndsAt: 'trialEndsAt',
+  currentPeriodStart: 'currentPeriodStart',
+  currentPeriodEnd: 'currentPeriodEnd',
+  cancelAtPeriodEnd: 'cancelAtPeriodEnd',
+  pastDueSince: 'pastDueSince',
+  gracePeriodEndsAt: 'gracePeriodEndsAt',
+  quotaAnchorAt: 'quotaAnchorAt',
+  quotaAnchorDay: 'quotaAnchorDay',
+  lastStripeEventCreatedAt: 'lastStripeEventCreatedAt',
+  activeCheckoutIntentId: 'activeCheckoutIntentId',
+  activeCheckoutSessionId: 'activeCheckoutSessionId',
+  activeCheckoutUrl: 'activeCheckoutUrl',
+  activeCheckoutPlan: 'activeCheckoutPlan',
+  activeCheckoutInterval: 'activeCheckoutInterval',
+  activeCheckoutExpiresAt: 'activeCheckoutExpiresAt',
+  activeCheckoutIncludeTrial: 'activeCheckoutIncludeTrial',
+  activeCheckoutStatus: 'activeCheckoutStatus',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type OrganizationBillingScalarFieldEnum = (typeof OrganizationBillingScalarFieldEnum)[keyof typeof OrganizationBillingScalarFieldEnum]
+
+
+export const OrganizationQuotaPeriodScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  periodStart: 'periodStart',
+  periodEnd: 'periodEnd',
+  messagesUsed: 'messagesUsed',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type OrganizationQuotaPeriodScalarFieldEnum = (typeof OrganizationQuotaPeriodScalarFieldEnum)[keyof typeof OrganizationQuotaPeriodScalarFieldEnum]
+
+
+export const SourceQuotaReservationScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  quantity: 'quantity',
+  status: 'status',
+  storageKeys: 'storageKeys',
+  expiresAt: 'expiresAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  committedAt: 'committedAt'
+} as const
+
+export type SourceQuotaReservationScalarFieldEnum = (typeof SourceQuotaReservationScalarFieldEnum)[keyof typeof SourceQuotaReservationScalarFieldEnum]
+
+
+export const BillingWebhookEventScalarFieldEnum = {
+  id: 'id',
+  stripeEventId: 'stripeEventId',
+  type: 'type',
+  objectId: 'objectId',
+  organizationId: 'organizationId',
+  status: 'status',
+  attempts: 'attempts',
+  lastError: 'lastError',
+  receivedAt: 'receivedAt',
+  processedAt: 'processedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type BillingWebhookEventScalarFieldEnum = (typeof BillingWebhookEventScalarFieldEnum)[keyof typeof BillingWebhookEventScalarFieldEnum]
+
+
 export const BotScalarFieldEnum = {
   id: 'id',
   organizationId: 'organizationId',
@@ -2259,6 +2638,104 @@ export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaM
 
 
 /**
+ * Reference to a field of type 'BillingPlan'
+ */
+export type EnumBillingPlanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BillingPlan'>
+    
+
+
+/**
+ * Reference to a field of type 'BillingPlan[]'
+ */
+export type ListEnumBillingPlanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BillingPlan[]'>
+    
+
+
+/**
+ * Reference to a field of type 'BillingInterval'
+ */
+export type EnumBillingIntervalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BillingInterval'>
+    
+
+
+/**
+ * Reference to a field of type 'BillingInterval[]'
+ */
+export type ListEnumBillingIntervalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BillingInterval[]'>
+    
+
+
+/**
+ * Reference to a field of type 'BillingSubscriptionStatus'
+ */
+export type EnumBillingSubscriptionStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BillingSubscriptionStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'BillingSubscriptionStatus[]'
+ */
+export type ListEnumBillingSubscriptionStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BillingSubscriptionStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Int'
+ */
+export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
+    
+
+
+/**
+ * Reference to a field of type 'Int[]'
+ */
+export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
+    
+
+
+/**
+ * Reference to a field of type 'CheckoutIntentStatus'
+ */
+export type EnumCheckoutIntentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CheckoutIntentStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'CheckoutIntentStatus[]'
+ */
+export type ListEnumCheckoutIntentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CheckoutIntentStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'SourceReservationStatus'
+ */
+export type EnumSourceReservationStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SourceReservationStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'SourceReservationStatus[]'
+ */
+export type ListEnumSourceReservationStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SourceReservationStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'BillingWebhookEventStatus'
+ */
+export type EnumBillingWebhookEventStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BillingWebhookEventStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'BillingWebhookEventStatus[]'
+ */
+export type ListEnumBillingWebhookEventStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BillingWebhookEventStatus[]'>
+    
+
+
+/**
  * Reference to a field of type 'BotPersonality'
  */
 export type EnumBotPersonalityFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BotPersonality'>
@@ -2283,20 +2760,6 @@ export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'J
  * Reference to a field of type 'QueryMode'
  */
 export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
-    
-
-
-/**
- * Reference to a field of type 'Int'
- */
-export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
-    
-
-
-/**
- * Reference to a field of type 'Int[]'
- */
-export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
     
 
 
@@ -2539,6 +3002,10 @@ export type GlobalOmitConfig = {
   account?: Prisma.AccountOmit
   verification?: Prisma.VerificationOmit
   organization?: Prisma.OrganizationOmit
+  organizationBilling?: Prisma.OrganizationBillingOmit
+  organizationQuotaPeriod?: Prisma.OrganizationQuotaPeriodOmit
+  sourceQuotaReservation?: Prisma.SourceQuotaReservationOmit
+  billingWebhookEvent?: Prisma.BillingWebhookEventOmit
   bot?: Prisma.BotOmit
   botDeployment?: Prisma.BotDeploymentOmit
   chatConversation?: Prisma.ChatConversationOmit

@@ -89,6 +89,22 @@ import { UserProfileUpdater } from '@/domain/application/auth/user-profile-updat
 import { UploadUserAvatarUseCase } from '@/domain/application/use-cases/upload-user-avatar';
 import { UploadOrganizationLogoUseCase } from '@/domain/application/use-cases/upload-organization-logo';
 import { BetterAuthUserProfileUpdater } from '@/infra/auth/better-auth-user-profile-updater';
+import { StripeModule } from '@/infra/billing/stripe/stripe.module';
+import { EnvModule } from '@/infra/env/env.module';
+import { EnvService } from '@/infra/env/env.service';
+import { BillingPolicy } from '@/domain/application/billing/billing-policy';
+import { EffectivePlanService } from '@/domain/application/billing/effective-plan-service';
+import { QuotaService } from '@/domain/application/billing/quota-service';
+import { CreateBillingCheckoutUseCase } from '@/domain/application/use-cases/create-billing-checkout';
+import { CreateBillingPortalUseCase } from '@/domain/application/use-cases/create-billing-portal';
+import { GetBillingUseCase } from '@/domain/application/use-cases/get-billing';
+import { HandleStripeWebhookUseCase } from '@/domain/application/use-cases/handle-stripe-webhook';
+import { OrganizationOwnerGuard } from './guards/organization-owner.guard';
+import { EntitlementGuard } from './guards/entitlement.guard';
+import { CreateBillingCheckoutController } from './controllers/create-billing-checkout.controller';
+import { CreateBillingPortalController } from './controllers/create-billing-portal.controller';
+import { GetBillingController } from './controllers/get-billing.controller';
+import { StripeWebhookController } from './controllers/stripe-webhook.controller';
 
 @Module({
   imports: [
@@ -97,6 +113,8 @@ import { BetterAuthUserProfileUpdater } from '@/infra/auth/better-auth-user-prof
     AiModule,
     ContentModule,
     MessagingModule,
+    StripeModule,
+    EnvModule,
   ],
   controllers: [
     UploadPdfBotController,
@@ -142,6 +160,10 @@ import { BetterAuthUserProfileUpdater } from '@/infra/auth/better-auth-user-prof
     GetPublicUserAvatarController,
     UploadOrganizationLogoController,
     GetPublicOrganizationLogoController,
+    CreateBillingCheckoutController,
+    CreateBillingPortalController,
+    GetBillingController,
+    StripeWebhookController,
   ],
   providers: [
     UploadBotPdfUseCase,
@@ -188,6 +210,21 @@ import { BetterAuthUserProfileUpdater } from '@/infra/auth/better-auth-user-prof
     GetBotQuestionWeekdaysUseCase,
     GetBotQuestionTimelineUseCase,
     OrganizationGuard,
+    OrganizationOwnerGuard,
+    EntitlementGuard,
+    EffectivePlanService,
+    QuotaService,
+    CreateBillingCheckoutUseCase,
+    CreateBillingPortalUseCase,
+    GetBillingUseCase,
+    HandleStripeWebhookUseCase,
+    {
+      provide: BillingPolicy,
+      inject: [EnvService],
+      useFactory: (env: EnvService) => ({
+        pastDueGraceDays: env.get('STRIPE_PAST_DUE_GRACE_DAYS'),
+      }),
+    },
   ],
 })
 export class HttpModule {}

@@ -3,7 +3,7 @@ import { AllowAnonymous } from '@thallesp/nestjs-better-auth';
 import type { Request, Response } from 'express';
 import z from 'zod';
 import { SendBotMessageUseCase, type SendBotMessageEvent } from '@/domain/application/use-cases/send-bot-message';
-import { ChatDailyMessageLimitReachedError, ChatConversationMessageLimitReachedError, ConversationBusyError, DuplicateChatMessageError, OriginNotAllowedError, PublicChatNotFoundError } from '@/domain/application/use-cases/errors/public-chat-errors';
+import { ChatDailyMessageLimitReachedError, ChatConversationMessageLimitReachedError, ChatMonthlyMessageLimitReachedError, ConversationBusyError, DuplicateChatMessageError, OriginNotAllowedError, PublicChatNotFoundError } from '@/domain/application/use-cases/errors/public-chat-errors';
 import { ZodValidationPipe } from '@/infra/http/pipes/zod-validation-pipe';
 
 const bodySchema = z.object({
@@ -66,6 +66,8 @@ export class SendBotMessageController {
             code: error.code,
             message: error.message,
           }, HttpStatus.TOO_MANY_REQUESTS);
+        case error instanceof ChatMonthlyMessageLimitReachedError:
+          throw new HttpException({ code: 'billing_messages_quota_exceeded', message: error.message }, HttpStatus.TOO_MANY_REQUESTS);
         default:
           throw new BadRequestException(errorMessage);
       }

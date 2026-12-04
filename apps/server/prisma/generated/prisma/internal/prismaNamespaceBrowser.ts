@@ -56,6 +56,10 @@ export const ModelName = {
   Account: 'Account',
   Verification: 'Verification',
   Organization: 'Organization',
+  OrganizationBilling: 'OrganizationBilling',
+  OrganizationQuotaPeriod: 'OrganizationQuotaPeriod',
+  SourceQuotaReservation: 'SourceQuotaReservation',
+  BillingWebhookEvent: 'BillingWebhookEvent',
   Bot: 'Bot',
   BotDeployment: 'BotDeployment',
   ChatConversation: 'ChatConversation',
@@ -157,6 +161,85 @@ export const OrganizationScalarFieldEnum = {
 } as const
 
 export type OrganizationScalarFieldEnum = (typeof OrganizationScalarFieldEnum)[keyof typeof OrganizationScalarFieldEnum]
+
+
+export const OrganizationBillingScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  stripeCustomerId: 'stripeCustomerId',
+  stripeSubscriptionId: 'stripeSubscriptionId',
+  contractedPlan: 'contractedPlan',
+  billingInterval: 'billingInterval',
+  subscriptionStatus: 'subscriptionStatus',
+  trialUsedAt: 'trialUsedAt',
+  trialEndsAt: 'trialEndsAt',
+  currentPeriodStart: 'currentPeriodStart',
+  currentPeriodEnd: 'currentPeriodEnd',
+  cancelAtPeriodEnd: 'cancelAtPeriodEnd',
+  pastDueSince: 'pastDueSince',
+  gracePeriodEndsAt: 'gracePeriodEndsAt',
+  quotaAnchorAt: 'quotaAnchorAt',
+  quotaAnchorDay: 'quotaAnchorDay',
+  lastStripeEventCreatedAt: 'lastStripeEventCreatedAt',
+  activeCheckoutIntentId: 'activeCheckoutIntentId',
+  activeCheckoutSessionId: 'activeCheckoutSessionId',
+  activeCheckoutUrl: 'activeCheckoutUrl',
+  activeCheckoutPlan: 'activeCheckoutPlan',
+  activeCheckoutInterval: 'activeCheckoutInterval',
+  activeCheckoutExpiresAt: 'activeCheckoutExpiresAt',
+  activeCheckoutIncludeTrial: 'activeCheckoutIncludeTrial',
+  activeCheckoutStatus: 'activeCheckoutStatus',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type OrganizationBillingScalarFieldEnum = (typeof OrganizationBillingScalarFieldEnum)[keyof typeof OrganizationBillingScalarFieldEnum]
+
+
+export const OrganizationQuotaPeriodScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  periodStart: 'periodStart',
+  periodEnd: 'periodEnd',
+  messagesUsed: 'messagesUsed',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type OrganizationQuotaPeriodScalarFieldEnum = (typeof OrganizationQuotaPeriodScalarFieldEnum)[keyof typeof OrganizationQuotaPeriodScalarFieldEnum]
+
+
+export const SourceQuotaReservationScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  quantity: 'quantity',
+  status: 'status',
+  storageKeys: 'storageKeys',
+  expiresAt: 'expiresAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  committedAt: 'committedAt'
+} as const
+
+export type SourceQuotaReservationScalarFieldEnum = (typeof SourceQuotaReservationScalarFieldEnum)[keyof typeof SourceQuotaReservationScalarFieldEnum]
+
+
+export const BillingWebhookEventScalarFieldEnum = {
+  id: 'id',
+  stripeEventId: 'stripeEventId',
+  type: 'type',
+  objectId: 'objectId',
+  organizationId: 'organizationId',
+  status: 'status',
+  attempts: 'attempts',
+  lastError: 'lastError',
+  receivedAt: 'receivedAt',
+  processedAt: 'processedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type BillingWebhookEventScalarFieldEnum = (typeof BillingWebhookEventScalarFieldEnum)[keyof typeof BillingWebhookEventScalarFieldEnum]
 
 
 export const BotScalarFieldEnum = {

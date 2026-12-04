@@ -9,6 +9,7 @@ import { DocumentRepository } from '../repositories/document-repository';
 import { Uploader } from '../storage/uploader';
 import { InvalidDocumentSizeError } from './errors/invalid-document-size-error';
 import { InvalidDocumentTypeError } from './errors/invalid-document-type-error';
+import { QuotaService } from '../billing/quota-service';
 
 const DOCX_CONTENT_TYPE =
   'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
@@ -36,6 +37,7 @@ export class UploadBotDocxUseCase {
     private readonly documentsRepository: DocumentRepository,
     private readonly uploader: Uploader,
     private readonly botsRepository: BotRepository,
+    private readonly quotas?: QuotaService,
   ) { }
 
   async execute({
@@ -86,12 +88,15 @@ export class UploadBotDocxUseCase {
 
     document.startProcessing();
 
-    await this.uploader.upload({
-      key: storageKey,
-      contentType: DOCX_CONTENT_TYPE,
-      body,
-    });
-    await this.documentsRepository.create(document);
+    const operation = async () => {
+      await this.uploader.upload({ key: storageKey, contentType: DOCX_CONTENT_TYPE, body });
+      await this.documentsRepository.create(document);
+    };
+    if (this.quotas) {
+      await this.quotas.withSourceReservation({ organizationId: organizationMember.orgId.toString(), storageKeys: [storageKey], operation });
+    } else {
+      await operation();
+    }
 
     return right({ document });
   }

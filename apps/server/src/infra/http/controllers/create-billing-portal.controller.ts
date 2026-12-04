@@ -1,0 +1,28 @@
+import { BadRequestException, Controller, Param, Post, UseGuards } from '@nestjs/common';
+import { CreateBillingPortalUseCase } from '@/domain/application/use-cases/create-billing-portal';
+import { BillingPortalUnavailableError } from '@/domain/application/billing/errors';
+import { OrganizationGuard } from '../guards/organization.guard';
+import { OrganizationOwnerGuard } from '../guards/organization-owner.guard';
+import { OrganizationMemberContext } from '../decorators/organization-member.decorator';
+import type { OrganizationMember } from '@/domain/enterprise/entities/organization-member';
+
+@Controller('organization/:orgSlug/billing/portal')
+@UseGuards(OrganizationGuard, OrganizationOwnerGuard)
+export class CreateBillingPortalController {
+  constructor(private readonly createPortal: CreateBillingPortalUseCase) {}
+
+  @Post()
+  async handle(
+    @Param('orgSlug') _orgSlug: string,
+    @OrganizationMemberContext() member: OrganizationMember,
+  ) {
+    try {
+      return await this.createPortal.execute(member.orgId.toString());
+    } catch (error) {
+      if (error instanceof BillingPortalUnavailableError) {
+        throw new BadRequestException({ code: 'billing_portal_unavailable', message: error.message });
+      }
+      throw new BadRequestException('Não foi possível abrir o Customer Portal.');
+    }
+  }
+}

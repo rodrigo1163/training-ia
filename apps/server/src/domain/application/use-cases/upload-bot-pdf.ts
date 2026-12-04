@@ -9,6 +9,7 @@ import { InvalidDocumentTypeError } from './errors/invalid-document-type-error';
 import { Document } from '../../enterprise/entities/document';
 import { UniqueEntityId } from '@/core/entities/unique-entity-id'
 import type { OrganizationMember } from '../../enterprise/entities/organization-member';
+import { QuotaService } from '../billing/quota-service';
 
 const MAX_PDF_SIZE = 10 * 1024 * 1024;
 
@@ -36,6 +37,7 @@ export class UploadBotPdfUseCase {
     private readonly documentsRepository: DocumentRepository,
     private readonly uploader: Uploader,
     private readonly botsRepository: BotRepository,
+    private readonly quotas?: QuotaService,
   ) { }
 
   async execute({
@@ -86,13 +88,15 @@ export class UploadBotPdfUseCase {
     );
     document.startProcessing();
 
-    await this.uploader.upload({
-      key: storageKey,
-      contentType: 'application/pdf',
-      body,
-    });
-
-    await this.documentsRepository.create(document);
+    const operation = async () => {
+      await this.uploader.upload({ key: storageKey, contentType: 'application/pdf', body });
+      await this.documentsRepository.create(document);
+    };
+    if (this.quotas) {
+      await this.quotas.withSourceReservation({ organizationId: orgId, storageKeys: [storageKey], operation });
+    } else {
+      await operation();
+    }
 
     return right({ document });
   }

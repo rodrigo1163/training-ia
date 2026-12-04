@@ -47,3 +47,10 @@ export class ChatConversationMessageLimitReachedError extends ChatLimitReachedEr
     );
   }
 }
+
+export class ChatMonthlyMessageLimitReachedError extends Error {
+  constructor() {
+    super('A organização atingiu a quota mensal de mensagens do plano atual.');
+    this.name = 'ChatMonthlyMessageLimitReachedError';
+  }
+}
