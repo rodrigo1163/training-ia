@@ -34,6 +34,20 @@ const statusToPrisma = (value: BillingSubscriptionStatus | null) =>
     ? (value.toUpperCase() as keyof typeof PrismaBillingSubscriptionStatus)
     : null;
 
+type CheckoutIntentRow = {
+  id: string;
+  activeCheckoutIntentId: string | null;
+  activeCheckoutExternalId: string | null;
+  activeCheckoutProvider: string | null;
+  activeCheckoutUrl: string | null;
+  activeCheckoutExpiresAt: Date | null;
+  activeCheckoutStatus: string | null;
+  activeCheckoutPlan: string | null;
+  activeCheckoutInterval: string | null;
+  activeCheckoutIncludeTrial: boolean;
+  trialUsedAt: Date | null;
+};
+
 @Injectable()
 export class PrismaOrganizationBillingRepository extends OrganizationBillingRepository {
   constructor(private readonly prisma: PrismaService) {
@@ -110,21 +124,7 @@ export class PrismaOrganizationBillingRepository extends OrganizationBillingRepo
       `"${schema.replaceAll('"', '""')}"."organization_billing"`,
     );
     return this.prisma.$transaction(async (transaction) => {
-      const rows = await transaction.$queryRaw<
-        Array<{
-          id: string;
-          activeCheckoutIntentId: string | null;
-          activeCheckoutExternalId: string | null;
-          activeCheckoutProvider: string | null;
-          activeCheckoutUrl: string | null;
-          activeCheckoutExpiresAt: Date | null;
-          activeCheckoutStatus: string | null;
-          activeCheckoutPlan: string | null;
-          activeCheckoutInterval: string | null;
-          activeCheckoutIncludeTrial: boolean;
-          trialUsedAt: Date | null;
-        }>
-      >(Prisma.sql`
+      const rows = await transaction.$queryRaw<CheckoutIntentRow[]>(Prisma.sql`
         SELECT "id", "activeCheckoutIntentId", "activeCheckoutExternalId", "activeCheckoutProvider",
           "activeCheckoutUrl", "activeCheckoutExpiresAt", "activeCheckoutStatus",
           "activeCheckoutPlan", "activeCheckoutInterval", "activeCheckoutIncludeTrial",
