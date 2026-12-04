@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import type { OrganizationBillingRepository } from './billing-repository';
+import { OrganizationBillingRepository } from './billing-repository';
 import {
   getBillingPlanDefinition,
   type BillingFeature,

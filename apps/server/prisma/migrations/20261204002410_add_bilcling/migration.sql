@@ -1,0 +1,2 @@
+-- RenameIndex
+ALTER INDEX "organization_quota_period_organizationId_periodStart_periodEnd_" RENAME TO "organization_quota_period_organizationId_periodStart_period_key";
