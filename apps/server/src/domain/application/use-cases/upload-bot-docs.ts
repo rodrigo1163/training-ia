@@ -9,6 +9,7 @@ import { DocumentRepository } from '../repositories/document-repository';
 import { Uploader } from '../storage/uploader';
 import { InvalidDocumentSizeError } from './errors/invalid-document-size-error';
 import { InvalidDocumentTypeError } from './errors/invalid-document-type-error';
+import { SourceReservationCommitError } from '../billing/quota-service';
 import { QuotaService } from '../billing/quota-service';
 
 const DOC_CONTENT_TYPE = 'application/msword';
@@ -84,9 +85,11 @@ export class UploadBotDocsUseCase {
         await operation();
       }
     } catch (error) {
-      await Promise.allSettled(
-        uploadedKeys.map((key) => this.uploader.deleteObject({ key })),
-      );
+      if (!(error instanceof SourceReservationCommitError)) {
+        await Promise.allSettled(
+          uploadedKeys.map((key) => this.uploader.deleteObject({ key })),
+        );
+      }
       throw error;
     }
 

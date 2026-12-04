@@ -13,6 +13,13 @@ export class BillingQuotaExceededError extends Error {
   }
 }
 
+export class SourceReservationCommitError extends Error {
+  constructor(cause: unknown) {
+    super('Os documentos foram salvos, mas a reserva de fontes não foi confirmada.', { cause });
+    this.name = 'SourceReservationCommitError';
+  }
+}
+
 @Injectable()
 export class QuotaService {
   constructor(
@@ -58,10 +65,16 @@ export class QuotaService {
 
     try {
       const result = await input.operation();
-      await this.quotas.commitSourceReservation(reservationId, input.organizationId);
+      try {
+        await this.quotas.commitSourceReservation(reservationId, input.organizationId);
+      } catch (error) {
+        throw new SourceReservationCommitError(error);
+      }
       return result;
     } catch (error) {
-      await this.quotas.releaseSourceReservation(reservationId, input.organizationId);
+      if (!(error instanceof SourceReservationCommitError)) {
+        await this.quotas.releaseSourceReservation(reservationId, input.organizationId);
+      }
       throw error;
     }
   }

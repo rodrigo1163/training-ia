@@ -1,9 +1,11 @@
 import { BadRequestException, Controller, Headers, Post, RawBodyRequest, Req } from '@nestjs/common';
 import type { Request } from 'express';
+import { AllowAnonymous } from '@thallesp/nestjs-better-auth';
 import { HandleStripeWebhookUseCase } from '@/domain/application/use-cases/handle-stripe-webhook';
 import { StripeWebhookSignatureError } from '@/infra/billing/stripe/stripe-billing.service';
 
 @Controller('webhooks/stripe')
+@AllowAnonymous()
 export class StripeWebhookController {
   constructor(private readonly handleWebhook: HandleStripeWebhookUseCase) {}
 

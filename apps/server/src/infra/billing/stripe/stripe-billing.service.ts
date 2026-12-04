@@ -195,7 +195,11 @@ export class StripeBillingService extends StripeBilling {
     const object = event.data.object as unknown as Record<string, unknown>;
     const metadata = isRecord(object.metadata) ? object.metadata : {};
     const customer = object.customer;
-    const subscription = object.subscription;
+    const parent = isRecord(object.parent) ? object.parent : null;
+    const subscriptionDetails = parent && isRecord(parent.subscription_details)
+      ? parent.subscription_details
+      : null;
+    const subscription = object.subscription ?? subscriptionDetails?.subscription;
 
     return {
       id: event.id,
@@ -208,6 +212,7 @@ export class StripeBillingService extends StripeBilling {
         : null,
       subscriptionId: typeof subscription === 'string'
         ? subscription
+        : isRecord(subscription) ? stringValue(subscription.id)
         : event.type.startsWith('customer.subscription.') && typeof object.id === 'string'
           ? object.id
           : null,

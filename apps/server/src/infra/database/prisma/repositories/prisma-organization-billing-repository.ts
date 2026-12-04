@@ -216,7 +216,7 @@ export class PrismaOrganizationBillingRepository extends OrganizationBillingRepo
         pastDueSince: snapshot.pastDueSince,
         gracePeriodEndsAt: snapshot.gracePeriodEndsAt,
         trialUsedAt:
-          snapshot.status === 'trialing' && current.trialUsedAt === null
+          snapshot.trialEndsAt !== null && current.trialUsedAt === null
             ? snapshot.eventCreatedAt
             : undefined,
         lastStripeEventCreatedAt: snapshot.eventCreatedAt,

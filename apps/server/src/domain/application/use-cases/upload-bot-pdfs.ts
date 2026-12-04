@@ -9,6 +9,7 @@ import { BotRepository } from '../repositories/bot-repository';
 import { Uploader } from '../storage/uploader';
 import { InvalidDocumentSizeError } from './errors/invalid-document-size-error';
 import { InvalidDocumentTypeError } from './errors/invalid-document-type-error';
+import { SourceReservationCommitError } from '../billing/quota-service';
 import { QuotaService } from '../billing/quota-service';
 
 const MAX_PDF_SIZE = 10 * 1024 * 1024;
@@ -82,7 +83,9 @@ export class UploadBotPdfsUseCase {
         await operation();
       }
     } catch (error) {
-      await this.cleanupUploadedObjects(uploadedKeys);
+      if (!(error instanceof SourceReservationCommitError)) {
+        await this.cleanupUploadedObjects(uploadedKeys);
+      }
       throw error;
     }
 

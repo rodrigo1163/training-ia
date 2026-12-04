@@ -9,6 +9,7 @@ import { BotRepository } from '../repositories/bot-repository';
 import { Uploader } from '../storage/uploader';
 import { InvalidDocumentSizeError } from './errors/invalid-document-size-error';
 import { InvalidDocumentTypeError } from './errors/invalid-document-type-error';
+import { SourceReservationCommitError } from '../billing/quota-service';
 import { QuotaService } from '../billing/quota-service';
 
 const MAX_TXT_SIZE = 10 * 1024 * 1024;
@@ -93,9 +94,11 @@ export class UploadBotTxtsUseCase {
         await operation();
       }
     } catch (error) {
-      await Promise.allSettled(
-        uploadedKeys.map((key) => this.uploader.deleteObject({ key })),
-      );
+      if (!(error instanceof SourceReservationCommitError)) {
+        await Promise.allSettled(
+          uploadedKeys.map((key) => this.uploader.deleteObject({ key })),
+        );
+      }
       throw error;
     }
 
