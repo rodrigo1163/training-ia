@@ -1,8 +1,14 @@
 import { Injectable } from '@nestjs/common';
-import { BillingSubscriptionAlreadyExistsError, BillingTrialAlreadyUsedError } from '../billing/errors';
+import {
+  BillingSubscriptionAlreadyExistsError,
+  BillingTrialAlreadyUsedError,
+} from '../billing/errors';
 import { OrganizationBillingRepository } from '../billing/billing-repository';
 import { PaymentProvider } from '../payments/payment-provider';
-import type { BillingInterval, BillingPlanCode } from '../../enterprise/value-objects/billing-plan';
+import type {
+  BillingInterval,
+  BillingPlanCode,
+} from '../../enterprise/value-objects/billing-plan';
 
 const BILLING_TRIAL_DAYS = 7;
 
@@ -20,7 +26,9 @@ export class CreateBillingCheckoutUseCase {
   ) {}
 
   async execute(input: CreateBillingCheckoutRequest) {
-    const current = await this.billing.ensureForOrganization(input.organizationId);
+    const current = await this.billing.ensureForOrganization(
+      input.organizationId,
+    );
 
     if (
       current.stripeSubscriptionId &&
@@ -34,6 +42,7 @@ export class CreateBillingCheckoutUseCase {
     const expiresAt = new Date(now.getTime() + 24 * 60 * 60 * 1000);
     const intent = await this.billing.reserveCheckoutIntent({
       organizationId: input.organizationId,
+      provider: 'stripe',
       plan: input.plan,
       interval: input.interval,
       now,

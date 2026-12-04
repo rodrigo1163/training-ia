@@ -2254,8 +2254,9 @@ export type OrganizationScalarFieldEnum = (typeof OrganizationScalarFieldEnum)[k
 export const OrganizationBillingScalarFieldEnum = {
   id: 'id',
   organizationId: 'organizationId',
-  stripeCustomerId: 'stripeCustomerId',
-  stripeSubscriptionId: 'stripeSubscriptionId',
+  provider: 'provider',
+  externalCustomerId: 'externalCustomerId',
+  externalSubscriptionId: 'externalSubscriptionId',
   contractedPlan: 'contractedPlan',
   billingInterval: 'billingInterval',
   subscriptionStatus: 'subscriptionStatus',
@@ -2268,9 +2269,10 @@ export const OrganizationBillingScalarFieldEnum = {
   gracePeriodEndsAt: 'gracePeriodEndsAt',
   quotaAnchorAt: 'quotaAnchorAt',
   quotaAnchorDay: 'quotaAnchorDay',
-  lastStripeEventCreatedAt: 'lastStripeEventCreatedAt',
+  lastProviderEventCreatedAt: 'lastProviderEventCreatedAt',
   activeCheckoutIntentId: 'activeCheckoutIntentId',
-  activeCheckoutSessionId: 'activeCheckoutSessionId',
+  activeCheckoutProvider: 'activeCheckoutProvider',
+  activeCheckoutExternalId: 'activeCheckoutExternalId',
   activeCheckoutUrl: 'activeCheckoutUrl',
   activeCheckoutPlan: 'activeCheckoutPlan',
   activeCheckoutInterval: 'activeCheckoutInterval',
@@ -2314,7 +2316,8 @@ export type SourceQuotaReservationScalarFieldEnum = (typeof SourceQuotaReservati
 
 export const BillingWebhookEventScalarFieldEnum = {
   id: 'id',
-  stripeEventId: 'stripeEventId',
+  provider: 'provider',
+  externalEventId: 'externalEventId',
   type: 'type',
   objectId: 'objectId',
   organizationId: 'organizationId',
@@ -2635,6 +2638,20 @@ export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel
  */
 export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime[]'>
     
+
+
+/**
+ * Reference to a field of type 'PaymentProviderType'
+ */
+export type EnumPaymentProviderTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PaymentProviderType'>
+
+
+
+/**
+ * Reference to a field of type 'PaymentProviderType[]'
+ */
+export type ListEnumPaymentProviderTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PaymentProviderType[]'>
+
 
 
 /**

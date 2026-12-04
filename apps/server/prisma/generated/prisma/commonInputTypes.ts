@@ -148,6 +148,13 @@ export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedDateTimeNullableFilter<$PrismaModel>
 }
 
+export type EnumPaymentProviderTypeNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.PaymentProviderType | Prisma.EnumPaymentProviderTypeFieldRefInput<$PrismaModel> | null
+  in?: $Enums.PaymentProviderType[] | Prisma.ListEnumPaymentProviderTypeFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.PaymentProviderType[] | Prisma.ListEnumPaymentProviderTypeFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumPaymentProviderTypeNullableFilter<$PrismaModel> | $Enums.PaymentProviderType | null
+}
+
 export type EnumBillingPlanNullableFilter<$PrismaModel = never> = {
   equals?: $Enums.BillingPlan | Prisma.EnumBillingPlanFieldRefInput<$PrismaModel> | null
   in?: $Enums.BillingPlan[] | Prisma.ListEnumBillingPlanFieldRefInput<$PrismaModel> | null
@@ -185,6 +192,16 @@ export type EnumCheckoutIntentStatusNullableFilter<$PrismaModel = never> = {
   in?: $Enums.CheckoutIntentStatus[] | Prisma.ListEnumCheckoutIntentStatusFieldRefInput<$PrismaModel> | null
   notIn?: $Enums.CheckoutIntentStatus[] | Prisma.ListEnumCheckoutIntentStatusFieldRefInput<$PrismaModel> | null
   not?: Prisma.NestedEnumCheckoutIntentStatusNullableFilter<$PrismaModel> | $Enums.CheckoutIntentStatus | null
+}
+
+export type EnumPaymentProviderTypeNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.PaymentProviderType | Prisma.EnumPaymentProviderTypeFieldRefInput<$PrismaModel> | null
+  in?: $Enums.PaymentProviderType[] | Prisma.ListEnumPaymentProviderTypeFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.PaymentProviderType[] | Prisma.ListEnumPaymentProviderTypeFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumPaymentProviderTypeNullableWithAggregatesFilter<$PrismaModel> | $Enums.PaymentProviderType | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumPaymentProviderTypeNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumPaymentProviderTypeNullableFilter<$PrismaModel>
 }
 
 export type EnumBillingPlanNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -260,11 +277,28 @@ export type EnumSourceReservationStatusWithAggregatesFilter<$PrismaModel = never
   _max?: Prisma.NestedEnumSourceReservationStatusFilter<$PrismaModel>
 }
 
+export type EnumPaymentProviderTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.PaymentProviderType | Prisma.EnumPaymentProviderTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.PaymentProviderType[] | Prisma.ListEnumPaymentProviderTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.PaymentProviderType[] | Prisma.ListEnumPaymentProviderTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumPaymentProviderTypeFilter<$PrismaModel> | $Enums.PaymentProviderType
+}
+
 export type EnumBillingWebhookEventStatusFilter<$PrismaModel = never> = {
   equals?: $Enums.BillingWebhookEventStatus | Prisma.EnumBillingWebhookEventStatusFieldRefInput<$PrismaModel>
   in?: $Enums.BillingWebhookEventStatus[] | Prisma.ListEnumBillingWebhookEventStatusFieldRefInput<$PrismaModel>
   notIn?: $Enums.BillingWebhookEventStatus[] | Prisma.ListEnumBillingWebhookEventStatusFieldRefInput<$PrismaModel>
   not?: Prisma.NestedEnumBillingWebhookEventStatusFilter<$PrismaModel> | $Enums.BillingWebhookEventStatus
+}
+
+export type EnumPaymentProviderTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.PaymentProviderType | Prisma.EnumPaymentProviderTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.PaymentProviderType[] | Prisma.ListEnumPaymentProviderTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.PaymentProviderType[] | Prisma.ListEnumPaymentProviderTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumPaymentProviderTypeWithAggregatesFilter<$PrismaModel> | $Enums.PaymentProviderType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumPaymentProviderTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumPaymentProviderTypeFilter<$PrismaModel>
 }
 
 export type EnumBillingWebhookEventStatusWithAggregatesFilter<$PrismaModel = never> = {
@@ -709,6 +743,13 @@ export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedDateTimeNullableFilter<$PrismaModel>
 }
 
+export type NestedEnumPaymentProviderTypeNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.PaymentProviderType | Prisma.EnumPaymentProviderTypeFieldRefInput<$PrismaModel> | null
+  in?: $Enums.PaymentProviderType[] | Prisma.ListEnumPaymentProviderTypeFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.PaymentProviderType[] | Prisma.ListEnumPaymentProviderTypeFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumPaymentProviderTypeNullableFilter<$PrismaModel> | $Enums.PaymentProviderType | null
+}
+
 export type NestedEnumBillingPlanNullableFilter<$PrismaModel = never> = {
   equals?: $Enums.BillingPlan | Prisma.EnumBillingPlanFieldRefInput<$PrismaModel> | null
   in?: $Enums.BillingPlan[] | Prisma.ListEnumBillingPlanFieldRefInput<$PrismaModel> | null
@@ -735,6 +776,16 @@ export type NestedEnumCheckoutIntentStatusNullableFilter<$PrismaModel = never> =
   in?: $Enums.CheckoutIntentStatus[] | Prisma.ListEnumCheckoutIntentStatusFieldRefInput<$PrismaModel> | null
   notIn?: $Enums.CheckoutIntentStatus[] | Prisma.ListEnumCheckoutIntentStatusFieldRefInput<$PrismaModel> | null
   not?: Prisma.NestedEnumCheckoutIntentStatusNullableFilter<$PrismaModel> | $Enums.CheckoutIntentStatus | null
+}
+
+export type NestedEnumPaymentProviderTypeNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.PaymentProviderType | Prisma.EnumPaymentProviderTypeFieldRefInput<$PrismaModel> | null
+  in?: $Enums.PaymentProviderType[] | Prisma.ListEnumPaymentProviderTypeFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.PaymentProviderType[] | Prisma.ListEnumPaymentProviderTypeFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumPaymentProviderTypeNullableWithAggregatesFilter<$PrismaModel> | $Enums.PaymentProviderType | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumPaymentProviderTypeNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumPaymentProviderTypeNullableFilter<$PrismaModel>
 }
 
 export type NestedEnumBillingPlanNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -821,11 +872,28 @@ export type NestedEnumSourceReservationStatusWithAggregatesFilter<$PrismaModel =
   _max?: Prisma.NestedEnumSourceReservationStatusFilter<$PrismaModel>
 }
 
+export type NestedEnumPaymentProviderTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.PaymentProviderType | Prisma.EnumPaymentProviderTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.PaymentProviderType[] | Prisma.ListEnumPaymentProviderTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.PaymentProviderType[] | Prisma.ListEnumPaymentProviderTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumPaymentProviderTypeFilter<$PrismaModel> | $Enums.PaymentProviderType
+}
+
 export type NestedEnumBillingWebhookEventStatusFilter<$PrismaModel = never> = {
   equals?: $Enums.BillingWebhookEventStatus | Prisma.EnumBillingWebhookEventStatusFieldRefInput<$PrismaModel>
   in?: $Enums.BillingWebhookEventStatus[] | Prisma.ListEnumBillingWebhookEventStatusFieldRefInput<$PrismaModel>
   notIn?: $Enums.BillingWebhookEventStatus[] | Prisma.ListEnumBillingWebhookEventStatusFieldRefInput<$PrismaModel>
   not?: Prisma.NestedEnumBillingWebhookEventStatusFilter<$PrismaModel> | $Enums.BillingWebhookEventStatus
+}
+
+export type NestedEnumPaymentProviderTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.PaymentProviderType | Prisma.EnumPaymentProviderTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.PaymentProviderType[] | Prisma.ListEnumPaymentProviderTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.PaymentProviderType[] | Prisma.ListEnumPaymentProviderTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumPaymentProviderTypeWithAggregatesFilter<$PrismaModel> | $Enums.PaymentProviderType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumPaymentProviderTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumPaymentProviderTypeFilter<$PrismaModel>
 }
 
 export type NestedEnumBillingWebhookEventStatusWithAggregatesFilter<$PrismaModel = never> = {

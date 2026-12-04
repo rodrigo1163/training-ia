@@ -42,7 +42,9 @@ describe('Billing flow (E2E)', () => {
       url: `https://checkout.stripe.com/c/pay/${checkoutSessionId}`,
       expiresAt: new Date(Date.now() + 60 * 60 * 1000),
     })),
-    createPortalSession: vi.fn(async () => ({ url: 'https://billing.stripe.com/p/session/e2e' })),
+    createPortalSession: vi.fn(async () => ({
+      url: 'https://billing.stripe.com/p/session/e2e',
+    })),
     retrieveSubscription: vi.fn(async (): Promise<PaymentSubscription> => ({
       id: subscriptionId,
       customerId,
@@ -108,9 +110,11 @@ describe('Billing flow (E2E)', () => {
       }),
     );
 
-    const beforeCompletion = await prisma.organizationBilling.findUniqueOrThrow({
-      where: { organizationId: auth.organization.id },
-    });
+    const beforeCompletion = await prisma.organizationBilling.findUniqueOrThrow(
+      {
+        where: { organizationId: auth.organization.id },
+      },
+    );
     expect(beforeCompletion.trialUsedAt).toBeNull();
 
     const payload = JSON.stringify({
@@ -174,7 +178,12 @@ describe('Billing flow (E2E)', () => {
     expect(stripeBilling.retrieveSubscription).toHaveBeenCalledTimes(1);
 
     const storedEvent = await prisma.billingWebhookEvent.findUniqueOrThrow({
-      where: { stripeEventId: webhookEventId },
+      where: {
+        provider_externalEventId: {
+          provider: 'STRIPE',
+          externalEventId: webhookEventId,
+        },
+      },
     });
     expect(storedEvent.status).toBe('PROCESSED');
     expect(storedEvent.attempts).toBe(1);

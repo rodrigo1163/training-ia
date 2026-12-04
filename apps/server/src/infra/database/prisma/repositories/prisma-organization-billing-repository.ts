@@ -5,21 +5,34 @@ import {
   BillingPlan as PrismaBillingPlan,
   BillingSubscriptionStatus as PrismaBillingSubscriptionStatus,
   CheckoutIntentStatus as PrismaCheckoutIntentStatus,
+  PaymentProviderType as PrismaPaymentProviderType,
 } from '../../../../../prisma/generated/prisma/enums';
 import { UniqueEntityId } from '@/core/entities/unique-entity-id';
-import { OrganizationBillingRepository, type CheckoutIntentReservation, type CheckoutSessionDetails, type SubscriptionSnapshot } from '@/domain/application/billing/billing-repository';
-import type { BillingInterval, BillingPlanCode, BillingSubscriptionStatus } from '@/domain/enterprise/value-objects/billing-plan';
+import {
+  OrganizationBillingRepository,
+  type CheckoutIntentReservation,
+  type CheckoutSessionDetails,
+  type SubscriptionSnapshot,
+} from '@/domain/application/billing/billing-repository';
+import type {
+  BillingInterval,
+  BillingPlanCode,
+  BillingSubscriptionStatus,
+} from '@/domain/enterprise/value-objects/billing-plan';
+import type { PaymentProviderType as DomainPaymentProviderType } from '@/domain/application/payments/payment-provider';
 import { PrismaService } from '../prisma.service';
 import { PrismaOrganizationBillingMapper } from '../mappers/prisma-organization-billing-mapper';
 
 const planToPrisma = (value: BillingPlanCode | null) =>
-  value ? value.toUpperCase() as keyof typeof PrismaBillingPlan : null;
+  value ? (value.toUpperCase() as keyof typeof PrismaBillingPlan) : null;
 
 const intervalToPrisma = (value: BillingInterval | null) =>
-  value ? value.toUpperCase() as keyof typeof PrismaBillingInterval : null;
+  value ? (value.toUpperCase() as keyof typeof PrismaBillingInterval) : null;
 
 const statusToPrisma = (value: BillingSubscriptionStatus | null) =>
-  value ? value.toUpperCase() as keyof typeof PrismaBillingSubscriptionStatus : null;
+  value
+    ? (value.toUpperCase() as keyof typeof PrismaBillingSubscriptionStatus)
+    : null;
 
 @Injectable()
 export class PrismaOrganizationBillingRepository extends OrganizationBillingRepository {
@@ -59,7 +72,12 @@ export class PrismaOrganizationBillingRepository extends OrganizationBillingRepo
 
   async findByStripeCustomerId(stripeCustomerId: string) {
     const billing = await this.prisma.organizationBilling.findUnique({
-      where: { stripeCustomerId },
+      where: {
+        provider_externalCustomerId: {
+          provider: PrismaPaymentProviderType.STRIPE,
+          externalCustomerId: stripeCustomerId,
+        },
+      },
     });
 
     return billing ? PrismaOrganizationBillingMapper.toDomain(billing) : null;
@@ -67,7 +85,12 @@ export class PrismaOrganizationBillingRepository extends OrganizationBillingRepo
 
   async findByStripeSubscriptionId(stripeSubscriptionId: string) {
     const billing = await this.prisma.organizationBilling.findUnique({
-      where: { stripeSubscriptionId },
+      where: {
+        provider_externalSubscriptionId: {
+          provider: PrismaPaymentProviderType.STRIPE,
+          externalSubscriptionId: stripeSubscriptionId,
+        },
+      },
     });
 
     return billing ? PrismaOrganizationBillingMapper.toDomain(billing) : null;
@@ -75,6 +98,7 @@ export class PrismaOrganizationBillingRepository extends OrganizationBillingRepo
 
   async reserveCheckoutIntent(input: {
     organizationId: string;
+    provider: DomainPaymentProviderType;
     plan: BillingPlanCode;
     interval: BillingInterval;
     now: Date;
@@ -90,7 +114,8 @@ export class PrismaOrganizationBillingRepository extends OrganizationBillingRepo
         Array<{
           id: string;
           activeCheckoutIntentId: string | null;
-          activeCheckoutSessionId: string | null;
+          activeCheckoutExternalId: string | null;
+          activeCheckoutProvider: string | null;
           activeCheckoutUrl: string | null;
           activeCheckoutExpiresAt: Date | null;
           activeCheckoutStatus: string | null;
@@ -100,7 +125,7 @@ export class PrismaOrganizationBillingRepository extends OrganizationBillingRepo
           trialUsedAt: Date | null;
         }>
       >(Prisma.sql`
-        SELECT "id", "activeCheckoutIntentId", "activeCheckoutSessionId",
+        SELECT "id", "activeCheckoutIntentId", "activeCheckoutExternalId", "activeCheckoutProvider",
           "activeCheckoutUrl", "activeCheckoutExpiresAt", "activeCheckoutStatus",
           "activeCheckoutPlan", "activeCheckoutInterval", "activeCheckoutIncludeTrial",
           "trialUsedAt"
@@ -116,15 +141,18 @@ export class PrismaOrganizationBillingRepository extends OrganizationBillingRepo
       const current = rows[0];
       if (
         current.activeCheckoutStatus === 'OPEN' &&
+        current.activeCheckoutProvider === input.provider.toUpperCase() &&
         current.activeCheckoutExpiresAt !== null &&
         current.activeCheckoutExpiresAt > input.now
       ) {
         return {
           intentId: current.activeCheckoutIntentId ?? '',
+          provider: current.activeCheckoutProvider?.toLowerCase() as DomainPaymentProviderType,
           includeTrial: current.activeCheckoutIncludeTrial,
           plan: current.activeCheckoutPlan?.toLowerCase() as BillingPlanCode,
-          interval: current.activeCheckoutInterval?.toLowerCase() as BillingInterval,
-          existingSessionId: current.activeCheckoutSessionId,
+          interval:
+            current.activeCheckoutInterval?.toLowerCase() as BillingInterval,
+          existingSessionId: current.activeCheckoutExternalId,
           existingSessionUrl: current.activeCheckoutUrl,
         };
       }
@@ -135,7 +163,9 @@ export class PrismaOrganizationBillingRepository extends OrganizationBillingRepo
         where: { organizationId: input.organizationId },
         data: {
           activeCheckoutIntentId: intentId,
-          activeCheckoutSessionId: null,
+          activeCheckoutProvider:
+            input.provider.toUpperCase() as keyof typeof PrismaPaymentProviderType,
+          activeCheckoutExternalId: null,
           activeCheckoutUrl: null,
           activeCheckoutPlan: planToPrisma(input.plan),
           activeCheckoutInterval: intervalToPrisma(input.interval),
@@ -147,6 +177,7 @@ export class PrismaOrganizationBillingRepository extends OrganizationBillingRepo
 
       return {
         intentId,
+        provider: input.provider,
         includeTrial,
         plan: input.plan,
         interval: input.interval,
@@ -166,7 +197,7 @@ export class PrismaOrganizationBillingRepository extends OrganizationBillingRepo
         activeCheckoutIntentId: details.intentId,
       },
       data: {
-        activeCheckoutSessionId: details.sessionId,
+        activeCheckoutExternalId: details.sessionId,
         activeCheckoutUrl: details.url,
         activeCheckoutExpiresAt: details.expiresAt,
       },
@@ -181,10 +212,12 @@ export class PrismaOrganizationBillingRepository extends OrganizationBillingRepo
     await this.prisma.organizationBilling.update({
       where: { organizationId },
       data: {
-        stripeCustomerId,
-        stripeSubscriptionId,
+        provider: PrismaPaymentProviderType.STRIPE,
+        activeCheckoutProvider: null,
+        externalCustomerId: stripeCustomerId,
+        externalSubscriptionId: stripeSubscriptionId,
         activeCheckoutIntentId: null,
-        activeCheckoutSessionId: null,
+        activeCheckoutExternalId: null,
         activeCheckoutUrl: null,
         activeCheckoutPlan: null,
         activeCheckoutInterval: null,
@@ -208,8 +241,10 @@ export class PrismaOrganizationBillingRepository extends OrganizationBillingRepo
     const updated = await this.prisma.organizationBilling.update({
       where: { organizationId: snapshot.organizationId },
       data: {
-        stripeCustomerId: snapshot.stripeCustomerId,
-        stripeSubscriptionId: snapshot.stripeSubscriptionId,
+        provider:
+          snapshot.provider.toUpperCase() as keyof typeof PrismaPaymentProviderType,
+        externalCustomerId: snapshot.stripeCustomerId,
+        externalSubscriptionId: snapshot.stripeSubscriptionId,
         contractedPlan: planToPrisma(snapshot.plan),
         billingInterval: intervalToPrisma(snapshot.interval),
         subscriptionStatus: statusToPrisma(snapshot.status),
@@ -223,7 +258,7 @@ export class PrismaOrganizationBillingRepository extends OrganizationBillingRepo
           snapshot.trialEndsAt !== null && current.trialUsedAt === null
             ? snapshot.eventCreatedAt
             : undefined,
-        lastStripeEventCreatedAt: snapshot.eventCreatedAt,
+        lastProviderEventCreatedAt: snapshot.eventCreatedAt,
       },
     });
 
@@ -233,7 +268,10 @@ export class PrismaOrganizationBillingRepository extends OrganizationBillingRepo
   async updateCustomerId(organizationId: string, stripeCustomerId: string) {
     await this.prisma.organizationBilling.update({
       where: { organizationId },
-      data: { stripeCustomerId },
+      data: {
+        provider: PrismaPaymentProviderType.STRIPE,
+        externalCustomerId: stripeCustomerId,
+      },
     });
   }
 }

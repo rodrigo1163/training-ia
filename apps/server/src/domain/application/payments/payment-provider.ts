@@ -3,6 +3,8 @@ import type {
   BillingPlanCode,
 } from '../../enterprise/value-objects/billing-plan';
 
+export type PaymentProviderType = 'stripe' | 'mercado_pago' | 'asaas';
+
 export interface CreateCustomerInput {
   organizationId: string;
   email?: string;

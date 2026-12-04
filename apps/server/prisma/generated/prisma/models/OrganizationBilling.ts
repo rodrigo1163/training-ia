@@ -37,8 +37,9 @@ export type OrganizationBillingSumAggregateOutputType = {
 export type OrganizationBillingMinAggregateOutputType = {
   id: string | null
   organizationId: string | null
-  stripeCustomerId: string | null
-  stripeSubscriptionId: string | null
+  provider: $Enums.PaymentProviderType | null
+  externalCustomerId: string | null
+  externalSubscriptionId: string | null
   contractedPlan: $Enums.BillingPlan | null
   billingInterval: $Enums.BillingInterval | null
   subscriptionStatus: $Enums.BillingSubscriptionStatus | null
@@ -51,9 +52,10 @@ export type OrganizationBillingMinAggregateOutputType = {
   gracePeriodEndsAt: Date | null
   quotaAnchorAt: Date | null
   quotaAnchorDay: number | null
-  lastStripeEventCreatedAt: Date | null
+  lastProviderEventCreatedAt: Date | null
   activeCheckoutIntentId: string | null
-  activeCheckoutSessionId: string | null
+  activeCheckoutProvider: $Enums.PaymentProviderType | null
+  activeCheckoutExternalId: string | null
   activeCheckoutUrl: string | null
   activeCheckoutPlan: $Enums.BillingPlan | null
   activeCheckoutInterval: $Enums.BillingInterval | null
@@ -67,8 +69,9 @@ export type OrganizationBillingMinAggregateOutputType = {
 export type OrganizationBillingMaxAggregateOutputType = {
   id: string | null
   organizationId: string | null
-  stripeCustomerId: string | null
-  stripeSubscriptionId: string | null
+  provider: $Enums.PaymentProviderType | null
+  externalCustomerId: string | null
+  externalSubscriptionId: string | null
   contractedPlan: $Enums.BillingPlan | null
   billingInterval: $Enums.BillingInterval | null
   subscriptionStatus: $Enums.BillingSubscriptionStatus | null
@@ -81,9 +84,10 @@ export type OrganizationBillingMaxAggregateOutputType = {
   gracePeriodEndsAt: Date | null
   quotaAnchorAt: Date | null
   quotaAnchorDay: number | null
-  lastStripeEventCreatedAt: Date | null
+  lastProviderEventCreatedAt: Date | null
   activeCheckoutIntentId: string | null
-  activeCheckoutSessionId: string | null
+  activeCheckoutProvider: $Enums.PaymentProviderType | null
+  activeCheckoutExternalId: string | null
   activeCheckoutUrl: string | null
   activeCheckoutPlan: $Enums.BillingPlan | null
   activeCheckoutInterval: $Enums.BillingInterval | null
@@ -97,8 +101,9 @@ export type OrganizationBillingMaxAggregateOutputType = {
 export type OrganizationBillingCountAggregateOutputType = {
   id: number
   organizationId: number
-  stripeCustomerId: number
-  stripeSubscriptionId: number
+  provider: number
+  externalCustomerId: number
+  externalSubscriptionId: number
   contractedPlan: number
   billingInterval: number
   subscriptionStatus: number
@@ -111,9 +116,10 @@ export type OrganizationBillingCountAggregateOutputType = {
   gracePeriodEndsAt: number
   quotaAnchorAt: number
   quotaAnchorDay: number
-  lastStripeEventCreatedAt: number
+  lastProviderEventCreatedAt: number
   activeCheckoutIntentId: number
-  activeCheckoutSessionId: number
+  activeCheckoutProvider: number
+  activeCheckoutExternalId: number
   activeCheckoutUrl: number
   activeCheckoutPlan: number
   activeCheckoutInterval: number
@@ -137,8 +143,9 @@ export type OrganizationBillingSumAggregateInputType = {
 export type OrganizationBillingMinAggregateInputType = {
   id?: true
   organizationId?: true
-  stripeCustomerId?: true
-  stripeSubscriptionId?: true
+  provider?: true
+  externalCustomerId?: true
+  externalSubscriptionId?: true
   contractedPlan?: true
   billingInterval?: true
   subscriptionStatus?: true
@@ -151,9 +158,10 @@ export type OrganizationBillingMinAggregateInputType = {
   gracePeriodEndsAt?: true
   quotaAnchorAt?: true
   quotaAnchorDay?: true
-  lastStripeEventCreatedAt?: true
+  lastProviderEventCreatedAt?: true
   activeCheckoutIntentId?: true
-  activeCheckoutSessionId?: true
+  activeCheckoutProvider?: true
+  activeCheckoutExternalId?: true
   activeCheckoutUrl?: true
   activeCheckoutPlan?: true
   activeCheckoutInterval?: true
@@ -167,8 +175,9 @@ export type OrganizationBillingMinAggregateInputType = {
 export type OrganizationBillingMaxAggregateInputType = {
   id?: true
   organizationId?: true
-  stripeCustomerId?: true
-  stripeSubscriptionId?: true
+  provider?: true
+  externalCustomerId?: true
+  externalSubscriptionId?: true
   contractedPlan?: true
   billingInterval?: true
   subscriptionStatus?: true
@@ -181,9 +190,10 @@ export type OrganizationBillingMaxAggregateInputType = {
   gracePeriodEndsAt?: true
   quotaAnchorAt?: true
   quotaAnchorDay?: true
-  lastStripeEventCreatedAt?: true
+  lastProviderEventCreatedAt?: true
   activeCheckoutIntentId?: true
-  activeCheckoutSessionId?: true
+  activeCheckoutProvider?: true
+  activeCheckoutExternalId?: true
   activeCheckoutUrl?: true
   activeCheckoutPlan?: true
   activeCheckoutInterval?: true
@@ -197,8 +207,9 @@ export type OrganizationBillingMaxAggregateInputType = {
 export type OrganizationBillingCountAggregateInputType = {
   id?: true
   organizationId?: true
-  stripeCustomerId?: true
-  stripeSubscriptionId?: true
+  provider?: true
+  externalCustomerId?: true
+  externalSubscriptionId?: true
   contractedPlan?: true
   billingInterval?: true
   subscriptionStatus?: true
@@ -211,9 +222,10 @@ export type OrganizationBillingCountAggregateInputType = {
   gracePeriodEndsAt?: true
   quotaAnchorAt?: true
   quotaAnchorDay?: true
-  lastStripeEventCreatedAt?: true
+  lastProviderEventCreatedAt?: true
   activeCheckoutIntentId?: true
-  activeCheckoutSessionId?: true
+  activeCheckoutProvider?: true
+  activeCheckoutExternalId?: true
   activeCheckoutUrl?: true
   activeCheckoutPlan?: true
   activeCheckoutInterval?: true
@@ -314,8 +326,9 @@ export type OrganizationBillingGroupByArgs<ExtArgs extends runtime.Types.Extensi
 export type OrganizationBillingGroupByOutputType = {
   id: string
   organizationId: string
-  stripeCustomerId: string | null
-  stripeSubscriptionId: string | null
+  provider: $Enums.PaymentProviderType | null
+  externalCustomerId: string | null
+  externalSubscriptionId: string | null
   contractedPlan: $Enums.BillingPlan | null
   billingInterval: $Enums.BillingInterval | null
   subscriptionStatus: $Enums.BillingSubscriptionStatus | null
@@ -328,9 +341,10 @@ export type OrganizationBillingGroupByOutputType = {
   gracePeriodEndsAt: Date | null
   quotaAnchorAt: Date
   quotaAnchorDay: number
-  lastStripeEventCreatedAt: Date | null
+  lastProviderEventCreatedAt: Date | null
   activeCheckoutIntentId: string | null
-  activeCheckoutSessionId: string | null
+  activeCheckoutProvider: $Enums.PaymentProviderType | null
+  activeCheckoutExternalId: string | null
   activeCheckoutUrl: string | null
   activeCheckoutPlan: $Enums.BillingPlan | null
   activeCheckoutInterval: $Enums.BillingInterval | null
@@ -367,8 +381,9 @@ export type OrganizationBillingWhereInput = {
   NOT?: Prisma.OrganizationBillingWhereInput | Prisma.OrganizationBillingWhereInput[]
   id?: Prisma.StringFilter<"OrganizationBilling"> | string
   organizationId?: Prisma.StringFilter<"OrganizationBilling"> | string
-  stripeCustomerId?: Prisma.StringNullableFilter<"OrganizationBilling"> | string | null
-  stripeSubscriptionId?: Prisma.StringNullableFilter<"OrganizationBilling"> | string | null
+  provider?: Prisma.EnumPaymentProviderTypeNullableFilter<"OrganizationBilling"> | $Enums.PaymentProviderType | null
+  externalCustomerId?: Prisma.StringNullableFilter<"OrganizationBilling"> | string | null
+  externalSubscriptionId?: Prisma.StringNullableFilter<"OrganizationBilling"> | string | null
   contractedPlan?: Prisma.EnumBillingPlanNullableFilter<"OrganizationBilling"> | $Enums.BillingPlan | null
   billingInterval?: Prisma.EnumBillingIntervalNullableFilter<"OrganizationBilling"> | $Enums.BillingInterval | null
   subscriptionStatus?: Prisma.EnumBillingSubscriptionStatusNullableFilter<"OrganizationBilling"> | $Enums.BillingSubscriptionStatus | null
@@ -381,9 +396,10 @@ export type OrganizationBillingWhereInput = {
   gracePeriodEndsAt?: Prisma.DateTimeNullableFilter<"OrganizationBilling"> | Date | string | null
   quotaAnchorAt?: Prisma.DateTimeFilter<"OrganizationBilling"> | Date | string
   quotaAnchorDay?: Prisma.IntFilter<"OrganizationBilling"> | number
-  lastStripeEventCreatedAt?: Prisma.DateTimeNullableFilter<"OrganizationBilling"> | Date | string | null
+  lastProviderEventCreatedAt?: Prisma.DateTimeNullableFilter<"OrganizationBilling"> | Date | string | null
   activeCheckoutIntentId?: Prisma.StringNullableFilter<"OrganizationBilling"> | string | null
-  activeCheckoutSessionId?: Prisma.StringNullableFilter<"OrganizationBilling"> | string | null
+  activeCheckoutProvider?: Prisma.EnumPaymentProviderTypeNullableFilter<"OrganizationBilling"> | $Enums.PaymentProviderType | null
+  activeCheckoutExternalId?: Prisma.StringNullableFilter<"OrganizationBilling"> | string | null
   activeCheckoutUrl?: Prisma.StringNullableFilter<"OrganizationBilling"> | string | null
   activeCheckoutPlan?: Prisma.EnumBillingPlanNullableFilter<"OrganizationBilling"> | $Enums.BillingPlan | null
   activeCheckoutInterval?: Prisma.EnumBillingIntervalNullableFilter<"OrganizationBilling"> | $Enums.BillingInterval | null
@@ -400,8 +416,9 @@ export type OrganizationBillingWhereInput = {
 export type OrganizationBillingOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   organizationId?: Prisma.SortOrder
-  stripeCustomerId?: Prisma.SortOrderInput | Prisma.SortOrder
-  stripeSubscriptionId?: Prisma.SortOrderInput | Prisma.SortOrder
+  provider?: Prisma.SortOrderInput | Prisma.SortOrder
+  externalCustomerId?: Prisma.SortOrderInput | Prisma.SortOrder
+  externalSubscriptionId?: Prisma.SortOrderInput | Prisma.SortOrder
   contractedPlan?: Prisma.SortOrderInput | Prisma.SortOrder
   billingInterval?: Prisma.SortOrderInput | Prisma.SortOrder
   subscriptionStatus?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -414,9 +431,10 @@ export type OrganizationBillingOrderByWithRelationInput = {
   gracePeriodEndsAt?: Prisma.SortOrderInput | Prisma.SortOrder
   quotaAnchorAt?: Prisma.SortOrder
   quotaAnchorDay?: Prisma.SortOrder
-  lastStripeEventCreatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  lastProviderEventCreatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   activeCheckoutIntentId?: Prisma.SortOrderInput | Prisma.SortOrder
-  activeCheckoutSessionId?: Prisma.SortOrderInput | Prisma.SortOrder
+  activeCheckoutProvider?: Prisma.SortOrderInput | Prisma.SortOrder
+  activeCheckoutExternalId?: Prisma.SortOrderInput | Prisma.SortOrder
   activeCheckoutUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   activeCheckoutPlan?: Prisma.SortOrderInput | Prisma.SortOrder
   activeCheckoutInterval?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -433,13 +451,16 @@ export type OrganizationBillingOrderByWithRelationInput = {
 export type OrganizationBillingWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   organizationId?: string
-  stripeCustomerId?: string
-  stripeSubscriptionId?: string
   activeCheckoutIntentId?: string
-  activeCheckoutSessionId?: string
+  activeCheckoutExternalId?: string
+  provider_externalCustomerId?: Prisma.OrganizationBillingProviderExternalCustomerIdCompoundUniqueInput
+  provider_externalSubscriptionId?: Prisma.OrganizationBillingProviderExternalSubscriptionIdCompoundUniqueInput
   AND?: Prisma.OrganizationBillingWhereInput | Prisma.OrganizationBillingWhereInput[]
   OR?: Prisma.OrganizationBillingWhereInput[]
   NOT?: Prisma.OrganizationBillingWhereInput | Prisma.OrganizationBillingWhereInput[]
+  provider?: Prisma.EnumPaymentProviderTypeNullableFilter<"OrganizationBilling"> | $Enums.PaymentProviderType | null
+  externalCustomerId?: Prisma.StringNullableFilter<"OrganizationBilling"> | string | null
+  externalSubscriptionId?: Prisma.StringNullableFilter<"OrganizationBilling"> | string | null
   contractedPlan?: Prisma.EnumBillingPlanNullableFilter<"OrganizationBilling"> | $Enums.BillingPlan | null
   billingInterval?: Prisma.EnumBillingIntervalNullableFilter<"OrganizationBilling"> | $Enums.BillingInterval | null
   subscriptionStatus?: Prisma.EnumBillingSubscriptionStatusNullableFilter<"OrganizationBilling"> | $Enums.BillingSubscriptionStatus | null
@@ -452,7 +473,8 @@ export type OrganizationBillingWhereUniqueInput = Prisma.AtLeast<{
   gracePeriodEndsAt?: Prisma.DateTimeNullableFilter<"OrganizationBilling"> | Date | string | null
   quotaAnchorAt?: Prisma.DateTimeFilter<"OrganizationBilling"> | Date | string
   quotaAnchorDay?: Prisma.IntFilter<"OrganizationBilling"> | number
-  lastStripeEventCreatedAt?: Prisma.DateTimeNullableFilter<"OrganizationBilling"> | Date | string | null
+  lastProviderEventCreatedAt?: Prisma.DateTimeNullableFilter<"OrganizationBilling"> | Date | string | null
+  activeCheckoutProvider?: Prisma.EnumPaymentProviderTypeNullableFilter<"OrganizationBilling"> | $Enums.PaymentProviderType | null
   activeCheckoutUrl?: Prisma.StringNullableFilter<"OrganizationBilling"> | string | null
   activeCheckoutPlan?: Prisma.EnumBillingPlanNullableFilter<"OrganizationBilling"> | $Enums.BillingPlan | null
   activeCheckoutInterval?: Prisma.EnumBillingIntervalNullableFilter<"OrganizationBilling"> | $Enums.BillingInterval | null
@@ -464,13 +486,14 @@ export type OrganizationBillingWhereUniqueInput = Prisma.AtLeast<{
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
   quotaPeriods?: Prisma.OrganizationQuotaPeriodListRelationFilter
   sourceReservations?: Prisma.SourceQuotaReservationListRelationFilter
-}, "id" | "organizationId" | "stripeCustomerId" | "stripeSubscriptionId" | "activeCheckoutIntentId" | "activeCheckoutSessionId">
+}, "id" | "organizationId" | "activeCheckoutIntentId" | "activeCheckoutExternalId" | "provider_externalCustomerId" | "provider_externalSubscriptionId">
 
 export type OrganizationBillingOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   organizationId?: Prisma.SortOrder
-  stripeCustomerId?: Prisma.SortOrderInput | Prisma.SortOrder
-  stripeSubscriptionId?: Prisma.SortOrderInput | Prisma.SortOrder
+  provider?: Prisma.SortOrderInput | Prisma.SortOrder
+  externalCustomerId?: Prisma.SortOrderInput | Prisma.SortOrder
+  externalSubscriptionId?: Prisma.SortOrderInput | Prisma.SortOrder
   contractedPlan?: Prisma.SortOrderInput | Prisma.SortOrder
   billingInterval?: Prisma.SortOrderInput | Prisma.SortOrder
   subscriptionStatus?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -483,9 +506,10 @@ export type OrganizationBillingOrderByWithAggregationInput = {
   gracePeriodEndsAt?: Prisma.SortOrderInput | Prisma.SortOrder
   quotaAnchorAt?: Prisma.SortOrder
   quotaAnchorDay?: Prisma.SortOrder
-  lastStripeEventCreatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  lastProviderEventCreatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   activeCheckoutIntentId?: Prisma.SortOrderInput | Prisma.SortOrder
-  activeCheckoutSessionId?: Prisma.SortOrderInput | Prisma.SortOrder
+  activeCheckoutProvider?: Prisma.SortOrderInput | Prisma.SortOrder
+  activeCheckoutExternalId?: Prisma.SortOrderInput | Prisma.SortOrder
   activeCheckoutUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   activeCheckoutPlan?: Prisma.SortOrderInput | Prisma.SortOrder
   activeCheckoutInterval?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -507,8 +531,9 @@ export type OrganizationBillingScalarWhereWithAggregatesInput = {
   NOT?: Prisma.OrganizationBillingScalarWhereWithAggregatesInput | Prisma.OrganizationBillingScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"OrganizationBilling"> | string
   organizationId?: Prisma.StringWithAggregatesFilter<"OrganizationBilling"> | string
-  stripeCustomerId?: Prisma.StringNullableWithAggregatesFilter<"OrganizationBilling"> | string | null
-  stripeSubscriptionId?: Prisma.StringNullableWithAggregatesFilter<"OrganizationBilling"> | string | null
+  provider?: Prisma.EnumPaymentProviderTypeNullableWithAggregatesFilter<"OrganizationBilling"> | $Enums.PaymentProviderType | null
+  externalCustomerId?: Prisma.StringNullableWithAggregatesFilter<"OrganizationBilling"> | string | null
+  externalSubscriptionId?: Prisma.StringNullableWithAggregatesFilter<"OrganizationBilling"> | string | null
   contractedPlan?: Prisma.EnumBillingPlanNullableWithAggregatesFilter<"OrganizationBilling"> | $Enums.BillingPlan | null
   billingInterval?: Prisma.EnumBillingIntervalNullableWithAggregatesFilter<"OrganizationBilling"> | $Enums.BillingInterval | null
   subscriptionStatus?: Prisma.EnumBillingSubscriptionStatusNullableWithAggregatesFilter<"OrganizationBilling"> | $Enums.BillingSubscriptionStatus | null
@@ -521,9 +546,10 @@ export type OrganizationBillingScalarWhereWithAggregatesInput = {
   gracePeriodEndsAt?: Prisma.DateTimeNullableWithAggregatesFilter<"OrganizationBilling"> | Date | string | null
   quotaAnchorAt?: Prisma.DateTimeWithAggregatesFilter<"OrganizationBilling"> | Date | string
   quotaAnchorDay?: Prisma.IntWithAggregatesFilter<"OrganizationBilling"> | number
-  lastStripeEventCreatedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"OrganizationBilling"> | Date | string | null
+  lastProviderEventCreatedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"OrganizationBilling"> | Date | string | null
   activeCheckoutIntentId?: Prisma.StringNullableWithAggregatesFilter<"OrganizationBilling"> | string | null
-  activeCheckoutSessionId?: Prisma.StringNullableWithAggregatesFilter<"OrganizationBilling"> | string | null
+  activeCheckoutProvider?: Prisma.EnumPaymentProviderTypeNullableWithAggregatesFilter<"OrganizationBilling"> | $Enums.PaymentProviderType | null
+  activeCheckoutExternalId?: Prisma.StringNullableWithAggregatesFilter<"OrganizationBilling"> | string | null
   activeCheckoutUrl?: Prisma.StringNullableWithAggregatesFilter<"OrganizationBilling"> | string | null
   activeCheckoutPlan?: Prisma.EnumBillingPlanNullableWithAggregatesFilter<"OrganizationBilling"> | $Enums.BillingPlan | null
   activeCheckoutInterval?: Prisma.EnumBillingIntervalNullableWithAggregatesFilter<"OrganizationBilling"> | $Enums.BillingInterval | null
@@ -536,8 +562,9 @@ export type OrganizationBillingScalarWhereWithAggregatesInput = {
 
 export type OrganizationBillingCreateInput = {
   id: string
-  stripeCustomerId?: string | null
-  stripeSubscriptionId?: string | null
+  provider?: $Enums.PaymentProviderType | null
+  externalCustomerId?: string | null
+  externalSubscriptionId?: string | null
   contractedPlan?: $Enums.BillingPlan | null
   billingInterval?: $Enums.BillingInterval | null
   subscriptionStatus?: $Enums.BillingSubscriptionStatus | null
@@ -550,9 +577,10 @@ export type OrganizationBillingCreateInput = {
   gracePeriodEndsAt?: Date | string | null
   quotaAnchorAt: Date | string
   quotaAnchorDay: number
-  lastStripeEventCreatedAt?: Date | string | null
+  lastProviderEventCreatedAt?: Date | string | null
   activeCheckoutIntentId?: string | null
-  activeCheckoutSessionId?: string | null
+  activeCheckoutProvider?: $Enums.PaymentProviderType | null
+  activeCheckoutExternalId?: string | null
   activeCheckoutUrl?: string | null
   activeCheckoutPlan?: $Enums.BillingPlan | null
   activeCheckoutInterval?: $Enums.BillingInterval | null
@@ -569,8 +597,9 @@ export type OrganizationBillingCreateInput = {
 export type OrganizationBillingUncheckedCreateInput = {
   id: string
   organizationId: string
-  stripeCustomerId?: string | null
-  stripeSubscriptionId?: string | null
+  provider?: $Enums.PaymentProviderType | null
+  externalCustomerId?: string | null
+  externalSubscriptionId?: string | null
   contractedPlan?: $Enums.BillingPlan | null
   billingInterval?: $Enums.BillingInterval | null
   subscriptionStatus?: $Enums.BillingSubscriptionStatus | null
@@ -583,9 +612,10 @@ export type OrganizationBillingUncheckedCreateInput = {
   gracePeriodEndsAt?: Date | string | null
   quotaAnchorAt: Date | string
   quotaAnchorDay: number
-  lastStripeEventCreatedAt?: Date | string | null
+  lastProviderEventCreatedAt?: Date | string | null
   activeCheckoutIntentId?: string | null
-  activeCheckoutSessionId?: string | null
+  activeCheckoutProvider?: $Enums.PaymentProviderType | null
+  activeCheckoutExternalId?: string | null
   activeCheckoutUrl?: string | null
   activeCheckoutPlan?: $Enums.BillingPlan | null
   activeCheckoutInterval?: $Enums.BillingInterval | null
@@ -600,8 +630,9 @@ export type OrganizationBillingUncheckedCreateInput = {
 
 export type OrganizationBillingUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  stripeSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provider?: Prisma.NullableEnumPaymentProviderTypeFieldUpdateOperationsInput | $Enums.PaymentProviderType | null
+  externalCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  externalSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contractedPlan?: Prisma.NullableEnumBillingPlanFieldUpdateOperationsInput | $Enums.BillingPlan | null
   billingInterval?: Prisma.NullableEnumBillingIntervalFieldUpdateOperationsInput | $Enums.BillingInterval | null
   subscriptionStatus?: Prisma.NullableEnumBillingSubscriptionStatusFieldUpdateOperationsInput | $Enums.BillingSubscriptionStatus | null
@@ -614,9 +645,10 @@ export type OrganizationBillingUpdateInput = {
   gracePeriodEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   quotaAnchorAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   quotaAnchorDay?: Prisma.IntFieldUpdateOperationsInput | number
-  lastStripeEventCreatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastProviderEventCreatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   activeCheckoutIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  activeCheckoutSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activeCheckoutProvider?: Prisma.NullableEnumPaymentProviderTypeFieldUpdateOperationsInput | $Enums.PaymentProviderType | null
+  activeCheckoutExternalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activeCheckoutUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activeCheckoutPlan?: Prisma.NullableEnumBillingPlanFieldUpdateOperationsInput | $Enums.BillingPlan | null
   activeCheckoutInterval?: Prisma.NullableEnumBillingIntervalFieldUpdateOperationsInput | $Enums.BillingInterval | null
@@ -633,8 +665,9 @@ export type OrganizationBillingUpdateInput = {
 export type OrganizationBillingUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
-  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  stripeSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provider?: Prisma.NullableEnumPaymentProviderTypeFieldUpdateOperationsInput | $Enums.PaymentProviderType | null
+  externalCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  externalSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contractedPlan?: Prisma.NullableEnumBillingPlanFieldUpdateOperationsInput | $Enums.BillingPlan | null
   billingInterval?: Prisma.NullableEnumBillingIntervalFieldUpdateOperationsInput | $Enums.BillingInterval | null
   subscriptionStatus?: Prisma.NullableEnumBillingSubscriptionStatusFieldUpdateOperationsInput | $Enums.BillingSubscriptionStatus | null
@@ -647,9 +680,10 @@ export type OrganizationBillingUncheckedUpdateInput = {
   gracePeriodEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   quotaAnchorAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   quotaAnchorDay?: Prisma.IntFieldUpdateOperationsInput | number
-  lastStripeEventCreatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastProviderEventCreatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   activeCheckoutIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  activeCheckoutSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activeCheckoutProvider?: Prisma.NullableEnumPaymentProviderTypeFieldUpdateOperationsInput | $Enums.PaymentProviderType | null
+  activeCheckoutExternalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activeCheckoutUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activeCheckoutPlan?: Prisma.NullableEnumBillingPlanFieldUpdateOperationsInput | $Enums.BillingPlan | null
   activeCheckoutInterval?: Prisma.NullableEnumBillingIntervalFieldUpdateOperationsInput | $Enums.BillingInterval | null
@@ -665,8 +699,9 @@ export type OrganizationBillingUncheckedUpdateInput = {
 export type OrganizationBillingCreateManyInput = {
   id: string
   organizationId: string
-  stripeCustomerId?: string | null
-  stripeSubscriptionId?: string | null
+  provider?: $Enums.PaymentProviderType | null
+  externalCustomerId?: string | null
+  externalSubscriptionId?: string | null
   contractedPlan?: $Enums.BillingPlan | null
   billingInterval?: $Enums.BillingInterval | null
   subscriptionStatus?: $Enums.BillingSubscriptionStatus | null
@@ -679,9 +714,10 @@ export type OrganizationBillingCreateManyInput = {
   gracePeriodEndsAt?: Date | string | null
   quotaAnchorAt: Date | string
   quotaAnchorDay: number
-  lastStripeEventCreatedAt?: Date | string | null
+  lastProviderEventCreatedAt?: Date | string | null
   activeCheckoutIntentId?: string | null
-  activeCheckoutSessionId?: string | null
+  activeCheckoutProvider?: $Enums.PaymentProviderType | null
+  activeCheckoutExternalId?: string | null
   activeCheckoutUrl?: string | null
   activeCheckoutPlan?: $Enums.BillingPlan | null
   activeCheckoutInterval?: $Enums.BillingInterval | null
@@ -694,8 +730,9 @@ export type OrganizationBillingCreateManyInput = {
 
 export type OrganizationBillingUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  stripeSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provider?: Prisma.NullableEnumPaymentProviderTypeFieldUpdateOperationsInput | $Enums.PaymentProviderType | null
+  externalCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  externalSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contractedPlan?: Prisma.NullableEnumBillingPlanFieldUpdateOperationsInput | $Enums.BillingPlan | null
   billingInterval?: Prisma.NullableEnumBillingIntervalFieldUpdateOperationsInput | $Enums.BillingInterval | null
   subscriptionStatus?: Prisma.NullableEnumBillingSubscriptionStatusFieldUpdateOperationsInput | $Enums.BillingSubscriptionStatus | null
@@ -708,9 +745,10 @@ export type OrganizationBillingUpdateManyMutationInput = {
   gracePeriodEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   quotaAnchorAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   quotaAnchorDay?: Prisma.IntFieldUpdateOperationsInput | number
-  lastStripeEventCreatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastProviderEventCreatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   activeCheckoutIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  activeCheckoutSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activeCheckoutProvider?: Prisma.NullableEnumPaymentProviderTypeFieldUpdateOperationsInput | $Enums.PaymentProviderType | null
+  activeCheckoutExternalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activeCheckoutUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activeCheckoutPlan?: Prisma.NullableEnumBillingPlanFieldUpdateOperationsInput | $Enums.BillingPlan | null
   activeCheckoutInterval?: Prisma.NullableEnumBillingIntervalFieldUpdateOperationsInput | $Enums.BillingInterval | null
@@ -724,8 +762,9 @@ export type OrganizationBillingUpdateManyMutationInput = {
 export type OrganizationBillingUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
-  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  stripeSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provider?: Prisma.NullableEnumPaymentProviderTypeFieldUpdateOperationsInput | $Enums.PaymentProviderType | null
+  externalCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  externalSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contractedPlan?: Prisma.NullableEnumBillingPlanFieldUpdateOperationsInput | $Enums.BillingPlan | null
   billingInterval?: Prisma.NullableEnumBillingIntervalFieldUpdateOperationsInput | $Enums.BillingInterval | null
   subscriptionStatus?: Prisma.NullableEnumBillingSubscriptionStatusFieldUpdateOperationsInput | $Enums.BillingSubscriptionStatus | null
@@ -738,9 +777,10 @@ export type OrganizationBillingUncheckedUpdateManyInput = {
   gracePeriodEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   quotaAnchorAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   quotaAnchorDay?: Prisma.IntFieldUpdateOperationsInput | number
-  lastStripeEventCreatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastProviderEventCreatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   activeCheckoutIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  activeCheckoutSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activeCheckoutProvider?: Prisma.NullableEnumPaymentProviderTypeFieldUpdateOperationsInput | $Enums.PaymentProviderType | null
+  activeCheckoutExternalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activeCheckoutUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activeCheckoutPlan?: Prisma.NullableEnumBillingPlanFieldUpdateOperationsInput | $Enums.BillingPlan | null
   activeCheckoutInterval?: Prisma.NullableEnumBillingIntervalFieldUpdateOperationsInput | $Enums.BillingInterval | null
@@ -756,11 +796,22 @@ export type OrganizationBillingNullableScalarRelationFilter = {
   isNot?: Prisma.OrganizationBillingWhereInput | null
 }
 
+export type OrganizationBillingProviderExternalCustomerIdCompoundUniqueInput = {
+  provider: $Enums.PaymentProviderType
+  externalCustomerId: string
+}
+
+export type OrganizationBillingProviderExternalSubscriptionIdCompoundUniqueInput = {
+  provider: $Enums.PaymentProviderType
+  externalSubscriptionId: string
+}
+
 export type OrganizationBillingCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   organizationId?: Prisma.SortOrder
-  stripeCustomerId?: Prisma.SortOrder
-  stripeSubscriptionId?: Prisma.SortOrder
+  provider?: Prisma.SortOrder
+  externalCustomerId?: Prisma.SortOrder
+  externalSubscriptionId?: Prisma.SortOrder
   contractedPlan?: Prisma.SortOrder
   billingInterval?: Prisma.SortOrder
   subscriptionStatus?: Prisma.SortOrder
@@ -773,9 +824,10 @@ export type OrganizationBillingCountOrderByAggregateInput = {
   gracePeriodEndsAt?: Prisma.SortOrder
   quotaAnchorAt?: Prisma.SortOrder
   quotaAnchorDay?: Prisma.SortOrder
-  lastStripeEventCreatedAt?: Prisma.SortOrder
+  lastProviderEventCreatedAt?: Prisma.SortOrder
   activeCheckoutIntentId?: Prisma.SortOrder
-  activeCheckoutSessionId?: Prisma.SortOrder
+  activeCheckoutProvider?: Prisma.SortOrder
+  activeCheckoutExternalId?: Prisma.SortOrder
   activeCheckoutUrl?: Prisma.SortOrder
   activeCheckoutPlan?: Prisma.SortOrder
   activeCheckoutInterval?: Prisma.SortOrder
@@ -793,8 +845,9 @@ export type OrganizationBillingAvgOrderByAggregateInput = {
 export type OrganizationBillingMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   organizationId?: Prisma.SortOrder
-  stripeCustomerId?: Prisma.SortOrder
-  stripeSubscriptionId?: Prisma.SortOrder
+  provider?: Prisma.SortOrder
+  externalCustomerId?: Prisma.SortOrder
+  externalSubscriptionId?: Prisma.SortOrder
   contractedPlan?: Prisma.SortOrder
   billingInterval?: Prisma.SortOrder
   subscriptionStatus?: Prisma.SortOrder
@@ -807,9 +860,10 @@ export type OrganizationBillingMaxOrderByAggregateInput = {
   gracePeriodEndsAt?: Prisma.SortOrder
   quotaAnchorAt?: Prisma.SortOrder
   quotaAnchorDay?: Prisma.SortOrder
-  lastStripeEventCreatedAt?: Prisma.SortOrder
+  lastProviderEventCreatedAt?: Prisma.SortOrder
   activeCheckoutIntentId?: Prisma.SortOrder
-  activeCheckoutSessionId?: Prisma.SortOrder
+  activeCheckoutProvider?: Prisma.SortOrder
+  activeCheckoutExternalId?: Prisma.SortOrder
   activeCheckoutUrl?: Prisma.SortOrder
   activeCheckoutPlan?: Prisma.SortOrder
   activeCheckoutInterval?: Prisma.SortOrder
@@ -823,8 +877,9 @@ export type OrganizationBillingMaxOrderByAggregateInput = {
 export type OrganizationBillingMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   organizationId?: Prisma.SortOrder
-  stripeCustomerId?: Prisma.SortOrder
-  stripeSubscriptionId?: Prisma.SortOrder
+  provider?: Prisma.SortOrder
+  externalCustomerId?: Prisma.SortOrder
+  externalSubscriptionId?: Prisma.SortOrder
   contractedPlan?: Prisma.SortOrder
   billingInterval?: Prisma.SortOrder
   subscriptionStatus?: Prisma.SortOrder
@@ -837,9 +892,10 @@ export type OrganizationBillingMinOrderByAggregateInput = {
   gracePeriodEndsAt?: Prisma.SortOrder
   quotaAnchorAt?: Prisma.SortOrder
   quotaAnchorDay?: Prisma.SortOrder
-  lastStripeEventCreatedAt?: Prisma.SortOrder
+  lastProviderEventCreatedAt?: Prisma.SortOrder
   activeCheckoutIntentId?: Prisma.SortOrder
-  activeCheckoutSessionId?: Prisma.SortOrder
+  activeCheckoutProvider?: Prisma.SortOrder
+  activeCheckoutExternalId?: Prisma.SortOrder
   activeCheckoutUrl?: Prisma.SortOrder
   activeCheckoutPlan?: Prisma.SortOrder
   activeCheckoutInterval?: Prisma.SortOrder
@@ -889,6 +945,10 @@ export type OrganizationBillingUncheckedUpdateOneWithoutOrganizationNestedInput 
   delete?: Prisma.OrganizationBillingWhereInput | boolean
   connect?: Prisma.OrganizationBillingWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationBillingUpdateToOneWithWhereWithoutOrganizationInput, Prisma.OrganizationBillingUpdateWithoutOrganizationInput>, Prisma.OrganizationBillingUncheckedUpdateWithoutOrganizationInput>
+}
+
+export type NullableEnumPaymentProviderTypeFieldUpdateOperationsInput = {
+  set?: $Enums.PaymentProviderType | null
 }
 
 export type NullableEnumBillingPlanFieldUpdateOperationsInput = {
@@ -945,8 +1005,9 @@ export type OrganizationBillingUpdateOneRequiredWithoutSourceReservationsNestedI
 
 export type OrganizationBillingCreateWithoutOrganizationInput = {
   id: string
-  stripeCustomerId?: string | null
-  stripeSubscriptionId?: string | null
+  provider?: $Enums.PaymentProviderType | null
+  externalCustomerId?: string | null
+  externalSubscriptionId?: string | null
   contractedPlan?: $Enums.BillingPlan | null
   billingInterval?: $Enums.BillingInterval | null
   subscriptionStatus?: $Enums.BillingSubscriptionStatus | null
@@ -959,9 +1020,10 @@ export type OrganizationBillingCreateWithoutOrganizationInput = {
   gracePeriodEndsAt?: Date | string | null
   quotaAnchorAt: Date | string
   quotaAnchorDay: number
-  lastStripeEventCreatedAt?: Date | string | null
+  lastProviderEventCreatedAt?: Date | string | null
   activeCheckoutIntentId?: string | null
-  activeCheckoutSessionId?: string | null
+  activeCheckoutProvider?: $Enums.PaymentProviderType | null
+  activeCheckoutExternalId?: string | null
   activeCheckoutUrl?: string | null
   activeCheckoutPlan?: $Enums.BillingPlan | null
   activeCheckoutInterval?: $Enums.BillingInterval | null
@@ -976,8 +1038,9 @@ export type OrganizationBillingCreateWithoutOrganizationInput = {
 
 export type OrganizationBillingUncheckedCreateWithoutOrganizationInput = {
   id: string
-  stripeCustomerId?: string | null
-  stripeSubscriptionId?: string | null
+  provider?: $Enums.PaymentProviderType | null
+  externalCustomerId?: string | null
+  externalSubscriptionId?: string | null
   contractedPlan?: $Enums.BillingPlan | null
   billingInterval?: $Enums.BillingInterval | null
   subscriptionStatus?: $Enums.BillingSubscriptionStatus | null
@@ -990,9 +1053,10 @@ export type OrganizationBillingUncheckedCreateWithoutOrganizationInput = {
   gracePeriodEndsAt?: Date | string | null
   quotaAnchorAt: Date | string
   quotaAnchorDay: number
-  lastStripeEventCreatedAt?: Date | string | null
+  lastProviderEventCreatedAt?: Date | string | null
   activeCheckoutIntentId?: string | null
-  activeCheckoutSessionId?: string | null
+  activeCheckoutProvider?: $Enums.PaymentProviderType | null
+  activeCheckoutExternalId?: string | null
   activeCheckoutUrl?: string | null
   activeCheckoutPlan?: $Enums.BillingPlan | null
   activeCheckoutInterval?: $Enums.BillingInterval | null
@@ -1023,8 +1087,9 @@ export type OrganizationBillingUpdateToOneWithWhereWithoutOrganizationInput = {
 
 export type OrganizationBillingUpdateWithoutOrganizationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  stripeSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provider?: Prisma.NullableEnumPaymentProviderTypeFieldUpdateOperationsInput | $Enums.PaymentProviderType | null
+  externalCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  externalSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contractedPlan?: Prisma.NullableEnumBillingPlanFieldUpdateOperationsInput | $Enums.BillingPlan | null
   billingInterval?: Prisma.NullableEnumBillingIntervalFieldUpdateOperationsInput | $Enums.BillingInterval | null
   subscriptionStatus?: Prisma.NullableEnumBillingSubscriptionStatusFieldUpdateOperationsInput | $Enums.BillingSubscriptionStatus | null
@@ -1037,9 +1102,10 @@ export type OrganizationBillingUpdateWithoutOrganizationInput = {
   gracePeriodEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   quotaAnchorAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   quotaAnchorDay?: Prisma.IntFieldUpdateOperationsInput | number
-  lastStripeEventCreatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastProviderEventCreatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   activeCheckoutIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  activeCheckoutSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activeCheckoutProvider?: Prisma.NullableEnumPaymentProviderTypeFieldUpdateOperationsInput | $Enums.PaymentProviderType | null
+  activeCheckoutExternalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activeCheckoutUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activeCheckoutPlan?: Prisma.NullableEnumBillingPlanFieldUpdateOperationsInput | $Enums.BillingPlan | null
   activeCheckoutInterval?: Prisma.NullableEnumBillingIntervalFieldUpdateOperationsInput | $Enums.BillingInterval | null
@@ -1054,8 +1120,9 @@ export type OrganizationBillingUpdateWithoutOrganizationInput = {
 
 export type OrganizationBillingUncheckedUpdateWithoutOrganizationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  stripeSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provider?: Prisma.NullableEnumPaymentProviderTypeFieldUpdateOperationsInput | $Enums.PaymentProviderType | null
+  externalCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  externalSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contractedPlan?: Prisma.NullableEnumBillingPlanFieldUpdateOperationsInput | $Enums.BillingPlan | null
   billingInterval?: Prisma.NullableEnumBillingIntervalFieldUpdateOperationsInput | $Enums.BillingInterval | null
   subscriptionStatus?: Prisma.NullableEnumBillingSubscriptionStatusFieldUpdateOperationsInput | $Enums.BillingSubscriptionStatus | null
@@ -1068,9 +1135,10 @@ export type OrganizationBillingUncheckedUpdateWithoutOrganizationInput = {
   gracePeriodEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   quotaAnchorAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   quotaAnchorDay?: Prisma.IntFieldUpdateOperationsInput | number
-  lastStripeEventCreatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastProviderEventCreatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   activeCheckoutIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  activeCheckoutSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activeCheckoutProvider?: Prisma.NullableEnumPaymentProviderTypeFieldUpdateOperationsInput | $Enums.PaymentProviderType | null
+  activeCheckoutExternalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activeCheckoutUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activeCheckoutPlan?: Prisma.NullableEnumBillingPlanFieldUpdateOperationsInput | $Enums.BillingPlan | null
   activeCheckoutInterval?: Prisma.NullableEnumBillingIntervalFieldUpdateOperationsInput | $Enums.BillingInterval | null
@@ -1085,8 +1153,9 @@ export type OrganizationBillingUncheckedUpdateWithoutOrganizationInput = {
 
 export type OrganizationBillingCreateWithoutQuotaPeriodsInput = {
   id: string
-  stripeCustomerId?: string | null
-  stripeSubscriptionId?: string | null
+  provider?: $Enums.PaymentProviderType | null
+  externalCustomerId?: string | null
+  externalSubscriptionId?: string | null
   contractedPlan?: $Enums.BillingPlan | null
   billingInterval?: $Enums.BillingInterval | null
   subscriptionStatus?: $Enums.BillingSubscriptionStatus | null
@@ -1099,9 +1168,10 @@ export type OrganizationBillingCreateWithoutQuotaPeriodsInput = {
   gracePeriodEndsAt?: Date | string | null
   quotaAnchorAt: Date | string
   quotaAnchorDay: number
-  lastStripeEventCreatedAt?: Date | string | null
+  lastProviderEventCreatedAt?: Date | string | null
   activeCheckoutIntentId?: string | null
-  activeCheckoutSessionId?: string | null
+  activeCheckoutProvider?: $Enums.PaymentProviderType | null
+  activeCheckoutExternalId?: string | null
   activeCheckoutUrl?: string | null
   activeCheckoutPlan?: $Enums.BillingPlan | null
   activeCheckoutInterval?: $Enums.BillingInterval | null
@@ -1117,8 +1187,9 @@ export type OrganizationBillingCreateWithoutQuotaPeriodsInput = {
 export type OrganizationBillingUncheckedCreateWithoutQuotaPeriodsInput = {
   id: string
   organizationId: string
-  stripeCustomerId?: string | null
-  stripeSubscriptionId?: string | null
+  provider?: $Enums.PaymentProviderType | null
+  externalCustomerId?: string | null
+  externalSubscriptionId?: string | null
   contractedPlan?: $Enums.BillingPlan | null
   billingInterval?: $Enums.BillingInterval | null
   subscriptionStatus?: $Enums.BillingSubscriptionStatus | null
@@ -1131,9 +1202,10 @@ export type OrganizationBillingUncheckedCreateWithoutQuotaPeriodsInput = {
   gracePeriodEndsAt?: Date | string | null
   quotaAnchorAt: Date | string
   quotaAnchorDay: number
-  lastStripeEventCreatedAt?: Date | string | null
+  lastProviderEventCreatedAt?: Date | string | null
   activeCheckoutIntentId?: string | null
-  activeCheckoutSessionId?: string | null
+  activeCheckoutProvider?: $Enums.PaymentProviderType | null
+  activeCheckoutExternalId?: string | null
   activeCheckoutUrl?: string | null
   activeCheckoutPlan?: $Enums.BillingPlan | null
   activeCheckoutInterval?: $Enums.BillingInterval | null
@@ -1163,8 +1235,9 @@ export type OrganizationBillingUpdateToOneWithWhereWithoutQuotaPeriodsInput = {
 
 export type OrganizationBillingUpdateWithoutQuotaPeriodsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  stripeSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provider?: Prisma.NullableEnumPaymentProviderTypeFieldUpdateOperationsInput | $Enums.PaymentProviderType | null
+  externalCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  externalSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contractedPlan?: Prisma.NullableEnumBillingPlanFieldUpdateOperationsInput | $Enums.BillingPlan | null
   billingInterval?: Prisma.NullableEnumBillingIntervalFieldUpdateOperationsInput | $Enums.BillingInterval | null
   subscriptionStatus?: Prisma.NullableEnumBillingSubscriptionStatusFieldUpdateOperationsInput | $Enums.BillingSubscriptionStatus | null
@@ -1177,9 +1250,10 @@ export type OrganizationBillingUpdateWithoutQuotaPeriodsInput = {
   gracePeriodEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   quotaAnchorAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   quotaAnchorDay?: Prisma.IntFieldUpdateOperationsInput | number
-  lastStripeEventCreatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastProviderEventCreatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   activeCheckoutIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  activeCheckoutSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activeCheckoutProvider?: Prisma.NullableEnumPaymentProviderTypeFieldUpdateOperationsInput | $Enums.PaymentProviderType | null
+  activeCheckoutExternalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activeCheckoutUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activeCheckoutPlan?: Prisma.NullableEnumBillingPlanFieldUpdateOperationsInput | $Enums.BillingPlan | null
   activeCheckoutInterval?: Prisma.NullableEnumBillingIntervalFieldUpdateOperationsInput | $Enums.BillingInterval | null
@@ -1195,8 +1269,9 @@ export type OrganizationBillingUpdateWithoutQuotaPeriodsInput = {
 export type OrganizationBillingUncheckedUpdateWithoutQuotaPeriodsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
-  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  stripeSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provider?: Prisma.NullableEnumPaymentProviderTypeFieldUpdateOperationsInput | $Enums.PaymentProviderType | null
+  externalCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  externalSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contractedPlan?: Prisma.NullableEnumBillingPlanFieldUpdateOperationsInput | $Enums.BillingPlan | null
   billingInterval?: Prisma.NullableEnumBillingIntervalFieldUpdateOperationsInput | $Enums.BillingInterval | null
   subscriptionStatus?: Prisma.NullableEnumBillingSubscriptionStatusFieldUpdateOperationsInput | $Enums.BillingSubscriptionStatus | null
@@ -1209,9 +1284,10 @@ export type OrganizationBillingUncheckedUpdateWithoutQuotaPeriodsInput = {
   gracePeriodEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   quotaAnchorAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   quotaAnchorDay?: Prisma.IntFieldUpdateOperationsInput | number
-  lastStripeEventCreatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastProviderEventCreatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   activeCheckoutIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  activeCheckoutSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activeCheckoutProvider?: Prisma.NullableEnumPaymentProviderTypeFieldUpdateOperationsInput | $Enums.PaymentProviderType | null
+  activeCheckoutExternalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activeCheckoutUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activeCheckoutPlan?: Prisma.NullableEnumBillingPlanFieldUpdateOperationsInput | $Enums.BillingPlan | null
   activeCheckoutInterval?: Prisma.NullableEnumBillingIntervalFieldUpdateOperationsInput | $Enums.BillingInterval | null
@@ -1225,8 +1301,9 @@ export type OrganizationBillingUncheckedUpdateWithoutQuotaPeriodsInput = {
 
 export type OrganizationBillingCreateWithoutSourceReservationsInput = {
   id: string
-  stripeCustomerId?: string | null
-  stripeSubscriptionId?: string | null
+  provider?: $Enums.PaymentProviderType | null
+  externalCustomerId?: string | null
+  externalSubscriptionId?: string | null
   contractedPlan?: $Enums.BillingPlan | null
   billingInterval?: $Enums.BillingInterval | null
   subscriptionStatus?: $Enums.BillingSubscriptionStatus | null
@@ -1239,9 +1316,10 @@ export type OrganizationBillingCreateWithoutSourceReservationsInput = {
   gracePeriodEndsAt?: Date | string | null
   quotaAnchorAt: Date | string
   quotaAnchorDay: number
-  lastStripeEventCreatedAt?: Date | string | null
+  lastProviderEventCreatedAt?: Date | string | null
   activeCheckoutIntentId?: string | null
-  activeCheckoutSessionId?: string | null
+  activeCheckoutProvider?: $Enums.PaymentProviderType | null
+  activeCheckoutExternalId?: string | null
   activeCheckoutUrl?: string | null
   activeCheckoutPlan?: $Enums.BillingPlan | null
   activeCheckoutInterval?: $Enums.BillingInterval | null
@@ -1257,8 +1335,9 @@ export type OrganizationBillingCreateWithoutSourceReservationsInput = {
 export type OrganizationBillingUncheckedCreateWithoutSourceReservationsInput = {
   id: string
   organizationId: string
-  stripeCustomerId?: string | null
-  stripeSubscriptionId?: string | null
+  provider?: $Enums.PaymentProviderType | null
+  externalCustomerId?: string | null
+  externalSubscriptionId?: string | null
   contractedPlan?: $Enums.BillingPlan | null
   billingInterval?: $Enums.BillingInterval | null
   subscriptionStatus?: $Enums.BillingSubscriptionStatus | null
@@ -1271,9 +1350,10 @@ export type OrganizationBillingUncheckedCreateWithoutSourceReservationsInput = {
   gracePeriodEndsAt?: Date | string | null
   quotaAnchorAt: Date | string
   quotaAnchorDay: number
-  lastStripeEventCreatedAt?: Date | string | null
+  lastProviderEventCreatedAt?: Date | string | null
   activeCheckoutIntentId?: string | null
-  activeCheckoutSessionId?: string | null
+  activeCheckoutProvider?: $Enums.PaymentProviderType | null
+  activeCheckoutExternalId?: string | null
   activeCheckoutUrl?: string | null
   activeCheckoutPlan?: $Enums.BillingPlan | null
   activeCheckoutInterval?: $Enums.BillingInterval | null
@@ -1303,8 +1383,9 @@ export type OrganizationBillingUpdateToOneWithWhereWithoutSourceReservationsInpu
 
 export type OrganizationBillingUpdateWithoutSourceReservationsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  stripeSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provider?: Prisma.NullableEnumPaymentProviderTypeFieldUpdateOperationsInput | $Enums.PaymentProviderType | null
+  externalCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  externalSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contractedPlan?: Prisma.NullableEnumBillingPlanFieldUpdateOperationsInput | $Enums.BillingPlan | null
   billingInterval?: Prisma.NullableEnumBillingIntervalFieldUpdateOperationsInput | $Enums.BillingInterval | null
   subscriptionStatus?: Prisma.NullableEnumBillingSubscriptionStatusFieldUpdateOperationsInput | $Enums.BillingSubscriptionStatus | null
@@ -1317,9 +1398,10 @@ export type OrganizationBillingUpdateWithoutSourceReservationsInput = {
   gracePeriodEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   quotaAnchorAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   quotaAnchorDay?: Prisma.IntFieldUpdateOperationsInput | number
-  lastStripeEventCreatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastProviderEventCreatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   activeCheckoutIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  activeCheckoutSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activeCheckoutProvider?: Prisma.NullableEnumPaymentProviderTypeFieldUpdateOperationsInput | $Enums.PaymentProviderType | null
+  activeCheckoutExternalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activeCheckoutUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activeCheckoutPlan?: Prisma.NullableEnumBillingPlanFieldUpdateOperationsInput | $Enums.BillingPlan | null
   activeCheckoutInterval?: Prisma.NullableEnumBillingIntervalFieldUpdateOperationsInput | $Enums.BillingInterval | null
@@ -1335,8 +1417,9 @@ export type OrganizationBillingUpdateWithoutSourceReservationsInput = {
 export type OrganizationBillingUncheckedUpdateWithoutSourceReservationsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
-  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  stripeSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provider?: Prisma.NullableEnumPaymentProviderTypeFieldUpdateOperationsInput | $Enums.PaymentProviderType | null
+  externalCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  externalSubscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contractedPlan?: Prisma.NullableEnumBillingPlanFieldUpdateOperationsInput | $Enums.BillingPlan | null
   billingInterval?: Prisma.NullableEnumBillingIntervalFieldUpdateOperationsInput | $Enums.BillingInterval | null
   subscriptionStatus?: Prisma.NullableEnumBillingSubscriptionStatusFieldUpdateOperationsInput | $Enums.BillingSubscriptionStatus | null
@@ -1349,9 +1432,10 @@ export type OrganizationBillingUncheckedUpdateWithoutSourceReservationsInput = {
   gracePeriodEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   quotaAnchorAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   quotaAnchorDay?: Prisma.IntFieldUpdateOperationsInput | number
-  lastStripeEventCreatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastProviderEventCreatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   activeCheckoutIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  activeCheckoutSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activeCheckoutProvider?: Prisma.NullableEnumPaymentProviderTypeFieldUpdateOperationsInput | $Enums.PaymentProviderType | null
+  activeCheckoutExternalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activeCheckoutUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activeCheckoutPlan?: Prisma.NullableEnumBillingPlanFieldUpdateOperationsInput | $Enums.BillingPlan | null
   activeCheckoutInterval?: Prisma.NullableEnumBillingIntervalFieldUpdateOperationsInput | $Enums.BillingInterval | null
@@ -1406,8 +1490,9 @@ export type OrganizationBillingCountOutputTypeCountSourceReservationsArgs<ExtArg
 export type OrganizationBillingSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   organizationId?: boolean
-  stripeCustomerId?: boolean
-  stripeSubscriptionId?: boolean
+  provider?: boolean
+  externalCustomerId?: boolean
+  externalSubscriptionId?: boolean
   contractedPlan?: boolean
   billingInterval?: boolean
   subscriptionStatus?: boolean
@@ -1420,9 +1505,10 @@ export type OrganizationBillingSelect<ExtArgs extends runtime.Types.Extensions.I
   gracePeriodEndsAt?: boolean
   quotaAnchorAt?: boolean
   quotaAnchorDay?: boolean
-  lastStripeEventCreatedAt?: boolean
+  lastProviderEventCreatedAt?: boolean
   activeCheckoutIntentId?: boolean
-  activeCheckoutSessionId?: boolean
+  activeCheckoutProvider?: boolean
+  activeCheckoutExternalId?: boolean
   activeCheckoutUrl?: boolean
   activeCheckoutPlan?: boolean
   activeCheckoutInterval?: boolean
@@ -1440,8 +1526,9 @@ export type OrganizationBillingSelect<ExtArgs extends runtime.Types.Extensions.I
 export type OrganizationBillingSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   organizationId?: boolean
-  stripeCustomerId?: boolean
-  stripeSubscriptionId?: boolean
+  provider?: boolean
+  externalCustomerId?: boolean
+  externalSubscriptionId?: boolean
   contractedPlan?: boolean
   billingInterval?: boolean
   subscriptionStatus?: boolean
@@ -1454,9 +1541,10 @@ export type OrganizationBillingSelectCreateManyAndReturn<ExtArgs extends runtime
   gracePeriodEndsAt?: boolean
   quotaAnchorAt?: boolean
   quotaAnchorDay?: boolean
-  lastStripeEventCreatedAt?: boolean
+  lastProviderEventCreatedAt?: boolean
   activeCheckoutIntentId?: boolean
-  activeCheckoutSessionId?: boolean
+  activeCheckoutProvider?: boolean
+  activeCheckoutExternalId?: boolean
   activeCheckoutUrl?: boolean
   activeCheckoutPlan?: boolean
   activeCheckoutInterval?: boolean
@@ -1471,8 +1559,9 @@ export type OrganizationBillingSelectCreateManyAndReturn<ExtArgs extends runtime
 export type OrganizationBillingSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   organizationId?: boolean
-  stripeCustomerId?: boolean
-  stripeSubscriptionId?: boolean
+  provider?: boolean
+  externalCustomerId?: boolean
+  externalSubscriptionId?: boolean
   contractedPlan?: boolean
   billingInterval?: boolean
   subscriptionStatus?: boolean
@@ -1485,9 +1574,10 @@ export type OrganizationBillingSelectUpdateManyAndReturn<ExtArgs extends runtime
   gracePeriodEndsAt?: boolean
   quotaAnchorAt?: boolean
   quotaAnchorDay?: boolean
-  lastStripeEventCreatedAt?: boolean
+  lastProviderEventCreatedAt?: boolean
   activeCheckoutIntentId?: boolean
-  activeCheckoutSessionId?: boolean
+  activeCheckoutProvider?: boolean
+  activeCheckoutExternalId?: boolean
   activeCheckoutUrl?: boolean
   activeCheckoutPlan?: boolean
   activeCheckoutInterval?: boolean
@@ -1502,8 +1592,9 @@ export type OrganizationBillingSelectUpdateManyAndReturn<ExtArgs extends runtime
 export type OrganizationBillingSelectScalar = {
   id?: boolean
   organizationId?: boolean
-  stripeCustomerId?: boolean
-  stripeSubscriptionId?: boolean
+  provider?: boolean
+  externalCustomerId?: boolean
+  externalSubscriptionId?: boolean
   contractedPlan?: boolean
   billingInterval?: boolean
   subscriptionStatus?: boolean
@@ -1516,9 +1607,10 @@ export type OrganizationBillingSelectScalar = {
   gracePeriodEndsAt?: boolean
   quotaAnchorAt?: boolean
   quotaAnchorDay?: boolean
-  lastStripeEventCreatedAt?: boolean
+  lastProviderEventCreatedAt?: boolean
   activeCheckoutIntentId?: boolean
-  activeCheckoutSessionId?: boolean
+  activeCheckoutProvider?: boolean
+  activeCheckoutExternalId?: boolean
   activeCheckoutUrl?: boolean
   activeCheckoutPlan?: boolean
   activeCheckoutInterval?: boolean
@@ -1529,7 +1621,7 @@ export type OrganizationBillingSelectScalar = {
   updatedAt?: boolean
 }
 
-export type OrganizationBillingOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "stripeCustomerId" | "stripeSubscriptionId" | "contractedPlan" | "billingInterval" | "subscriptionStatus" | "trialUsedAt" | "trialEndsAt" | "currentPeriodStart" | "currentPeriodEnd" | "cancelAtPeriodEnd" | "pastDueSince" | "gracePeriodEndsAt" | "quotaAnchorAt" | "quotaAnchorDay" | "lastStripeEventCreatedAt" | "activeCheckoutIntentId" | "activeCheckoutSessionId" | "activeCheckoutUrl" | "activeCheckoutPlan" | "activeCheckoutInterval" | "activeCheckoutExpiresAt" | "activeCheckoutIncludeTrial" | "activeCheckoutStatus" | "createdAt" | "updatedAt", ExtArgs["result"]["organizationBilling"]>
+export type OrganizationBillingOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "provider" | "externalCustomerId" | "externalSubscriptionId" | "contractedPlan" | "billingInterval" | "subscriptionStatus" | "trialUsedAt" | "trialEndsAt" | "currentPeriodStart" | "currentPeriodEnd" | "cancelAtPeriodEnd" | "pastDueSince" | "gracePeriodEndsAt" | "quotaAnchorAt" | "quotaAnchorDay" | "lastProviderEventCreatedAt" | "activeCheckoutIntentId" | "activeCheckoutProvider" | "activeCheckoutExternalId" | "activeCheckoutUrl" | "activeCheckoutPlan" | "activeCheckoutInterval" | "activeCheckoutExpiresAt" | "activeCheckoutIncludeTrial" | "activeCheckoutStatus" | "createdAt" | "updatedAt", ExtArgs["result"]["organizationBilling"]>
 export type OrganizationBillingInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   quotaPeriods?: boolean | Prisma.OrganizationBilling$quotaPeriodsArgs<ExtArgs>
@@ -1553,8 +1645,9 @@ export type $OrganizationBillingPayload<ExtArgs extends runtime.Types.Extensions
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     organizationId: string
-    stripeCustomerId: string | null
-    stripeSubscriptionId: string | null
+    provider: $Enums.PaymentProviderType | null
+    externalCustomerId: string | null
+    externalSubscriptionId: string | null
     contractedPlan: $Enums.BillingPlan | null
     billingInterval: $Enums.BillingInterval | null
     subscriptionStatus: $Enums.BillingSubscriptionStatus | null
@@ -1567,9 +1660,10 @@ export type $OrganizationBillingPayload<ExtArgs extends runtime.Types.Extensions
     gracePeriodEndsAt: Date | null
     quotaAnchorAt: Date
     quotaAnchorDay: number
-    lastStripeEventCreatedAt: Date | null
+    lastProviderEventCreatedAt: Date | null
     activeCheckoutIntentId: string | null
-    activeCheckoutSessionId: string | null
+    activeCheckoutProvider: $Enums.PaymentProviderType | null
+    activeCheckoutExternalId: string | null
     activeCheckoutUrl: string | null
     activeCheckoutPlan: $Enums.BillingPlan | null
     activeCheckoutInterval: $Enums.BillingInterval | null
@@ -2006,8 +2100,9 @@ export interface Prisma__OrganizationBillingClient<T, Null = never, ExtArgs exte
 export interface OrganizationBillingFieldRefs {
   readonly id: Prisma.FieldRef<"OrganizationBilling", 'String'>
   readonly organizationId: Prisma.FieldRef<"OrganizationBilling", 'String'>
-  readonly stripeCustomerId: Prisma.FieldRef<"OrganizationBilling", 'String'>
-  readonly stripeSubscriptionId: Prisma.FieldRef<"OrganizationBilling", 'String'>
+  readonly provider: Prisma.FieldRef<"OrganizationBilling", 'PaymentProviderType'>
+  readonly externalCustomerId: Prisma.FieldRef<"OrganizationBilling", 'String'>
+  readonly externalSubscriptionId: Prisma.FieldRef<"OrganizationBilling", 'String'>
   readonly contractedPlan: Prisma.FieldRef<"OrganizationBilling", 'BillingPlan'>
   readonly billingInterval: Prisma.FieldRef<"OrganizationBilling", 'BillingInterval'>
   readonly subscriptionStatus: Prisma.FieldRef<"OrganizationBilling", 'BillingSubscriptionStatus'>
@@ -2020,9 +2115,10 @@ export interface OrganizationBillingFieldRefs {
   readonly gracePeriodEndsAt: Prisma.FieldRef<"OrganizationBilling", 'DateTime'>
   readonly quotaAnchorAt: Prisma.FieldRef<"OrganizationBilling", 'DateTime'>
   readonly quotaAnchorDay: Prisma.FieldRef<"OrganizationBilling", 'Int'>
-  readonly lastStripeEventCreatedAt: Prisma.FieldRef<"OrganizationBilling", 'DateTime'>
+  readonly lastProviderEventCreatedAt: Prisma.FieldRef<"OrganizationBilling", 'DateTime'>
   readonly activeCheckoutIntentId: Prisma.FieldRef<"OrganizationBilling", 'String'>
-  readonly activeCheckoutSessionId: Prisma.FieldRef<"OrganizationBilling", 'String'>
+  readonly activeCheckoutProvider: Prisma.FieldRef<"OrganizationBilling", 'PaymentProviderType'>
+  readonly activeCheckoutExternalId: Prisma.FieldRef<"OrganizationBilling", 'String'>
   readonly activeCheckoutUrl: Prisma.FieldRef<"OrganizationBilling", 'String'>
   readonly activeCheckoutPlan: Prisma.FieldRef<"OrganizationBilling", 'BillingPlan'>
   readonly activeCheckoutInterval: Prisma.FieldRef<"OrganizationBilling", 'BillingInterval'>

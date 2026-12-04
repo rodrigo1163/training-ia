@@ -1,4 +1,5 @@
 import type { OrganizationBilling } from '../../enterprise/entities/organization-billing';
+import type { PaymentProviderType } from '../payments/payment-provider';
 import type {
   BillingInterval,
   BillingPlanCode,
@@ -6,6 +7,7 @@ import type {
 } from '../../enterprise/value-objects/billing-plan';
 
 export interface CheckoutIntentReservation {
+  provider: PaymentProviderType;
   intentId: string;
   includeTrial: boolean;
   plan: BillingPlanCode;
@@ -22,6 +24,7 @@ export interface CheckoutSessionDetails {
 }
 
 export interface SubscriptionSnapshot {
+  provider: PaymentProviderType;
   organizationId: string;
   stripeCustomerId: string | null;
   stripeSubscriptionId: string | null;
@@ -57,6 +60,7 @@ export abstract class OrganizationBillingRepository {
 
   abstract reserveCheckoutIntent(input: {
     organizationId: string;
+    provider: PaymentProviderType;
     plan: BillingPlanCode;
     interval: BillingInterval;
     now: Date;

@@ -5,7 +5,10 @@ import type {
   SubscriptionSnapshot,
 } from '../../src/domain/application/billing/billing-repository';
 import type { OrganizationBilling } from '../../src/domain/enterprise/entities/organization-billing';
-import type { BillingInterval, BillingPlanCode } from '../../src/domain/enterprise/value-objects/billing-plan';
+import type {
+  BillingInterval,
+  BillingPlanCode,
+} from '../../src/domain/enterprise/value-objects/billing-plan';
 import { makeOrganizationBilling } from '../factories/make-organization-billing';
 import { UniqueEntityId } from '../../src/core/entities/unique-entity-id';
 
@@ -18,11 +21,22 @@ export class InMemoryOrganizationBillingRepository extends OrganizationBillingRe
     now: Date;
     expiresAt: Date;
   }> = [];
-  readonly attachedSessions: Array<{ organizationId: string; details: CheckoutSessionDetails }> = [];
-  readonly updatedCustomers: Array<{ organizationId: string; customerId: string }> = [];
-  readonly completedCheckouts: Array<{ organizationId: string; customerId: string; subscriptionId: string }> = [];
+  readonly attachedSessions: Array<{
+    organizationId: string;
+    details: CheckoutSessionDetails;
+  }> = [];
+  readonly updatedCustomers: Array<{
+    organizationId: string;
+    customerId: string;
+  }> = [];
+  readonly completedCheckouts: Array<{
+    organizationId: string;
+    customerId: string;
+    subscriptionId: string;
+  }> = [];
   readonly appliedSnapshots: SubscriptionSnapshot[] = [];
   nextIntent: CheckoutIntentReservation = {
+    provider: 'stripe',
     intentId: 'intent-1',
     includeTrial: true,
     plan: 'basic',
@@ -48,30 +62,55 @@ export class InMemoryOrganizationBillingRepository extends OrganizationBillingRe
   }
 
   async findByStripeCustomerId(stripeCustomerId: string) {
-    return [...this.items.values()].find((item) => item.stripeCustomerId === stripeCustomerId) ?? null;
+    return (
+      [...this.items.values()].find(
+        (item) => item.stripeCustomerId === stripeCustomerId,
+      ) ?? null
+    );
   }
 
   async findByStripeSubscriptionId(stripeSubscriptionId: string) {
-    return [...this.items.values()].find((item) => item.stripeSubscriptionId === stripeSubscriptionId) ?? null;
+    return (
+      [...this.items.values()].find(
+        (item) => item.stripeSubscriptionId === stripeSubscriptionId,
+      ) ?? null
+    );
   }
 
   async reserveCheckoutIntent(input: {
     organizationId: string;
+    provider: 'stripe' | 'mercado_pago' | 'asaas';
     plan: BillingPlanCode;
     interval: BillingInterval;
     now: Date;
     expiresAt: Date;
   }) {
     this.checkoutReservations.push(input);
-    return { ...this.nextIntent, plan: input.plan, interval: input.interval };
+    return {
+      ...this.nextIntent,
+      provider: input.provider,
+      plan: input.plan,
+      interval: input.interval,
+    };
   }
 
-  async attachCheckoutSession(organizationId: string, details: CheckoutSessionDetails) {
+  async attachCheckoutSession(
+    organizationId: string,
+    details: CheckoutSessionDetails,
+  ) {
     this.attachedSessions.push({ organizationId, details });
   }
 
-  async markCheckoutCompleted(organizationId: string, stripeCustomerId: string, stripeSubscriptionId: string) {
-    this.completedCheckouts.push({ organizationId, customerId: stripeCustomerId, subscriptionId: stripeSubscriptionId });
+  async markCheckoutCompleted(
+    organizationId: string,
+    stripeCustomerId: string,
+    stripeSubscriptionId: string,
+  ) {
+    this.completedCheckouts.push({
+      organizationId,
+      customerId: stripeCustomerId,
+      subscriptionId: stripeSubscriptionId,
+    });
   }
 
   async applySubscriptionSnapshot(snapshot: SubscriptionSnapshot) {
@@ -80,6 +119,9 @@ export class InMemoryOrganizationBillingRepository extends OrganizationBillingRe
   }
 
   async updateCustomerId(organizationId: string, stripeCustomerId: string) {
-    this.updatedCustomers.push({ organizationId, customerId: stripeCustomerId });
+    this.updatedCustomers.push({
+      organizationId,
+      customerId: stripeCustomerId,
+    });
   }
 }

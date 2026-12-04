@@ -36,7 +36,8 @@ export type BillingWebhookEventSumAggregateOutputType = {
 
 export type BillingWebhookEventMinAggregateOutputType = {
   id: string | null
-  stripeEventId: string | null
+  provider: $Enums.PaymentProviderType | null
+  externalEventId: string | null
   type: string | null
   objectId: string | null
   organizationId: string | null
@@ -51,7 +52,8 @@ export type BillingWebhookEventMinAggregateOutputType = {
 
 export type BillingWebhookEventMaxAggregateOutputType = {
   id: string | null
-  stripeEventId: string | null
+  provider: $Enums.PaymentProviderType | null
+  externalEventId: string | null
   type: string | null
   objectId: string | null
   organizationId: string | null
@@ -66,7 +68,8 @@ export type BillingWebhookEventMaxAggregateOutputType = {
 
 export type BillingWebhookEventCountAggregateOutputType = {
   id: number
-  stripeEventId: number
+  provider: number
+  externalEventId: number
   type: number
   objectId: number
   organizationId: number
@@ -91,7 +94,8 @@ export type BillingWebhookEventSumAggregateInputType = {
 
 export type BillingWebhookEventMinAggregateInputType = {
   id?: true
-  stripeEventId?: true
+  provider?: true
+  externalEventId?: true
   type?: true
   objectId?: true
   organizationId?: true
@@ -106,7 +110,8 @@ export type BillingWebhookEventMinAggregateInputType = {
 
 export type BillingWebhookEventMaxAggregateInputType = {
   id?: true
-  stripeEventId?: true
+  provider?: true
+  externalEventId?: true
   type?: true
   objectId?: true
   organizationId?: true
@@ -121,7 +126,8 @@ export type BillingWebhookEventMaxAggregateInputType = {
 
 export type BillingWebhookEventCountAggregateInputType = {
   id?: true
-  stripeEventId?: true
+  provider?: true
+  externalEventId?: true
   type?: true
   objectId?: true
   organizationId?: true
@@ -223,7 +229,8 @@ export type BillingWebhookEventGroupByArgs<ExtArgs extends runtime.Types.Extensi
 
 export type BillingWebhookEventGroupByOutputType = {
   id: string
-  stripeEventId: string
+  provider: $Enums.PaymentProviderType
+  externalEventId: string
   type: string
   objectId: string | null
   organizationId: string | null
@@ -261,7 +268,8 @@ export type BillingWebhookEventWhereInput = {
   OR?: Prisma.BillingWebhookEventWhereInput[]
   NOT?: Prisma.BillingWebhookEventWhereInput | Prisma.BillingWebhookEventWhereInput[]
   id?: Prisma.StringFilter<"BillingWebhookEvent"> | string
-  stripeEventId?: Prisma.StringFilter<"BillingWebhookEvent"> | string
+  provider?: Prisma.EnumPaymentProviderTypeFilter<"BillingWebhookEvent"> | $Enums.PaymentProviderType
+  externalEventId?: Prisma.StringFilter<"BillingWebhookEvent"> | string
   type?: Prisma.StringFilter<"BillingWebhookEvent"> | string
   objectId?: Prisma.StringNullableFilter<"BillingWebhookEvent"> | string | null
   organizationId?: Prisma.StringNullableFilter<"BillingWebhookEvent"> | string | null
@@ -276,7 +284,8 @@ export type BillingWebhookEventWhereInput = {
 
 export type BillingWebhookEventOrderByWithRelationInput = {
   id?: Prisma.SortOrder
-  stripeEventId?: Prisma.SortOrder
+  provider?: Prisma.SortOrder
+  externalEventId?: Prisma.SortOrder
   type?: Prisma.SortOrder
   objectId?: Prisma.SortOrderInput | Prisma.SortOrder
   organizationId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -291,10 +300,12 @@ export type BillingWebhookEventOrderByWithRelationInput = {
 
 export type BillingWebhookEventWhereUniqueInput = Prisma.AtLeast<{
   id?: string
-  stripeEventId?: string
+  provider_externalEventId?: Prisma.BillingWebhookEventProviderExternalEventIdCompoundUniqueInput
   AND?: Prisma.BillingWebhookEventWhereInput | Prisma.BillingWebhookEventWhereInput[]
   OR?: Prisma.BillingWebhookEventWhereInput[]
   NOT?: Prisma.BillingWebhookEventWhereInput | Prisma.BillingWebhookEventWhereInput[]
+  provider?: Prisma.EnumPaymentProviderTypeFilter<"BillingWebhookEvent"> | $Enums.PaymentProviderType
+  externalEventId?: Prisma.StringFilter<"BillingWebhookEvent"> | string
   type?: Prisma.StringFilter<"BillingWebhookEvent"> | string
   objectId?: Prisma.StringNullableFilter<"BillingWebhookEvent"> | string | null
   organizationId?: Prisma.StringNullableFilter<"BillingWebhookEvent"> | string | null
@@ -305,11 +316,12 @@ export type BillingWebhookEventWhereUniqueInput = Prisma.AtLeast<{
   processedAt?: Prisma.DateTimeNullableFilter<"BillingWebhookEvent"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"BillingWebhookEvent"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"BillingWebhookEvent"> | Date | string
-}, "id" | "stripeEventId">
+}, "id" | "provider_externalEventId">
 
 export type BillingWebhookEventOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
-  stripeEventId?: Prisma.SortOrder
+  provider?: Prisma.SortOrder
+  externalEventId?: Prisma.SortOrder
   type?: Prisma.SortOrder
   objectId?: Prisma.SortOrderInput | Prisma.SortOrder
   organizationId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -332,7 +344,8 @@ export type BillingWebhookEventScalarWhereWithAggregatesInput = {
   OR?: Prisma.BillingWebhookEventScalarWhereWithAggregatesInput[]
   NOT?: Prisma.BillingWebhookEventScalarWhereWithAggregatesInput | Prisma.BillingWebhookEventScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"BillingWebhookEvent"> | string
-  stripeEventId?: Prisma.StringWithAggregatesFilter<"BillingWebhookEvent"> | string
+  provider?: Prisma.EnumPaymentProviderTypeWithAggregatesFilter<"BillingWebhookEvent"> | $Enums.PaymentProviderType
+  externalEventId?: Prisma.StringWithAggregatesFilter<"BillingWebhookEvent"> | string
   type?: Prisma.StringWithAggregatesFilter<"BillingWebhookEvent"> | string
   objectId?: Prisma.StringNullableWithAggregatesFilter<"BillingWebhookEvent"> | string | null
   organizationId?: Prisma.StringNullableWithAggregatesFilter<"BillingWebhookEvent"> | string | null
@@ -347,7 +360,8 @@ export type BillingWebhookEventScalarWhereWithAggregatesInput = {
 
 export type BillingWebhookEventCreateInput = {
   id: string
-  stripeEventId: string
+  provider: $Enums.PaymentProviderType
+  externalEventId: string
   type: string
   objectId?: string | null
   organizationId?: string | null
@@ -362,7 +376,8 @@ export type BillingWebhookEventCreateInput = {
 
 export type BillingWebhookEventUncheckedCreateInput = {
   id: string
-  stripeEventId: string
+  provider: $Enums.PaymentProviderType
+  externalEventId: string
   type: string
   objectId?: string | null
   organizationId?: string | null
@@ -377,7 +392,8 @@ export type BillingWebhookEventUncheckedCreateInput = {
 
 export type BillingWebhookEventUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  stripeEventId?: Prisma.StringFieldUpdateOperationsInput | string
+  provider?: Prisma.EnumPaymentProviderTypeFieldUpdateOperationsInput | $Enums.PaymentProviderType
+  externalEventId?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.StringFieldUpdateOperationsInput | string
   objectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -392,7 +408,8 @@ export type BillingWebhookEventUpdateInput = {
 
 export type BillingWebhookEventUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  stripeEventId?: Prisma.StringFieldUpdateOperationsInput | string
+  provider?: Prisma.EnumPaymentProviderTypeFieldUpdateOperationsInput | $Enums.PaymentProviderType
+  externalEventId?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.StringFieldUpdateOperationsInput | string
   objectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -407,7 +424,8 @@ export type BillingWebhookEventUncheckedUpdateInput = {
 
 export type BillingWebhookEventCreateManyInput = {
   id: string
-  stripeEventId: string
+  provider: $Enums.PaymentProviderType
+  externalEventId: string
   type: string
   objectId?: string | null
   organizationId?: string | null
@@ -422,7 +440,8 @@ export type BillingWebhookEventCreateManyInput = {
 
 export type BillingWebhookEventUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  stripeEventId?: Prisma.StringFieldUpdateOperationsInput | string
+  provider?: Prisma.EnumPaymentProviderTypeFieldUpdateOperationsInput | $Enums.PaymentProviderType
+  externalEventId?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.StringFieldUpdateOperationsInput | string
   objectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -437,7 +456,8 @@ export type BillingWebhookEventUpdateManyMutationInput = {
 
 export type BillingWebhookEventUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  stripeEventId?: Prisma.StringFieldUpdateOperationsInput | string
+  provider?: Prisma.EnumPaymentProviderTypeFieldUpdateOperationsInput | $Enums.PaymentProviderType
+  externalEventId?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.StringFieldUpdateOperationsInput | string
   objectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -450,9 +470,15 @@ export type BillingWebhookEventUncheckedUpdateManyInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
+export type BillingWebhookEventProviderExternalEventIdCompoundUniqueInput = {
+  provider: $Enums.PaymentProviderType
+  externalEventId: string
+}
+
 export type BillingWebhookEventCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  stripeEventId?: Prisma.SortOrder
+  provider?: Prisma.SortOrder
+  externalEventId?: Prisma.SortOrder
   type?: Prisma.SortOrder
   objectId?: Prisma.SortOrder
   organizationId?: Prisma.SortOrder
@@ -471,7 +497,8 @@ export type BillingWebhookEventAvgOrderByAggregateInput = {
 
 export type BillingWebhookEventMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  stripeEventId?: Prisma.SortOrder
+  provider?: Prisma.SortOrder
+  externalEventId?: Prisma.SortOrder
   type?: Prisma.SortOrder
   objectId?: Prisma.SortOrder
   organizationId?: Prisma.SortOrder
@@ -486,7 +513,8 @@ export type BillingWebhookEventMaxOrderByAggregateInput = {
 
 export type BillingWebhookEventMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  stripeEventId?: Prisma.SortOrder
+  provider?: Prisma.SortOrder
+  externalEventId?: Prisma.SortOrder
   type?: Prisma.SortOrder
   objectId?: Prisma.SortOrder
   organizationId?: Prisma.SortOrder
@@ -503,6 +531,10 @@ export type BillingWebhookEventSumOrderByAggregateInput = {
   attempts?: Prisma.SortOrder
 }
 
+export type EnumPaymentProviderTypeFieldUpdateOperationsInput = {
+  set?: $Enums.PaymentProviderType
+}
+
 export type EnumBillingWebhookEventStatusFieldUpdateOperationsInput = {
   set?: $Enums.BillingWebhookEventStatus
 }
@@ -511,7 +543,8 @@ export type EnumBillingWebhookEventStatusFieldUpdateOperationsInput = {
 
 export type BillingWebhookEventSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  stripeEventId?: boolean
+  provider?: boolean
+  externalEventId?: boolean
   type?: boolean
   objectId?: boolean
   organizationId?: boolean
@@ -526,7 +559,8 @@ export type BillingWebhookEventSelect<ExtArgs extends runtime.Types.Extensions.I
 
 export type BillingWebhookEventSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  stripeEventId?: boolean
+  provider?: boolean
+  externalEventId?: boolean
   type?: boolean
   objectId?: boolean
   organizationId?: boolean
@@ -541,7 +575,8 @@ export type BillingWebhookEventSelectCreateManyAndReturn<ExtArgs extends runtime
 
 export type BillingWebhookEventSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  stripeEventId?: boolean
+  provider?: boolean
+  externalEventId?: boolean
   type?: boolean
   objectId?: boolean
   organizationId?: boolean
@@ -556,7 +591,8 @@ export type BillingWebhookEventSelectUpdateManyAndReturn<ExtArgs extends runtime
 
 export type BillingWebhookEventSelectScalar = {
   id?: boolean
-  stripeEventId?: boolean
+  provider?: boolean
+  externalEventId?: boolean
   type?: boolean
   objectId?: boolean
   organizationId?: boolean
@@ -569,14 +605,15 @@ export type BillingWebhookEventSelectScalar = {
   updatedAt?: boolean
 }
 
-export type BillingWebhookEventOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "stripeEventId" | "type" | "objectId" | "organizationId" | "status" | "attempts" | "lastError" | "receivedAt" | "processedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["billingWebhookEvent"]>
+export type BillingWebhookEventOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "provider" | "externalEventId" | "type" | "objectId" | "organizationId" | "status" | "attempts" | "lastError" | "receivedAt" | "processedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["billingWebhookEvent"]>
 
 export type $BillingWebhookEventPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "BillingWebhookEvent"
   objects: {}
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
-    stripeEventId: string
+    provider: $Enums.PaymentProviderType
+    externalEventId: string
     type: string
     objectId: string | null
     organizationId: string | null
@@ -1011,7 +1048,8 @@ export interface Prisma__BillingWebhookEventClient<T, Null = never, ExtArgs exte
  */
 export interface BillingWebhookEventFieldRefs {
   readonly id: Prisma.FieldRef<"BillingWebhookEvent", 'String'>
-  readonly stripeEventId: Prisma.FieldRef<"BillingWebhookEvent", 'String'>
+  readonly provider: Prisma.FieldRef<"BillingWebhookEvent", 'PaymentProviderType'>
+  readonly externalEventId: Prisma.FieldRef<"BillingWebhookEvent", 'String'>
   readonly type: Prisma.FieldRef<"BillingWebhookEvent", 'String'>
   readonly objectId: Prisma.FieldRef<"BillingWebhookEvent", 'String'>
   readonly organizationId: Prisma.FieldRef<"BillingWebhookEvent", 'String'>

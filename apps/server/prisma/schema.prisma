@@ -73,9 +73,9 @@ model Verification {
 }
 
 model Organization {
-  id          String       @id
+  id          String               @id
   name        String
-  slug        String       @unique
+  slug        String               @unique
   logo        String?
   createdAt   DateTime
   metadata    String?
@@ -131,40 +131,50 @@ enum BillingWebhookEventStatus {
   FAILED
 }
 
-model OrganizationBilling {
-  id                       String                    @id
-  organizationId           String                    @unique
-  stripeCustomerId         String?                   @unique
-  stripeSubscriptionId     String?                   @unique
-  contractedPlan           BillingPlan?
-  billingInterval          BillingInterval?
-  subscriptionStatus       BillingSubscriptionStatus?
-  trialUsedAt              DateTime?
-  trialEndsAt              DateTime?
-  currentPeriodStart       DateTime?
-  currentPeriodEnd         DateTime?
-  cancelAtPeriodEnd        Boolean                   @default(false)
-  pastDueSince             DateTime?
-  gracePeriodEndsAt        DateTime?
-  quotaAnchorAt            DateTime
-  quotaAnchorDay           Int
-  lastStripeEventCreatedAt DateTime?
-  activeCheckoutIntentId   String?                   @unique
-  activeCheckoutSessionId  String?                   @unique
-  activeCheckoutUrl        String?                   @db.Text
-  activeCheckoutPlan       BillingPlan?
-  activeCheckoutInterval   BillingInterval?
-  activeCheckoutExpiresAt  DateTime?
-  activeCheckoutIncludeTrial Boolean                 @default(false)
-  activeCheckoutStatus     CheckoutIntentStatus?
-  createdAt                DateTime                  @default(now())
-  updatedAt                DateTime                  @updatedAt
-  organization             Organization              @relation(fields: [organizationId], references: [id], onDelete: Cascade)
-  quotaPeriods             OrganizationQuotaPeriod[]
-  sourceReservations       SourceQuotaReservation[]
+enum PaymentProviderType {
+  STRIPE
+  MERCADO_PAGO
+  ASAAS
+}
 
+model OrganizationBilling {
+  id                         String                     @id
+  organizationId             String                     @unique
+  provider                   PaymentProviderType?
+  externalCustomerId         String?
+  externalSubscriptionId     String?
+  contractedPlan             BillingPlan?
+  billingInterval            BillingInterval?
+  subscriptionStatus         BillingSubscriptionStatus?
+  trialUsedAt                DateTime?
+  trialEndsAt                DateTime?
+  currentPeriodStart         DateTime?
+  currentPeriodEnd           DateTime?
+  cancelAtPeriodEnd          Boolean                    @default(false)
+  pastDueSince               DateTime?
+  gracePeriodEndsAt          DateTime?
+  quotaAnchorAt              DateTime
+  quotaAnchorDay             Int
+  lastProviderEventCreatedAt DateTime?
+  activeCheckoutIntentId     String?                    @unique
+  activeCheckoutProvider     PaymentProviderType?
+  activeCheckoutExternalId   String?                    @unique
+  activeCheckoutUrl          String?                    @db.Text
+  activeCheckoutPlan         BillingPlan?
+  activeCheckoutInterval     BillingInterval?
+  activeCheckoutExpiresAt    DateTime?
+  activeCheckoutIncludeTrial Boolean                    @default(false)
+  activeCheckoutStatus       CheckoutIntentStatus?
+  createdAt                  DateTime                   @default(now())
+  updatedAt                  DateTime                   @updatedAt
+  organization               Organization               @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  quotaPeriods               OrganizationQuotaPeriod[]
+  sourceReservations         SourceQuotaReservation[]
+
+  @@unique([provider, externalCustomerId])
+  @@unique([provider, externalSubscriptionId])
   @@index([subscriptionStatus])
-  @@index([stripeCustomerId])
+  @@index([provider, externalCustomerId])
   @@map("organization_billing")
 }
 
@@ -201,19 +211,21 @@ model SourceQuotaReservation {
 }
 
 model BillingWebhookEvent {
-  id             String                    @id
-  stripeEventId  String                    @unique
-  type           String
-  objectId       String?
-  organizationId String?
-  status         BillingWebhookEventStatus @default(RECEIVED)
-  attempts       Int                       @default(0)
-  lastError      String?                   @db.Text
-  receivedAt     DateTime                  @default(now())
-  processedAt    DateTime?
-  createdAt      DateTime                  @default(now())
-  updatedAt      DateTime                  @updatedAt
+  id              String                    @id
+  provider        PaymentProviderType
+  externalEventId String
+  type            String
+  objectId        String?
+  organizationId  String?
+  status          BillingWebhookEventStatus @default(RECEIVED)
+  attempts        Int                       @default(0)
+  lastError       String?                   @db.Text
+  receivedAt      DateTime                  @default(now())
+  processedAt     DateTime?
+  createdAt       DateTime                  @default(now())
+  updatedAt       DateTime                  @updatedAt
 
+  @@unique([provider, externalEventId])
   @@index([status, receivedAt])
   @@index([organizationId, receivedAt])
   @@map("billing_webhook_event")

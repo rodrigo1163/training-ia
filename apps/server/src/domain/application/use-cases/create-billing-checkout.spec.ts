@@ -11,18 +11,23 @@ import { CreateBillingCheckoutUseCase } from './create-billing-checkout';
 describe('CreateBillingCheckoutUseCase', () => {
   it('rejects checkout when the organization already has a manageable subscription', async () => {
     const billing = new InMemoryOrganizationBillingRepository();
-    billing.items.set('org-1', makeOrganizationBilling({
-      organizationId: new UniqueEntityId('org-1'),
-      stripeSubscriptionId: 'subscription-1',
-      subscriptionStatus: 'active',
-    }));
+    billing.items.set(
+      'org-1',
+      makeOrganizationBilling({
+        organizationId: new UniqueEntityId('org-1'),
+        stripeSubscriptionId: 'subscription-1',
+        subscriptionStatus: 'active',
+      }),
+    );
     const payments = new FakePaymentProvider();
 
-    await expect(new CreateBillingCheckoutUseCase(billing, payments).execute({
-      organizationId: 'org-1',
-      plan: 'basic',
-      interval: 'month',
-    })).rejects.toBeInstanceOf(BillingSubscriptionAlreadyExistsError);
+    await expect(
+      new CreateBillingCheckoutUseCase(billing, payments).execute({
+        organizationId: 'org-1',
+        plan: 'basic',
+        interval: 'month',
+      }),
+    ).rejects.toBeInstanceOf(BillingSubscriptionAlreadyExistsError);
     expect(billing.checkoutReservations).toHaveLength(0);
   });
 
@@ -30,6 +35,7 @@ describe('CreateBillingCheckoutUseCase', () => {
     const billing = new InMemoryOrganizationBillingRepository();
     billing.nextIntent = {
       intentId: 'intent-existing',
+      provider: 'stripe',
       includeTrial: false,
       plan: 'basic',
       interval: 'month',
@@ -38,13 +44,19 @@ describe('CreateBillingCheckoutUseCase', () => {
     };
     const payments = new FakePaymentProvider();
 
-    const result = await new CreateBillingCheckoutUseCase(billing, payments).execute({
+    const result = await new CreateBillingCheckoutUseCase(
+      billing,
+      payments,
+    ).execute({
       organizationId: 'org-1',
       plan: 'basic',
       interval: 'month',
     });
 
-    expect(result).toEqual({ url: 'https://stripe.example/existing', reused: true });
+    expect(result).toEqual({
+      url: 'https://stripe.example/existing',
+      reused: true,
+    });
     expect(payments.createdCustomers).toHaveLength(0);
     expect(payments.checkoutSessions).toHaveLength(0);
   });
@@ -54,13 +66,19 @@ describe('CreateBillingCheckoutUseCase', () => {
     billing.nextIntent.includeTrial = false;
     const payments = new FakePaymentProvider();
 
-    const result = await new CreateBillingCheckoutUseCase(billing, payments).execute({
+    const result = await new CreateBillingCheckoutUseCase(
+      billing,
+      payments,
+    ).execute({
       organizationId: 'org-1',
       plan: 'standard',
       interval: 'year',
     });
 
-    expect(result).toEqual({ url: payments.checkoutSession.url, reused: false });
+    expect(result).toEqual({
+      url: payments.checkoutSession.url,
+      reused: false,
+    });
     expect(payments.createdCustomers).toEqual([{ organizationId: 'org-1' }]);
     expect(billing.updatedCustomers).toEqual([
       { organizationId: 'org-1', customerId: 'customer-created' },
@@ -104,17 +122,22 @@ describe('CreateBillingCheckoutUseCase', () => {
 
   it('rejects a trial after the organization already used it', async () => {
     const billing = new InMemoryOrganizationBillingRepository();
-    billing.items.set('org-1', makeOrganizationBilling({
-      organizationId: new UniqueEntityId('org-1'),
-      trialUsedAt: new Date('2026-01-01T00:00:00.000Z'),
-    }));
+    billing.items.set(
+      'org-1',
+      makeOrganizationBilling({
+        organizationId: new UniqueEntityId('org-1'),
+        trialUsedAt: new Date('2026-01-01T00:00:00.000Z'),
+      }),
+    );
     const payments = new FakePaymentProvider();
 
-    await expect(new CreateBillingCheckoutUseCase(billing, payments).execute({
-      organizationId: 'org-1',
-      plan: 'basic',
-      interval: 'month',
-    })).rejects.toBeInstanceOf(BillingTrialAlreadyUsedError);
+    await expect(
+      new CreateBillingCheckoutUseCase(billing, payments).execute({
+        organizationId: 'org-1',
+        plan: 'basic',
+        interval: 'month',
+      }),
+    ).rejects.toBeInstanceOf(BillingTrialAlreadyUsedError);
     expect(payments.createdCustomers).toHaveLength(0);
     expect(payments.checkoutSessions).toHaveLength(0);
   });

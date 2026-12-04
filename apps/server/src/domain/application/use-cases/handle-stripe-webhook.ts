@@ -1,10 +1,20 @@
 import { Injectable } from '@nestjs/common';
 import { BillingPolicy } from '../billing/billing-policy';
-import { OrganizationBillingRepository, type SubscriptionSnapshot } from '../billing/billing-repository';
+import {
+  OrganizationBillingRepository,
+  type SubscriptionSnapshot,
+} from '../billing/billing-repository';
 import { PaymentProvider } from '../payments/payment-provider';
-import type { PaymentEvent, PaymentSubscription } from '../payments/payment-provider';
+import type {
+  PaymentEvent,
+  PaymentSubscription,
+} from '../payments/payment-provider';
 import { BillingWebhookRepository } from '../billing/webhook-repository';
-import { isBillingInterval, isBillingPlan, isBillingSubscriptionStatus } from '../../enterprise/value-objects/billing-plan';
+import {
+  isBillingInterval,
+  isBillingPlan,
+  isBillingSubscriptionStatus,
+} from '../../enterprise/value-objects/billing-plan';
 
 @Injectable()
 export class HandleStripeWebhookUseCase {
@@ -18,18 +28,24 @@ export class HandleStripeWebhookUseCase {
   async execute(rawBody: Buffer, signature: string) {
     const event = await this.payments.parseWebhookEvent(rawBody, signature);
     const registration = await this.events.register({
+      provider: 'stripe',
       eventId: event.id,
       type: event.type,
       objectId: event.objectId,
       receivedAt: event.createdAt,
     });
 
-    if (registration === 'processed') return { received: true, duplicate: true };
+    if (registration === 'processed')
+      return { received: true, duplicate: true };
 
     try {
-      const current = await this.findBilling(event.organizationId, event.customerId, event.subscriptionId);
+      const current = await this.findBilling(
+        event.organizationId,
+        event.customerId,
+        event.subscriptionId,
+      );
       if (!current) {
-        await this.events.markProcessed(event.id);
+        await this.events.markProcessed('stripe', event.id);
         return { received: true, ignored: true };
       }
 
@@ -49,16 +65,17 @@ export class HandleStripeWebhookUseCase {
         ? await this.payments.retrieveSubscription(event.subscriptionId)
         : null;
       if (!subscription && !isSubscriptionLifecycleEvent(event.type)) {
-        await this.events.markProcessed(event.id);
+        await this.events.markProcessed('stripe', event.id);
         return { received: true, ignored: true };
       }
       const snapshot = this.buildSnapshot(current, event, subscription);
 
       await this.billing.applySubscriptionSnapshot(snapshot);
-      await this.events.markProcessed(event.id);
+      await this.events.markProcessed('stripe', event.id);
       return { received: true, duplicate: false };
     } catch (error) {
       await this.events.markFailed(
+        'stripe',
         event.id,
         error instanceof Error ? error.message : String(error),
       );
@@ -75,7 +92,8 @@ export class HandleStripeWebhookUseCase {
       return this.billing.findByOrganizationId(organizationId);
     }
     if (subscriptionId) {
-      const billing = await this.billing.findByStripeSubscriptionId(subscriptionId);
+      const billing =
+        await this.billing.findByStripeSubscriptionId(subscriptionId);
       if (billing) return billing;
     }
     if (customerId) {
@@ -85,15 +103,19 @@ export class HandleStripeWebhookUseCase {
   }
 
   private buildSnapshot(
-    current: Awaited<ReturnType<OrganizationBillingRepository['ensureForOrganization']>>,
+    current: Awaited<
+      ReturnType<OrganizationBillingRepository['ensureForOrganization']>
+    >,
     event: PaymentEvent,
     subscription: PaymentSubscription | null,
   ): SubscriptionSnapshot {
     if (!subscription) {
       return {
+        provider: 'stripe',
         organizationId: current.organizationId.toString(),
         stripeCustomerId: event.customerId ?? current.stripeCustomerId,
-        stripeSubscriptionId: event.subscriptionId ?? current.stripeSubscriptionId,
+        stripeSubscriptionId:
+          event.subscriptionId ?? current.stripeSubscriptionId,
         plan: null,
         interval: null,
         status: 'canceled',
@@ -108,28 +130,36 @@ export class HandleStripeWebhookUseCase {
     }
 
     if (!subscription.plan || !subscription.interval) {
-      throw new Error('O price da assinatura não está mapeado no catálogo local.');
+      throw new Error(
+        'O price da assinatura não está mapeado no catálogo local.',
+      );
     }
 
-    const rawStatus = event.type === 'invoice.payment_failed'
-      ? 'past_due'
-      : subscription.status;
+    const rawStatus =
+      event.type === 'invoice.payment_failed'
+        ? 'past_due'
+        : subscription.status;
     const status = isBillingSubscriptionStatus(rawStatus)
       ? rawStatus
       : 'incomplete';
-    const pastDueSince = status === 'past_due'
-      ? current.pastDueSince ?? event.createdAt
-      : null;
+    const pastDueSince =
+      status === 'past_due' ? (current.pastDueSince ?? event.createdAt) : null;
     const gracePeriodEndsAt = pastDueSince
-      ? new Date(pastDueSince.getTime() + this.policy.pastDueGraceDays * 24 * 60 * 60 * 1000)
+      ? new Date(
+          pastDueSince.getTime() +
+            this.policy.pastDueGraceDays * 24 * 60 * 60 * 1000,
+        )
       : null;
 
     return {
+      provider: 'stripe' as const,
       organizationId: current.organizationId.toString(),
       stripeCustomerId: subscription.customerId,
       stripeSubscriptionId: subscription.id,
       plan: isBillingPlan(subscription.plan) ? subscription.plan : null,
-      interval: isBillingInterval(subscription.interval) ? subscription.interval : null,
+      interval: isBillingInterval(subscription.interval)
+        ? subscription.interval
+        : null,
       status,
       trialEndsAt: subscription.trialEnd,
       currentPeriodStart: subscription.currentPeriodStart,
@@ -143,6 +173,8 @@ export class HandleStripeWebhookUseCase {
 }
 
 function isSubscriptionLifecycleEvent(type: string) {
-  return type === 'customer.subscription.deleted' ||
-    type === 'customer.subscription.paused';
+  return (
+    type === 'customer.subscription.deleted' ||
+    type === 'customer.subscription.paused'
+  );
 }

@@ -71,6 +71,15 @@ export const BillingWebhookEventStatus = {
 export type BillingWebhookEventStatus = (typeof BillingWebhookEventStatus)[keyof typeof BillingWebhookEventStatus]
 
 
+export const PaymentProviderType = {
+  STRIPE: 'STRIPE',
+  MERCADO_PAGO: 'MERCADO_PAGO',
+  ASAAS: 'ASAAS'
+} as const
+
+export type PaymentProviderType = (typeof PaymentProviderType)[keyof typeof PaymentProviderType]
+
+
 export const BotPersonality = {
   NEUTRAL: 'NEUTRAL',
   PROFESSIONAL: 'PROFESSIONAL',
