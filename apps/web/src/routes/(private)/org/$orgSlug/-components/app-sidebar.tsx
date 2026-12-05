@@ -2,6 +2,7 @@ import type { ComponentProps } from "react";
 import { Link, getRouteApi, useMatchRoute } from "@tanstack/react-router";
 
 import { OrganizationSwitcher } from "./organization-switcher";
+import { SubscriptionSummary } from "./subscription-summary";
 import { cn } from "@/lib/utils";
 import { CreditCardIcon, Settings2Icon } from "lucide-react";
 import {
@@ -92,37 +93,42 @@ export function AppSidebar({ ...props }: ComponentProps<typeof Sidebar>) {
             </SidebarGroupContent>
           </SidebarGroup>
         ))}
-        {navSecondary.map((group) => (
-          <SidebarGroup className="mt-auto" key={group.title}>
-            <SidebarGroupLabel>{group.title}</SidebarGroupLabel>
-            <SidebarGroupContent>
-              <SidebarMenu>
-                {group.items.map((item) => {
-                  const Icon = item.icon;
+        <div className="mt-auto">
+          {navSecondary.map((group) => (
+            <SidebarGroup key={group.title}>
+              <SidebarGroupLabel>{group.title}</SidebarGroupLabel>
+              <SidebarGroupContent>
+                <SidebarMenu>
+                  {group.items.map((item) => {
+                    const Icon = item.icon;
 
-                  return (
-                    <SidebarMenuItem key={item.title}>
-                      <SidebarMenuButton
-                        asChild
-                        isActive={Boolean(
-                          matchRoute({
-                            to: item.to,
-                            params: { orgSlug },
-                          }),
-                        )}
-                      >
-                        <Link params={{ orgSlug }} to={item.to}>
-                          <Icon />
-                          {item.title}
-                        </Link>
-                      </SidebarMenuButton>
-                    </SidebarMenuItem>
-                  );
-                })}
-              </SidebarMenu>
-            </SidebarGroupContent>
+                    return (
+                      <SidebarMenuItem key={item.title}>
+                        <SidebarMenuButton
+                          asChild
+                          isActive={Boolean(
+                            matchRoute({
+                              to: item.to,
+                              params: { orgSlug },
+                            }),
+                          )}
+                        >
+                          <Link params={{ orgSlug }} to={item.to}>
+                            <Icon />
+                            {item.title}
+                          </Link>
+                        </SidebarMenuButton>
+                      </SidebarMenuItem>
+                    );
+                  })}
+                </SidebarMenu>
+              </SidebarGroupContent>
+            </SidebarGroup>
+          ))}
+          <SidebarGroup>
+            <SubscriptionSummary orgSlug={orgSlug} />
           </SidebarGroup>
-        ))}
+        </div>
       </SidebarContent>
     </Sidebar>
   );

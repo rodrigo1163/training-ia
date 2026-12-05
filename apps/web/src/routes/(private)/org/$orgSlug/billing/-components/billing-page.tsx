@@ -1,30 +1,19 @@
-import { useCallback, useEffect, useState } from 'react';
-import { CheckCircle2Icon, LoaderCircleIcon } from 'lucide-react';
+import { useCallback, useEffect, useState } from "react";
+import { CheckCircle2Icon, LoaderCircleIcon } from "lucide-react";
 
-import { Button } from '@training-ia/ui/components/ui/button';
-import type { BillingInterval, BillingPlan } from '@/api/billing/types';
+import { Button } from "@training-ia/ui/components/ui/button";
+import type { BillingInterval, BillingPlan } from "@/api/billing/types";
 
 import {
   useBillingPlansQuery,
   useBillingQuery,
   useCreateBillingCheckoutMutation,
   useCreateBillingPortalMutation,
-} from '../-hooks/use-billing';
-import { useBillingEvents } from '../-hooks/use-billing-events';
-import { BillingPageError } from './billing-page-error';
-import { BillingPageSkeleton } from './billing-page-skeleton';
-import { BillingPlanCard } from './billing-plan-card';
-
-const statusNames: Record<string, string> = {
-  active: 'Ativa',
-  canceled: 'Cancelada',
-  incomplete: 'Incompleta',
-  incomplete_expired: 'Expirada',
-  past_due: 'Pagamento pendente',
-  paused: 'Pausada',
-  trialing: 'Em período de teste',
-  unpaid: 'Não paga',
-};
+} from "../-hooks/use-billing";
+import { useBillingEvents } from "../-hooks/use-billing-events";
+import { BillingPageError } from "./billing-page-error";
+import { BillingPageSkeleton } from "./billing-page-skeleton";
+import { BillingPlanCard } from "./billing-plan-card";
 
 export function BillingPage({
   orgSlug,
@@ -33,14 +22,15 @@ export function BillingPage({
 }: {
   orgSlug: string;
   organizationId: string;
-  checkoutState?: 'success' | 'cancelled';
+  checkoutState?: "success" | "cancelled";
 }) {
   const billingQuery = useBillingQuery(orgSlug);
   const plansQuery = useBillingPlansQuery();
+
   const checkoutMutation = useCreateBillingCheckoutMutation(orgSlug);
   const portalMutation = useCreateBillingPortalMutation(orgSlug);
-  const [interval, setBillingInterval] = useState<BillingInterval>('month');
-  const [isConfirming, setIsConfirming] = useState(checkoutState === 'success');
+  const [interval, setBillingInterval] = useState<BillingInterval>("month");
+  const [isConfirming, setIsConfirming] = useState(checkoutState === "success");
 
   const handleBillingUpdated = useCallback(() => {
     setIsConfirming(false);
@@ -53,7 +43,7 @@ export function BillingPage({
   });
 
   useEffect(() => {
-    setIsConfirming(checkoutState === 'success');
+    setIsConfirming(checkoutState === "success");
   }, [checkoutState]);
 
   useEffect(() => {
@@ -82,7 +72,7 @@ export function BillingPage({
   const plans = plansQuery.data;
   const hasSubscription = billing.contractedPlan !== null;
 
-  const handleCheckout = async (plan: BillingPlan['code']) => {
+  const handleCheckout = async (plan: BillingPlan["code"]) => {
     try {
       const result = await checkoutMutation.mutateAsync({ interval, plan });
       window.location.assign(result.url);
@@ -102,17 +92,33 @@ export function BillingPage({
 
   return (
     <main className="mx-auto w-full max-w-7xl py-4">
-      <header>
-        <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-          Organização
-        </p>
-        <h1 className="text-2xl font-semibold tracking-tight">Billing</h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Gerencie seu plano, uso e assinatura.
-        </p>
+      <header className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+        <div>
+          <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+            Organização
+          </p>
+          <h1 className="text-2xl font-semibold tracking-tight">Billing</h1>
+          <p className="mt-2 text-sm text-muted-foreground">
+            Gerencie seu plano, uso e assinatura.
+          </p>
+        </div>
+        {billing.canManageBilling && hasSubscription && (
+          <Button
+            className="shrink-0"
+            disabled={portalMutation.isPending}
+            onClick={() => void handlePortal()}
+            type="button"
+            variant="outline"
+          >
+            {portalMutation.isPending && (
+              <LoaderCircleIcon className="animate-spin" />
+            )}
+            Gerenciar assinatura
+          </Button>
+        )}
       </header>
 
-      {checkoutState === 'cancelled' && (
+      {checkoutState === "cancelled" && (
         <div className="mt-6 rounded-lg border border-border bg-muted/40 p-4 text-sm">
           O checkout foi cancelado. Nenhuma alteração foi feita na assinatura.
         </div>
@@ -123,70 +129,22 @@ export function BillingPage({
           <div>
             <p className="font-medium">Confirmando assinatura</p>
             <p className="mt-1 text-muted-foreground">
-              Estamos aguardando a confirmação do pagamento. Esta tela será atualizada automaticamente.
+              Estamos aguardando a confirmação do pagamento. Esta tela será
+              atualizada automaticamente.
             </p>
           </div>
         </div>
       )}
       {checkoutMutation.isError && (
-        <p className="mt-4 text-sm text-destructive">{checkoutMutation.error.message}</p>
+        <p className="mt-4 text-sm text-destructive">
+          {checkoutMutation.error.message}
+        </p>
       )}
       {portalMutation.isError && (
-        <p className="mt-4 text-sm text-destructive">{portalMutation.error.message}</p>
+        <p className="mt-4 text-sm text-destructive">
+          {portalMutation.error.message}
+        </p>
       )}
-
-      <section className="mt-8 rounded-xl border border-border bg-card p-5 shadow-sm sm:p-6">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-          <div>
-            <h2 className="text-lg font-semibold">Sua assinatura</h2>
-            <div className="mt-2 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-              <span className="font-medium text-foreground">
-                {billing.effectivePlan}
-              </span>
-              {billing.status && (
-                <span className="rounded-full bg-muted px-2 py-0.5 text-xs">
-                  {statusNames[billing.status] ?? billing.status}
-                </span>
-              )}
-              {billing.cancellation.scheduled && (
-                <span className="text-destructive">Cancelamento agendado</span>
-              )}
-            </div>
-          </div>
-          {billing.canManageBilling && hasSubscription && (
-            <Button
-              disabled={portalMutation.isPending}
-              onClick={() => void handlePortal()}
-              type="button"
-              variant="outline"
-            >
-              {portalMutation.isPending && <LoaderCircleIcon className="animate-spin" />}
-              Gerenciar assinatura
-            </Button>
-          )}
-        </div>
-        <div className="mt-5 grid gap-3 sm:grid-cols-3">
-          <UsageItem
-            label="Bots"
-            used={billing.usage.bots}
-            limit={billing.limits.maxBots}
-            exceeded={billing.exceeded.bots}
-          />
-          <UsageItem
-            label="Fontes"
-            used={billing.usage.sources}
-            limit={billing.limits.maxSources}
-            exceeded={billing.exceeded.sources}
-          />
-          <UsageItem
-            label="Mensagens"
-            used={billing.usage.messages}
-            limit={billing.limits.monthlyMessages}
-            exceeded={billing.exceeded.messages}
-          />
-        </div>
-      </section>
-
       <section className="mt-8">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
@@ -196,15 +154,15 @@ export function BillingPage({
             </p>
           </div>
           <div className="inline-flex w-fit rounded-lg border border-border p-1">
-            {(['month', 'year'] as const).map((value) => (
+            {(["month", "year"] as const).map((value) => (
               <Button
                 className="h-8 px-3"
                 key={value}
                 onClick={() => setBillingInterval(value)}
                 type="button"
-                variant={interval === value ? 'default' : 'ghost'}
+                variant={interval === value ? "default" : "ghost"}
               >
-                {value === 'month' ? 'Mensal' : 'Anual'}
+                {value === "month" ? "Mensal" : "Anual"}
               </Button>
             ))}
           </div>
@@ -235,39 +193,8 @@ export function BillingPage({
   );
 }
 
-function UsageItem({
-  label,
-  used,
-  limit,
-  exceeded,
-}: {
-  label: string;
-  used: number;
-  limit: number;
-  exceeded: boolean;
-}) {
-  const percentage = limit === 0 ? 100 : Math.min((used / limit) * 100, 100);
-
-  return (
-    <div className="rounded-lg border border-border p-4">
-      <div className="flex items-center justify-between gap-3 text-sm">
-        <span className="text-muted-foreground">{label}</span>
-        <span className={exceeded ? 'font-medium text-destructive' : 'font-medium'}>
-          {used} / {limit}
-        </span>
-      </div>
-      <div className="mt-3 h-2 overflow-hidden rounded-full bg-muted">
-        <div
-          className={`h-full rounded-full ${exceeded ? 'bg-destructive' : 'bg-primary'}`}
-          style={{ width: `${percentage}%` }}
-        />
-      </div>
-    </div>
-  );
-}
-
 function formatDate(value: string) {
-  return new Intl.DateTimeFormat('pt-BR', { dateStyle: 'medium' }).format(
+  return new Intl.DateTimeFormat("pt-BR", { dateStyle: "medium" }).format(
     new Date(value),
   );
 }
