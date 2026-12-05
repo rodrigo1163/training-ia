@@ -102,10 +102,12 @@ describe('Billing flow (E2E)', () => {
 
     const freeBilling = await auth.agent.get(path).expect(200);
     expect(freeBilling.body).toMatchObject({
-      effectivePlan: 'free',
-      limits: { maxBots: 1, maxSources: 25, monthlyMessages: 150 },
-      trial: { used: false },
-      canManageBilling: true,
+      billing: {
+        effectivePlan: 'free',
+        limits: { maxBots: 1, maxSources: 25, monthlyMessages: 150 },
+        trial: { used: false },
+        canManageBilling: true,
+      },
     });
 
     const checkout = await auth.agent
@@ -114,8 +116,10 @@ describe('Billing flow (E2E)', () => {
     expect(checkout.status, JSON.stringify(checkout.body)).toBe(201);
 
     expect(checkout.body).toEqual({
-      url: `https://checkout.stripe.com/c/pay/${checkoutSessionId}`,
-      reused: false,
+      checkout: {
+        url: `https://checkout.stripe.com/c/pay/${checkoutSessionId}`,
+        reused: false,
+      },
     });
     expect(stripeBilling.createCheckoutSession).toHaveBeenCalledWith(
       expect.objectContaining({
@@ -172,7 +176,9 @@ describe('Billing flow (E2E)', () => {
       .set('stripe-signature', signature)
       .send(payload)
       .expect(201);
-    expect(webhook.body).toEqual({ received: true, duplicate: false });
+    expect(webhook.body).toEqual({
+      webhook: { received: true, duplicate: false },
+    });
 
     const billingEvent = await billingEvents.updated;
     expect(billingEvent).toMatchObject({
@@ -189,18 +195,20 @@ describe('Billing flow (E2E)', () => {
 
     const billing = await auth.agent.get(path).expect(200);
     expect(billing.body).toMatchObject({
-      effectivePlan: 'standard',
-      contractedPlan: 'standard',
-      status: 'trialing',
-      billingInterval: 'month',
-      trial: { used: true },
-      limits: { maxBots: 2, maxSources: 570, monthlyMessages: 1500 },
-      usage: { bots: 0, sources: 0, messages: 0 },
-      available: { bots: 2, sources: 570, messages: 1500 },
-      canManageBilling: true,
+      billing: {
+        effectivePlan: 'standard',
+        contractedPlan: 'standard',
+        status: 'trialing',
+        billingInterval: 'month',
+        trial: { used: true },
+        limits: { maxBots: 2, maxSources: 570, monthlyMessages: 1500 },
+        usage: { bots: 0, sources: 0, messages: 0 },
+        available: { bots: 2, sources: 570, messages: 1500 },
+        canManageBilling: true,
+      },
     });
-    expect(billing.body.trial.endsAt).toBe(trialEnd.toISOString());
-    expect(billing.body.currentPeriod.quotaEnd).toEqual(expect.any(String));
+    expect(billing.body.billing.trial.endsAt).toBe(trialEnd.toISOString());
+    expect(billing.body.billing.currentPeriod.quotaEnd).toEqual(expect.any(String));
 
     const repeatedWebhook = await auth.agent
       .post('/webhooks/stripe')
@@ -208,7 +216,9 @@ describe('Billing flow (E2E)', () => {
       .set('stripe-signature', signature)
       .send(payload)
       .expect(201);
-    expect(repeatedWebhook.body).toEqual({ received: true, duplicate: true });
+    expect(repeatedWebhook.body).toEqual({
+      webhook: { received: true, duplicate: true },
+    });
     expect(stripeBilling.retrieveSubscription).toHaveBeenCalledTimes(1);
 
     const storedEvent = await prisma.billingWebhookEvent.findUniqueOrThrow({

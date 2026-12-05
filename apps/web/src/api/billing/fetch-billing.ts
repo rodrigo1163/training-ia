@@ -17,5 +17,5 @@ export async function fetchBilling(orgSlug: string): Promise<Billing> {
     throw new Error('O servidor retornou um billing inválido.');
   }
 
-  return parsed.data;
+  return parsed.data.billing;
 }

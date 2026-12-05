@@ -42,11 +42,11 @@ describe('Get bot deployment', () => {
 
     expect(result.isRight()).toBe(true);
     if (result.isLeft()) throw result.value;
-    expect(result.value.deployment?.publicKey).toBe('public-key');
-    expect(result.value.deployment?.botId).toEqual(new UniqueEntityId('bot-1'));
+    expect(result.value.deployment.publicKey).toBe('public-key');
+    expect(result.value.deployment.botId).toEqual(new UniqueEntityId('bot-1'));
   });
 
-  it('returns null when the bot has no deployment', async () => {
+  it('rejects when the bot has no deployment', async () => {
     deployments.items = [];
 
     const result = await sut.execute({
@@ -54,9 +54,9 @@ describe('Get bot deployment', () => {
       botSlug: 'support-bot',
     });
 
-    expect(result.isRight()).toBe(true);
-    if (result.isLeft()) throw result.value;
-    expect(result.value.deployment).toBeNull();
+    expect(result.isLeft()).toBe(true);
+    if (result.isRight()) throw new Error('Expected a missing deployment error');
+    expect(result.value).toBeInstanceOf(ResourceNotFoundError);
   });
 
   it('rejects an unknown bot', async () => {

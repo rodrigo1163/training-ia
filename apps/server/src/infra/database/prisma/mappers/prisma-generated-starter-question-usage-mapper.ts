@@ -1,6 +1,9 @@
 import { UniqueEntityId } from '@/core/entities/unique-entity-id';
 import { GeneratedStarterQuestionUsage } from '@/domain/enterprise/entities/generated-starter-question-usage';
-import type { BotGeneratedStarterQuestionUsage as PrismaGeneratedStarterQuestionUsage } from '../../../../../prisma/generated/prisma/client';
+import type {
+  BotGeneratedStarterQuestionUsage as PrismaGeneratedStarterQuestionUsage,
+  Prisma,
+} from '../../../../../prisma/generated/prisma/client';
 
 export class PrismaGeneratedStarterQuestionUsageMapper {
   static toDomain(raw: PrismaGeneratedStarterQuestionUsage) {
@@ -15,5 +18,21 @@ export class PrismaGeneratedStarterQuestionUsageMapper {
       },
       new UniqueEntityId(raw.id),
     );
+  }
+
+  static toPrismaCreate(input: {
+    id: string;
+    generatedStarterQuestionId: string;
+    conversationId: string;
+    shownAt?: Date;
+    clickedAt?: Date;
+  }): Prisma.BotGeneratedStarterQuestionUsageUncheckedCreateInput {
+    return input;
+  }
+
+  static toPrismaUpdate(input: {
+    clickedAt?: Date;
+  }): Prisma.BotGeneratedStarterQuestionUsageUncheckedUpdateInput {
+    return input;
   }
 }

@@ -51,8 +51,8 @@ describe('Get bot question weekdays (E2E)', () => {
       })
       .expect(200);
 
-    expect(response.body.questionWeekdays).toHaveLength(7);
-    expect(response.body.questionWeekdays).toContainEqual({
+    expect(response.body.analytics.questionWeekdays).toHaveLength(7);
+    expect(response.body.analytics.questionWeekdays).toContainEqual({
       weekday: 2,
       count: 1,
     });

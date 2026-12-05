@@ -1,4 +1,5 @@
 import { Injectable } from '@nestjs/common';
+import { Either, left, right } from '@/core/either';
 import {
   BillingSubscriptionAlreadyExistsError,
   BillingTrialAlreadyUsedError,
@@ -19,6 +20,11 @@ export interface CreateBillingCheckoutRequest {
   organizationSlug?: string;
 }
 
+type CreateBillingCheckoutResponse = Either<
+  BillingSubscriptionAlreadyExistsError | BillingTrialAlreadyUsedError,
+  { url: string; reused: boolean }
+>;
+
 @Injectable()
 export class CreateBillingCheckoutUseCase {
   constructor(
@@ -26,7 +32,9 @@ export class CreateBillingCheckoutUseCase {
     private readonly payments: PaymentProvider,
   ) {}
 
-  async execute(input: CreateBillingCheckoutRequest) {
+  async execute(
+    input: CreateBillingCheckoutRequest,
+  ): Promise<CreateBillingCheckoutResponse> {
     const current = await this.billing.ensureForOrganization(
       input.organizationId,
     );
@@ -36,7 +44,7 @@ export class CreateBillingCheckoutUseCase {
       current.subscriptionStatus !== 'canceled' &&
       current.subscriptionStatus !== 'incomplete_expired'
     ) {
-      throw new BillingSubscriptionAlreadyExistsError();
+      return left(new BillingSubscriptionAlreadyExistsError());
     }
 
     const now = new Date();
@@ -51,11 +59,11 @@ export class CreateBillingCheckoutUseCase {
     });
 
     if (intent.existingSessionUrl) {
-      return { url: intent.existingSessionUrl, reused: true };
+      return right({ url: intent.existingSessionUrl, reused: true });
     }
 
     if (current.trialUsedAt !== null && intent.includeTrial) {
-      throw new BillingTrialAlreadyUsedError();
+      return left(new BillingTrialAlreadyUsedError());
     }
 
     let customerId = current.stripeCustomerId;
@@ -87,6 +95,6 @@ export class CreateBillingCheckoutUseCase {
       expiresAt: session.expiresAt,
     });
 
-    return { url: session.url, reused: false };
+    return right({ url: session.url, reused: false });
   }
 }

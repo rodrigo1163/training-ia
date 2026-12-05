@@ -5,6 +5,7 @@ import { UniqueEntityId } from '@/core/entities/unique-entity-id';
 import { BillingWebhookRepository } from '@/domain/application/billing/webhook-repository';
 import type { PaymentProviderType as DomainPaymentProviderType } from '@/domain/application/payments/payment-provider';
 import { PrismaService } from '../prisma.service';
+import { PrismaBillingWebhookMapper } from '../mappers/prisma-billing-webhook-mapper';
 
 @Injectable()
 export class PrismaBillingWebhookRepository extends BillingWebhookRepository {
@@ -35,14 +36,14 @@ export class PrismaBillingWebhookRepository extends BillingWebhookRepository {
     if (existing) {
       await this.prisma.billingWebhookEvent.update({
         where: uniqueWhere,
-        data: { status: 'PROCESSING', attempts: { increment: 1 } },
+        data: PrismaBillingWebhookMapper.toProcessingUpdate(),
       });
       return 'retry' as const;
     }
 
     try {
       await this.prisma.billingWebhookEvent.create({
-        data: {
+        data: PrismaBillingWebhookMapper.toPrismaCreate({
           id: new UniqueEntityId().toString(),
           provider: PaymentProviderType[provider],
           externalEventId: input.eventId,
@@ -51,7 +52,7 @@ export class PrismaBillingWebhookRepository extends BillingWebhookRepository {
           status: 'PROCESSING',
           attempts: 1,
           receivedAt: input.receivedAt,
-        },
+        }),
       });
     } catch (error) {
       if (
@@ -83,7 +84,7 @@ export class PrismaBillingWebhookRepository extends BillingWebhookRepository {
           externalEventId: eventId,
         },
       },
-      data: { status: 'PROCESSED', processedAt: new Date(), lastError: null },
+      data: PrismaBillingWebhookMapper.toProcessedUpdate(),
     });
   }
 
@@ -99,7 +100,7 @@ export class PrismaBillingWebhookRepository extends BillingWebhookRepository {
           externalEventId: eventId,
         },
       },
-      data: { status: 'FAILED', lastError: error.slice(0, 5000) },
+      data: PrismaBillingWebhookMapper.toFailedUpdate(error),
     });
   }
 }

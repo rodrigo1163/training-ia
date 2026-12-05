@@ -43,14 +43,17 @@ export async function fetchBotQuestionHeatmap(
     throw new Error("Não foi possível carregar o heatmap de perguntas.");
   }
 
-  const payload = (await response.json()) as Partial<BotQuestionHeatmapResponse>;
+  const payload = (await response.json()) as {
+    analytics?: Partial<BotQuestionHeatmapResponse>;
+  };
+  const analytics = payload.analytics;
   if (
-    !Array.isArray(payload.questionHeatmap) ||
-    payload.questionHeatmap.length !== 168 ||
-    !payload.questionHeatmap.every(isHeatmapCell)
+    !Array.isArray(analytics?.questionHeatmap) ||
+    analytics.questionHeatmap.length !== 168 ||
+    !analytics.questionHeatmap.every(isHeatmapCell)
   ) {
     throw new Error("O servidor retornou um heatmap inválido.");
   }
 
-  return { questionHeatmap: payload.questionHeatmap };
+  return { questionHeatmap: analytics.questionHeatmap };
 }

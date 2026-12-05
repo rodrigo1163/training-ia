@@ -73,8 +73,12 @@ export const billingProjectionSchema = z.object({
   features: z.array(z.enum(billingFeatures)),
 });
 
-export const billingResponseSchema = billingProjectionSchema.extend({
+const billingSchema = billingProjectionSchema.extend({
   canManageBilling: z.boolean(),
+});
+
+export const billingResponseSchema = z.object({
+  billing: billingSchema,
 });
 
 export const billingUpdatedEventSchema = z.object({
@@ -109,7 +113,7 @@ export const billingPlansResponseSchema = z.object({
 });
 
 export type BillingProjection = z.infer<typeof billingProjectionSchema>;
-export type Billing = z.infer<typeof billingResponseSchema>;
+export type Billing = z.infer<typeof billingSchema>;
 export type BillingUpdatedEvent = z.infer<typeof billingUpdatedEventSchema>;
 export type BillingPlan = z.infer<typeof billingPlanSchema>;
 export type BillingInterval = (typeof billingIntervals)[number];

@@ -2,8 +2,9 @@ import { FetchChatMessagesUseCase } from '@/domain/application/use-cases/fetch-c
 import type { OrganizationMember } from '@/domain/enterprise/entities/organization-member';
 import { OrganizationMemberContext } from '@/infra/http/decorators/organization-member.decorator';
 import { OrganizationGuard } from '@/infra/http/guards/organization.guard';
-import { ChatHistoryPresenter } from '@/infra/http/presenters/chat-history-presenter';
+import { ChatMessagePresenter } from '@/infra/http/presenters/chat-message-presenter';
 import {
+  BadRequestException,
   Controller,
   Get,
   NotFoundException,
@@ -11,6 +12,7 @@ import {
   Query,
   UseGuards,
 } from '@nestjs/common';
+import { ResourceNotFoundError } from '@/core/errors/errors/resource-not-found-error';
 import { z } from 'zod';
 import { ZodValidationPipe } from '@/infra/http/pipes/zod-validation-pipe';
 
@@ -46,11 +48,18 @@ export class FetchChatMessagesController {
     });
 
     if (result.isLeft()) {
-      throw new NotFoundException(result.value.message);
+      const error = result.value;
+
+      switch (error.constructor) {
+        case ResourceNotFoundError:
+          throw new NotFoundException(error.message);
+        default:
+          throw new BadRequestException(error.message);
+      }
     }
 
     return {
-      messages: result.value.items.map(ChatHistoryPresenter.messageToHTTP),
+      messages: result.value.items.map(ChatMessagePresenter.toHTTP),
       pagination: {
         page: query.page,
         pageSize: query.pageSize,

@@ -47,6 +47,8 @@ describe('Get bot conversation analytics (E2E)', () => {
       .query({ from: '2026-11-10', to: '2026-11-10', timezone: 'America/Manaus' })
       .expect(200);
 
-    expect(response.body).toEqual({ conversationCount: 1 });
+    expect(response.body).toEqual({
+      analytics: { conversationCount: 1 },
+    });
   });
 });

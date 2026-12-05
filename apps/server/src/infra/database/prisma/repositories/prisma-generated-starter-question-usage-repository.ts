@@ -32,11 +32,11 @@ export class PrismaGeneratedStarterQuestionUsageRepository
           conversationId: input.conversationId,
         },
       },
-      create: {
+      create: PrismaGeneratedStarterQuestionUsageMapper.toPrismaCreate({
         id: randomUUID(),
         generatedStarterQuestionId: input.generatedStarterQuestionId,
         conversationId: input.conversationId,
-      },
+      }),
       update: {},
     });
 
@@ -55,14 +55,16 @@ export class PrismaGeneratedStarterQuestionUsageRepository
           conversationId: input.conversationId,
         },
       },
-      create: {
+      create: PrismaGeneratedStarterQuestionUsageMapper.toPrismaCreate({
         id: randomUUID(),
         generatedStarterQuestionId: input.generatedStarterQuestionId,
         conversationId: input.conversationId,
         shownAt: now,
         clickedAt: now,
-      },
-      update: { clickedAt: now },
+      }),
+      update: PrismaGeneratedStarterQuestionUsageMapper.toPrismaUpdate({
+        clickedAt: now,
+      }),
     });
 
     return PrismaGeneratedStarterQuestionUsageMapper.toDomain(usage);

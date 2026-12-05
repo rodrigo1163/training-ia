@@ -4,12 +4,13 @@ import { EditBotUseCase } from '@/domain/application/use-cases/edit-bot';
 import { OrganizationMemberContext } from '@/infra/http/decorators/organization-member.decorator';
 import { OrganizationGuard } from '@/infra/http/guards/organization.guard';
 import { ZodValidationPipe } from '@/infra/http/pipes/zod-validation-pipe';
-import { BotPresenter } from '@/infra/http/presenters/bot-presenter';
 import type { OrganizationMember } from '@/domain/enterprise/entities/organization-member';
 import {
   BadRequestException,
   Body,
   Controller,
+  HttpCode,
+  HttpStatus,
   NotFoundException,
   Param,
   Patch,
@@ -35,6 +36,7 @@ export class EditBotController {
   constructor(private readonly editBot: EditBotUseCase) {}
 
   @Patch(':botSlug')
+  @HttpCode(HttpStatus.NO_CONTENT)
   async handle(
     @Param('botSlug') botSlug: string,
     @Body(bodyValidationPipe) body: EditBotBody,
@@ -61,6 +63,5 @@ export class EditBotController {
       }
     }
 
-    return { bot: BotPresenter.toHTTP(result.value.bot) };
   }
 }

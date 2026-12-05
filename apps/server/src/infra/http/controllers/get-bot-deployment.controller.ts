@@ -39,10 +39,6 @@ export class GetBotDeploymentController {
       }
     }
 
-    if (!result.value.deployment) {
-      return { deployment: null };
-    }
-
     return {
       deployment: BotDeploymentPresenter.toHTTP(result.value.deployment),
     };

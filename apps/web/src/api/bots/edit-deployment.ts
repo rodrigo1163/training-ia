@@ -1,16 +1,12 @@
 import { env } from "@/env";
 
-import type {
-  BotDeployment,
-  DeploymentResponse,
-  EditDeploymentInput,
-} from "./types";
+import type { EditDeploymentInput } from "./types";
 
 export async function editDeployment(
   orgSlug: string,
   botSlug: string,
   input: EditDeploymentInput,
-): Promise<BotDeployment | null> {
+): Promise<void> {
   const response = await fetch(
     `${env.VITE_API_URL}/organization/${encodeURIComponent(orgSlug)}/bots/${encodeURIComponent(botSlug)}/deployment`,
     {
@@ -22,7 +18,4 @@ export async function editDeployment(
   );
 
   if (!response.ok) throw new Error("Não foi possível salvar a publicação do bot.");
-
-  const payload = (await response.json()) as DeploymentResponse;
-  return payload.deployment;
 }

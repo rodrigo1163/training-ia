@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   Controller,
   Delete,
   NotFoundException,
@@ -29,10 +30,12 @@ export class RemoveBotAvatarController {
 
     if (result.isLeft()) {
       const error = result.value;
-      if (error instanceof ResourceNotFoundError) {
-        throw new NotFoundException(error.message);
+      switch (error.constructor) {
+        case ResourceNotFoundError:
+          throw new NotFoundException(error.message);
+        default:
+          throw new BadRequestException(error.message);
       }
-      throw error;
     }
 
     return { bot: BotPresenter.toHTTP(result.value.bot) };

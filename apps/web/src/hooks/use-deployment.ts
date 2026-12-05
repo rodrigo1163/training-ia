@@ -32,32 +32,30 @@ export function useDeploymentMutation(
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (input: DeploymentMutationInput) => {
+    mutationFn: async (input: DeploymentMutationInput): Promise<void> => {
       if (input.action === "publish") {
-        return publishDeployment(
+        await publishDeployment(
           orgSlug,
           botSlug,
           input.allowedOrigins ?? [],
         );
+        return;
       }
 
       if (input.action === "save") {
-        return editDeployment(orgSlug, botSlug, {
+        await editDeployment(orgSlug, botSlug, {
           allowedOrigins: input.allowedOrigins ?? [],
         });
+        return;
       }
 
-      return editDeployment(orgSlug, botSlug, {
+      await editDeployment(orgSlug, botSlug, {
         status:
           input.status ??
           (currentStatus === "ACTIVE" ? "INACTIVE" : "ACTIVE"),
       });
     },
-    onSuccess: async (deployment) => {
-      queryClient.setQueryData(
-        deploymentQueryKey(orgSlug, botSlug),
-        deployment,
-      );
+    onSuccess: async () => {
       await queryClient.invalidateQueries({
         queryKey: deploymentQueryKey(orgSlug, botSlug),
       });

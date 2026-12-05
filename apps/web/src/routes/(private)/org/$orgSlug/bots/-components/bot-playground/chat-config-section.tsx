@@ -218,8 +218,8 @@ export function ChatConfigSection({
       onError: (error) => {
         toast.add({ title: error.message, type: "error" });
       },
-      onSuccess: (updatedBot) => {
-        chatForm.reset(getChatConfigValues(updatedBot.chatConfig, updatedBot.style));
+      onSuccess: () => {
+        chatForm.reset(values);
         toast.add({
           title: "Chat configuration saved successfully.",
           type: "success",

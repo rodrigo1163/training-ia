@@ -44,7 +44,7 @@ describe('Edit bot deployment (E2E)', () => {
       .send({ allowedOrigins: ['https://old.example.com'] })
       .expect(201);
 
-    const response = await auth.agent
+    await auth.agent
       .patch(
         `/organization/${auth.organization.slug}/bots/support-bot/deployment`,
       )
@@ -52,17 +52,6 @@ describe('Edit bot deployment (E2E)', () => {
         allowedOrigins: [],
         status: 'INACTIVE',
       })
-      .expect(200);
-
-    expect(response.body).toEqual({
-      deployment: {
-        id: expect.any(String),
-        publicKey: expect.stringMatching(/^dep_/),
-        status: 'INACTIVE',
-        allowedOrigins: [],
-        createdAt: expect.any(String),
-        updatedAt: expect.any(String),
-      },
-    });
+      .expect(204);
   });
 });

@@ -69,8 +69,6 @@ export class UploadPdfBotController {
       }
     }
 
-    const documentId = result.value.document.id.toString();
-
-    return { documentId };
+    return { documentId: result.value.document.id.toString() };
   }
 }

@@ -54,11 +54,14 @@ export class UploadTxtsBotController {
     });
 
     if (result.isLeft()) {
-      if (result.value instanceof ResourceNotFoundError) {
-        throw new NotFoundException(result.value.message);
+      const error = result.value;
+      switch (error.constructor) {
+        case ResourceNotFoundError:
+          throw new NotFoundException(error.message);
+        default:
+          throw new BadRequestException(error.message);
       }
-      throw new BadRequestException(result.value.message);
     }
-    return result.value;
+    return { documentIds: result.value.documentIds };
   }
 }

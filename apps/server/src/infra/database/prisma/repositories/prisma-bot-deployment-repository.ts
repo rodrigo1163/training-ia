@@ -35,11 +35,7 @@ export class PrismaBotDeploymentRepository implements BotDeploymentRepository {
   async update(deployment: BotDeployment): Promise<void> {
     await this.prisma.botDeployment.update({
       where: { id: deployment.id.toString() },
-      data: {
-        status: deployment.status,
-        allowedOrigins: deployment.allowedOrigins,
-        updatedAt: deployment.updatedAt ?? undefined,
-      },
+      data: PrismaBotDeploymentMapper.toPrismaUpdate(deployment),
     });
   }
 }

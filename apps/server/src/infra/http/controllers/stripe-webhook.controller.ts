@@ -18,13 +18,27 @@ export class StripeWebhookController {
       throw new BadRequestException('Webhook Stripe inválido.');
     }
 
-    try {
-      return await this.handleWebhook.execute(request.rawBody, signature);
-    } catch (error) {
-      if (!(error instanceof InvalidWebhookSignatureError)) throw error;
-      throw new BadRequestException(
-        error instanceof Error ? error.message : 'Webhook Stripe inválido.',
-      );
+    const result = await this.handleWebhook.execute(request.rawBody, signature);
+
+    if (result.isLeft()) {
+      const error = result.value;
+
+      switch (error.constructor) {
+        case InvalidWebhookSignatureError:
+          throw new BadRequestException(error.message);
+        default:
+          throw new BadRequestException(error.message);
+      }
     }
+
+    const { received, duplicate, ignored } = result.value;
+
+    return {
+      webhook: {
+        received,
+        duplicate,
+        ignored,
+      },
+    };
   }
 }

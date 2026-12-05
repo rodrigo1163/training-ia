@@ -16,10 +16,12 @@ export async function createBillingPortal(orgSlug: string): Promise<string> {
     throw new Error(message ?? 'Não foi possível abrir o Customer Portal.');
   }
 
-  const payload = (await response.json()) as { url?: unknown };
-  if (typeof payload.url !== 'string') {
+  const payload = (await response.json()) as {
+    portal?: { url?: unknown };
+  };
+  if (typeof payload.portal?.url !== 'string') {
     throw new Error('O servidor retornou um portal inválido.');
   }
 
-  return payload.url;
+  return payload.portal.url;
 }

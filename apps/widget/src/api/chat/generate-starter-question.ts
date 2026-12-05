@@ -40,13 +40,20 @@ export async function generateStarterQuestion(
     );
   }
 
-  const payload = (await response.json()) as Partial<GenerateStarterQuestionOutput>;
-  if (typeof payload.question !== "string" && payload.question !== null) {
+  const payload = (await response.json()) as {
+    starterQuestion?: Partial<GenerateStarterQuestionOutput>;
+  };
+  const starterQuestion = payload.starterQuestion;
+  if (
+    !starterQuestion ||
+    (typeof starterQuestion.question !== "string" &&
+      starterQuestion.question !== null)
+  ) {
     throw new StarterQuestionRequestError(
       502,
       "O backend retornou uma pergunta inicial inválida.",
     );
   }
 
-  return { question: payload.question ?? null };
+  return { question: starterQuestion.question ?? null };
 }

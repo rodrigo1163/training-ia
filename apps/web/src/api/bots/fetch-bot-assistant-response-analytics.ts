@@ -21,15 +21,17 @@ export async function fetchBotAssistantResponseAnalytics(
     throw new Error("Não foi possível carregar as respostas da IA.");
   }
 
-  const payload =
-    (await response.json()) as Partial<BotAssistantResponseAnalyticsResponse>;
+  const payload = (await response.json()) as {
+    analytics?: Partial<BotAssistantResponseAnalyticsResponse>;
+  };
+  const analytics = payload.analytics;
   if (
-    typeof payload.assistantResponseCount !== "number" ||
-    !Number.isInteger(payload.assistantResponseCount) ||
-    payload.assistantResponseCount < 0
+    typeof analytics?.assistantResponseCount !== "number" ||
+    !Number.isInteger(analytics.assistantResponseCount) ||
+    analytics.assistantResponseCount < 0
   ) {
     throw new Error("O servidor retornou uma contagem de respostas inválida.");
   }
 
-  return { assistantResponseCount: payload.assistantResponseCount };
+  return { assistantResponseCount: analytics.assistantResponseCount };
 }

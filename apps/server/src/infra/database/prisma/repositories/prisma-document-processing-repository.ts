@@ -7,8 +7,9 @@ import {
   type CompleteDocumentProcessingInput,
   DocumentProcessingRepository,
 } from '@/domain/application/repositories/document-processing-repository'
-import { ProcessingDocument } from '@/domain/enterprise/entities/processing-document'
+import type { ProcessingDocument } from '@/domain/enterprise/entities/processing-document'
 import { PrismaService } from '../prisma.service'
+import { PrismaProcessingDocumentMapper } from '../mappers/prisma-processing-document-mapper'
 
 @Injectable()
 export class PrismaDocumentProcessingRepository
@@ -36,18 +37,7 @@ export class PrismaDocumentProcessingRepository
       return null
     }
 
-    return new ProcessingDocument({
-      id: document.id,
-      botId: document.botId,
-      storageKey: document.storageKey,
-      contentType: document.contentType,
-      content: document.content
-        ? {
-          markdown: document.content.markdown,
-          version: document.content.version,
-        }
-        : undefined,
-    })
+    return PrismaProcessingDocumentMapper.toDomain(document)
   }
 
   async complete(input: CompleteDocumentProcessingInput): Promise<boolean> {
@@ -87,17 +77,17 @@ export class PrismaDocumentProcessingRepository
 
       if (input.expectedContentVersion === null) {
         await transaction.documentContent.create({
-          data: {
+          data: PrismaProcessingDocumentMapper.contentToPrismaCreate({
             documentId: input.documentId,
             markdown: input.markdown,
             processedAt,
             version: input.contentVersion,
-          },
+          }),
         })
       } else {
         await transaction.documentContent.update({
           where: { documentId: input.documentId },
-          data: { processedAt },
+          data: PrismaProcessingDocumentMapper.contentToPrismaUpdate({ processedAt }),
         })
       }
       await transaction.documentChunk.deleteMany({
@@ -112,13 +102,13 @@ export class PrismaDocumentProcessingRepository
         const vector = input.vectors[chunkIndex]
 
         await transaction.documentChunk.create({
-          data: {
+          data: PrismaProcessingDocumentMapper.chunkToPrismaCreate({
             id: chunkId,
             documentId: input.documentId,
             contentVersion: input.contentVersion,
             chunkIndex,
             text,
-          },
+          }),
         })
 
         await transaction.$executeRaw(
@@ -133,10 +123,10 @@ export class PrismaDocumentProcessingRepository
 
       await transaction.document.update({
         where: { id: input.documentId },
-        data: {
+        data: PrismaProcessingDocumentMapper.documentToPrismaUpdate({
           status: 'READY',
           textHash: input.textHash,
-        },
+        }),
       })
       return true
     })

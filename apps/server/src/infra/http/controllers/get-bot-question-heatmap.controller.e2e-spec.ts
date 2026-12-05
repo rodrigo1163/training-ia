@@ -51,8 +51,8 @@ describe('Get bot question heatmap (E2E)', () => {
       })
       .expect(200);
 
-    expect(response.body.questionHeatmap).toHaveLength(168);
-    expect(response.body.questionHeatmap).toContainEqual({
+    expect(response.body.analytics.questionHeatmap).toHaveLength(168);
+    expect(response.body.analytics.questionHeatmap).toContainEqual({
       weekday: 2,
       hour: 8,
       count: 1,

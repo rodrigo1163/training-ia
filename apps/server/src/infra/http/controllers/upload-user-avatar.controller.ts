@@ -15,6 +15,7 @@ import {
   InvalidAvatarFileError,
   MAX_AVATAR_FILE_SIZE,
 } from '@/domain/application/use-cases/errors/invalid-avatar-file-error';
+import { UserAvatarProfileUpdateError } from '@/domain/application/use-cases/upload-user-avatar';
 import { UploadUserAvatarUseCase } from '@/domain/application/use-cases/upload-user-avatar';
 
 @Controller('account/avatar')
@@ -45,11 +46,13 @@ export class UploadUserAvatarController {
 
     if (result.isLeft()) {
       const error = result.value;
-      if (error instanceof InvalidAvatarFileError) {
-        throw new BadRequestException(error.message);
+      switch (error.constructor) {
+        case InvalidAvatarFileError:
+        case UserAvatarProfileUpdateError:
+          throw new BadRequestException(error.message);
+        default:
+          throw new BadRequestException(error.message);
       }
-
-      throw new BadRequestException('Não foi possível enviar o avatar.');
     }
 
     forwardSessionCookie(result.value.headers, response);

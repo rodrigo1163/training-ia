@@ -110,6 +110,7 @@ import { GetBillingPlansController } from './controllers/get-billing-plans.contr
 import { StripeWebhookController } from './controllers/stripe-webhook.controller';
 import { GetPublicUserAvatarUseCase } from '@/domain/application/use-cases/get-public-user-avatar';
 import { GetPublicOrganizationLogoUseCase } from '@/domain/application/use-cases/get-public-organization-logo';
+import { GetPublicChatAvatarUseCase } from '@/domain/application/use-cases/get-public-chat-avatar';
 
 @Module({
   imports: [
@@ -228,6 +229,7 @@ import { GetPublicOrganizationLogoUseCase } from '@/domain/application/use-cases
     GetBillingPlansUseCase,
     GetPublicUserAvatarUseCase,
     GetPublicOrganizationLogoUseCase,
+    GetPublicChatAvatarUseCase,
     {
       provide: BillingPolicy,
       inject: [EnvService],

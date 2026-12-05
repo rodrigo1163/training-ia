@@ -1,10 +1,12 @@
 import {
+  BadRequestException,
   Controller,
   Get,
   NotFoundException,
   Param,
   UseGuards,
 } from '@nestjs/common';
+import { ResourceNotFoundError } from '@/core/errors/errors/resource-not-found-error';
 import { GetDocumentDetailsUseCase } from '@/domain/application/use-cases/get-document-details';
 import { OrganizationMemberContext } from '@/infra/http/decorators/organization-member.decorator';
 import { OrganizationGuard } from '@/infra/http/guards/organization.guard';
@@ -32,14 +34,23 @@ export class GetDocumentDetailsController {
     });
 
     if (result.isLeft()) {
-      throw new NotFoundException(result.value.message);
+      const error = result.value;
+
+      switch (error.constructor) {
+        case ResourceNotFoundError:
+          throw new NotFoundException(error.message);
+        default:
+          throw new BadRequestException(error.message);
+      }
     }
 
     const fileUrl = `/organization/${encodeURIComponent(orgSlug)}/bots/${encodeURIComponent(botSlug)}/fetch-data/${encodeURIComponent(documentId)}/file`;
 
-    return DocumentDetailsPresenter.toHTTP(
-      result.value.document,
-      fileUrl,
-    );
+    return {
+      document: DocumentDetailsPresenter.toHTTP(
+        result.value.document,
+        fileUrl,
+      ),
+    };
   }
 }

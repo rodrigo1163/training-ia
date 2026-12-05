@@ -16,13 +16,26 @@ export class CreateBillingPortalController {
     @Param('orgSlug') orgSlug: string,
     @OrganizationMemberContext() member: OrganizationMember,
   ) {
-    try {
-      return await this.createPortal.execute(member.orgId.toString(), orgSlug);
-    } catch (error) {
-      if (error instanceof BillingPortalUnavailableError) {
-        throw new BadRequestException({ code: 'billing_portal_unavailable', message: error.message });
+    const result = await this.createPortal.execute(
+      member.orgId.toString(),
+      orgSlug,
+    );
+
+    if (result.isLeft()) {
+      const error = result.value;
+
+      switch (error.constructor) {
+        case BillingPortalUnavailableError:
+          throw new BadRequestException(error.message);
+        default:
+          throw new BadRequestException(error.message);
       }
-      throw new BadRequestException('Não foi possível abrir o Customer Portal.');
     }
+
+    const { url } = result.value;
+
+    return {
+      portal: { url },
+    };
   }
 }

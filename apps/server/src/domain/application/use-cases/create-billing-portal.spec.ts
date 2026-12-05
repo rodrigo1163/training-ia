@@ -11,9 +11,10 @@ describe('CreateBillingPortalUseCase', () => {
       new FakePaymentProvider(),
     );
 
-    await expect(result.execute('org-1')).rejects.toBeInstanceOf(
-      BillingPortalUnavailableError,
-    );
+    const response = await result.execute('org-1');
+
+    expect(response.isLeft()).toBe(true);
+    expect(response.value).toBeInstanceOf(BillingPortalUnavailableError);
   });
 
   it('creates a portal session for the organization customer', async () => {
@@ -23,7 +24,8 @@ describe('CreateBillingPortalUseCase', () => {
 
     const result = await new CreateBillingPortalUseCase(billing, stripe).execute('org-1');
 
-    expect(result).toEqual({ url: 'https://stripe.example/portal' });
+    expect(result.isRight()).toBe(true);
+    expect(result.value).toEqual({ url: 'https://stripe.example/portal' });
     expect(stripe.portalCustomers).toEqual(['customer-1']);
   });
 });

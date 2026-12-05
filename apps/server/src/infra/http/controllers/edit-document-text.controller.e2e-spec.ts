@@ -66,19 +66,14 @@ describe('Edit document text (E2E)', () => {
   test('[PATCH] /organization/:orgSlug/bots/:botSlug/data/:documentId', async () => {
     const document = await createDocument();
 
-    const response = await auth.agent
+    await auth.agent
       .patch(
         `/organization/${auth.organization.slug}/bots/edit-document-text-bot/data/${document.id}`,
       )
       .send({
         markdown: '## Texto atualizado.',
       })
-      .expect(200);
-
-    expect(response.body).toEqual({
-      documentId: document.id.toString(),
-      status: 'PROCESSING',
-    });
+      .expect(204);
 
     const updatedDocument = await prisma.document.findUnique({
       where: { id: document.id.toString() },

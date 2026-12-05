@@ -2,6 +2,8 @@ import {
   BadRequestException,
   Body,
   Controller,
+  HttpCode,
+  HttpStatus,
   NotFoundException,
   Param,
   Patch,
@@ -25,7 +27,6 @@ import { ResourceNotFoundError } from '@/core/errors/errors/resource-not-found-e
 import { OrganizationGuard } from '@/infra/http/guards/organization.guard';
 import { OrganizationMemberContext } from '@/infra/http/decorators/organization-member.decorator';
 import { ZodValidationPipe } from '@/infra/http/pipes/zod-validation-pipe';
-import { BotPresenter } from '@/infra/http/presenters/bot-presenter';
 
 const colorPaletteShape = Object.fromEntries(
   CHAT_COLOR_FIELDS.map((field) => [field, z.string().nullable()]),
@@ -149,6 +150,7 @@ export class EditBotChatConfigController {
   constructor(private readonly editChatConfig: EditBotChatConfigUseCase) {}
 
   @Patch()
+  @HttpCode(HttpStatus.NO_CONTENT)
   async handle(
     @Param('botSlug') botSlug: string,
     @Body(bodyValidationPipe) body: ChatConfigPatchBody,
@@ -163,13 +165,13 @@ export class EditBotChatConfigController {
     if (result.isLeft()) {
       const error = result.value;
 
-      if (error instanceof ResourceNotFoundError) {
-        throw new NotFoundException(error.message);
+      switch (error.constructor) {
+        case ResourceNotFoundError:
+          throw new NotFoundException(error.message);
+        default:
+          throw new BadRequestException(error.message);
       }
-
-      throw new BadRequestException(error.message);
     }
 
-    return { bot: BotPresenter.toHTTP(result.value.bot) };
   }
 }

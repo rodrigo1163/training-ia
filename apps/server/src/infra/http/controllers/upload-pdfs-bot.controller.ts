@@ -60,13 +60,14 @@ export class UploadPdfsBotController {
     if (result.isLeft()) {
       const error = result.value;
 
-      if (error instanceof ResourceNotFoundError) {
-        throw new NotFoundException(error.message);
+      switch (error.constructor) {
+        case ResourceNotFoundError:
+          throw new NotFoundException(error.message);
+        default:
+          throw new BadRequestException(error.message);
       }
-
-      throw new BadRequestException(error.message);
     }
 
-    return result.value;
+    return { documentIds: result.value.documentIds };
   }
 }

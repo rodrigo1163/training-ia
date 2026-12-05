@@ -35,24 +35,28 @@ export async function fetchDataDetails(
 
   if (!response.ok) throw new Error("Não foi possível carregar os detalhes do documento.");
 
-  const payload = (await response.json()) as Partial<FetchDataDetails>;
+  const payload = (await response.json()) as {
+    document?: Partial<FetchDataDetails>;
+  };
+  const document = payload.document;
   if (
-    typeof payload.id !== "string" ||
-    typeof payload.title !== "string" ||
-    typeof payload.markdown !== "string" ||
-    typeof payload.url !== "string" ||
-    !isFetchDataType(payload.type) ||
-    !isFetchDataStatus(payload.status) ||
-    typeof payload.lastUpdatedAt !== "string"
+    !document ||
+    typeof document.id !== "string" ||
+    typeof document.title !== "string" ||
+    typeof document.markdown !== "string" ||
+    typeof document.url !== "string" ||
+    !isFetchDataType(document.type) ||
+    !isFetchDataStatus(document.status) ||
+    typeof document.lastUpdatedAt !== "string"
   ) {
     throw new Error("O servidor retornou detalhes de documento inválidos.");
   }
 
   return {
-    ...payload,
-    markdown: payload.markdown,
-    url: payload.url.startsWith("http")
-      ? payload.url
-      : `${env.VITE_API_URL}${payload.url}`,
+    ...document,
+    markdown: document.markdown,
+    url: document.url.startsWith("http")
+      ? document.url
+      : `${env.VITE_API_URL}${document.url}`,
   } as FetchDataDetails;
 }

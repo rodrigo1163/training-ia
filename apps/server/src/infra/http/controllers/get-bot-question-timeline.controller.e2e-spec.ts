@@ -51,7 +51,7 @@ describe('Get bot question timeline (E2E)', () => {
       })
       .expect(200);
 
-    expect(response.body.questionTimeline).toEqual([
+    expect(response.body.analytics.questionTimeline).toEqual([
       { date: '2026-11-10', count: 1 },
     ]);
   });
@@ -79,7 +79,7 @@ describe('Get bot question timeline (E2E)', () => {
       })
       .expect(200);
 
-    expect(response.body.questionTimeline).toEqual([
+    expect(response.body.analytics.questionTimeline).toEqual([
       { date: '2026-12-02', count: 1 },
     ]);
   });

@@ -83,13 +83,13 @@ export class PrismaGeneratedStarterQuestionRepository
   ): Promise<GeneratedStarterQuestion | null> {
     try {
       const question = await this.prisma.botGeneratedStarterQuestion.create({
-        data: {
+        data: PrismaGeneratedStarterQuestionMapper.toPrismaCreate({
           id: randomUUID(),
           botId: input.botId,
           idempotencyKey: input.idempotencyKey,
           originalText: input.originalText,
           normalizedText: input.normalizedText,
-        },
+        }),
       });
 
       return PrismaGeneratedStarterQuestionMapper.toDomain(question);
@@ -105,7 +105,7 @@ export class PrismaGeneratedStarterQuestionRepository
   async markUsed(id: string): Promise<void> {
     await this.prisma.botGeneratedStarterQuestion.update({
       where: { id },
-      data: { status: 'USED' },
+      data: PrismaGeneratedStarterQuestionMapper.toPrismaUpdate('USED'),
     });
   }
 }

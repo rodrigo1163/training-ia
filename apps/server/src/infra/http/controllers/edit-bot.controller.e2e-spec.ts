@@ -38,7 +38,7 @@ describe('Edit bot (E2E)', () => {
   });
 
   test('[PATCH] /organization/:orgSlug/bots/:botSlug', async () => {
-    const response = await auth.agent
+    await auth.agent
       .patch(`/organization/${auth.organization.slug}/bots/edit-bot`)
       .send({
         name: 'Updated Bot',
@@ -47,17 +47,7 @@ describe('Edit bot (E2E)', () => {
         language: 'en-US',
         systemMessage: 'Answer clearly and directly.',
       })
-      .expect(200);
-
-    expect(response.body.bot).toMatchObject({
-      name: 'Updated Bot',
-      description: 'Updated bot description',
-      personality: 'PROFESSIONAL',
-      language: 'en-US',
-      systemMessage: 'Answer clearly and directly.',
-      slug: 'edit-bot',
-      documentCount: 0,
-    });
+      .expect(204);
 
     const botOnDatabase = await prisma.bot.findUnique({
       where: {

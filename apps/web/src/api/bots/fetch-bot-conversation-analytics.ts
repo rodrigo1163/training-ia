@@ -21,14 +21,17 @@ export async function fetchBotConversationAnalytics(
     throw new Error("Não foi possível carregar as conversas iniciadas.");
   }
 
-  const payload = (await response.json()) as Partial<BotConversationAnalyticsResponse>;
+  const payload = (await response.json()) as {
+    analytics?: Partial<BotConversationAnalyticsResponse>;
+  };
+  const analytics = payload.analytics;
   if (
-    typeof payload.conversationCount !== "number" ||
-    !Number.isInteger(payload.conversationCount) ||
-    payload.conversationCount < 0
+    typeof analytics?.conversationCount !== "number" ||
+    !Number.isInteger(analytics.conversationCount) ||
+    analytics.conversationCount < 0
   ) {
     throw new Error("O servidor retornou uma contagem de conversas inválida.");
   }
 
-  return { conversationCount: payload.conversationCount };
+  return { conversationCount: analytics.conversationCount };
 }

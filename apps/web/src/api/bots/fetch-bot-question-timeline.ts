@@ -37,13 +37,16 @@ export async function fetchBotQuestionTimeline(
     throw new Error("Não foi possível carregar a evolução das perguntas.");
   }
 
-  const payload = (await response.json()) as Partial<BotQuestionTimelineResponse>;
+  const payload = (await response.json()) as {
+    analytics?: Partial<BotQuestionTimelineResponse>;
+  };
+  const analytics = payload.analytics;
   if (
-    !Array.isArray(payload.questionTimeline) ||
-    !payload.questionTimeline.every(isTimelinePoint)
+    !Array.isArray(analytics?.questionTimeline) ||
+    !analytics.questionTimeline.every(isTimelinePoint)
   ) {
     throw new Error("O servidor retornou uma evolução de perguntas inválida.");
   }
 
-  return { questionTimeline: payload.questionTimeline };
+  return { questionTimeline: analytics.questionTimeline };
 }

@@ -4,6 +4,7 @@ import {
 } from '@/domain/enterprise/entities/generated-starter-question';
 import type {
   BotGeneratedStarterQuestion as PrismaGeneratedStarterQuestion,
+  Prisma,
 } from '../../../../../prisma/generated/prisma/client';
 
 export class PrismaGeneratedStarterQuestionMapper {
@@ -19,5 +20,19 @@ export class PrismaGeneratedStarterQuestionMapper {
       },
       new UniqueEntityId(raw.id),
     );
+  }
+
+  static toPrismaCreate(input: {
+    id: string;
+    botId: string;
+    idempotencyKey: string;
+    originalText: string;
+    normalizedText: string;
+  }): Prisma.BotGeneratedStarterQuestionUncheckedCreateInput {
+    return input;
+  }
+
+  static toPrismaUpdate(status: 'AVAILABLE' | 'USED'): Prisma.BotGeneratedStarterQuestionUncheckedUpdateInput {
+    return { status };
   }
 }

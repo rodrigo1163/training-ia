@@ -11,6 +11,7 @@ import type { DocumentDetails } from '../../../../domain/enterprise/value-object
 import { PrismaService } from '../prisma.service';
 import { PrismaDocumentMapper } from '../mappers/prisma-document-mapper';
 import { PrismaDocumentDetailsMapper } from '../mappers/prisma-document-details-mapper';
+import { PrismaDocumentContentMapper } from '../mappers/prisma-document-content-mapper';
 
 @Injectable()
 export class PrismaDocumentRepository implements DocumentRepository {
@@ -25,13 +26,7 @@ export class PrismaDocumentRepository implements DocumentRepository {
           ...data,
           ...(document.content
             ? {
-              content: {
-                create: {
-                  markdown: document.content.markdown,
-                  processedAt: document.content.processedAt,
-                  version: document.content.version,
-                },
-              },
+              content: { create: PrismaDocumentContentMapper.toPrisma(document.content) },
             }
             : {}),
         },
@@ -51,13 +46,7 @@ export class PrismaDocumentRepository implements DocumentRepository {
             ...data,
             ...(document.content
               ? {
-                content: {
-                  create: {
-                    markdown: document.content.markdown,
-                    processedAt: document.content.processedAt,
-                    version: document.content.version,
-                  },
-                },
+                content: { create: PrismaDocumentContentMapper.toPrisma(document.content) },
               }
               : {}),
           },
@@ -217,28 +206,15 @@ export class PrismaDocumentRepository implements DocumentRepository {
         where: {
           id: document.id.toString(),
         },
-        data: {
-          textHash: document.textHash,
-          status: document.status,
-          updatedAt: document.updatedAt,
-        },
+        data: PrismaDocumentMapper.toPrismaUpdate(document),
       });
 
       await transaction.documentContent.upsert({
         where: {
           documentId: document.id.toString(),
         },
-        create: {
-          documentId: document.id.toString(),
-          markdown: content.markdown,
-          processedAt: content.processedAt,
-          version: content.version,
-        },
-        update: {
-          markdown: content.markdown,
-          processedAt: content.processedAt,
-          version: content.version,
-        },
+        create: PrismaDocumentContentMapper.toPrisma(content),
+        update: PrismaDocumentContentMapper.toPrismaUpdate(content),
       });
     });
 

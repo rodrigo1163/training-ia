@@ -22,6 +22,8 @@ import {
 } from '@/domain/application/use-cases/errors/public-chat-errors';
 import { PrismaService } from '@/infra/database/prisma/prisma.service';
 import { PrismaChatMapper } from '@/infra/database/prisma/mappers/prisma-chat-mapper';
+import { PrismaOrganizationBillingMapper } from '@/infra/database/prisma/mappers/prisma-organization-billing-mapper';
+import { PrismaQuotaMapper } from '@/infra/database/prisma/mappers/prisma-quota-mapper';
 
 @Injectable()
 export class PrismaChatRepository implements ChatRepository {
@@ -166,48 +168,46 @@ export class PrismaChatRepository implements ChatRepository {
       const conversation = input.conversationId
         ? await this.updateExistingConversation(tx, input, conversationId, now)
         : await tx.chatConversation.create({
-            data: {
+            data: PrismaChatMapper.conversationToPrismaCreate({
               id: conversationId,
               deploymentId: input.deploymentId,
               origin: input.origin,
               userMessageCount: 1,
               lastMessageAt: now,
-            },
+            }),
           });
 
       const initialAssistantMessage = input.conversationId
         ? null
         : await tx.chatMessage.create({
-            data: {
+            data: PrismaChatMapper.messageToPrismaCreate({
               id: randomUUID(),
               conversationId,
               role: 'ASSISTANT',
               status: 'COMPLETED',
               content: input.initialMessage,
-            },
+            }),
           });
 
       const userMessage = await tx.chatMessage.create({
-        data: {
+        data: PrismaChatMapper.messageToPrismaCreate({
           id: userMessageId,
           conversationId,
           clientMessageId: input.clientMessageId,
           role: 'USER',
           status: 'COMPLETED',
           content: input.content,
-          context: input.context
-            ? (input.context as Prisma.InputJsonValue)
-            : undefined,
-        },
+          context: input.context,
+        }),
       });
       const assistantMessage = await tx.chatMessage.create({
-        data: {
+        data: PrismaChatMapper.messageToPrismaCreate({
           id: assistantMessageId,
           conversationId,
           role: 'ASSISTANT',
           status: 'PENDING',
           content: '',
-        },
+        }),
       });
       return {
         conversation,
@@ -246,7 +246,10 @@ export class PrismaChatRepository implements ChatRepository {
       input.maxUserMessagesPerConversation === null
         ? await tx.chatConversation.updateMany({
             where: { id: conversationId, deploymentId: input.deploymentId },
-            data: { userMessageCount: { increment: 1 }, lastMessageAt: now },
+            data: PrismaChatMapper.conversationToPrismaUpdate({
+              userMessageCount: { increment: 1 },
+              lastMessageAt: now,
+            }),
           })
         : await tx.chatConversation.updateMany({
             where: {
@@ -254,7 +257,10 @@ export class PrismaChatRepository implements ChatRepository {
               deploymentId: input.deploymentId,
               userMessageCount: { lt: input.maxUserMessagesPerConversation },
             },
-            data: { userMessageCount: { increment: 1 }, lastMessageAt: now },
+            data: PrismaChatMapper.conversationToPrismaUpdate({
+              userMessageCount: { increment: 1 },
+              lastMessageAt: now,
+            }),
           });
 
     if (result.count !== 1) {
@@ -304,12 +310,10 @@ export class PrismaChatRepository implements ChatRepository {
   ) {
     const billing = await tx.organizationBilling.upsert({
       where: { organizationId },
-      create: {
-        id: `organization-billing:${organizationId}`,
+      create: PrismaOrganizationBillingMapper.toPrismaCreate({
         organizationId,
-        quotaAnchorAt: now,
-        quotaAnchorDay: now.getUTCDate(),
-      },
+        anchorAt: now,
+      }),
       update: {},
     });
 
@@ -331,7 +335,12 @@ export class PrismaChatRepository implements ChatRepository {
             periodEnd: end,
           },
         },
-        create: { id: randomUUID(), organizationId, periodStart: start, periodEnd: end },
+        create: PrismaQuotaMapper.periodToPrismaCreate({
+          id: randomUUID(),
+          organizationId,
+          periodStart: start,
+          periodEnd: end,
+        }),
         update: {},
       });
     }
@@ -344,13 +353,18 @@ export class PrismaChatRepository implements ChatRepository {
           periodEnd: end,
         },
       },
-      create: { id: randomUUID(), organizationId, periodStart: start, periodEnd: end },
+      create: PrismaQuotaMapper.periodToPrismaCreate({
+        id: randomUUID(),
+        organizationId,
+        periodStart: start,
+        periodEnd: end,
+      }),
       update: {},
     });
 
     const updated = await tx.organizationQuotaPeriod.updateMany({
       where: { id: period.id, messagesUsed: { lt: limit } },
-      data: { messagesUsed: { increment: 1 } },
+      data: PrismaQuotaMapper.periodToPrismaUpdate(),
     });
     if (updated.count !== 1) {
       throw new ChatMonthlyMessageLimitReachedError();
@@ -377,7 +391,7 @@ export class PrismaChatRepository implements ChatRepository {
   async markAssistantStreaming(assistantMessageId: string): Promise<void> {
     await this.prisma.chatMessage.update({
       where: { id: assistantMessageId },
-      data: { status: 'STREAMING' },
+      data: PrismaChatMapper.messageToPrismaUpdate({ status: 'STREAMING' }),
     });
   }
 
@@ -385,17 +399,17 @@ export class PrismaChatRepository implements ChatRepository {
     await this.prisma.$transaction(async (tx) => {
       await tx.chatMessage.update({
         where: { id: input.assistantMessageId },
-        data: {
+        data: PrismaChatMapper.messageToPrismaUpdate({
           status: 'COMPLETED',
           content: input.content,
           model: input.model,
           inputTokens: input.inputTokens,
           outputTokens: input.outputTokens,
-        },
+        }),
       });
       if (input.citations.length > 0) {
         await tx.chatMessageCitation.createMany({
-          data: input.citations.map((citation) => ({
+          data: input.citations.map((citation) => PrismaChatMapper.citationToPrismaCreate({
             id: randomUUID(),
             messageId: input.assistantMessageId,
             ...citation,
@@ -415,7 +429,11 @@ export class PrismaChatRepository implements ChatRepository {
         id: assistantMessageId,
         status: { in: ['PENDING', 'STREAMING'] },
       },
-      data: { status: 'FAILED', errorCode: code, errorMessage: message },
+      data: PrismaChatMapper.messageToPrismaUpdate({
+        status: 'FAILED',
+        errorCode: code,
+        errorMessage: message,
+      }),
     });
   }
 }

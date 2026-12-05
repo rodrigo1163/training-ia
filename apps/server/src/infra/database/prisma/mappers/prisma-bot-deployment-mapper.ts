@@ -28,4 +28,14 @@ export class PrismaBotDeploymentMapper {
       updatedAt: deployment.updatedAt ?? undefined,
     };
   }
+
+  static toPrismaUpdate(
+    deployment: BotDeployment,
+  ): Prisma.BotDeploymentUncheckedUpdateInput {
+    return {
+      status: deployment.status,
+      allowedOrigins: deployment.allowedOrigins,
+      updatedAt: deployment.updatedAt ?? undefined,
+    };
+  }
 }

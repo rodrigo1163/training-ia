@@ -1,6 +1,6 @@
 import type { DocumentDetails } from '@/domain/enterprise/value-objects/document-details';
 
-export class FetchDataPresenter {
+export class DocumentPresenter {
   static toHTTP(document: DocumentDetails) {
     return {
       id: document.documentId.toString(),

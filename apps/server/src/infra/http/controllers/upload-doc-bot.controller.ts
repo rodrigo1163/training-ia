@@ -52,11 +52,12 @@ export class UploadDocBotController {
     if (result.isLeft()) {
       const error = result.value;
 
-      if (error instanceof ResourceNotFoundError) {
-        throw new NotFoundException(error.message);
+      switch (error.constructor) {
+        case ResourceNotFoundError:
+          throw new NotFoundException(error.message);
+        default:
+          throw new BadRequestException(error.message);
       }
-
-      throw new BadRequestException(error.message);
     }
 
     return { documentId: result.value.document.id.toString() };

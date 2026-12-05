@@ -1,5 +1,5 @@
 import { FetchDataUseCase } from '@/domain/application/use-cases/fetch-data';
-import { FetchDataPresenter } from '@/infra/http/presenters/fetch-data-presenter';
+import { DocumentPresenter } from '@/infra/http/presenters/document-presenter';
 import { OrganizationMemberContext } from '@/infra/http/decorators/organization-member.decorator';
 import { OrganizationGuard } from '@/infra/http/guards/organization.guard';
 import type { OrganizationMember } from '@/domain/enterprise/entities/organization-member';
@@ -48,7 +48,7 @@ export class FetchDataController {
     }
 
     return {
-      documents: result.value.items.map(FetchDataPresenter.toHTTP),
+      documents: result.value.items.map(DocumentPresenter.toHTTP),
       totalSize: result.value.totalSize,
       pagination: {
         page: query.page,

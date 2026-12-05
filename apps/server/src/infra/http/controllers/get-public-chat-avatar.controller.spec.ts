@@ -6,6 +6,7 @@ import {
   type DownloadObjectResult,
   type UploadParams,
 } from '@/domain/application/storage/uploader';
+import { GetPublicChatAvatarUseCase } from '@/domain/application/use-cases/get-public-chat-avatar';
 import { GetPublicChatAvatarController } from './get-public-chat-avatar.controller';
 
 class StubUploader extends Uploader {
@@ -27,7 +28,9 @@ class StubUploader extends Uploader {
 
 describe('Get public chat avatar controller', () => {
   it('returns the avatar as a streamable file instead of JSON-serializing the buffer', async () => {
-    const controller = new GetPublicChatAvatarController(new StubUploader());
+    const controller = new GetPublicChatAvatarController(
+      new GetPublicChatAvatarUseCase(new StubUploader()),
+    );
 
     const result = await controller.handle('chat-avatars/bot-1/avatar.webp');
 

@@ -29,4 +29,15 @@ export class PrismaOrganizationMapper {
       createdAt: organization.createdAt,
     };
   }
+
+  static toPrismaUpdate(
+    organization: Organization,
+  ): Prisma.OrganizationUncheckedUpdateInput {
+    return {
+      name: organization.name,
+      slug: organization.slug,
+      logo: organization.logo,
+      metadata: organization.metadata,
+    };
+  }
 }

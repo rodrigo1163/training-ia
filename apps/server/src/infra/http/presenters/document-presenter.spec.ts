@@ -1,12 +1,12 @@
-import { FetchDataPresenter } from './fetch-data-presenter';
+import { DocumentPresenter } from './document-presenter';
 import { makeDocument } from '../../../../test/factories/make-document';
 import { UniqueEntityId } from '@/core/entities/unique-entity-id';
 import { DocumentDetails } from '@/domain/enterprise/value-objects/document-details';
 
-describe('FetchDataPresenter', () => {
+describe('DocumentPresenter', () => {
   it('should convert document data to the public HTTP contract', () => {
     expect(
-      FetchDataPresenter.toHTTP(
+      DocumentPresenter.toHTTP(
         (() => {
           const document = makeDocument(
             {
@@ -54,7 +54,7 @@ describe('FetchDataPresenter', () => {
     );
 
     expect(
-      FetchDataPresenter.toHTTP(
+      DocumentPresenter.toHTTP(
         DocumentDetails.create({
           documentId: document.id,
           botId: document.botId,
@@ -82,7 +82,7 @@ describe('FetchDataPresenter', () => {
     );
 
     expect(
-      FetchDataPresenter.toHTTP(
+      DocumentPresenter.toHTTP(
         DocumentDetails.create({
           documentId: document.id,
           botId: document.botId,

@@ -1,5 +1,4 @@
 import {
-  BadGatewayException,
   BadRequestException,
   Body,
   Controller,
@@ -60,36 +59,25 @@ export class GenerateStarterQuestionController {
       if (result.isLeft()) {
         const error = result.value;
 
-        if (error instanceof PublicChatNotFoundError) {
-          throw new NotFoundException(error.message);
+        switch (error.constructor) {
+          case PublicChatNotFoundError:
+            throw new NotFoundException(error.message);
+          case OriginNotAllowedError:
+            throw new ForbiddenException(error.message);
+          case InvalidStarterQuestionError:
+            throw new BadRequestException(error.message);
+          default:
+            throw new BadRequestException(
+              'Não foi possível processar a pergunta inicial.',
+            );
         }
-
-        if (error instanceof OriginNotAllowedError) {
-          throw new ForbiddenException(error.message);
-        }
-
-        if (error instanceof InvalidStarterQuestionError) {
-          throw new BadRequestException(error.message);
-        }
-
-        throw new BadRequestException(
-          'Não foi possível processar a pergunta inicial.',
-        );
       }
 
-      return result.value;
-    } catch (error) {
-      if (
-        error instanceof NotFoundException ||
-        error instanceof ForbiddenException ||
-        error instanceof BadRequestException
-      ) {
-        throw error;
-      }
+      const { question } = result.value;
 
-      throw new BadGatewayException(
-        'Não foi possível gerar a pergunta inicial.',
-      );
+      return {
+        starterQuestion: { question },
+      };
     } finally {
       request.off('aborted', onClose);
     }

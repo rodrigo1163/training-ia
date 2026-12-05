@@ -21,13 +21,17 @@ describe('CreateBillingCheckoutUseCase', () => {
     );
     const payments = new FakePaymentProvider();
 
-    await expect(
-      new CreateBillingCheckoutUseCase(billing, payments).execute({
-        organizationId: 'org-1',
-        plan: 'basic',
-        interval: 'month',
-      }),
-    ).rejects.toBeInstanceOf(BillingSubscriptionAlreadyExistsError);
+    const result = await new CreateBillingCheckoutUseCase(
+      billing,
+      payments,
+    ).execute({
+      organizationId: 'org-1',
+      plan: 'basic',
+      interval: 'month',
+    });
+
+    expect(result.isLeft()).toBe(true);
+    expect(result.value).toBeInstanceOf(BillingSubscriptionAlreadyExistsError);
     expect(billing.checkoutReservations).toHaveLength(0);
   });
 
@@ -53,7 +57,8 @@ describe('CreateBillingCheckoutUseCase', () => {
       interval: 'month',
     });
 
-    expect(result).toEqual({
+    expect(result.isRight()).toBe(true);
+    expect(result.value).toEqual({
       url: 'https://stripe.example/existing',
       reused: true,
     });
@@ -75,7 +80,8 @@ describe('CreateBillingCheckoutUseCase', () => {
       interval: 'year',
     });
 
-    expect(result).toEqual({
+    expect(result.isRight()).toBe(true);
+    expect(result.value).toEqual({
       url: payments.checkoutSession.url,
       reused: false,
     });
@@ -131,13 +137,17 @@ describe('CreateBillingCheckoutUseCase', () => {
     );
     const payments = new FakePaymentProvider();
 
-    await expect(
-      new CreateBillingCheckoutUseCase(billing, payments).execute({
-        organizationId: 'org-1',
-        plan: 'basic',
-        interval: 'month',
-      }),
-    ).rejects.toBeInstanceOf(BillingTrialAlreadyUsedError);
+    const result = await new CreateBillingCheckoutUseCase(
+      billing,
+      payments,
+    ).execute({
+      organizationId: 'org-1',
+      plan: 'basic',
+      interval: 'month',
+    });
+
+    expect(result.isLeft()).toBe(true);
+    expect(result.value).toBeInstanceOf(BillingTrialAlreadyUsedError);
     expect(payments.createdCustomers).toHaveLength(0);
     expect(payments.checkoutSessions).toHaveLength(0);
   });

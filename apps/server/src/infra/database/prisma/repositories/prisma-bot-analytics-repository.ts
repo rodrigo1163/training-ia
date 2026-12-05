@@ -6,6 +6,7 @@ import type {
 } from '@/domain/application/repositories/bot-analytics-repository';
 import { BotAnalytics } from '@/domain/enterprise/value-objects/bot-analytics';
 import { PrismaService } from '@/infra/database/prisma/prisma.service';
+import { PrismaBotAnalyticsMapper } from '../mappers/prisma-bot-analytics-mapper';
 
 type CountRow = { count: number | bigint };
 type HeatmapRow = {
@@ -21,6 +22,10 @@ type TimelineRow = {
   date: string;
   count: number | bigint;
 };
+
+function toNumber(value: number | bigint) {
+  return typeof value === 'bigint' ? Number(value) : value;
+}
 
 @Injectable()
 export class PrismaBotAnalyticsRepository implements BotAnalyticsRepository {
@@ -81,11 +86,7 @@ export class PrismaBotAnalyticsRepository implements BotAnalyticsRepository {
     return BotAnalytics.create({
       conversationCount: 0,
       assistantResponseCount: 0,
-      questionHeatmap: rows.map((row) => ({
-        weekday: toNumber(row.weekday),
-        hour: toNumber(row.hour),
-        count: toNumber(row.count),
-      })),
+        questionHeatmap: PrismaBotAnalyticsMapper.questionHeatmap(rows),
     }).questionHeatmap;
   }
 
@@ -111,10 +112,7 @@ export class PrismaBotAnalyticsRepository implements BotAnalyticsRepository {
       conversationCount: 0,
       assistantResponseCount: 0,
       questionHeatmap: [],
-      questionWeekdays: rows.map((row) => ({
-        weekday: toNumber(row.weekday),
-        count: toNumber(row.count),
-      })),
+        questionWeekdays: PrismaBotAnalyticsMapper.questionWeekdays(rows),
     }).questionWeekdays;
   }
 
@@ -143,10 +141,7 @@ export class PrismaBotAnalyticsRepository implements BotAnalyticsRepository {
       conversationCount: 0,
       assistantResponseCount: 0,
       questionHeatmap: [],
-      questionTimeline: rows.map((row) => ({
-        date: row.date,
-        count: toNumber(row.count),
-      })),
+        questionTimeline: PrismaBotAnalyticsMapper.questionTimeline(rows),
     }).questionTimeline;
   }
 
@@ -196,8 +191,4 @@ function tableReference(schema: string | undefined, tableName: string) {
 
 function quoteIdentifier(identifier: string) {
   return `"${identifier.replaceAll('"', '""')}"`;
-}
-
-function toNumber(value: number | bigint) {
-  return typeof value === 'bigint' ? Number(value) : value;
 }

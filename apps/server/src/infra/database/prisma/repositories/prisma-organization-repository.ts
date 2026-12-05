@@ -23,7 +23,7 @@ export class PrismaOrganizationRepository implements OrganizationRepository {
   async update(organization: Organization): Promise<void> {
     await this.prisma.organization.update({
       where: { id: organization.id.toString() },
-      data: { logo: organization.logo },
+      data: PrismaOrganizationMapper.toPrismaUpdate(organization),
     });
   }
 }

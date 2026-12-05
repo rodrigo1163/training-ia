@@ -83,7 +83,8 @@ describe('HandleStripeWebhookUseCase', () => {
 
     const result = await sut.execute(Buffer.from('{}'), 'signature');
 
-    expect(result).toEqual({ received: true, duplicate: true });
+    expect(result.isRight()).toBe(true);
+    expect(result.value).toEqual({ received: true, duplicate: true });
     expect(stripe.retrievedSubscriptions).toHaveLength(0);
     expect(billing.appliedSnapshots).toHaveLength(0);
     expect(events.processedEvents).toHaveLength(0);
@@ -115,7 +116,8 @@ describe('HandleStripeWebhookUseCase', () => {
 
     const result = await sut.execute(Buffer.from('{}'), 'signature');
 
-    expect(result).toEqual({ received: true, duplicate: false });
+    expect(result.isRight()).toBe(true);
+    expect(result.value).toEqual({ received: true, duplicate: false });
     expect(stripe.retrievedSubscriptions).toEqual(['subscription-1']);
     expect(billing.appliedSnapshots).toEqual([
       {
@@ -150,7 +152,8 @@ describe('HandleStripeWebhookUseCase', () => {
 
     const result = await sut.execute(Buffer.from('{}'), 'signature');
 
-    expect(result).toEqual({ received: true, ignored: true });
+    expect(result.isRight()).toBe(true);
+    expect(result.value).toEqual({ received: true, ignored: true });
     expect(stripe.retrievedSubscriptions).toHaveLength(0);
     expect(events.processedEvents).toEqual(['event-1']);
   });

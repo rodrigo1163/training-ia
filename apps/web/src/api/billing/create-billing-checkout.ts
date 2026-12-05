@@ -43,10 +43,16 @@ export async function createBillingCheckout(
     throw new Error(message ?? 'Não foi possível iniciar o checkout.');
   }
 
-  const payload = (await response.json()) as Partial<CreateBillingCheckoutResponse>;
-  if (typeof payload.url !== 'string' || typeof payload.reused !== 'boolean') {
+  const payload = (await response.json()) as {
+    checkout?: Partial<CreateBillingCheckoutResponse>;
+  };
+  const checkout = payload.checkout;
+  if (
+    typeof checkout?.url !== 'string' ||
+    typeof checkout.reused !== 'boolean'
+  ) {
     throw new Error('O servidor retornou um checkout inválido.');
   }
 
-  return payload as CreateBillingCheckoutResponse;
+  return checkout as CreateBillingCheckoutResponse;
 }

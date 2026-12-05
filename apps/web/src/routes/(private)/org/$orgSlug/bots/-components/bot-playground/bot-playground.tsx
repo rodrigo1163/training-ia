@@ -130,8 +130,8 @@ export function BotPlayground({
       }),
       {
         onError,
-        onSuccess: (updatedBot) => {
-          informationForm.reset(getInformationValues(updatedBot));
+        onSuccess: () => {
+          informationForm.reset(values);
           showSuccessToast();
         },
       },
@@ -148,8 +148,8 @@ export function BotPlayground({
       }),
       {
         onError,
-        onSuccess: (updatedBot) => {
-          behaviorForm.reset(getBehaviorValues(updatedBot));
+        onSuccess: () => {
+          behaviorForm.reset(values);
           showSuccessToast();
         },
       },
@@ -165,8 +165,8 @@ export function BotPlayground({
       }),
       {
         onError,
-        onSuccess: (updatedBot) => {
-          instructionsForm.reset(getInstructionsValues(updatedBot));
+        onSuccess: () => {
+          instructionsForm.reset(values);
           showSuccessToast();
         },
       },

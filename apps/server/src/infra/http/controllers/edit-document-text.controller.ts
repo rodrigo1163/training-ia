@@ -2,6 +2,8 @@ import {
   BadRequestException,
   Body,
   Controller,
+  HttpCode,
+  HttpStatus,
   NotFoundException,
   Param,
   Patch,
@@ -27,6 +29,7 @@ export class EditDocumentTextController {
   constructor(private readonly editDocumentText: EditDocumentTextUseCase) {}
 
   @Patch(':documentId')
+  @HttpCode(HttpStatus.NO_CONTENT)
   async handle(
     @Param('botSlug') botSlug: string,
     @Param('documentId') documentId: string,
@@ -51,9 +54,5 @@ export class EditDocumentTextController {
       }
     }
 
-    return {
-      documentId: result.value.document.id.toString(),
-      status: result.value.document.status,
-    };
   }
 }

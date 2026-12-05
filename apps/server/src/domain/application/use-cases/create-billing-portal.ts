@@ -1,4 +1,5 @@
 import { Injectable } from '@nestjs/common';
+import { Either, left, right } from '@/core/either';
 import { BillingPortalUnavailableError } from '../billing/errors';
 import { OrganizationBillingRepository } from '../billing/billing-repository';
 import { PaymentProvider } from '../payments/payment-provider';
@@ -10,15 +11,20 @@ export class CreateBillingPortalUseCase {
     private readonly payments: PaymentProvider,
   ) {}
 
-  async execute(organizationId: string, organizationSlug?: string) {
+  async execute(
+    organizationId: string,
+    organizationSlug?: string,
+  ): Promise<Either<BillingPortalUnavailableError, { url: string }>> {
     const current = await this.billing.findByOrganizationId(organizationId);
     if (!current?.stripeCustomerId) {
-      throw new BillingPortalUnavailableError();
+      return left(new BillingPortalUnavailableError());
     }
 
-    return this.payments.createPortalSession({
+    const session = await this.payments.createPortalSession({
       customerId: current.stripeCustomerId,
       ...(organizationSlug ? { organizationSlug } : {}),
     });
+
+    return right(session);
   }
 }

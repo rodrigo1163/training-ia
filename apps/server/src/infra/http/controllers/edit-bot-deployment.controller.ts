@@ -2,6 +2,8 @@ import {
   BadRequestException,
   Body,
   Controller,
+  HttpCode,
+  HttpStatus,
   NotFoundException,
   Param,
   Patch,
@@ -14,7 +16,6 @@ import { ResourceNotFoundError } from '@/core/errors/errors/resource-not-found-e
 import { EditBotDeploymentUseCase } from '@/domain/application/use-cases/edit-bot-deployment';
 import { OrganizationGuard } from '@/infra/http/guards/organization.guard';
 import { OrganizationMemberContext } from '@/infra/http/decorators/organization-member.decorator';
-import { BotDeploymentPresenter } from '@/infra/http/presenters/bot-deployment-presenter';
 import { ZodValidationPipe } from '@/infra/http/pipes/zod-validation-pipe';
 
 const editBodySchema = z
@@ -44,6 +45,7 @@ export class EditBotDeploymentController {
   constructor(private readonly editDeployment: EditBotDeploymentUseCase) {}
 
   @Patch()
+  @HttpCode(HttpStatus.NO_CONTENT)
   async handle(
     @Param('botSlug') botSlug: string,
     @Body(bodyValidationPipe) body: EditBotDeploymentBody,
@@ -66,8 +68,5 @@ export class EditBotDeploymentController {
       }
     }
 
-    return {
-      deployment: BotDeploymentPresenter.toHTTP(result.value.deployment),
-    };
   }
 }

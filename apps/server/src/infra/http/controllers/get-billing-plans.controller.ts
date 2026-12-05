@@ -4,10 +4,12 @@ import { GetBillingPlansUseCase } from '@/domain/application/use-cases/get-billi
 
 @Controller('billing')
 export class GetBillingPlansController {
-  constructor(private readonly getBillingPlans: GetBillingPlansUseCase) {}
+  constructor(private readonly getBillingPlans: GetBillingPlansUseCase) { }
 
   @Get('plans')
-  handle() {
-    return this.getBillingPlans.execute();
+  async handle() {
+    const { plans } = await this.getBillingPlans.execute();
+
+    return { plans };
   }
 }

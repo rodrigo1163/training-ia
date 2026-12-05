@@ -65,13 +65,15 @@ describe('Get document details (E2E)', () => {
       .expect(200)
 
     expect(response.body).toEqual({
-      id: 'document-details-document',
-      type: 'PDF',
-      title: 'bot-knowledge.pdf',
-      url: `/organization/${auth.organization.slug}/bots/knowledge-bot/fetch-data/document-details-document/file`,
-      status: 'PENDING',
-      lastUpdatedAt: '2026-10-11T12:00:00.000Z',
-      markdown: '## Texto extraído do PDF.',
+      document: {
+        id: 'document-details-document',
+        type: 'PDF',
+        title: 'bot-knowledge.pdf',
+        url: `/organization/${auth.organization.slug}/bots/knowledge-bot/fetch-data/document-details-document/file`,
+        status: 'PENDING',
+        lastUpdatedAt: '2026-10-11T12:00:00.000Z',
+        markdown: '## Texto extraído do PDF.',
+      },
     })
   })
 })

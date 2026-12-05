@@ -1,0 +1,36 @@
+import { ResourceNotFoundError } from '@/core/errors/errors/resource-not-found-error';
+import { FakeUploader } from '../../../../test/storage/fake-uploader';
+import { GetPublicChatAvatarUseCase } from './get-public-chat-avatar';
+
+describe('GetPublicChatAvatarUseCase', () => {
+  it('downloads a valid public chat avatar key', async () => {
+    const uploader = new FakeUploader();
+    const body = Buffer.from('avatar');
+    await uploader.upload({
+      key: 'chat-avatars/bot-1/avatar.webp',
+      contentType: 'image/webp',
+      body,
+    });
+
+    const result = await new GetPublicChatAvatarUseCase(uploader).execute(
+      'chat-avatars/bot-1/avatar.webp',
+    );
+
+    expect(result.isRight()).toBe(true);
+    if (result.isLeft()) throw result.value;
+    expect(result.value).toEqual({ body, contentType: 'image/webp' });
+  });
+
+  it.each([
+    undefined,
+    'other/file.webp',
+    'chat-avatars/bot-1/missing.webp',
+  ])('rejects an invalid or missing avatar key: %s', async (key) => {
+    const uploader = new FakeUploader();
+    const result = await new GetPublicChatAvatarUseCase(uploader).execute(key);
+
+    expect(result.isLeft()).toBe(true);
+    if (result.isRight()) throw new Error('Expected a missing avatar error.');
+    expect(result.value).toBeInstanceOf(ResourceNotFoundError);
+  });
+});

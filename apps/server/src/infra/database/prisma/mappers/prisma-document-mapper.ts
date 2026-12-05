@@ -62,4 +62,12 @@ export class PrismaDocumentMapper {
       updatedAt: document.updatedAt,
     };
   }
+
+  static toPrismaUpdate(document: Document): Prisma.DocumentUncheckedUpdateInput {
+    return {
+      textHash: document.textHash,
+      status: document.status,
+      updatedAt: document.updatedAt,
+    };
+  }
 }

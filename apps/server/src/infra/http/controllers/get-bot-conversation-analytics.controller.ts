@@ -7,7 +7,6 @@ import { InvalidBotAnalyticsQueryError } from '@/domain/application/use-cases/er
 import type { OrganizationMember } from '@/domain/enterprise/entities/organization-member';
 import { OrganizationMemberContext } from '@/infra/http/decorators/organization-member.decorator';
 import { OrganizationGuard } from '@/infra/http/guards/organization.guard';
-import { BotAnalyticsPresenter } from '@/infra/http/presenters/bot-analytics-presenter';
 import { ZodValidationPipe } from '@/infra/http/pipes/zod-validation-pipe';
 import {
   BadRequestException,
@@ -60,8 +59,10 @@ export class GetBotConversationAnalyticsController {
       }
     }
 
-    return BotAnalyticsPresenter.conversationCountToHTTP(
-      result.value.conversationCount,
-    );
+    const { conversationCount } = result.value;
+
+    return {
+      analytics: { conversationCount },
+    };
   }
 }

@@ -38,11 +38,12 @@ export class GetPublicChatConfigController {
     if (result.isLeft()) {
       const error = result.value;
 
-      if (error instanceof PublicChatNotFoundError) {
-        throw new NotFoundException(error.message);
+      switch (error.constructor) {
+        case PublicChatNotFoundError:
+          throw new NotFoundException(error.message);
+        default:
+          throw new NotFoundException('Configuração do chat não encontrada.');
       }
-
-      throw new NotFoundException('Configuração do chat não encontrada.');
     }
 
     return {

@@ -39,16 +39,18 @@ export async function fetchBotQuestionWeekdays(
     throw new Error("Não foi possível carregar as perguntas por dia.");
   }
 
-  const payload =
-    (await response.json()) as Partial<BotQuestionWeekdaysResponse>;
+  const payload = (await response.json()) as {
+    analytics?: Partial<BotQuestionWeekdaysResponse>;
+  };
+  const analytics = payload.analytics;
   if (
-    !Array.isArray(payload.questionWeekdays) ||
-    payload.questionWeekdays.length !== 7 ||
-    !payload.questionWeekdays.every(isWeekdayCount) ||
-    new Set(payload.questionWeekdays.map((item) => item.weekday)).size !== 7
+    !Array.isArray(analytics?.questionWeekdays) ||
+    analytics.questionWeekdays.length !== 7 ||
+    !analytics.questionWeekdays.every(isWeekdayCount) ||
+    new Set(analytics.questionWeekdays.map((item) => item.weekday)).size !== 7
   ) {
     throw new Error("O servidor retornou uma distribuição semanal inválida.");
   }
 
-  return { questionWeekdays: payload.questionWeekdays };
+  return { questionWeekdays: analytics.questionWeekdays };
 }

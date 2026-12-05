@@ -7,28 +7,24 @@ import {
   StreamableFile,
 } from '@nestjs/common';
 import { AllowAnonymous } from '@thallesp/nestjs-better-auth';
-import { Uploader } from '@/domain/application/storage/uploader';
-import { isAvatarStorageKey } from '@/domain/enterprise/entities/chat-config';
+import { GetPublicChatAvatarUseCase } from '@/domain/application/use-cases/get-public-chat-avatar';
 
 @Controller('public/chat/avatar')
 @AllowAnonymous()
 export class GetPublicChatAvatarController {
-  constructor(private readonly uploader: Uploader) {}
+  constructor(private readonly getAvatar: GetPublicChatAvatarUseCase) {}
 
   @Get()
   @Header('Cache-Control', 'public, max-age=31536000, immutable')
   async handle(@Query('key') key: string | undefined) {
-    if (!key || !isAvatarStorageKey(key)) {
+    const result = await this.getAvatar.execute(key);
+
+    if (result.isLeft()) {
       throw new NotFoundException('Avatar do chat não encontrado.');
     }
 
-    try {
-      const object = await this.uploader.download({ key });
-      return new StreamableFile(object.body, {
-        type: object.contentType ?? 'image/webp',
-      });
-    } catch {
-      throw new NotFoundException('Avatar do chat não encontrado.');
-    }
+    return new StreamableFile(result.value.body, {
+      type: result.value.contentType ?? 'image/webp',
+    });
   }
 }

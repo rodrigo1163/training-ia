@@ -1,6 +1,4 @@
 import { BotAlreadyExistsError } from '@/domain/application/use-cases/errors/bot-already-exists-error';
-import { BillingQuotaExceededError } from '@/domain/application/billing/quota-service';
-import { HttpException, HttpStatus } from '@nestjs/common';
 import { CreateBotUseCase } from '@/domain/application/use-cases/create-bot';
 import { ZodValidationPipe } from '@/infra/http/pipes/zod-validation-pipe';
 import { BotPresenter } from '@/infra/http/presenters/bot-presenter';
@@ -40,22 +38,14 @@ export class CreateBotController {
     @Body(bodyValidationPipe) body: CreateBotBody,
     @OrganizationMemberContext() organizationMember: OrganizationMember,
   ) {
-    let result;
-    try {
-      result = await this.createBot.execute({
-        organizationMember,
-        name: body.name,
-        description: body.description,
-        personality: body.personality,
-        language: body.language,
-        systemMessage: body.systemMessage,
-      });
-    } catch (error) {
-      if (error instanceof BillingQuotaExceededError) {
-        throw new HttpException({ code: `billing_${error.resource}_quota_exceeded`, message: error.message }, HttpStatus.TOO_MANY_REQUESTS);
-      }
-      throw error;
-    }
+    const result = await this.createBot.execute({
+      organizationMember,
+      name: body.name,
+      description: body.description,
+      personality: body.personality,
+      language: body.language,
+      systemMessage: body.systemMessage,
+    });
 
     if (result.isLeft()) {
       const error = result.value;

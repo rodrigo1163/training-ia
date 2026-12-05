@@ -8,6 +8,7 @@ import type { ChatConversationSummary } from '@/domain/application/repositories/
 import type {
   ChatConversation as PrismaChatConversation,
   ChatMessage as PrismaChatMessage,
+  Prisma,
 } from '../../../../../prisma/generated/prisma/client';
 
 export class PrismaChatMapper {
@@ -55,5 +56,69 @@ export class PrismaChatMapper {
         ? PrismaChatMapper.messageToDomain(raw.messages[0])
         : null,
     };
+  }
+
+  static conversationToPrismaCreate(input: {
+    id: string;
+    deploymentId: string;
+    origin: string;
+    userMessageCount: number;
+    lastMessageAt: Date;
+  }): Prisma.ChatConversationUncheckedCreateInput {
+    return input;
+  }
+
+  static conversationToPrismaUpdate(input: {
+    userMessageCount: { increment: number };
+    lastMessageAt: Date;
+  }): Prisma.ChatConversationUncheckedUpdateInput {
+    return input;
+  }
+
+  static messageToPrismaCreate(input: {
+    id: string;
+    conversationId: string;
+    clientMessageId?: string;
+    role: 'USER' | 'ASSISTANT';
+    status: 'PENDING' | 'STREAMING' | 'COMPLETED' | 'FAILED';
+    content: string;
+    context?: unknown;
+  }): Prisma.ChatMessageUncheckedCreateInput {
+    return {
+      id: input.id,
+      conversationId: input.conversationId,
+      clientMessageId: input.clientMessageId,
+      role: input.role,
+      status: input.status,
+      content: input.content,
+      context: input.context
+        ? (input.context as Prisma.InputJsonValue)
+        : undefined,
+    };
+  }
+
+  static messageToPrismaUpdate(input: {
+    status?: 'PENDING' | 'STREAMING' | 'COMPLETED' | 'FAILED';
+    content?: string;
+    model?: string;
+    inputTokens?: number;
+    outputTokens?: number;
+    errorCode?: string;
+    errorMessage?: string;
+  }): Prisma.ChatMessageUncheckedUpdateInput {
+    return input;
+  }
+
+  static citationToPrismaCreate(input: {
+    id: string;
+    messageId: string;
+    documentId: string;
+    chunkId: string;
+    documentName: string;
+    excerpt: string;
+    position: number;
+    score: number;
+  }): Prisma.ChatMessageCitationUncheckedCreateInput {
+    return input;
   }
 }

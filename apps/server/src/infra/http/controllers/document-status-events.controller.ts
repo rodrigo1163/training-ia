@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   Controller,
   MessageEvent,
   NotFoundException,
@@ -9,6 +10,7 @@ import {
 import { Observable } from 'rxjs'
 
 import { GetBotUseCase } from '@/domain/application/use-cases/get-bot'
+import { ResourceNotFoundError } from '@/core/errors/errors/resource-not-found-error'
 import type { OrganizationMember } from '@/domain/enterprise/entities/organization-member'
 import { OrganizationMemberContext } from '@/infra/http/decorators/organization-member.decorator'
 import { OrganizationGuard } from '@/infra/http/guards/organization.guard'
@@ -33,7 +35,14 @@ export class DocumentStatusEventsController {
     })
 
     if (result.isLeft()) {
-      throw new NotFoundException(result.value.message)
+      const error = result.value
+
+      switch (error.constructor) {
+        case ResourceNotFoundError:
+          throw new NotFoundException(error.message)
+        default:
+          throw new BadRequestException(error.message)
+      }
     }
 
     const botId = result.value.bot.id.toString()

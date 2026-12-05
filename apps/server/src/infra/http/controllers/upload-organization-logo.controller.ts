@@ -48,15 +48,16 @@ export class UploadOrganizationLogoController {
 
     if (result.isLeft()) {
       const error = result.value;
-      if (error instanceof ResourceNotFoundError) {
-        throw new NotFoundException(error.message);
+      switch (error.constructor) {
+        case ResourceNotFoundError:
+          throw new NotFoundException(error.message);
+        case InvalidAvatarFileError:
+          throw new BadRequestException(error.message);
+        default:
+          throw new BadRequestException(error.message);
       }
-      if (error instanceof InvalidAvatarFileError) {
-        throw new BadRequestException(error.message);
-      }
-      throw new BadRequestException('Não foi possível enviar o logo.');
     }
 
-    return result.value;
+    return { logoUrl: result.value.logoUrl };
   }
 }

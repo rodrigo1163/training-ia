@@ -4,6 +4,7 @@ import { UniqueEntityId } from '@/core/entities/unique-entity-id';
 import { QuotaRepository, type QuotaPeriod } from '@/domain/application/billing/quota-repository';
 import { PrismaService } from '../prisma.service';
 import { BillingQuotaExceededError } from '@/domain/application/billing/quota-service';
+import { PrismaQuotaMapper } from '../mappers/prisma-quota-mapper';
 
 const monthEnd = (start: Date, anchorDay: number) => {
   const year = start.getUTCFullYear();
@@ -49,7 +50,7 @@ export class PrismaQuotaRepository extends QuotaRepository {
           id: period.id,
           messagesUsed: { lt: limit },
         },
-        data: { messagesUsed: { increment: 1 } },
+        data: PrismaQuotaMapper.periodToPrismaUpdate(),
       });
 
       if (result.count === 0) {
@@ -111,13 +112,13 @@ export class PrismaQuotaRepository extends QuotaRepository {
       }
 
       const reservation = await transaction.sourceQuotaReservation.create({
-        data: {
+        data: PrismaQuotaMapper.reservationToPrismaCreate({
           id: new UniqueEntityId().toString(),
           organizationId: input.organizationId,
           quantity: input.quantity,
           storageKeys: input.storageKeys,
           expiresAt: input.expiresAt,
-        },
+        }),
       });
 
       return reservation.id;
@@ -127,24 +128,21 @@ export class PrismaQuotaRepository extends QuotaRepository {
   async commitSourceReservation(reservationId: string, organizationId: string) {
     await this.prisma.sourceQuotaReservation.updateMany({
       where: { id: reservationId, organizationId, status: 'RESERVED' },
-      data: {
-        status: 'COMMITTED',
-        committedAt: new Date(),
-      },
+      data: PrismaQuotaMapper.reservationToPrismaUpdate('COMMITTED', new Date()),
     });
   }
 
   async releaseSourceReservation(reservationId: string, organizationId: string) {
     await this.prisma.sourceQuotaReservation.updateMany({
       where: { id: reservationId, organizationId, status: 'RESERVED' },
-      data: { status: 'RELEASED' },
+      data: PrismaQuotaMapper.reservationToPrismaUpdate('RELEASED'),
     });
   }
 
   async releaseExpiredSourceReservations(now: Date) {
     await this.prisma.sourceQuotaReservation.updateMany({
       where: { status: 'RESERVED', expiresAt: { lt: now } },
-      data: { status: 'RELEASED' },
+      data: PrismaQuotaMapper.reservationToPrismaUpdate('RELEASED'),
     });
   }
 
@@ -180,12 +178,12 @@ export class PrismaQuotaRepository extends QuotaRepository {
             periodEnd: end,
           },
         },
-        create: {
+        create: PrismaQuotaMapper.periodToPrismaCreate({
           id: new UniqueEntityId().toString(),
           organizationId,
           periodStart: start,
           periodEnd: end,
-        },
+        }),
         update: {},
       });
     }
@@ -199,16 +197,16 @@ export class PrismaQuotaRepository extends QuotaRepository {
             periodEnd: end,
           },
         },
-        create: {
+        create: PrismaQuotaMapper.periodToPrismaCreate({
           id: new UniqueEntityId().toString(),
           organizationId,
           periodStart: start,
           periodEnd: end,
-        },
+        }),
         update: {},
       });
     }
 
-    return period;
+    return PrismaQuotaMapper.periodToDomain(period);
   }
 }

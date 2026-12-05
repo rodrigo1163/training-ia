@@ -1,4 +1,5 @@
 import { Injectable } from '@nestjs/common';
+import { Either, left, right } from '@/core/either';
 import { BillingPolicy } from '../billing/billing-policy';
 import {
   OrganizationBillingRepository,
@@ -17,6 +18,18 @@ import {
 } from '../../enterprise/value-objects/billing-plan';
 import { BillingEventPublisher } from '../messaging/billing-publisher';
 import { GetBillingUseCase, toBillingEventBilling } from './get-billing';
+import { InvalidWebhookSignatureError } from '../payments/errors/invalid-webhook-signature-error';
+
+type HandleStripeWebhookResult = {
+  received: true;
+  duplicate?: boolean;
+  ignored?: boolean;
+};
+
+type HandleStripeWebhookResponse = Either<
+  InvalidWebhookSignatureError,
+  HandleStripeWebhookResult
+>;
 
 @Injectable()
 export class HandleStripeWebhookUseCase {
@@ -29,8 +42,22 @@ export class HandleStripeWebhookUseCase {
     private readonly getBilling: GetBillingUseCase,
   ) {}
 
-  async execute(rawBody: Buffer, signature: string) {
-    const event = await this.payments.parseWebhookEvent(rawBody, signature);
+  async execute(
+    rawBody: Buffer,
+    signature: string,
+  ): Promise<HandleStripeWebhookResponse> {
+    let event: PaymentEvent;
+
+    try {
+      event = await this.payments.parseWebhookEvent(rawBody, signature);
+    } catch (error) {
+      if (error instanceof InvalidWebhookSignatureError) {
+        return left(error);
+      }
+
+      throw error;
+    }
+
     const registration = await this.events.register({
       provider: 'stripe',
       eventId: event.id,
@@ -40,7 +67,7 @@ export class HandleStripeWebhookUseCase {
     });
 
     if (registration === 'processed')
-      return { received: true, duplicate: true };
+      return right({ received: true, duplicate: true });
 
     try {
       const current = await this.findBilling(
@@ -50,7 +77,7 @@ export class HandleStripeWebhookUseCase {
       );
       if (!current) {
         await this.events.markProcessed('stripe', event.id);
-        return { received: true, ignored: true };
+        return right({ received: true, ignored: true });
       }
 
       if (
@@ -70,7 +97,7 @@ export class HandleStripeWebhookUseCase {
         : null;
       if (!subscription && !isSubscriptionLifecycleEvent(event.type)) {
         await this.events.markProcessed('stripe', event.id);
-        return { received: true, ignored: true };
+        return right({ received: true, ignored: true });
       }
       const snapshot = this.buildSnapshot(current, event, subscription);
 
@@ -85,7 +112,7 @@ export class HandleStripeWebhookUseCase {
         billing: toBillingEventBilling(projection),
       });
 
-      return { received: true, duplicate: false };
+      return right({ received: true, duplicate: false });
     } catch (error) {
       await this.events.markFailed(
         'stripe',

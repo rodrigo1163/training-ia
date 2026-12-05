@@ -26,21 +26,39 @@ export class CreateBillingCheckoutController {
     @Body(bodyPipe) body: Body,
     @OrganizationMemberContext() member: OrganizationMember,
   ) {
-    try {
-      return await this.createCheckout.execute({
-        organizationId: member.orgId.toString(),
-        plan: body.plan,
-        interval: body.interval,
-        organizationSlug: orgSlug,
-      });
-    } catch (error) {
-      if (error instanceof BillingSubscriptionAlreadyExistsError) {
-        throw new ConflictException({ code: 'billing_portal_required', message: error.message });
+    const result = await this.createCheckout.execute({
+      organizationId: member.orgId.toString(),
+      plan: body.plan,
+      interval: body.interval,
+      organizationSlug: orgSlug,
+    });
+
+    if (result.isLeft()) {
+      const error = result.value;
+
+      switch (error.constructor) {
+        case BillingSubscriptionAlreadyExistsError:
+          throw new ConflictException({
+            code: 'billing_portal_required',
+            message: error.message,
+          });
+        case BillingTrialAlreadyUsedError:
+          throw new ConflictException({
+            code: 'billing_trial_already_used',
+            message: error.message,
+          });
+        default:
+          throw new BadRequestException(error.message);
       }
-      if (error instanceof BillingTrialAlreadyUsedError) {
-        throw new ConflictException({ code: 'billing_trial_already_used', message: error.message });
-      }
-      throw new BadRequestException(error instanceof Error ? error.message : 'Não foi possível iniciar o Checkout.');
     }
+
+    const { url, reused } = result.value;
+
+    return {
+      checkout: {
+        url,
+        reused,
+      },
+    };
   }
 }

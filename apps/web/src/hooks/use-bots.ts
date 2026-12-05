@@ -56,8 +56,10 @@ export function useEditBotMutation(orgSlug: string, botSlug: string) {
 
   return useMutation({
     mutationFn: (input: EditBotInput) => editBot(orgSlug, botSlug, input),
-    onSuccess: async (bot) => {
-      queryClient.setQueryData(botQueryKey(orgSlug, botSlug), bot);
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({
+        queryKey: botQueryKey(orgSlug, botSlug),
+      });
       await queryClient.invalidateQueries({ queryKey: botsQueryKey(orgSlug) });
     },
   });
@@ -69,8 +71,10 @@ export function useEditChatConfigMutation(orgSlug: string, botSlug: string) {
   return useMutation({
     mutationFn: (patch: ChatConfigPatch) =>
       editChatConfig(orgSlug, botSlug, patch),
-    onSuccess: (bot) => {
-      queryClient.setQueryData(botQueryKey(orgSlug, botSlug), bot);
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({
+        queryKey: botQueryKey(orgSlug, botSlug),
+      });
     },
   });
 }
