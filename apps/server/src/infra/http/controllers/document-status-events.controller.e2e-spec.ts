@@ -3,15 +3,12 @@ import { Test } from '@nestjs/testing';
 import { AppModule } from '@/infra/app.module';
 import { DatabaseModule } from '@/infra/database/database.module';
 import { BotFactory } from '../../../../test/factories/make-bot';
-import {
-  createAuthenticatedTestContext,
-  type AuthenticatedTestContext,
-} from '../../../../test/e2e/helpers/auth';
+import { createAuthenticatedTestContext } from '../../../../test/e2e/helpers/auth';
 import { UniqueEntityId } from '@/core/entities/unique-entity-id';
 
 describe('Document status events (E2E)', () => {
   let app: INestApplication;
-  let auth: AuthenticatedTestContext;
+  let botFactory: BotFactory;
   let botId: string;
 
   beforeAll(async () => {
@@ -21,15 +18,8 @@ describe('Document status events (E2E)', () => {
     }).compile();
 
     app = moduleRef.createNestApplication();
+    botFactory = moduleRef.get(BotFactory);
     await app.init();
-
-    auth = await createAuthenticatedTestContext(app);
-
-    const bot = await moduleRef.get(BotFactory).makePrismaBot({
-      orgId: new UniqueEntityId(auth.organization.id),
-      name: 'Document Events Bot',
-    });
-    botId = bot.id.toString();
   });
 
   afterAll(async () => {
@@ -37,6 +27,14 @@ describe('Document status events (E2E)', () => {
   });
 
   test('[GET] /organization/:orgSlug/bots/:botSlug/fetch-data/events', async () => {
+    const auth = await createAuthenticatedTestContext(app);
+
+    const bot = await botFactory.makePrismaBot({
+      orgId: new UniqueEntityId(auth.organization.id),
+      name: 'Document Events Bot',
+    });
+    botId = bot.id.toString();
+
     let stream = '';
 
     await new Promise<void>((resolve, reject) => {

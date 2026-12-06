@@ -1,38 +1,42 @@
+import { randomUUID } from 'node:crypto';
 import type { INestApplication } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
+import { UniqueEntityId } from '@/core/entities/unique-entity-id';
 import { AppModule } from '@/infra/app.module';
 import { DatabaseModule } from '@/infra/database/database.module';
-import { PrismaService } from '@/infra/database/prisma/prisma.service';
 import { BotFactory } from '../../../../test/factories/make-bot';
-import { createBotAnalyticsFixture } from '../../../../test/e2e/helpers/bot-analytics';
+import { BotDeploymentFactory } from '../../../../test/factories/make-bot-deployment';
 import {
-  createAuthenticatedTestContext,
-  type AuthenticatedTestContext,
-} from '../../../../test/e2e/helpers/auth';
+  ChatConversationFactory,
+  ChatMessageFactory,
+} from '../../../../test/factories/make-chat';
+import { createBotAnalyticsFixture } from '../../../../test/e2e/helpers/bot-analytics';
+import { createAuthenticatedTestContext } from '../../../../test/e2e/helpers/auth';
 
 describe('Get bot question timeline (E2E)', () => {
   let app: INestApplication;
-  let auth: AuthenticatedTestContext;
-  let prisma: PrismaService;
   let botFactory: BotFactory;
+  let botDeploymentFactory: BotDeploymentFactory;
+  let chatConversationFactory: ChatConversationFactory;
+  let chatMessageFactory: ChatMessageFactory;
   let botSlug: string;
 
   beforeAll(async () => {
     const moduleRef = await Test.createTestingModule({
       imports: [AppModule, DatabaseModule],
-      providers: [BotFactory],
+      providers: [
+        BotFactory,
+        BotDeploymentFactory,
+        ChatConversationFactory,
+        ChatMessageFactory,
+      ],
     }).compile();
     app = moduleRef.createNestApplication();
-    prisma = moduleRef.get(PrismaService);
     botFactory = moduleRef.get(BotFactory);
+    botDeploymentFactory = moduleRef.get(BotDeploymentFactory);
+    chatConversationFactory = moduleRef.get(ChatConversationFactory);
+    chatMessageFactory = moduleRef.get(ChatMessageFactory);
     await app.init();
-    auth = await createAuthenticatedTestContext(app);
-    ({ botSlug } = await createBotAnalyticsFixture(
-      prisma,
-      botFactory,
-      auth,
-      'question-timeline',
-    ));
   });
 
   afterAll(async () => {
@@ -40,6 +44,16 @@ describe('Get bot question timeline (E2E)', () => {
   });
 
   test('[GET] /analytics/question-timeline', async () => {
+    const auth = await createAuthenticatedTestContext(app);
+    ({ botSlug } = await createBotAnalyticsFixture(
+      botFactory,
+      botDeploymentFactory,
+      chatConversationFactory,
+      chatMessageFactory,
+      auth,
+      `question-timeline-${randomUUID()}`,
+    ));
+
     const response = await auth.agent
       .get(
         `/organization/${auth.organization.slug}/bots/${botSlug}/analytics/question-timeline`,
@@ -56,16 +70,24 @@ describe('Get bot question timeline (E2E)', () => {
     ]);
   });
 
-  test('groups a UTC timestamp by the local date in the requested timezone', async () => {
-    await prisma.chatMessage.create({
-      data: {
-        id: 'analytics-question-timeline-manaus-edge-question',
-        conversationId: 'analytics-question-timeline-conversation',
-        role: 'USER',
-        status: 'COMPLETED',
-        content: 'Mensagem enviada às 22h em Manaus.',
-        createdAt: new Date('2026-12-03T02:00:00.000Z'),
-      },
+  test('[GET] /analytics/question-timeline groups a UTC timestamp by the local date in the requested timezone', async () => {
+    const auth = await createAuthenticatedTestContext(app);
+    let conversationId: string;
+    ({ botSlug, conversationId } = await createBotAnalyticsFixture(
+      botFactory,
+      botDeploymentFactory,
+      chatConversationFactory,
+      chatMessageFactory,
+      auth,
+      `question-timeline-edge-${randomUUID()}`,
+    ));
+
+    await chatMessageFactory.makePrismaChatMessage({
+      conversationId: new UniqueEntityId(conversationId),
+      role: 'USER',
+      status: 'COMPLETED',
+      content: 'Mensagem enviada às 22h em Manaus.',
+      createdAt: new Date('2026-12-03T02:00:00.000Z'),
     });
 
     const response = await auth.agent

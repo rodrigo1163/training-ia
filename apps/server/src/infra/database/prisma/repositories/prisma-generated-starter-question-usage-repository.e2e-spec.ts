@@ -8,37 +8,40 @@ import { GeneratedStarterQuestionRepository } from '@/domain/application/reposit
 import { GeneratedStarterQuestionUsageRepository } from '@/domain/application/repositories/generated-starter-question-usage-repository';
 import { UniqueEntityId } from '@/core/entities/unique-entity-id';
 import { BotFactory } from '../../../../../test/factories/make-bot';
+import { BotDeploymentFactory } from '../../../../../test/factories/make-bot-deployment';
+import { ChatConversationFactory } from '../../../../../test/factories/make-chat';
+import { OrganizationFactory } from '../../../../../test/factories/make-organization';
 
 describe('PrismaGeneratedStarterQuestionUsageRepository (E2E)', () => {
   let app: INestApplication;
   let prisma: PrismaService;
   let botFactory: BotFactory;
+  let botDeploymentFactory: BotDeploymentFactory;
+  let chatConversationFactory: ChatConversationFactory;
+  let organizationFactory: OrganizationFactory;
   let questions: GeneratedStarterQuestionRepository;
   let usages: GeneratedStarterQuestionUsageRepository;
-  let organizationId: string;
 
   beforeAll(async () => {
     const moduleRef = await Test.createTestingModule({
       imports: [AppModule, DatabaseModule],
-      providers: [BotFactory],
+      providers: [
+        BotFactory,
+        BotDeploymentFactory,
+        ChatConversationFactory,
+        OrganizationFactory,
+      ],
     }).compile();
 
     app = moduleRef.createNestApplication();
     prisma = moduleRef.get(PrismaService);
     botFactory = moduleRef.get(BotFactory);
+    botDeploymentFactory = moduleRef.get(BotDeploymentFactory);
+    chatConversationFactory = moduleRef.get(ChatConversationFactory);
+    organizationFactory = moduleRef.get(OrganizationFactory);
     questions = moduleRef.get(GeneratedStarterQuestionRepository);
     usages = moduleRef.get(GeneratedStarterQuestionUsageRepository);
     await app.init();
-
-    organizationId = randomUUID();
-    await prisma.organization.create({
-      data: {
-        id: organizationId,
-        name: 'Starter Question Usage E2E Organization',
-        slug: `starter-question-usage-${organizationId}`,
-        createdAt: new Date(),
-      },
-    });
   });
 
   afterAll(async () => {
@@ -46,37 +49,40 @@ describe('PrismaGeneratedStarterQuestionUsageRepository (E2E)', () => {
   });
 
   it('isolates shown and clicked usage by conversation while reusing the catalog question', async () => {
+    const organization = await organizationFactory.makePrismaOrganization({
+      name: 'Starter Question Usage E2E Organization',
+    });
     const bot = await botFactory.makePrismaBot({
-      orgId: new UniqueEntityId(organizationId),
+      orgId: organization.id,
     });
     const deploymentId = randomUUID();
-    await prisma.botDeployment.create({
-      data: {
-        id: deploymentId,
-        botId: bot.id.toString(),
+    await botDeploymentFactory.makePrismaBotDeployment(
+      {
+        botId: bot.id,
         publicKey: `usage-${deploymentId}`,
         allowedOrigins: ['https://example.com'],
       },
-    });
+      new UniqueEntityId(deploymentId),
+    );
 
     const firstConversationId = randomUUID();
     const secondConversationId = randomUUID();
-    await prisma.chatConversation.createMany({
-      data: [
-        {
-          id: firstConversationId,
-          deploymentId,
-          origin: 'https://example.com',
-          lastMessageAt: new Date(),
-        },
-        {
-          id: secondConversationId,
-          deploymentId,
-          origin: 'https://example.com',
-          lastMessageAt: new Date(),
-        },
-      ],
-    });
+    await chatConversationFactory.makePrismaChatConversation(
+      {
+        deploymentId: new UniqueEntityId(deploymentId),
+        origin: 'https://example.com',
+        lastMessageAt: new Date(),
+      },
+      new UniqueEntityId(firstConversationId),
+    );
+    await chatConversationFactory.makePrismaChatConversation(
+      {
+        deploymentId: new UniqueEntityId(deploymentId),
+        origin: 'https://example.com',
+        lastMessageAt: new Date(),
+      },
+      new UniqueEntityId(secondConversationId),
+    );
 
     const question = await questions.create({
       botId: bot.id.toString(),
@@ -104,12 +110,10 @@ describe('PrismaGeneratedStarterQuestionUsageRepository (E2E)', () => {
       conversationId: secondConversationId,
     });
 
-    const firstConversationUsages = await usages.findByConversationId(
-      firstConversationId,
-    );
-    const secondConversationUsages = await usages.findByConversationId(
-      secondConversationId,
-    );
+    const firstConversationUsages =
+      await usages.findByConversationId(firstConversationId);
+    const secondConversationUsages =
+      await usages.findByConversationId(secondConversationId);
     const candidatesForFirstConversation =
       await questions.findByBotIdForConversation(
         bot.id.toString(),

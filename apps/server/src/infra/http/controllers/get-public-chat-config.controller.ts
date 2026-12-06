@@ -22,7 +22,9 @@ const queryPipe = new ZodValidationPipe(querySchema);
 @Controller('public/chat/:deploymentKey/config')
 @AllowAnonymous()
 export class GetPublicChatConfigController {
-  constructor(private readonly getPublicChatConfig: GetPublicChatConfigUseCase) {}
+  constructor(
+    private readonly getPublicChatConfig: GetPublicChatConfigUseCase,
+  ) {}
 
   @Get()
   @Header('Cache-Control', 'no-store')
@@ -37,13 +39,11 @@ export class GetPublicChatConfigController {
 
     if (result.isLeft()) {
       const error = result.value;
-
-      switch (error.constructor) {
-        case PublicChatNotFoundError:
-          throw new NotFoundException(error.message);
-        default:
-          throw new NotFoundException('Configuração do chat não encontrada.');
-      }
+      throw new NotFoundException(
+        error instanceof PublicChatNotFoundError
+          ? error.message
+          : 'Configuração do chat não encontrada.',
+      );
     }
 
     return {

@@ -5,17 +5,14 @@ import { DatabaseModule } from '@/infra/database/database.module';
 import { PrismaService } from '@/infra/database/prisma/prisma.service';
 import { EnvService } from '@/infra/env/env.service';
 import { BotFactory } from '../../../../test/factories/make-bot';
-import {
-  createAuthenticatedTestContext,
-  type AuthenticatedTestContext,
-} from '../../../../test/e2e/helpers/auth';
+import { createAuthenticatedTestContext } from '../../../../test/e2e/helpers/auth';
 import { R2TestStorage } from '../../../../test/e2e/helpers/r2-test-storage';
 import { readPdfFixture } from '../../../../test/e2e/helpers/upload-pdf';
 import { UniqueEntityId } from '@/core/entities/unique-entity-id';
 
 describe('Upload PDFs bot (E2E)', () => {
   let app: INestApplication;
-  let auth: AuthenticatedTestContext;
+  let botFactory: BotFactory;
   let prisma: PrismaService;
   let storage: R2TestStorage;
 
@@ -26,16 +23,11 @@ describe('Upload PDFs bot (E2E)', () => {
     }).compile();
 
     app = moduleRef.createNestApplication();
+    botFactory = moduleRef.get(BotFactory);
     prisma = moduleRef.get(PrismaService);
     storage = new R2TestStorage(moduleRef.get(EnvService));
 
     await app.init();
-
-    auth = await createAuthenticatedTestContext(app);
-    await moduleRef.get(BotFactory).makePrismaBot({
-      orgId: new UniqueEntityId(auth.organization.id),
-      name: 'Upload PDFs Bot',
-    });
   });
 
   afterAll(async () => {
@@ -44,6 +36,12 @@ describe('Upload PDFs bot (E2E)', () => {
   });
 
   test('[POST] /organization/:orgSlug/bots/:botSlug/upload-pdfs-bot', async () => {
+    const auth = await createAuthenticatedTestContext(app);
+    await botFactory.makePrismaBot({
+      orgId: new UniqueEntityId(auth.organization.id),
+      name: 'Upload PDFs Bot',
+    });
+
     const body = await readPdfFixture();
     const texts = Array.from(
       { length: 5 },

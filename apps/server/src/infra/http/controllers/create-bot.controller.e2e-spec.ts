@@ -3,14 +3,10 @@ import { Test } from '@nestjs/testing';
 import { AppModule } from '@/infra/app.module';
 import { DatabaseModule } from '@/infra/database/database.module';
 import { PrismaService } from '@/infra/database/prisma/prisma.service';
-import {
-  createAuthenticatedTestContext,
-  type AuthenticatedTestContext,
-} from '../../../../test/e2e/helpers/auth';
+import { createAuthenticatedTestContext } from '../../../../test/e2e/helpers/auth';
 
 describe('Create bot (E2E)', () => {
   let app: INestApplication;
-  let auth: AuthenticatedTestContext;
   let prisma: PrismaService;
 
   beforeAll(async () => {
@@ -22,8 +18,6 @@ describe('Create bot (E2E)', () => {
     prisma = moduleRef.get(PrismaService);
 
     await app.init();
-
-    auth = await createAuthenticatedTestContext(app);
   });
 
   afterAll(async () => {
@@ -31,6 +25,8 @@ describe('Create bot (E2E)', () => {
   });
 
   test('[POST] /organization/:orgSlug/bots', async () => {
+    const auth = await createAuthenticatedTestContext(app);
+
     const response = await auth.agent
       .post(`/organization/${auth.organization.slug}/bots`)
       .send({ name: 'Suporte Ágil' })

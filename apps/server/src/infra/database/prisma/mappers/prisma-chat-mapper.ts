@@ -64,6 +64,8 @@ export class PrismaChatMapper {
     origin: string;
     userMessageCount: number;
     lastMessageAt: Date;
+    createdAt?: Date;
+    updatedAt?: Date;
   }): Prisma.ChatConversationUncheckedCreateInput {
     return input;
   }
@@ -83,6 +85,13 @@ export class PrismaChatMapper {
     status: 'PENDING' | 'STREAMING' | 'COMPLETED' | 'FAILED';
     content: string;
     context?: unknown;
+    model?: string;
+    inputTokens?: number;
+    outputTokens?: number;
+    errorCode?: string;
+    errorMessage?: string;
+    createdAt?: Date;
+    updatedAt?: Date;
   }): Prisma.ChatMessageUncheckedCreateInput {
     return {
       id: input.id,
@@ -94,6 +103,13 @@ export class PrismaChatMapper {
       context: input.context
         ? (input.context as Prisma.InputJsonValue)
         : undefined,
+      model: input.model,
+      inputTokens: input.inputTokens,
+      outputTokens: input.outputTokens,
+      errorCode: input.errorCode,
+      errorMessage: input.errorMessage,
+      createdAt: input.createdAt,
+      updatedAt: input.updatedAt,
     };
   }
 

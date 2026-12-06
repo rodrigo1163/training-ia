@@ -5,17 +5,14 @@ import { DatabaseModule } from '@/infra/database/database.module';
 import { PrismaService } from '@/infra/database/prisma/prisma.service';
 import { EnvService } from '@/infra/env/env.service';
 import { BotFactory } from '../../../../test/factories/make-bot';
-import {
-  createAuthenticatedTestContext,
-  type AuthenticatedTestContext,
-} from '../../../../test/e2e/helpers/auth';
+import { createAuthenticatedTestContext } from '../../../../test/e2e/helpers/auth';
 import { R2TestStorage } from '../../../../test/e2e/helpers/r2-test-storage';
 import { uploadPdfFixture } from '../../../../test/e2e/helpers/upload-pdf';
 import { UniqueEntityId } from '@/core/entities/unique-entity-id';
 
 describe('Delete data (E2E)', () => {
   let app: INestApplication;
-  let auth: AuthenticatedTestContext;
+  let botFactory: BotFactory;
   let prisma: PrismaService;
   let storage: R2TestStorage;
 
@@ -26,18 +23,11 @@ describe('Delete data (E2E)', () => {
     }).compile();
 
     app = moduleRef.createNestApplication();
+    botFactory = moduleRef.get(BotFactory);
     prisma = moduleRef.get(PrismaService);
     storage = new R2TestStorage(moduleRef.get(EnvService));
 
     await app.init();
-
-    auth = await createAuthenticatedTestContext(app);
-
-    const botFactory = moduleRef.get(BotFactory);
-    await botFactory.makePrismaBot({
-      orgId: new UniqueEntityId(auth.organization.id),
-      name: 'Delete Data Bot',
-    });
   });
 
   afterAll(async () => {
@@ -46,6 +36,13 @@ describe('Delete data (E2E)', () => {
   });
 
   test('[DELETE] /organization/:orgSlug/bots/:botSlug/fetch-data/:documentId', async () => {
+    const auth = await createAuthenticatedTestContext(app);
+
+    await botFactory.makePrismaBot({
+      orgId: new UniqueEntityId(auth.organization.id),
+      name: 'Delete Data Bot',
+    });
+
     const upload = await uploadPdfFixture({
       agent: auth.agent,
       botSlug: 'delete-data-bot',

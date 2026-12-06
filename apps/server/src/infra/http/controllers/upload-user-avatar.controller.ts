@@ -11,11 +11,7 @@ import { FileInterceptor } from '@nestjs/platform-express';
 import { fromNodeHeaders } from 'better-auth/node';
 import { Session, type UserSession } from '@thallesp/nestjs-better-auth';
 import type { Request, Response } from 'express';
-import {
-  InvalidAvatarFileError,
-  MAX_AVATAR_FILE_SIZE,
-} from '@/domain/application/use-cases/errors/invalid-avatar-file-error';
-import { UserAvatarProfileUpdateError } from '@/domain/application/use-cases/upload-user-avatar';
+import { MAX_AVATAR_FILE_SIZE } from '@/domain/application/use-cases/errors/invalid-avatar-file-error';
 import { UploadUserAvatarUseCase } from '@/domain/application/use-cases/upload-user-avatar';
 
 @Controller('account/avatar')
@@ -34,7 +30,8 @@ export class UploadUserAvatarController {
     @Req() request: Request,
     @Res({ passthrough: true }) response: Response,
   ) {
-    if (!file) throw new BadRequestException('O arquivo de avatar é obrigatório.');
+    if (!file)
+      throw new BadRequestException('O arquivo de avatar é obrigatório.');
 
     const result = await this.uploadAvatar.execute({
       body: file.buffer,
@@ -45,14 +42,7 @@ export class UploadUserAvatarController {
     });
 
     if (result.isLeft()) {
-      const error = result.value;
-      switch (error.constructor) {
-        case InvalidAvatarFileError:
-        case UserAvatarProfileUpdateError:
-          throw new BadRequestException(error.message);
-        default:
-          throw new BadRequestException(error.message);
-      }
+      throw new BadRequestException(result.value.message);
     }
 
     forwardSessionCookie(result.value.headers, response);

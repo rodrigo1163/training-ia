@@ -1,0 +1,45 @@
+import { randomUUID } from 'node:crypto';
+import { Injectable } from '@nestjs/common';
+import { UniqueEntityId } from '@/core/entities/unique-entity-id';
+import {
+  BotDeployment,
+  type BotDeploymentProps,
+} from '../../src/domain/enterprise/entities/bot-deployment';
+import { PrismaBotDeploymentMapper } from '../../src/infra/database/prisma/mappers/prisma-bot-deployment-mapper';
+import { PrismaService } from '../../src/infra/database/prisma/prisma.service';
+
+export function makeBotDeployment(
+  override: Partial<BotDeploymentProps> = {},
+  id?: UniqueEntityId,
+) {
+  return BotDeployment.create(
+    {
+      botId: new UniqueEntityId(),
+      publicKey: `deployment-${randomUUID()}`,
+      status: 'ACTIVE',
+      allowedOrigins: [],
+      createdAt: new Date(),
+      updatedAt: null,
+      ...override,
+    },
+    id,
+  );
+}
+
+@Injectable()
+export class BotDeploymentFactory {
+  constructor(private readonly prisma: PrismaService) {}
+
+  async makePrismaBotDeployment(
+    data: Partial<BotDeploymentProps> = {},
+    id?: UniqueEntityId,
+  ): Promise<BotDeployment> {
+    const deployment = makeBotDeployment(data, id);
+
+    await this.prisma.botDeployment.create({
+      data: PrismaBotDeploymentMapper.toPrisma(deployment),
+    });
+
+    return deployment;
+  }
+}

@@ -6,16 +6,13 @@ import { DatabaseModule } from '@/infra/database/database.module';
 import { PrismaService } from '@/infra/database/prisma/prisma.service';
 import { EnvService } from '@/infra/env/env.service';
 import { BotFactory } from '../../../../test/factories/make-bot';
-import {
-  createAuthenticatedTestContext,
-  type AuthenticatedTestContext,
-} from '../../../../test/e2e/helpers/auth';
+import { createAuthenticatedTestContext } from '../../../../test/e2e/helpers/auth';
 import { R2TestStorage } from '../../../../test/e2e/helpers/r2-test-storage';
 import { UniqueEntityId } from '@/core/entities/unique-entity-id';
 
 describe('Upload bot website (E2E)', () => {
   let app: INestApplication;
-  let auth: AuthenticatedTestContext;
+  let botFactory: BotFactory;
   let prisma: PrismaService;
   let storage: R2TestStorage;
   let websiteServer: Server;
@@ -28,11 +25,22 @@ describe('Upload bot website (E2E)', () => {
     }).compile();
 
     app = moduleRef.createNestApplication();
+    botFactory = moduleRef.get(BotFactory);
     prisma = moduleRef.get(PrismaService);
     storage = new R2TestStorage(moduleRef.get(EnvService));
 
     await app.init();
+  });
 
+  afterAll(async () => {
+    await storage.cleanup();
+    await new Promise<void>((resolve, reject) => {
+      websiteServer.close((error) => (error ? reject(error) : resolve()));
+    });
+    await app.close();
+  });
+
+  test('[POST] /organization/:orgSlug/bots/:botSlug/upload-website-bot', async () => {
     websiteServer = createServer((_, response) => {
       response.writeHead(200, { 'content-type': 'text/html' });
       response.end(
@@ -52,22 +60,12 @@ describe('Upload bot website (E2E)', () => {
 
     websiteUrl = `http://127.0.0.1:${address.port}`;
 
-    auth = await createAuthenticatedTestContext(app);
-    await moduleRef.get(BotFactory).makePrismaBot({
+    const auth = await createAuthenticatedTestContext(app);
+    await botFactory.makePrismaBot({
       orgId: new UniqueEntityId(auth.organization.id),
       name: 'Upload Website Bot',
     });
-  });
 
-  afterAll(async () => {
-    await storage.cleanup();
-    await new Promise<void>((resolve, reject) => {
-      websiteServer.close((error) => (error ? reject(error) : resolve()));
-    });
-    await app.close();
-  });
-
-  test('[POST] /organization/:orgSlug/bots/:botSlug/upload-website-bot', async () => {
     const response = await auth.agent
       .post(
         `/organization/${auth.organization.slug}/bots/upload-website-bot/upload-website-bot`,

@@ -1,9 +1,12 @@
 import { randomUUID } from 'node:crypto';
-import { UniqueEntityId } from '@/core/entities/unique-entity-id'
+import { Injectable } from '@nestjs/common';
+import { UniqueEntityId } from '@/core/entities/unique-entity-id';
 import {
   Organization,
   type OrganizationProps,
 } from '../../src/domain/enterprise/entities/organization';
+import { PrismaOrganizationMapper } from '../../src/infra/database/prisma/mappers/prisma-organization-mapper';
+import { PrismaService } from '../../src/infra/database/prisma/prisma.service';
 
 export function makeOrganization(
   override: Partial<OrganizationProps> = {},
@@ -19,4 +22,22 @@ export function makeOrganization(
     },
     id,
   );
+}
+
+@Injectable()
+export class OrganizationFactory {
+  constructor(private readonly prisma: PrismaService) {}
+
+  async makePrismaOrganization(
+    data: Partial<OrganizationProps> = {},
+    id?: UniqueEntityId,
+  ): Promise<Organization> {
+    const organization = makeOrganization(data, id);
+
+    await this.prisma.organization.create({
+      data: PrismaOrganizationMapper.toPrisma(organization),
+    });
+
+    return organization;
+  }
 }

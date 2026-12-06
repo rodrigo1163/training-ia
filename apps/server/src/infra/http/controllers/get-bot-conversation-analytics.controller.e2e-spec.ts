@@ -2,37 +2,39 @@ import type { INestApplication } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
 import { AppModule } from '@/infra/app.module';
 import { DatabaseModule } from '@/infra/database/database.module';
-import { PrismaService } from '@/infra/database/prisma/prisma.service';
 import { BotFactory } from '../../../../test/factories/make-bot';
-import { createBotAnalyticsFixture } from '../../../../test/e2e/helpers/bot-analytics';
+import { BotDeploymentFactory } from '../../../../test/factories/make-bot-deployment';
 import {
-  createAuthenticatedTestContext,
-  type AuthenticatedTestContext,
-} from '../../../../test/e2e/helpers/auth';
+  ChatConversationFactory,
+  ChatMessageFactory,
+} from '../../../../test/factories/make-chat';
+import { createBotAnalyticsFixture } from '../../../../test/e2e/helpers/bot-analytics';
+import { createAuthenticatedTestContext } from '../../../../test/e2e/helpers/auth';
 
 describe('Get bot conversation analytics (E2E)', () => {
   let app: INestApplication;
-  let auth: AuthenticatedTestContext;
-  let prisma: PrismaService;
   let botFactory: BotFactory;
+  let botDeploymentFactory: BotDeploymentFactory;
+  let chatConversationFactory: ChatConversationFactory;
+  let chatMessageFactory: ChatMessageFactory;
   let botSlug: string;
 
   beforeAll(async () => {
     const moduleRef = await Test.createTestingModule({
       imports: [AppModule, DatabaseModule],
-      providers: [BotFactory],
+      providers: [
+        BotFactory,
+        BotDeploymentFactory,
+        ChatConversationFactory,
+        ChatMessageFactory,
+      ],
     }).compile();
     app = moduleRef.createNestApplication();
-    prisma = moduleRef.get(PrismaService);
     botFactory = moduleRef.get(BotFactory);
+    botDeploymentFactory = moduleRef.get(BotDeploymentFactory);
+    chatConversationFactory = moduleRef.get(ChatConversationFactory);
+    chatMessageFactory = moduleRef.get(ChatMessageFactory);
     await app.init();
-    auth = await createAuthenticatedTestContext(app);
-    ({ botSlug } = await createBotAnalyticsFixture(
-      prisma,
-      botFactory,
-      auth,
-      'conversations',
-    ));
   });
 
   afterAll(async () => {
@@ -40,11 +42,25 @@ describe('Get bot conversation analytics (E2E)', () => {
   });
 
   test('[GET] /analytics/conversations', async () => {
+    const auth = await createAuthenticatedTestContext(app);
+    ({ botSlug } = await createBotAnalyticsFixture(
+      botFactory,
+      botDeploymentFactory,
+      chatConversationFactory,
+      chatMessageFactory,
+      auth,
+      'conversations',
+    ));
+
     const response = await auth.agent
       .get(
         `/organization/${auth.organization.slug}/bots/${botSlug}/analytics/conversations`,
       )
-      .query({ from: '2026-11-10', to: '2026-11-10', timezone: 'America/Manaus' })
+      .query({
+        from: '2026-11-10',
+        to: '2026-11-10',
+        timezone: 'America/Manaus',
+      })
       .expect(200);
 
     expect(response.body).toEqual({

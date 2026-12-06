@@ -4,14 +4,10 @@ import { AppModule } from '@/infra/app.module';
 import { DatabaseModule } from '@/infra/database/database.module';
 import { BotFactory } from '../../../../test/factories/make-bot';
 import { UniqueEntityId } from '@/core/entities/unique-entity-id';
-import {
-  createAuthenticatedTestContext,
-  type AuthenticatedTestContext,
-} from '../../../../test/e2e/helpers/auth';
+import { createAuthenticatedTestContext } from '../../../../test/e2e/helpers/auth';
 
 describe('Get bot (E2E)', () => {
   let app: INestApplication;
-  let auth: AuthenticatedTestContext;
   let botFactory: BotFactory;
 
   beforeAll(async () => {
@@ -24,14 +20,6 @@ describe('Get bot (E2E)', () => {
     botFactory = moduleRef.get(BotFactory);
 
     await app.init();
-
-    auth = await createAuthenticatedTestContext(app);
-
-    await botFactory.makePrismaBot({
-      orgId: new UniqueEntityId(auth.organization.id),
-      name: 'Support Bot',
-      createdAt: new Date('2026-10-11T12:00:00.000Z'),
-    });
   });
 
   afterAll(async () => {
@@ -39,6 +27,14 @@ describe('Get bot (E2E)', () => {
   });
 
   test('[GET] /organization/:orgSlug/bots/:botSlug', async () => {
+    const auth = await createAuthenticatedTestContext(app);
+
+    await botFactory.makePrismaBot({
+      orgId: new UniqueEntityId(auth.organization.id),
+      name: 'Support Bot',
+      createdAt: new Date('2026-10-11T12:00:00.000Z'),
+    });
+
     const response = await auth.agent
       .get(`/organization/${auth.organization.slug}/bots/support-bot`)
       .expect(200);

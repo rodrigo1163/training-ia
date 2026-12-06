@@ -4,14 +4,10 @@ import { AppModule } from '@/infra/app.module';
 import { DatabaseModule } from '@/infra/database/database.module';
 import { BotFactory } from '../../../../test/factories/make-bot';
 import { UniqueEntityId } from '@/core/entities/unique-entity-id';
-import {
-  createAuthenticatedTestContext,
-  type AuthenticatedTestContext,
-} from '../../../../test/e2e/helpers/auth';
+import { createAuthenticatedTestContext } from '../../../../test/e2e/helpers/auth';
 
 describe('Fetch bots (E2E)', () => {
   let app: INestApplication;
-  let auth: AuthenticatedTestContext;
   let botFactory: BotFactory;
 
   beforeAll(async () => {
@@ -24,8 +20,14 @@ describe('Fetch bots (E2E)', () => {
     botFactory = moduleRef.get(BotFactory);
 
     await app.init();
+  });
 
-    auth = await createAuthenticatedTestContext(app);
+  afterAll(async () => {
+    await app.close();
+  });
+
+  test('[GET] /organization/:orgSlug/bots', async () => {
+    const auth = await createAuthenticatedTestContext(app);
 
     await Promise.all([
       botFactory.makePrismaBot({
@@ -39,13 +41,7 @@ describe('Fetch bots (E2E)', () => {
         createdAt: new Date('2026-10-10T12:00:00.000Z'),
       }),
     ]);
-  });
 
-  afterAll(async () => {
-    await app.close();
-  });
-
-  test('[GET] /organization/:orgSlug/bots', async () => {
     const response = await auth.agent
       .get(`/organization/${auth.organization.slug}/bots`)
       .expect(200);

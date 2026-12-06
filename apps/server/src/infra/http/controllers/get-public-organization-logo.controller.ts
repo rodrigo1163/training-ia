@@ -7,7 +7,17 @@ import {
   StreamableFile,
 } from '@nestjs/common';
 import { AllowAnonymous } from '@thallesp/nestjs-better-auth';
+import z from 'zod';
 import { GetPublicOrganizationLogoUseCase } from '@/domain/application/use-cases/get-public-organization-logo';
+import { ZodValidationPipe } from '@/infra/http/pipes/zod-validation-pipe';
+
+const querySchema = z.object({
+  key: z.string().min(1).optional(),
+});
+
+type GetPublicOrganizationLogoQuery = z.infer<typeof querySchema>;
+
+const queryPipe = new ZodValidationPipe(querySchema);
 
 @Controller('public/organization/logo')
 @AllowAnonymous()
@@ -16,8 +26,8 @@ export class GetPublicOrganizationLogoController {
 
   @Get()
   @Header('Cache-Control', 'public, max-age=31536000, immutable')
-  async handle(@Query('key') key: string | undefined) {
-    const result = await this.getLogo.execute(key);
+  async handle(@Query(queryPipe) query: GetPublicOrganizationLogoQuery) {
+    const result = await this.getLogo.execute(query.key);
 
     if (result.isLeft()) {
       throw new NotFoundException('Logo da organização não encontrada.');

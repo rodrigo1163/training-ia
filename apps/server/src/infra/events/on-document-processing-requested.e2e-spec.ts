@@ -9,19 +9,18 @@ import { DocumentRepository } from '@/domain/application/repositories/document-r
 import { RabbitMqProcessDocumentConsumer } from '@/infra/messaging/rabbitmq/rabbitmq-process-document.consumer';
 import { BotFactory } from '../../../test/factories/make-bot';
 import { makeDocument } from '../../../test/factories/make-document';
+import { createAuthenticatedTestContext } from '../../../test/e2e/helpers/auth';
 import {
-  createAuthenticatedTestContext,
-  type AuthenticatedTestContext,
-} from '../../../test/e2e/helpers/auth';
-import { DOCUMENT_PROCESSING_QUEUE, documentProcessingMessageSchema } from '@/domain/application/messaging/contracts/document-processing';
+  DOCUMENT_PROCESSING_QUEUE,
+  documentProcessingMessageSchema,
+} from '@/domain/application/messaging/contracts/document-processing';
 
 describe('On document processing requested (E2E)', () => {
   let app: INestApplication;
-  let auth: AuthenticatedTestContext;
   let documents: DocumentRepository;
+  let botFactory: BotFactory;
   let rabbitConnection: ChannelModel;
   let rabbitChannel: Channel;
-  let botId: UniqueEntityId;
 
   beforeAll(async () => {
     const moduleRef = await Test.createTestingModule({
@@ -34,6 +33,7 @@ describe('On document processing requested (E2E)', () => {
 
     app = moduleRef.createNestApplication();
     documents = moduleRef.get(DocumentRepository);
+    botFactory = moduleRef.get(BotFactory);
 
     await app.init();
 
@@ -51,13 +51,6 @@ describe('On document processing requested (E2E)', () => {
     await rabbitChannel.purgeQueue(DOCUMENT_PROCESSING_QUEUE);
 
     DomainEvents.shouldRun = true;
-    auth = await createAuthenticatedTestContext(app);
-
-    const bot = await moduleRef.get(BotFactory).makePrismaBot({
-      orgId: new UniqueEntityId(auth.organization.id),
-      name: 'Document Events Bot',
-    });
-    botId = bot.id;
   });
 
   afterAll(async () => {
@@ -68,7 +61,13 @@ describe('On document processing requested (E2E)', () => {
   });
 
   test('should publish a document processing message', async () => {
-    const document = makeDocument({ botId });
+    const auth = await createAuthenticatedTestContext(app);
+    const bot = await botFactory.makePrismaBot({
+      orgId: new UniqueEntityId(auth.organization.id),
+      name: 'Document Events Bot',
+    });
+
+    const document = makeDocument({ botId: bot.id });
     document.startProcessing();
 
     await documents.create(document);

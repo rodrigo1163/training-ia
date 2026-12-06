@@ -6,6 +6,7 @@ import { Document } from '@/domain/enterprise/entities/document';
 import { OnDocumentProcessingRequested } from '@/domain/application/subscribers/on-document-processing-requested';
 import { RabbitMqService } from '@/infra/messaging/rabbitmq/rabbitmq.service';
 import { RedisService } from '@/infra/messaging/redis/redis.service';
+import { RedisBillingEventHub } from '@/infra/messaging/redis/redis-billing-event-hub';
 import { RedisDocumentStatusEventHub } from '@/infra/messaging/redis/redis-document-status-event-hub';
 
 describe('EventsModule', () => {
@@ -30,24 +31,35 @@ describe('EventsModule', () => {
     vi.stubEnv('AWS_BUCKET_NAME', 'test-bucket');
     vi.stubEnv('AWS_ACCESS_KEY_ID', 'test-access-key');
     vi.stubEnv('AWS_SECRET_ACCESS_KEY', 'test-secret');
-    vi.stubEnv('BETTER_AUTH_SECRET', 'a-test-secret-with-at-least-32-characters');
+    vi.stubEnv(
+      'BETTER_AUTH_SECRET',
+      'a-test-secret-with-at-least-32-characters',
+    );
     vi.stubEnv('BETTER_AUTH_URL', 'http://localhost:3000');
     vi.stubEnv('CLIENT_ORIGIN', 'http://localhost:3000');
 
     const { EventsModule } = await import('./events.module');
-    const messages: Array<{ documentId: string; contentVersion: number | null }> = [];
+    const messages: Array<{
+      documentId: string;
+      contentVersion: number | null;
+    }> = [];
     const moduleRef = await Test.createTestingModule({
       imports: [EventsModule],
     })
       .overrideProvider(DocumentProcessingPublisher)
       .useValue({
-        publish: async (message: { documentId: string; contentVersion: number | null }) => {
+        publish: async (message: {
+          documentId: string;
+          contentVersion: number | null;
+        }) => {
           messages.push(message);
         },
       })
       .overrideProvider(RabbitMqService)
       .useValue({})
       .overrideProvider(RedisService)
+      .useValue({})
+      .overrideProvider(RedisBillingEventHub)
       .useValue({})
       .overrideProvider(RedisDocumentStatusEventHub)
       .useValue({})
@@ -56,13 +68,16 @@ describe('EventsModule', () => {
     await moduleRef.init();
     moduleRef.get(OnDocumentProcessingRequested);
 
-    const document = Document.create({
-      botId: new UniqueEntityId('bot-1'),
-      name: 'knowledge.txt',
-      storageKey: 'documents/knowledge.txt',
-      contentType: 'text/plain',
-      size: 100,
-    }, new UniqueEntityId('document-1'));
+    const document = Document.create(
+      {
+        botId: new UniqueEntityId('bot-1'),
+        name: 'knowledge.txt',
+        storageKey: 'documents/knowledge.txt',
+        contentType: 'text/plain',
+        size: 100,
+      },
+      new UniqueEntityId('document-1'),
+    );
     document.startProcessing();
     await DomainEvents.dispatchEventsForAggregate(document.id);
 

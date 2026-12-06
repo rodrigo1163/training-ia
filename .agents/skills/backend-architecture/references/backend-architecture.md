@@ -33,7 +33,9 @@ Regras:
 - `infra` implementa contratos da aplicação e faz a composição do NestJS;
 - controllers não acessam Prisma, Redis, RabbitMQ ou providers externos diretamente;
 - mappers traduzem entre modelos externos e objetos de domínio;
-- o schema Prisma e o cliente gerado pertencem à infraestrutura compartilhada em `packages/database`.
+- no server atual, o schema, as migrations e o cliente gerado do Prisma ficam em `apps/server/prisma/`;
+- os repositórios, o serviço Prisma e os mappers ficam em `apps/server/src/infra/database/prisma/`;
+- `packages/database` só deve receber código Prisma quando ele for realmente compartilhado por mais de uma aplicação.
 
 O uso de `@Injectable()` em casos de uso e contratos abstratos é permitido para integração com o NestJS. Isso não autoriza importar infraestrutura para dentro do domínio.
 
@@ -126,7 +128,7 @@ Não colocar aqui entidades, casos de uso ou portas específicas de uma aplicaç
 
 ### `packages/database`
 
-Contém schema, migrations, cliente Prisma e utilitários de conexão compartilhados. Regras de negócio não devem depender diretamente do schema Prisma.
+Só deve conter infraestrutura de banco quando ela for compartilhada por mais de uma aplicação. No estado atual, o schema, migrations e cliente Prisma do server permanecem em `apps/server/prisma/`; regras de negócio nunca devem depender diretamente do schema Prisma.
 
 ### `packages/storage`
 
@@ -232,7 +234,7 @@ domain/application/subscribers/
 
 O diretório `infra/events` deve conter módulos Nest de composição e wiring dos subscribers, não a lógica do subscriber.
 
-O subscriber atual do processamento de documentos deve ser temporariamente nomeado `on-document-created.ts` / `OnDocumentCreated`, conforme a convenção decidida pelo projeto, embora o evento consumido ainda seja `DocumentProcessingRequestedEvent`. Essa diferença semântica é uma dívida conhecida; não copiar o nome para novos fluxos sem confirmar o significado do evento.
+O subscriber atual do processamento de documentos deve usar o nome semântico `on-document-processing-requested.ts` / `OnDocumentProcessingRequested`, porque consome `DocumentProcessingRequestedEvent`. Não copiar nomes de eventos para subscribers novos sem confirmar se o nome representa a intenção consumida.
 
 Subscribers devem ter teste unitário próprio, usando doubles para o publisher ou caso de uso chamado. O teste deve verificar que o evento produz a chamada esperada.
 
@@ -257,6 +259,35 @@ Evitar registrar todos os controllers, casos de uso e implementações concretas
 
 Registra Prisma e implementações de repositórios. Exporta os tokens abstratos dos repositórios, não obriga a camada de aplicação a conhecer Prisma.
 
+## Persistência Prisma e mappers
+
+O Prisma é um detalhe de infraestrutura. Nenhum caso de uso, contrato de repositório ou entidade deve receber modelos do Prisma ou construir objetos com o formato do schema.
+
+Todo repositório Prisma deve seguir estas conversões:
+
+- leitura de entidade: `PrismaXMapper.toDomain(raw)`;
+- criação: `PrismaXMapper.toPrisma(entity)` ou `toPrismaCreate(input)`;
+- atualização: `PrismaXMapper.toPrismaUpdate(entity)` ou um método de update específico;
+- projeções e resultados de `queryRaw`: mapper dedicado para converter a linha retornada em uma projeção de aplicação/domínio;
+- writes aninhados e writes dentro de transações também usam mappers, inclusive cada entidade filha.
+
+Exemplo:
+
+```ts
+await this.prisma.bot.create({
+  data: PrismaBotMapper.toPrisma(bot),
+});
+
+await this.prisma.bot.update({
+  where: { id: bot.id.toString() },
+  data: PrismaBotMapper.toPrismaUpdate(bot),
+});
+```
+
+Operações que só removem por identidade, como `deleteMany` com um filtro explícito, não precisam de mapper de entidade. Ainda assim, o repositório deve permanecer responsável por traduzir IDs e filtros da aplicação para o formato Prisma.
+
+As factories Prisma de teste seguem a mesma regra. Uma factory injetável deve criar a entidade de domínio, persistir usando o mapper correspondente e devolver a entidade criada. Um arquivo `*.e2e-spec.ts` não pode fazer `prisma.create`, `createMany`, `upsert`, `update` ou `updateMany` diretamente para montar cenário.
+
 ### `EventsModule`
 
 Registra subscribers e as implementações de messaging necessárias para eles. O subscriber fica na aplicação; o publisher concreto fica na infraestrutura.
@@ -273,9 +304,41 @@ Cada controller deve:
 - obter parâmetros e contexto HTTP;
 - chamar um único caso de uso principal;
 - converter erros de aplicação em exceções HTTP;
-- usar presenter quando houver transformação da resposta.
+- usar presenter para entidades, value objects, projeções e composições expostas como JSON.
 
 Controllers podem lidar com preocupações de transporte, autenticação, guards, upload, schema e status HTTP. Regras de negócio, autorização específica do recurso e transições de entidades pertencem ao caso de uso ou ao domínio.
+
+### Presenters e contrato de resposta
+
+O presenter pertence à camada HTTP e define a representação pública do domínio. Ele pode formatar datas, converter IDs/value objects, remover campos internos, renomear propriedades e montar uma resposta composta. Não deve conter regra de negócio nem acessar Prisma.
+
+Quando o caso de uso retorna uma entidade, uma coleção ou uma projeção JSON, o controller deve desembrulhar o resultado e retornar um envelope semântico:
+
+```ts
+if (result.isLeft()) {
+  throw new BadRequestException(result.value.message);
+}
+
+return {
+  bot: BotPresenter.toHTTP(result.value.bot),
+};
+```
+
+Para coleções, mapear todos os itens:
+
+```ts
+return {
+  bots: result.value.bots.map(BotPresenter.toHTTP),
+};
+```
+
+Não retornar diretamente `result.value`, uma entidade do domínio ou `Presenter.toHTTP(result)` quando `result` ainda é um `Either`. O presenter recebe o valor de sucesso já desembrulhado.
+
+O nome do presenter deve representar o recurso ou contrato público, como `BotPresenter`, `BillingPresenter` ou `DocumentPresenter`, e não o nome do controller. Um presenter pode ser reutilizado por vários endpoints que expõem o mesmo contrato.
+
+Não criar presenter artificial para respostas compostas apenas por primitivas (`documentId`, `documentIds`, `imageUrl`, URLs ou flags), respostas `204`, arquivos/binários (`StreamableFile`) ou streams/SSE (`Observable`). Nesses casos, o controller deve retornar o contrato de transporte diretamente. Para objetos estáticos sem transformação, só criar presenter se houver um contrato HTTP próprio que precise ser isolado ou formatado.
+
+Endpoints de edição não são obrigados a retornar uma entidade. Se o contrato HTTP for `204`, o método deve retornar `Promise<void>` e não usar presenter. Se o endpoint retornar `200`/`201` com uma entidade ou projeção, deve seguir as regras de presenter normalmente.
 
 ### Mapeamento de erros
 
@@ -283,7 +346,7 @@ Quando houver apenas um caminho de erro HTTP, usar um `if` simples:
 
 ```ts
 if (result.isLeft()) {
-  throw new BadRequestException();
+  throw new BadRequestException(result.value.message);
 }
 ```
 
@@ -306,6 +369,10 @@ if (result.isLeft()) {
 
 Não criar um mapeador global de erros para substituir essa decisão local dos controllers. A exceção HTTP deve refletir o contrato daquele endpoint.
 
+Não envolver a mensagem simples em um objeto: usar `new BadRequestException(error.message)`, e não `new BadRequestException({ message: error.message })`. O payload `{ code, message }` só deve ser usado quando fizer parte explicitamente do contrato de um erro HTTP específico.
+
+Não adicionar `try/catch` genérico no controller apenas para converter erros esperados. O fluxo normal é o `Either` seguido do `if` ou `switch` local. `try/finally` é aceitável quando o transporte exige limpeza, como remover listeners de uma requisição de streaming.
+
 ## Testes
 
 ### Controllers
@@ -317,14 +384,64 @@ create-bot.controller.ts
 create-bot.controller.e2e-spec.ts
 ```
 
-O teste e2e do controller deve ter:
+Controller é testado por HTTP através da aplicação Nest. Não instanciar controller diretamente nem substituir o E2E por um teste em memória.
 
-- uma única suite `describe`;
-- um único teste do caminho de sucesso do endpoint;
-- asserções sobre resposta e efeito persistido relevante;
-- setup/teardown compartilhado no próprio arquivo.
+O arquivo deve ter uma única suite `describe` para aquele controller e pelo menos um teste do caminho de sucesso. Cenários adicionais de autenticação, isolamento e erros são permitidos quando cobrem explicitamente o contrato HTTP do mesmo endpoint. Cada nome de teste deve começar com `[METHOD] /rota`.
 
-Não colocar cenários de erro ou múltiplos endpoints no teste e2e do controller, salvo decisão explícita para um fluxo que não possa ser coberto no use case.
+O padrão de ciclo de vida é:
+
+```ts
+describe('Create bot (E2E)', () => {
+  let app: INestApplication;
+  let botFactory: BotFactory;
+  let prisma: PrismaService;
+
+  beforeAll(async () => {
+    const moduleRef = await Test.createTestingModule({
+      imports: [AppModule, DatabaseModule],
+      providers: [BotFactory],
+    }).compile();
+
+    app = moduleRef.createNestApplication();
+    botFactory = moduleRef.get(BotFactory);
+    prisma = moduleRef.get(PrismaService);
+
+    await app.init();
+  });
+
+  afterAll(async () => {
+    await app.close();
+  });
+
+  test('[POST] /organization/:orgSlug/bots', async () => {
+    const auth = await createAuthenticatedTestContext(app);
+    // criar cenário e executar HTTP aqui
+  });
+});
+```
+
+O `beforeAll` só pode preparar o módulo, obter dependências e inicializar a aplicação. Não criar sessão, organização, entidade ou cenário de negócio no `beforeAll`.
+
+Testes autenticados devem chamar `createAuthenticatedTestContext(app)` dentro de cada `test`, garantindo sessão, organização e dados isolados. Usar `auth.agent` para endpoints protegidos e `request(app.getHttpServer())` para endpoints públicos.
+
+Registrar em `providers` somente as factories usadas pelo arquivo e obtê-las com `moduleRef.get`. Os dados de cenário persistidos devem ser criados pelas factories Prisma, nunca por writes Prisma diretos no E2E.
+
+As asserções devem validar o status HTTP, o corpo público e, quando houver efeito persistido relevante, o estado final no Prisma. O schema isolado e o ciclo de conexão do Prisma são responsabilidade de `test/setup-e2e.ts`; o arquivo deve fechar a aplicação e limpar recursos externos que ele próprio abriu.
+
+Não substituir serviços externos por implementações em memória em E2E. Stripe, OpenRouter, Redis, RabbitMQ, R2 e outros adaptadores externos devem ser exercitados contra uma integração de teste real. Um override de um consumidor interno só é aceitável quando o serviço externo continua real e o override impede concorrência do próprio processo, devendo ser documentado no teste.
+
+Quando a integração externa ainda não puder ser configurada com segurança, criar um `test.todo('[METHOD] /rota')` e registrar a pendência em `todo.md`. Não transformar o E2E em teste falso para obter cobertura aparente.
+
+### Presenters
+
+Presenter que transforma entidade, value object ou projeção deve ter teste próprio quando houver regra de serialização relevante, como datas, IDs, tipos de documento, campos omitidos ou composição de resposta:
+
+```text
+bot-presenter.ts
+bot-presenter.spec.ts
+```
+
+Não criar teste ou classe de presenter para um retorno que seja apenas um primitive pass-through. O teste do presenter verifica o contrato de saída HTTP; o E2E verifica que o controller o utiliza na rota correta.
 
 ### Use cases
 
@@ -352,7 +469,14 @@ Antes de alterar o backend:
 3. mantenha implementações externas fora de `domain`;
 4. verifique o agregado e suas invariantes antes de adicionar setters ou métodos;
 5. mantenha um controller por endpoint e seu e2e de sucesso correspondente;
-6. mantenha um spec por use case usando doubles em memória;
-7. aplique `switch` apenas quando houver múltiplos mapeamentos de erro HTTP;
-8. se uma regra existente estiver fora do padrão, registre a inconsistência e corrija-a somente se estiver dentro do escopo da tarefa;
-9. rode `pnpm check-types`, `pnpm lint` e os testes relevantes; para mudanças de código, rode também `pnpm build` antes de concluir.
+6. confirme que respostas de entidades/projeções usam presenter e envelope semântico;
+7. confirme que respostas `204`, primitivas, arquivos e streams não receberam presenter artificial;
+8. confirme que todo write Prisma usa mapper, inclusive writes aninhados, transações e factories de teste;
+9. mantenha um spec por use case usando doubles em memória;
+10. aplique `switch` apenas quando houver múltiplos mapeamentos de erro HTTP;
+11. para um único erro esperado, use `if (result.isLeft())` com `new BadRequestException(result.value.message)`;
+12. não adicione `try/catch` genérico nos controllers para erros esperados;
+13. confirme que autenticação e dados de cenário estão dentro de cada teste E2E;
+14. confirme que integrações externas de E2E são reais ou estão explicitamente marcadas como `test.todo` em `todo.md`;
+15. se uma regra existente estiver fora do padrão, registre a inconsistência e corrija-a somente se estiver dentro do escopo da tarefa;
+16. rode `pnpm check-types`, `pnpm lint` e os testes relevantes; para mudanças de código, rode também `pnpm build` antes de concluir.

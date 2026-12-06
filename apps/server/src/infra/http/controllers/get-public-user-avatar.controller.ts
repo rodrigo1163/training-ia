@@ -7,7 +7,17 @@ import {
   StreamableFile,
 } from '@nestjs/common';
 import { AllowAnonymous } from '@thallesp/nestjs-better-auth';
+import z from 'zod';
 import { GetPublicUserAvatarUseCase } from '@/domain/application/use-cases/get-public-user-avatar';
+import { ZodValidationPipe } from '@/infra/http/pipes/zod-validation-pipe';
+
+const querySchema = z.object({
+  key: z.string().min(1).optional(),
+});
+
+type GetPublicUserAvatarQuery = z.infer<typeof querySchema>;
+
+const queryPipe = new ZodValidationPipe(querySchema);
 
 @Controller('public/account/avatar')
 @AllowAnonymous()
@@ -16,8 +26,8 @@ export class GetPublicUserAvatarController {
 
   @Get()
   @Header('Cache-Control', 'public, max-age=31536000, immutable')
-  async handle(@Query('key') key: string | undefined) {
-    const result = await this.getAvatar.execute(key);
+  async handle(@Query(queryPipe) query: GetPublicUserAvatarQuery) {
+    const result = await this.getAvatar.execute(query.key);
 
     if (result.isLeft()) {
       throw new NotFoundException('Avatar do usuário não encontrado.');

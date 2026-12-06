@@ -1,6 +1,11 @@
-import { BadRequestException, Controller, Param, Post, UseGuards } from '@nestjs/common';
+import {
+  BadRequestException,
+  Controller,
+  Param,
+  Post,
+  UseGuards,
+} from '@nestjs/common';
 import { CreateBillingPortalUseCase } from '@/domain/application/use-cases/create-billing-portal';
-import { BillingPortalUnavailableError } from '@/domain/application/billing/errors';
 import { OrganizationGuard } from '../guards/organization.guard';
 import { OrganizationOwnerGuard } from '../guards/organization-owner.guard';
 import { OrganizationMemberContext } from '../decorators/organization-member.decorator';
@@ -22,14 +27,7 @@ export class CreateBillingPortalController {
     );
 
     if (result.isLeft()) {
-      const error = result.value;
-
-      switch (error.constructor) {
-        case BillingPortalUnavailableError:
-          throw new BadRequestException(error.message);
-        default:
-          throw new BadRequestException(error.message);
-      }
+      throw new BadRequestException(result.value.message);
     }
 
     const { url } = result.value;

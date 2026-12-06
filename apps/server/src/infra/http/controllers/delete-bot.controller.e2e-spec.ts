@@ -5,14 +5,10 @@ import { DatabaseModule } from '@/infra/database/database.module';
 import { PrismaService } from '@/infra/database/prisma/prisma.service';
 import { BotFactory } from '../../../../test/factories/make-bot';
 import { UniqueEntityId } from '@/core/entities/unique-entity-id';
-import {
-  createAuthenticatedTestContext,
-  type AuthenticatedTestContext,
-} from '../../../../test/e2e/helpers/auth';
+import { createAuthenticatedTestContext } from '../../../../test/e2e/helpers/auth';
 
 describe('Delete bot (E2E)', () => {
   let app: INestApplication;
-  let auth: AuthenticatedTestContext;
   let botFactory: BotFactory;
   let prisma: PrismaService;
 
@@ -27,8 +23,6 @@ describe('Delete bot (E2E)', () => {
     prisma = moduleRef.get(PrismaService);
 
     await app.init();
-
-    auth = await createAuthenticatedTestContext(app);
   });
 
   afterAll(async () => {
@@ -36,6 +30,8 @@ describe('Delete bot (E2E)', () => {
   });
 
   test('[DELETE] /organization/:orgSlug/bots/:botSlug', async () => {
+    const auth = await createAuthenticatedTestContext(app);
+
     const bot = await botFactory.makePrismaBot({
       orgId: new UniqueEntityId(auth.organization.id),
       name: 'Empty Bot',

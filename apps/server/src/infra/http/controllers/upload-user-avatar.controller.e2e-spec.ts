@@ -3,10 +3,7 @@ import { Test } from '@nestjs/testing';
 import { AppModule } from '@/infra/app.module';
 import { DatabaseModule } from '@/infra/database/database.module';
 import { EnvService } from '@/infra/env/env.service';
-import {
-  createAuthenticatedTestContext,
-  type AuthenticatedTestContext,
-} from '../../../../test/e2e/helpers/auth';
+import { createAuthenticatedTestContext } from '../../../../test/e2e/helpers/auth';
 import { R2TestStorage } from '../../../../test/e2e/helpers/r2-test-storage';
 
 function makePng(width: number, height: number): Buffer {
@@ -33,7 +30,6 @@ function getStorageKey(imageUrl: string): string {
 
 describe('Upload user avatar (E2E)', () => {
   let app: INestApplication;
-  let auth: AuthenticatedTestContext;
   let storage: R2TestStorage;
 
   beforeAll(async () => {
@@ -45,7 +41,6 @@ describe('Upload user avatar (E2E)', () => {
     storage = new R2TestStorage(moduleRef.get(EnvService));
 
     await app.init();
-    auth = await createAuthenticatedTestContext(app);
   });
 
   afterAll(async () => {
@@ -53,7 +48,9 @@ describe('Upload user avatar (E2E)', () => {
     await app.close();
   });
 
-  test('[POST] /account/avatar validates, stores and updates Better Auth', async () => {
+  test('[POST] /account/avatar', async () => {
+    const auth = await createAuthenticatedTestContext(app);
+
     const body = makePng(128, 128);
     const response = await auth.agent
       .post('/account/avatar')

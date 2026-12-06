@@ -12,37 +12,46 @@ import {
   DuplicateChatMessageError,
 } from '@/domain/application/use-cases/errors/public-chat-errors';
 import { BotFactory } from '../../../../../test/factories/make-bot';
+import { BotDeploymentFactory } from '../../../../../test/factories/make-bot-deployment';
+import {
+  ChatConversationFactory,
+  ChatMessageFactory,
+} from '../../../../../test/factories/make-chat';
+import { OrganizationFactory } from '../../../../../test/factories/make-organization';
 import { UniqueEntityId } from '@/core/entities/unique-entity-id';
 
 describe('PrismaChatRepository (E2E)', () => {
   let app: INestApplication;
   let prisma: PrismaService;
   let botFactory: BotFactory;
+  let botDeploymentFactory: BotDeploymentFactory;
+  let chatConversationFactory: ChatConversationFactory;
+  let chatMessageFactory: ChatMessageFactory;
+  let organizationFactory: OrganizationFactory;
   let chats: ChatRepository;
-  let organizationId: string;
 
   beforeAll(async () => {
     const moduleRef = await Test.createTestingModule({
       imports: [AppModule, DatabaseModule],
-      providers: [BotFactory],
+      providers: [
+        BotFactory,
+        BotDeploymentFactory,
+        ChatConversationFactory,
+        ChatMessageFactory,
+        OrganizationFactory,
+      ],
     }).compile();
 
     app = moduleRef.createNestApplication();
     prisma = moduleRef.get(PrismaService);
     botFactory = moduleRef.get(BotFactory);
+    botDeploymentFactory = moduleRef.get(BotDeploymentFactory);
+    chatConversationFactory = moduleRef.get(ChatConversationFactory);
+    chatMessageFactory = moduleRef.get(ChatMessageFactory);
+    organizationFactory = moduleRef.get(OrganizationFactory);
     chats = moduleRef.get(ChatRepository);
 
     await app.init();
-
-    organizationId = randomUUID();
-    await prisma.organization.create({
-      data: {
-        id: organizationId,
-        name: 'Chat Repository E2E Organization',
-        slug: `chat-repository-${organizationId}`,
-        createdAt: new Date(),
-      },
-    });
   });
 
   afterAll(async () => {
@@ -53,8 +62,11 @@ describe('PrismaChatRepository (E2E)', () => {
     dailyLimit: number | null;
     conversationLimit: number | null;
   }) {
+    const organization = await organizationFactory.makePrismaOrganization({
+      name: 'Chat Repository E2E Organization',
+    });
     const bot = await botFactory.makePrismaBot({
-      orgId: new UniqueEntityId(organizationId),
+      orgId: organization.id,
       chatConfig: {
         ...createDefaultChatConfig(),
         maxMessagesPerDay: input.dailyLimit,
@@ -64,14 +76,14 @@ describe('PrismaChatRepository (E2E)', () => {
     const deploymentKey = `chat-repository-${randomUUID()}`;
     const deploymentId = randomUUID();
 
-    await prisma.botDeployment.create({
-      data: {
-        id: deploymentId,
-        botId: bot.id.toString(),
+    await botDeploymentFactory.makePrismaBotDeployment(
+      {
+        botId: bot.id,
         publicKey: deploymentKey,
         allowedOrigins: ['https://e2e.example.com'],
       },
-    });
+      new UniqueEntityId(deploymentId),
+    );
 
     return {
       botId: bot.id.toString(),
@@ -371,29 +383,33 @@ describe('PrismaChatRepository (E2E)', () => {
       createdAt: new Date(createdAt.getTime() + (index + 1) * 1_000),
     }));
 
-    await prisma.chatConversation.create({
-      data: {
-        id: conversationId,
-        deploymentId: deployment.deploymentId,
+    await chatConversationFactory.makePrismaChatConversation(
+      {
+        deploymentId: new UniqueEntityId(deployment.deploymentId),
         origin: 'https://e2e.example.com',
         userMessageCount: 11,
         lastMessageAt: previousMessages.at(-1)!.createdAt,
       },
-    });
-    await prisma.chatMessage.createMany({
-      data: [
+      new UniqueEntityId(conversationId),
+    );
+    await chatMessageFactory.makePrismaChatMessages(
+      [
         ...previousMessages,
         {
-          id: currentMessageId,
-          conversationId,
+          id: new UniqueEntityId(currentMessageId),
+          conversationId: new UniqueEntityId(conversationId),
           clientMessageId: randomUUID(),
-          role: 'USER',
-          status: 'COMPLETED',
+          role: 'USER' as const,
+          status: 'COMPLETED' as const,
           content: 'Pergunta atual',
           createdAt: new Date(createdAt.getTime() + 22_000),
         },
-      ],
-    });
+      ].map((message) => ({
+        ...message,
+        id: new UniqueEntityId(message.id.toString()),
+        conversationId: new UniqueEntityId(message.conversationId.toString()),
+      })),
+    );
 
     const history = await chats.findRecentCompletedMessages(
       conversationId,
@@ -421,50 +437,48 @@ describe('PrismaChatRepository (E2E)', () => {
     const olderAt = new Date('2026-01-01T10:00:00.000Z');
     const newerAt = new Date('2026-01-01T11:00:00.000Z');
 
-    await prisma.chatConversation.createMany({
-      data: [
-        {
-          id: 'history-older-conversation',
-          deploymentId: deployment.deploymentId,
-          origin: 'https://older.example.com',
-          userMessageCount: 1,
-          lastMessageAt: olderAt,
-          createdAt: olderAt,
-          updatedAt: olderAt,
-        },
-        {
-          id: 'history-newer-conversation',
-          deploymentId: deployment.deploymentId,
-          origin: 'https://newer.example.com',
-          userMessageCount: 1,
-          lastMessageAt: newerAt,
-          createdAt: newerAt,
-          updatedAt: newerAt,
-        },
-      ],
-    });
-    await prisma.chatMessage.createMany({
-      data: [
-        {
-          id: 'history-older-message',
-          conversationId: 'history-older-conversation',
-          role: 'USER',
-          status: 'COMPLETED',
-          content: 'Mensagem mais antiga',
-          createdAt: olderAt,
-          updatedAt: olderAt,
-        },
-        {
-          id: 'history-newer-message',
-          conversationId: 'history-newer-conversation',
-          role: 'USER',
-          status: 'COMPLETED',
-          content: 'Mensagem mais recente',
-          createdAt: newerAt,
-          updatedAt: newerAt,
-        },
-      ],
-    });
+    await chatConversationFactory.makePrismaChatConversation(
+      {
+        deploymentId: new UniqueEntityId(deployment.deploymentId),
+        origin: 'https://older.example.com',
+        userMessageCount: 1,
+        lastMessageAt: olderAt,
+        createdAt: olderAt,
+        updatedAt: olderAt,
+      },
+      new UniqueEntityId('history-older-conversation'),
+    );
+    await chatConversationFactory.makePrismaChatConversation(
+      {
+        deploymentId: new UniqueEntityId(deployment.deploymentId),
+        origin: 'https://newer.example.com',
+        userMessageCount: 1,
+        lastMessageAt: newerAt,
+        createdAt: newerAt,
+        updatedAt: newerAt,
+      },
+      new UniqueEntityId('history-newer-conversation'),
+    );
+    await chatMessageFactory.makePrismaChatMessages([
+      {
+        id: new UniqueEntityId('history-older-message'),
+        conversationId: new UniqueEntityId('history-older-conversation'),
+        role: 'USER',
+        status: 'COMPLETED',
+        content: 'Mensagem mais antiga',
+        createdAt: olderAt,
+        updatedAt: olderAt,
+      },
+      {
+        id: new UniqueEntityId('history-newer-message'),
+        conversationId: new UniqueEntityId('history-newer-conversation'),
+        role: 'USER',
+        status: 'COMPLETED',
+        content: 'Mensagem mais recente',
+        createdAt: newerAt,
+        updatedAt: newerAt,
+      },
+    ]);
 
     const result = await chats.findManyConversationSummariesByDeploymentId(
       deployment.deploymentId,
@@ -487,45 +501,43 @@ describe('PrismaChatRepository (E2E)', () => {
     const conversationId = 'history-messages-conversation';
     const baseDate = new Date('2026-02-01T10:00:00.000Z');
 
-    await prisma.chatConversation.create({
-      data: {
-        id: conversationId,
-        deploymentId: deployment.deploymentId,
+    await chatConversationFactory.makePrismaChatConversation(
+      {
+        deploymentId: new UniqueEntityId(deployment.deploymentId),
         origin: 'https://messages.example.com',
         lastMessageAt: new Date(baseDate.getTime() + 2_000),
       },
-    });
-    await prisma.chatMessage.createMany({
-      data: [
-        {
-          id: 'history-message-1',
-          conversationId,
-          role: 'USER',
-          status: 'COMPLETED',
-          content: 'Primeira mensagem',
-          createdAt: baseDate,
-          updatedAt: baseDate,
-        },
-        {
-          id: 'history-message-2',
-          conversationId,
-          role: 'ASSISTANT',
-          status: 'COMPLETED',
-          content: 'Segunda mensagem',
-          createdAt: new Date(baseDate.getTime() + 1_000),
-          updatedAt: new Date(baseDate.getTime() + 1_000),
-        },
-        {
-          id: 'history-message-3',
-          conversationId,
-          role: 'USER',
-          status: 'COMPLETED',
-          content: 'Terceira mensagem',
-          createdAt: new Date(baseDate.getTime() + 2_000),
-          updatedAt: new Date(baseDate.getTime() + 2_000),
-        },
-      ],
-    });
+      new UniqueEntityId(conversationId),
+    );
+    await chatMessageFactory.makePrismaChatMessages([
+      {
+        id: new UniqueEntityId('history-message-1'),
+        conversationId: new UniqueEntityId(conversationId),
+        role: 'USER',
+        status: 'COMPLETED',
+        content: 'Primeira mensagem',
+        createdAt: baseDate,
+        updatedAt: baseDate,
+      },
+      {
+        id: new UniqueEntityId('history-message-2'),
+        conversationId: new UniqueEntityId(conversationId),
+        role: 'ASSISTANT',
+        status: 'COMPLETED',
+        content: 'Segunda mensagem',
+        createdAt: new Date(baseDate.getTime() + 1_000),
+        updatedAt: new Date(baseDate.getTime() + 1_000),
+      },
+      {
+        id: new UniqueEntityId('history-message-3'),
+        conversationId: new UniqueEntityId(conversationId),
+        role: 'USER',
+        status: 'COMPLETED',
+        content: 'Terceira mensagem',
+        createdAt: new Date(baseDate.getTime() + 2_000),
+        updatedAt: new Date(baseDate.getTime() + 2_000),
+      },
+    ]);
 
     const result = await chats.findManyMessagesByConversationId(
       conversationId,

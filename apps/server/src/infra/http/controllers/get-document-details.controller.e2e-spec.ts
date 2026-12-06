@@ -1,39 +1,44 @@
-import type { INestApplication } from '@nestjs/common'
-import { Test } from '@nestjs/testing'
-import { AppModule } from '@/infra/app.module'
-import { DatabaseModule } from '@/infra/database/database.module'
-import { BotFactory } from '../../../../test/factories/make-bot'
-import { DocumentFactory } from '../../../../test/factories/make-document'
-import {
-  createAuthenticatedTestContext,
-  type AuthenticatedTestContext,
-} from '../../../../test/e2e/helpers/auth'
-import { UniqueEntityId } from '@/core/entities/unique-entity-id'
-import { PrismaService } from '@/infra/database/prisma/prisma.service'
+import type { INestApplication } from '@nestjs/common';
+import { Test } from '@nestjs/testing';
+import { AppModule } from '@/infra/app.module';
+import { DatabaseModule } from '@/infra/database/database.module';
+import { BotFactory } from '../../../../test/factories/make-bot';
+import { DocumentFactory } from '../../../../test/factories/make-document';
+import { DocumentContentFactory } from '../../../../test/factories/make-document-content';
+import { createAuthenticatedTestContext } from '../../../../test/e2e/helpers/auth';
+import { UniqueEntityId } from '@/core/entities/unique-entity-id';
 
 describe('Get document details (E2E)', () => {
-  let app: INestApplication
-  let auth: AuthenticatedTestContext
-  let documentFactory: DocumentFactory
-  let prisma: PrismaService
+  let app: INestApplication;
+  let botFactory: BotFactory;
+  let documentFactory: DocumentFactory;
+  let documentContentFactory: DocumentContentFactory;
 
   beforeAll(async () => {
     const moduleRef = await Test.createTestingModule({
       imports: [AppModule, DatabaseModule],
-      providers: [BotFactory, DocumentFactory],
-    }).compile()
+      providers: [BotFactory, DocumentFactory, DocumentContentFactory],
+    }).compile();
 
-    app = moduleRef.createNestApplication()
-    documentFactory = moduleRef.get(DocumentFactory)
-    prisma = moduleRef.get(PrismaService)
+    app = moduleRef.createNestApplication();
+    botFactory = moduleRef.get(BotFactory);
+    documentFactory = moduleRef.get(DocumentFactory);
+    documentContentFactory = moduleRef.get(DocumentContentFactory);
 
-    await app.init()
-    auth = await createAuthenticatedTestContext(app)
+    await app.init();
+  });
 
-    const bot = await moduleRef.get(BotFactory).makePrismaBot({
+  afterAll(async () => {
+    await app.close();
+  });
+
+  test('[GET] /organization/:orgSlug/bots/:botSlug/fetch-data/:documentId', async () => {
+    const auth = await createAuthenticatedTestContext(app);
+
+    const bot = await botFactory.makePrismaBot({
       orgId: new UniqueEntityId(auth.organization.id),
       name: 'Knowledge Bot',
-    })
+    });
 
     await documentFactory.makePrismaDocument(
       {
@@ -43,26 +48,20 @@ describe('Get document details (E2E)', () => {
         updatedAt: new Date('2026-10-11T12:00:00.000Z'),
       },
       new UniqueEntityId('document-details-document'),
-    )
+    );
 
-    await prisma.documentContent.create({
-      data: {
-        documentId: 'document-details-document',
-        markdown: '## Texto extraído do PDF.',
-        processedAt: new Date('2026-10-11T12:00:00.000Z'),
-        version: 1,
-      },
-    })
-  })
+    await documentContentFactory.makePrismaDocumentContent({
+      documentId: new UniqueEntityId('document-details-document'),
+      markdown: '## Texto extraído do PDF.',
+      processedAt: new Date('2026-10-11T12:00:00.000Z'),
+      version: 1,
+    });
 
-  afterAll(async () => {
-    await app.close()
-  })
-
-  test('[GET] /organization/:orgSlug/bots/:botSlug/fetch-data/:documentId', async () => {
     const response = await auth.agent
-      .get(`/organization/${auth.organization.slug}/bots/knowledge-bot/fetch-data/document-details-document`)
-      .expect(200)
+      .get(
+        `/organization/${auth.organization.slug}/bots/knowledge-bot/fetch-data/document-details-document`,
+      )
+      .expect(200);
 
     expect(response.body).toEqual({
       document: {
@@ -74,6 +73,6 @@ describe('Get document details (E2E)', () => {
         lastUpdatedAt: '2026-10-11T12:00:00.000Z',
         markdown: '## Texto extraído do PDF.',
       },
-    })
-  })
-})
+    });
+  });
+});

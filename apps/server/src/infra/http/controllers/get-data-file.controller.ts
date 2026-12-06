@@ -18,9 +18,7 @@ import type { OrganizationMember } from '@/domain/enterprise/entities/organizati
 @Controller('organization/:orgSlug/bots/:botSlug/fetch-data')
 @UseGuards(OrganizationGuard)
 export class GetDataFileController {
-  constructor(
-    private readonly getDataFile: GetDataFileUseCase,
-  ) {}
+  constructor(private readonly getDataFile: GetDataFileUseCase) {}
 
   @Get(':documentId/file')
   async handle(
@@ -37,14 +35,13 @@ export class GetDataFileController {
 
     if (result.isLeft()) {
       const error = result.value;
+      const message =
+        error instanceof ResourceNotFoundError ||
+        error instanceof StorageDownloadError
+          ? error.message
+          : 'Arquivo do documento não encontrado.';
 
-      switch (error.constructor) {
-        case ResourceNotFoundError:
-        case StorageDownloadError:
-          throw new NotFoundException(error.message);
-        default:
-          throw new NotFoundException('Arquivo do documento não encontrado.');
-      }
+      throw new NotFoundException(message);
     }
 
     response.set({

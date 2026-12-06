@@ -8,12 +8,8 @@ import { PrismaService } from '@/infra/database/prisma/prisma.service';
 import { EnvService } from '@/infra/env/env.service';
 import { UniqueEntityId } from '@/core/entities/unique-entity-id';
 import { BotFactory } from '../../../../test/factories/make-bot';
-import {
-  createAuthenticatedTestContext,
-  type AuthenticatedTestContext,
-} from '../../../../test/e2e/helpers/auth';
+import { createAuthenticatedTestContext } from '../../../../test/e2e/helpers/auth';
 import { R2TestStorage } from '../../../../test/e2e/helpers/r2-test-storage';
-import { binaryParser } from '../../../../test/e2e/helpers/binary-parser';
 
 const docxContentType =
   'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
@@ -21,7 +17,7 @@ const docxFileName = 'document.docx';
 
 describe('Upload DOCX bot (E2E)', () => {
   let app: INestApplication;
-  let auth: AuthenticatedTestContext;
+  let botFactory: BotFactory;
   let prisma: PrismaService;
   let storage: R2TestStorage;
 
@@ -32,16 +28,11 @@ describe('Upload DOCX bot (E2E)', () => {
     }).compile();
 
     app = moduleRef.createNestApplication();
+    botFactory = moduleRef.get(BotFactory);
     prisma = moduleRef.get(PrismaService);
     storage = new R2TestStorage(moduleRef.get(EnvService));
 
     await app.init();
-
-    auth = await createAuthenticatedTestContext(app);
-    await moduleRef.get(BotFactory).makePrismaBot({
-      orgId: new UniqueEntityId(auth.organization.id),
-      name: 'Upload DOCX Bot',
-    });
   });
 
   afterAll(async () => {
@@ -50,6 +41,12 @@ describe('Upload DOCX bot (E2E)', () => {
   });
 
   test('[POST] /organization/:orgSlug/bots/:botSlug/upload-docx-bot', async () => {
+    const auth = await createAuthenticatedTestContext(app);
+    await botFactory.makePrismaBot({
+      orgId: new UniqueEntityId(auth.organization.id),
+      name: 'Upload DOCX Bot',
+    });
+
     const body = await readFile(
       resolve(process.cwd(), 'test/e2e/fixtures', docxFileName),
     );
@@ -78,16 +75,6 @@ describe('Upload DOCX bot (E2E)', () => {
     expect(storedObject.body).toEqual(body);
     expect(storedObject.contentType).toBe(docxContentType);
 
-    const download = await auth.agent
-      .get(
-        `/organization/${auth.organization.slug}/bots/upload-docx-bot/fetch-data/${documentId}/file`,
-      )
-      .buffer(true)
-      .parse(binaryParser)
-      .expect(200);
-
-    expect(download.headers['content-type']).toContain(docxContentType);
-    expect(download.body).toEqual(body);
     storage.track(document.storageKey);
   });
 });

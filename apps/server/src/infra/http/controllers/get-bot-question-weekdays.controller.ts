@@ -1,7 +1,6 @@
 import { ResourceNotFoundError } from '@/core/errors/errors/resource-not-found-error';
 import { GetBotQuestionWeekdaysUseCase } from '@/domain/application/use-cases/get-bot-question-weekdays';
 import type { BotAnalyticsRequest } from '@/domain/application/use-cases/helpers/bot-analytics-query';
-import { InvalidBotAnalyticsQueryError } from '@/domain/application/use-cases/errors/invalid-bot-analytics-query-error';
 import type { OrganizationMember } from '@/domain/enterprise/entities/organization-member';
 import { OrganizationMemberContext } from '@/infra/http/decorators/organization-member.decorator';
 import { OrganizationGuard } from '@/infra/http/guards/organization.guard';
@@ -47,14 +46,11 @@ export class GetBotQuestionWeekdaysController {
     if (result.isLeft()) {
       const error = result.value;
 
-      switch (error.constructor) {
-        case ResourceNotFoundError:
-          throw new NotFoundException(error.message);
-        case InvalidBotAnalyticsQueryError:
-          throw new BadRequestException(error.message);
-        default:
-          throw new BadRequestException(error.message);
+      if (error instanceof ResourceNotFoundError) {
+        throw new NotFoundException(error.message);
       }
+
+      throw new BadRequestException(error.message);
     }
 
     const { questionWeekdays } = result.value;

@@ -18,7 +18,7 @@ import { UniqueEntityId } from '@/core/entities/unique-entity-id';
 
 describe('Delete many data (E2E)', () => {
   let app: INestApplication;
-  let auth: AuthenticatedTestContext;
+  let botFactory: BotFactory;
   let prisma: PrismaService;
   let storage: R2TestStorage;
 
@@ -29,18 +29,11 @@ describe('Delete many data (E2E)', () => {
     }).compile();
 
     app = moduleRef.createNestApplication();
+    botFactory = moduleRef.get(BotFactory);
     prisma = moduleRef.get(PrismaService);
     storage = new R2TestStorage(moduleRef.get(EnvService));
 
     await app.init();
-
-    auth = await createAuthenticatedTestContext(app);
-
-    const botFactory = moduleRef.get(BotFactory);
-    await botFactory.makePrismaBot({
-      orgId: new UniqueEntityId(auth.organization.id),
-      name: 'Delete Many Data Bot',
-    });
   });
 
   afterAll(async () => {
@@ -48,7 +41,9 @@ describe('Delete many data (E2E)', () => {
     await app.close();
   });
 
-  async function uploadPdf(): Promise<UploadedPdfFixture> {
+  async function uploadPdf(
+    auth: AuthenticatedTestContext,
+  ): Promise<UploadedPdfFixture> {
     return uploadPdfFixture({
       agent: auth.agent,
       botSlug: 'delete-many-data-bot',
@@ -59,9 +54,16 @@ describe('Delete many data (E2E)', () => {
   }
 
   test('[DELETE] /organization/:orgSlug/bots/:botSlug/fetch-data', async () => {
+    const auth = await createAuthenticatedTestContext(app);
+
+    await botFactory.makePrismaBot({
+      orgId: new UniqueEntityId(auth.organization.id),
+      name: 'Delete Many Data Bot',
+    });
+
     const [firstUpload, secondUpload] = await Promise.all([
-      uploadPdf(),
-      uploadPdf(),
+      uploadPdf(auth),
+      uploadPdf(auth),
     ]);
 
     await auth.agent

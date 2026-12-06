@@ -53,8 +53,55 @@ const checkoutStatusToDomain = (
     : null;
 
 export class PrismaOrganizationBillingMapper {
+  static toPrisma(
+    billing: OrganizationBilling,
+  ): Prisma.OrganizationBillingUncheckedCreateInput {
+    return {
+      id: billing.id.toString(),
+      organizationId: billing.organizationId.toString(),
+      provider:
+        billing.stripeCustomerId || billing.stripeSubscriptionId
+          ? PrismaPaymentProviderType.STRIPE
+          : null,
+      externalCustomerId: billing.stripeCustomerId,
+      externalSubscriptionId: billing.stripeSubscriptionId,
+      contractedPlan: this.planToPrisma(billing.contractedPlan),
+      billingInterval: this.intervalToPrisma(billing.billingInterval),
+      subscriptionStatus: this.statusToPrisma(billing.subscriptionStatus),
+      trialUsedAt: billing.trialUsedAt,
+      trialEndsAt: billing.trialEndsAt,
+      currentPeriodStart: billing.currentPeriodStart,
+      currentPeriodEnd: billing.currentPeriodEnd,
+      cancelAtPeriodEnd: billing.cancelAtPeriodEnd,
+      pastDueSince: billing.pastDueSince,
+      gracePeriodEndsAt: billing.gracePeriodEndsAt,
+      quotaAnchorAt: billing.quotaAnchorAt,
+      quotaAnchorDay: billing.quotaAnchorDay,
+      lastProviderEventCreatedAt: billing.lastStripeEventCreatedAt,
+      activeCheckoutIntentId: billing.activeCheckoutIntentId,
+      activeCheckoutProvider: billing.activeCheckoutIntentId
+        ? PrismaPaymentProviderType.STRIPE
+        : null,
+      activeCheckoutExternalId: billing.activeCheckoutSessionId,
+      activeCheckoutUrl: billing.activeCheckoutUrl,
+      activeCheckoutPlan: this.planToPrisma(billing.activeCheckoutPlan),
+      activeCheckoutInterval: this.intervalToPrisma(
+        billing.activeCheckoutInterval,
+      ),
+      activeCheckoutExpiresAt: billing.activeCheckoutExpiresAt,
+      activeCheckoutIncludeTrial: billing.activeCheckoutIncludeTrial,
+      activeCheckoutStatus: billing.activeCheckoutStatus
+        ? (billing.activeCheckoutStatus.toUpperCase() as keyof typeof PrismaCheckoutIntentStatus)
+        : null,
+      createdAt: billing.createdAt,
+      updatedAt: billing.updatedAt,
+    };
+  }
+
   static planToPrisma(value: BillingPlanCode | null) {
-    return value ? (value.toUpperCase() as keyof typeof PrismaBillingPlan) : null;
+    return value
+      ? (value.toUpperCase() as keyof typeof PrismaBillingPlan)
+      : null;
   }
 
   static intervalToPrisma(value: BillingInterval | null) {

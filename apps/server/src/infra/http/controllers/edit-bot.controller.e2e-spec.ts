@@ -3,16 +3,13 @@ import { Test } from '@nestjs/testing';
 import { AppModule } from '@/infra/app.module';
 import { DatabaseModule } from '@/infra/database/database.module';
 import { BotFactory } from '../../../../test/factories/make-bot';
-import {
-  createAuthenticatedTestContext,
-  type AuthenticatedTestContext,
-} from '../../../../test/e2e/helpers/auth';
+import { createAuthenticatedTestContext } from '../../../../test/e2e/helpers/auth';
 import { UniqueEntityId } from '@/core/entities/unique-entity-id';
 import { PrismaService } from '@/infra/database/prisma/prisma.service';
 
 describe('Edit bot (E2E)', () => {
   let app: INestApplication;
-  let auth: AuthenticatedTestContext;
+  let botFactory: BotFactory;
   let prisma: PrismaService;
 
   beforeAll(async () => {
@@ -22,15 +19,10 @@ describe('Edit bot (E2E)', () => {
     }).compile();
 
     app = moduleRef.createNestApplication();
+    botFactory = moduleRef.get(BotFactory);
     prisma = moduleRef.get(PrismaService);
 
     await app.init();
-
-    auth = await createAuthenticatedTestContext(app);
-    await moduleRef.get(BotFactory).makePrismaBot({
-      orgId: new UniqueEntityId(auth.organization.id),
-      name: 'Edit Bot',
-    });
   });
 
   afterAll(async () => {
@@ -38,6 +30,12 @@ describe('Edit bot (E2E)', () => {
   });
 
   test('[PATCH] /organization/:orgSlug/bots/:botSlug', async () => {
+    const auth = await createAuthenticatedTestContext(app);
+    await botFactory.makePrismaBot({
+      orgId: new UniqueEntityId(auth.organization.id),
+      name: 'Edit Bot',
+    });
+
     await auth.agent
       .patch(`/organization/${auth.organization.slug}/bots/edit-bot`)
       .send({
