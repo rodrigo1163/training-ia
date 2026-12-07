@@ -1,6 +1,9 @@
 import {
   BadRequestException,
   Controller,
+  FileTypeValidator,
+  MaxFileSizeValidator,
+  ParseFilePipe,
   Post,
   UploadedFile,
   UseInterceptors,
@@ -9,6 +12,8 @@ import { FileInterceptor } from '@nestjs/platform-express';
 import { Session, type UserSession } from '@thallesp/nestjs-better-auth';
 import { MAX_AVATAR_FILE_SIZE } from '@/domain/application/use-cases/errors/invalid-avatar-file-error';
 import { UploadUserAvatarUseCase } from '@/domain/application/use-cases/upload-user-avatar';
+
+const AVATAR_FILE_TYPES_REGEX = /^image\/(jpeg|jpg|png|webp)$/;
 
 @Controller('account/avatar')
 @UseInterceptors(
@@ -21,12 +26,17 @@ export class UploadUserAvatarController {
 
   @Post()
   async handle(
-    @UploadedFile() file: Express.Multer.File | undefined,
+    @UploadedFile(
+      new ParseFilePipe({
+        validators: [
+          new MaxFileSizeValidator({ maxSize: MAX_AVATAR_FILE_SIZE }),
+          new FileTypeValidator({ fileType: AVATAR_FILE_TYPES_REGEX }),
+        ],
+      }),
+    )
+    file: Express.Multer.File,
     @Session() session: UserSession,
   ) {
-    if (!file)
-      throw new BadRequestException('O arquivo de avatar é obrigatório.');
-
     const result = await this.uploadAvatar.execute({
       body: file.buffer,
       fileType: file.mimetype,

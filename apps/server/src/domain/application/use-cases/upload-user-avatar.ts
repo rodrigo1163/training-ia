@@ -38,7 +38,7 @@ export class UploadUserAvatarUseCase {
     body,
   }: UploadUserAvatarRequest): Promise<Response> {
     const contentType = fileType === 'image/jpg' ? 'image/jpeg' : fileType;
-    if (!['image/png', 'image/jpeg', 'image/webp'].includes(contentType)) {
+    if (!/^image\/(jpeg|png|webp)$/.test(contentType)) {
       return left(
         new InvalidAvatarFileError(
           'O avatar deve ser uma imagem PNG, JPG, JPEG ou WebP.',
