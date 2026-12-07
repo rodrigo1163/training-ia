@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { Either, left, right } from '@/core/either';
+import type { UniqueEntityId } from '@/core/entities/unique-entity-id';
 import { ResourceNotFoundError } from '@/core/errors/errors/resource-not-found-error';
-import type { OrganizationMember } from '../../enterprise/entities/organization-member';
 import type { DocumentDetails } from '../../enterprise/value-objects/document-details';
 import { BotRepository } from '../repositories/bot-repository';
 import { DocumentRepository } from '../repositories/document-repository';
@@ -10,7 +10,7 @@ import { StorageDownloadError } from './errors/storage-download-error';
 
 export interface GetDataFileUseCaseRequest {
   botSlug: string;
-  organizationMember: OrganizationMember;
+  orgId: UniqueEntityId;
   documentId: string;
 }
 
@@ -34,12 +34,12 @@ export class GetDataFileUseCase {
 
   async execute({
     botSlug,
-    organizationMember,
+    orgId,
     documentId,
   }: GetDataFileUseCaseRequest): Promise<GetDataFileUseCaseResponse> {
     const bot = await this.bots.findBySlugAndOrgId(
       botSlug,
-      organizationMember.orgId.toString(),
+      orgId.toString(),
     );
 
     if (!bot) {

@@ -37,7 +37,7 @@ describe('Upload bot avatar', () => {
     await bots.create(bot);
 
     const result = await new UploadBotAvatarUseCase(bots, uploader).execute({
-      organizationMember,
+      orgId: organizationMember.orgId,
       botSlug: 'support-bot',
       fileType: 'image/png',
       size: 33,

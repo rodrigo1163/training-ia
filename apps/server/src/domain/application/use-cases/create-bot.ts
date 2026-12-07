@@ -2,12 +2,12 @@ import { Injectable } from '@nestjs/common';
 import { Either, left, right } from '@/core/either';
 import { BotRepository } from '../repositories/bot-repository';
 import { Bot, type BotPersonality } from '../../enterprise/entities/bot';
-import type { OrganizationMember } from '../../enterprise/entities/organization-member';
+import type { UniqueEntityId } from '@/core/entities/unique-entity-id';
 import { BotAlreadyExistsError } from './errors/bot-already-exists-error';
 import { QuotaService } from '../billing/quota-service';
 
 export interface CreateBotRequest {
-  organizationMember: OrganizationMember;
+  orgId: UniqueEntityId;
   name: string;
   description?: string | null;
   personality?: BotPersonality;
@@ -27,10 +27,10 @@ export class CreateBotUseCase {
   async execute(request: CreateBotRequest): Promise<CreateBotResponse> {
     let effectivePlan;
     if (this.quotas) {
-      effectivePlan = await this.quotas.assertCanCreateBot(request.organizationMember.orgId.toString());
+      effectivePlan = await this.quotas.assertCanCreateBot(request.orgId.toString());
     }
     const bot = Bot.create({
-      orgId: request.organizationMember.orgId,
+      orgId: request.orgId,
       name: request.name.trim(),
       description: request.description?.trim() || null,
       personality: request.personality,
@@ -40,7 +40,7 @@ export class CreateBotUseCase {
 
     const existingBot = await this.bots.findBySlugAndOrgId(
       bot.slug.value,
-      request.organizationMember.orgId.toString(),
+      request.orgId.toString(),
     );
 
     if (existingBot) {

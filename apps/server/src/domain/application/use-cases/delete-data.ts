@@ -1,14 +1,14 @@
 import { Injectable } from '@nestjs/common';
 import { Either, left, right } from '@/core/either';
 import { ResourceNotFoundError } from '@/core/errors/errors/resource-not-found-error';
+import type { UniqueEntityId } from '@/core/entities/unique-entity-id';
 import { DocumentRepository } from '../repositories/document-repository';
 import { Uploader } from '../storage/uploader';
 import { BotRepository } from '../repositories/bot-repository';
-import type { OrganizationMember } from '../../enterprise/entities/organization-member';
 
 interface DeleteDataUseCaseRequest {
   botSlug: string;
-  organizationMember: OrganizationMember;
+  orgId: UniqueEntityId;
   documentId: string;
 }
 
@@ -27,12 +27,12 @@ export class DeleteDataUseCase {
 
   async execute({
     botSlug,
-    organizationMember,
+    orgId,
     documentId,
   }: DeleteDataUseCaseRequest): Promise<DeleteDataUseCaseResponse> {
     const bot = await this.bots.findBySlugAndOrgId(
       botSlug,
-      organizationMember.orgId.toString(),
+      orgId.toString(),
     );
 
     if (!bot) {

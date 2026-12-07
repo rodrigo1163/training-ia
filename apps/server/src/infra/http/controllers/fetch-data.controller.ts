@@ -34,7 +34,7 @@ export class FetchDataController {
     @OrganizationMemberContext() organizationMember: OrganizationMember,
   ) {
     const result = await this.fetchData.execute({
-      organizationMember,
+      orgId: organizationMember.orgId,
       botSlug,
       pagination: {
         page: query.page,

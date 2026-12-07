@@ -26,7 +26,7 @@ export class GetBotConversationAnalyticsUseCase {
   async execute(input: BotAnalyticsRequest): Promise<Response> {
     const bot = await this.bots.findBySlugAndOrgId(
       input.botSlug,
-      input.organizationMember.orgId.toString(),
+      input.orgId.toString(),
     );
     if (!bot) return left(new ResourceNotFoundError());
 

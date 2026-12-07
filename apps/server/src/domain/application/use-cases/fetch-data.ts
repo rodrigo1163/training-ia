@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { Either, left, right } from '@/core/either';
+import type { UniqueEntityId } from '@/core/entities/unique-entity-id';
 import { ResourceNotFoundError } from '@/core/errors/errors/resource-not-found-error';
 import type {
   PaginationParams,
@@ -7,12 +8,11 @@ import type {
 } from '@/core/repositories/pagination-params';
 import { DocumentRepository } from '../repositories/document-repository';
 import { BotRepository } from '../repositories/bot-repository';
-import type { OrganizationMember } from '../../enterprise/entities/organization-member';
 import type { DocumentDetails } from '../../enterprise/value-objects/document-details';
 
 interface FetchDataUseCaseRequest {
   botSlug: string;
-  organizationMember: OrganizationMember;
+  orgId: UniqueEntityId;
   pagination: PaginationParams;
   search?: string;
 }
@@ -33,13 +33,13 @@ export class FetchDataUseCase {
 
   async execute({
     botSlug,
-    organizationMember,
+    orgId,
     pagination,
     search,
   }: FetchDataUseCaseRequest): Promise<FetchDataUseCaseResponse> {
     const bot = await this.bots.findBySlugAndOrgId(
       botSlug,
-      organizationMember.orgId.toString(),
+      orgId.toString(),
     );
 
     if (!bot) {

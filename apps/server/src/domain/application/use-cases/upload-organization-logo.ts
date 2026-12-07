@@ -3,7 +3,7 @@ import { Injectable } from '@nestjs/common';
 
 import { Either, left, right } from '@/core/either';
 import { ResourceNotFoundError } from '@/core/errors/errors/resource-not-found-error';
-import type { OrganizationMember } from '../../enterprise/entities/organization-member';
+import type { UniqueEntityId } from '@/core/entities/unique-entity-id';
 import { OrganizationRepository } from '../repositories/organization-repository';
 import { Uploader } from '../storage/uploader';
 import {
@@ -12,7 +12,7 @@ import {
 } from './errors/invalid-avatar-file-error';
 
 export interface UploadOrganizationLogoRequest {
-  organizationMember: OrganizationMember;
+  orgId: UniqueEntityId;
   orgSlug: string;
   fileType: string;
   size: number;
@@ -32,7 +32,7 @@ export class UploadOrganizationLogoUseCase {
   ) {}
 
   async execute({
-    organizationMember,
+    orgId,
     orgSlug,
     fileType,
     size,
@@ -59,7 +59,7 @@ export class UploadOrganizationLogoUseCase {
     }
 
     const organization = await this.organizations.findBySlug(orgSlug);
-    if (!organization || !organization.id.equals(organizationMember.orgId)) {
+    if (!organization || !organization.id.equals(orgId)) {
       return left(new ResourceNotFoundError());
     }
 

@@ -28,7 +28,7 @@ export class DeleteBotController {
     @OrganizationMemberContext() organizationMember: OrganizationMember,
   ): Promise<void> {
     const result = await this.deleteBot.execute({
-      organizationMember,
+      orgId: organizationMember.orgId,
       botSlug,
     });
 

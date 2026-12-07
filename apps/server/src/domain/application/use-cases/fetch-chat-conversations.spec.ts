@@ -87,7 +87,7 @@ describe('FetchChatConversationsUseCase', () => {
       deployments,
       chats,
     ).execute({
-      organizationMember: makeMember('org-1'),
+      orgId: makeMember('org-1').orgId,
       botSlug: 'history-bot',
       pagination: { page: 2, pageSize: 30 },
     });
@@ -118,7 +118,7 @@ describe('FetchChatConversationsUseCase', () => {
       deployments,
       chats,
     ).execute({
-      organizationMember: makeMember('org-1'),
+      orgId: makeMember('org-1').orgId,
       botSlug: 'history-bot',
       pagination: { page: 1, pageSize: 30 },
     });
@@ -145,7 +145,7 @@ describe('FetchChatConversationsUseCase', () => {
       deployments,
       chats,
     ).execute({
-      organizationMember: makeMember('org-1'),
+      orgId: makeMember('org-1').orgId,
       botSlug: 'history-bot',
       pagination: { page: 1, pageSize: 30 },
     });

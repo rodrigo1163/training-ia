@@ -1,7 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { Either, left, right } from '@/core/either';
 import { ResourceNotFoundError } from '@/core/errors/errors/resource-not-found-error';
-import type { OrganizationMember } from '../../enterprise/entities/organization-member';
 import {
   Document,
   getSupportedDocumentExtension,
@@ -21,7 +20,7 @@ const DOC_CONTENT_TYPE = 'application/msword';
 
 export interface UploadBotFileRequest {
   botSlug: string;
-  organizationMember: OrganizationMember;
+  orgId: UniqueEntityId;
   fileName: string;
   fileType: string;
   size: number;
@@ -44,7 +43,7 @@ export class UploadBotFileUseCase {
 
   async execute({
     botSlug,
-    organizationMember,
+    orgId,
     fileName,
     fileType,
     size,
@@ -76,7 +75,7 @@ export class UploadBotFileUseCase {
 
     const bot = await this.botsRepository.findBySlugAndOrgId(
       botSlug,
-      organizationMember.orgId.toString(),
+      orgId.toString(),
     );
 
     if (!bot) {
@@ -104,7 +103,7 @@ export class UploadBotFileUseCase {
     };
     if (this.quotas) {
       await this.quotas.withSourceReservation({
-        organizationId: organizationMember.orgId.toString(),
+        organizationId: orgId.toString(),
         storageKeys: [storageKey],
         operation,
       });

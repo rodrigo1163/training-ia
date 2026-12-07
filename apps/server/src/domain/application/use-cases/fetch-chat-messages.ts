@@ -1,18 +1,18 @@
 import { Injectable } from '@nestjs/common';
 import { Either, left, right } from '@/core/either';
+import type { UniqueEntityId } from '@/core/entities/unique-entity-id';
 import { ResourceNotFoundError } from '@/core/errors/errors/resource-not-found-error';
 import type {
   PaginationParams,
   PaginationResult,
 } from '@/core/repositories/pagination-params';
 import type { ChatMessage } from '../../enterprise/entities/chat-message';
-import type { OrganizationMember } from '../../enterprise/entities/organization-member';
 import { BotDeploymentRepository } from '../repositories/bot-deployment-repository';
 import { BotRepository } from '../repositories/bot-repository';
 import { ChatRepository } from '../repositories/chat-repository';
 
 interface FetchChatMessagesRequest {
-  organizationMember: OrganizationMember;
+  orgId: UniqueEntityId;
   botSlug: string;
   conversationId: string;
   pagination: PaginationParams;
@@ -32,14 +32,14 @@ export class FetchChatMessagesUseCase {
   ) {}
 
   async execute({
-    organizationMember,
+    orgId,
     botSlug,
     conversationId,
     pagination,
   }: FetchChatMessagesRequest): Promise<FetchChatMessagesResponse> {
     const bot = await this.bots.findBySlugAndOrgId(
       botSlug,
-      organizationMember.orgId.toString(),
+      orgId.toString(),
     );
 
     if (!bot) return left(new ResourceNotFoundError());

@@ -1,8 +1,8 @@
 import { Injectable } from '@nestjs/common';
 import { Either, right } from '@/core/either';
+import type { UniqueEntityId } from '@/core/entities/unique-entity-id';
 import { BotRepository } from '../repositories/bot-repository';
 import type { Bot } from '../../enterprise/entities/bot';
-import type { OrganizationMember } from '../../enterprise/entities/organization-member';
 
 type Response = Either<never, { bots: Bot[] }>;
 
@@ -13,11 +13,11 @@ export class FetchBotsUseCase {
   ) { }
 
   async execute(input: {
-    organizationMember: OrganizationMember;
+    orgId: UniqueEntityId;
   }): Promise<Response> {
     return right({
       bots: await this.bots.findManyByOrgId(
-        input.organizationMember.orgId.toString(),
+        input.orgId.toString(),
       ),
     });
   }

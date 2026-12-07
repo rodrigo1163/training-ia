@@ -50,7 +50,7 @@ export class PublishBotDeploymentController {
   ) {
     const result = await this.publishDeployment.execute({
       botSlug,
-      organizationMember,
+      orgId: organizationMember.orgId,
       allowedOrigins: body.allowedOrigins,
     });
 

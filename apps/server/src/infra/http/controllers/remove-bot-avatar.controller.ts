@@ -24,7 +24,7 @@ export class RemoveBotAvatarController {
     @OrganizationMemberContext() organizationMember: OrganizationMember,
   ) {
     const result = await this.removeAvatar.execute({
-      organizationMember,
+      orgId: organizationMember.orgId,
       botSlug,
     });
 

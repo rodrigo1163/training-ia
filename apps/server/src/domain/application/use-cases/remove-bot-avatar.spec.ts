@@ -23,7 +23,7 @@ describe('RemoveBotAvatarUseCase', () => {
     const uploader = new FakeUploader();
 
     const result = await new RemoveBotAvatarUseCase(bots, uploader).execute({
-      organizationMember,
+      orgId: organizationMember.orgId,
       botSlug: bot.slug.value,
     });
 
@@ -46,7 +46,7 @@ describe('RemoveBotAvatarUseCase', () => {
     const uploader = new FakeUploader();
 
     const result = await new RemoveBotAvatarUseCase(bots, uploader).execute({
-      organizationMember,
+      orgId: organizationMember.orgId,
       botSlug: foreignBot.slug.value,
     });
 
@@ -66,7 +66,7 @@ describe('RemoveBotAvatarUseCase', () => {
     const uploader = new FakeUploader();
 
     const result = await new RemoveBotAvatarUseCase(bots, uploader).execute({
-      organizationMember,
+      orgId: organizationMember.orgId,
       botSlug: bot.slug.value,
     });
 

@@ -1,8 +1,8 @@
 import { randomUUID } from 'node:crypto';
 import { Injectable } from '@nestjs/common';
 import { Either, left, right } from '@/core/either';
+import type { UniqueEntityId } from '@/core/entities/unique-entity-id';
 import { ResourceNotFoundError } from '@/core/errors/errors/resource-not-found-error';
-import type { OrganizationMember } from '../../enterprise/entities/organization-member';
 import { BotRepository } from '../repositories/bot-repository';
 import { Uploader } from '../storage/uploader';
 import {
@@ -11,7 +11,7 @@ import {
 } from './errors/invalid-avatar-file-error';
 
 export interface UploadBotAvatarRequest {
-  organizationMember: OrganizationMember;
+  orgId: UniqueEntityId;
   botSlug: string;
   fileType: string;
   size: number;
@@ -31,7 +31,7 @@ export class UploadBotAvatarUseCase {
   ) {}
 
   async execute({
-    organizationMember,
+    orgId,
     botSlug,
     fileType,
     size,
@@ -59,7 +59,7 @@ export class UploadBotAvatarUseCase {
 
     const bot = await this.bots.findBySlugAndOrgId(
       botSlug,
-      organizationMember.orgId.toString(),
+      orgId.toString(),
     );
     if (!bot) return left(new ResourceNotFoundError());
 

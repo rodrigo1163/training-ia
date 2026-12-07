@@ -50,7 +50,7 @@ export class UploadBotFileController {
     @OrganizationMemberContext() organizationMember: OrganizationMember,
   ) {
     const result = await this.uploadFile.execute({
-      organizationMember,
+      orgId: organizationMember.orgId,
       botSlug,
       fileName: file.originalname,
       fileType: file.mimetype,

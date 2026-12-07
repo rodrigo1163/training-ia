@@ -2,7 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { createHash } from 'node:crypto';
 import { Either, left, right } from '@/core/either';
 import { ResourceNotFoundError } from '@/core/errors/errors/resource-not-found-error';
-import type { OrganizationMember } from '../../enterprise/entities/organization-member';
+import type { UniqueEntityId } from '@/core/entities/unique-entity-id';
 import { DocumentContent } from '../../enterprise/entities/document-content';
 import type { Document } from '../../enterprise/entities/document';
 import { BotRepository } from '../repositories/bot-repository';
@@ -11,7 +11,7 @@ import { InvalidDocumentTextError } from './errors/invalid-document-text-error';
 
 export interface EditDocumentTextUseCaseRequest {
   botSlug: string;
-  organizationMember: OrganizationMember;
+  orgId: UniqueEntityId;
   documentId: string;
   markdown: string;
 }
@@ -30,7 +30,7 @@ export class EditDocumentTextUseCase {
 
   async execute({
     botSlug,
-    organizationMember,
+    orgId,
     documentId,
     markdown,
   }: EditDocumentTextUseCaseRequest): Promise<EditDocumentTextUseCaseResponse> {
@@ -40,7 +40,7 @@ export class EditDocumentTextUseCase {
 
     const bot = await this.bots.findBySlugAndOrgId(
       botSlug,
-      organizationMember.orgId.toString(),
+      orgId.toString(),
     );
 
     if (!bot) {

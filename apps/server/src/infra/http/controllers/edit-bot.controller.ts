@@ -43,7 +43,7 @@ export class EditBotController {
     @OrganizationMemberContext() organizationMember: OrganizationMember,
   ) {
     const result = await this.editBot.execute({
-      organizationMember,
+      orgId: organizationMember.orgId,
       botSlug,
       name: body.name,
       description: body.description,

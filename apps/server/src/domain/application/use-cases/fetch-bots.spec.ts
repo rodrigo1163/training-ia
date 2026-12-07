@@ -44,7 +44,7 @@ describe('Fetch bots', () => {
       ),
     );
     const result = await new FetchBotsUseCase(bots).execute({
-      organizationMember,
+      orgId: organizationMember.orgId,
     });
 
     expect(result.isRight()).toBe(true);

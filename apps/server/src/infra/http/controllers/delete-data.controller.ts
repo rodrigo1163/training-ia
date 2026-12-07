@@ -25,7 +25,7 @@ export class DeleteDataController {
     @OrganizationMemberContext() organizationMember: OrganizationMember,
   ): Promise<void> {
     const result = await this.deleteData.execute({
-      organizationMember,
+      orgId: organizationMember.orgId,
       botSlug,
       documentId,
     });

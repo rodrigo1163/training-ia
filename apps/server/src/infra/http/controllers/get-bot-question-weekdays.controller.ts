@@ -38,7 +38,7 @@ export class GetBotQuestionWeekdaysController {
     @OrganizationMemberContext() organizationMember: OrganizationMember,
   ) {
     const result = await this.getQuestionWeekdays.execute({
-      organizationMember,
+      orgId: organizationMember.orgId,
       botSlug,
       ...query,
     });

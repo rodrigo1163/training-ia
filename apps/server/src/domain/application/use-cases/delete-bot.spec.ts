@@ -31,7 +31,7 @@ describe('Delete bot', () => {
       ),
     );
     const result = await new DeleteBotUseCase(bots).execute({
-      organizationMember,
+      orgId: organizationMember.orgId,
       botSlug: 'default',
     });
 
@@ -51,7 +51,7 @@ describe('Delete bot', () => {
       ),
     );
     const result = await new DeleteBotUseCase(bots).execute({
-      organizationMember,
+      orgId: organizationMember.orgId,
       botSlug: 'bot',
     });
 
@@ -62,7 +62,7 @@ describe('Delete bot', () => {
 
   it('rejects an unknown bot', async () => {
     const result = await new DeleteBotUseCase(bots).execute({
-      organizationMember,
+      orgId: organizationMember.orgId,
       botSlug: 'missing-bot',
     });
 

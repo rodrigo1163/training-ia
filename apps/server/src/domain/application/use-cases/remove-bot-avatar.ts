@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { Either, left, right } from '@/core/either';
+import type { UniqueEntityId } from '@/core/entities/unique-entity-id';
 import { ResourceNotFoundError } from '@/core/errors/errors/resource-not-found-error';
-import type { OrganizationMember } from '../../enterprise/entities/organization-member';
 import type { Bot } from '../../enterprise/entities/bot';
 import { BotRepository } from '../repositories/bot-repository';
 import { Uploader } from '../storage/uploader';
@@ -16,12 +16,12 @@ export class RemoveBotAvatarUseCase {
   ) {}
 
   async execute(input: {
-    organizationMember: OrganizationMember;
+    orgId: UniqueEntityId;
     botSlug: string;
   }): Promise<RemoveBotAvatarResponse> {
     const bot = await this.bots.findBySlugAndOrgId(
       input.botSlug,
-      input.organizationMember.orgId.toString(),
+      input.orgId.toString(),
     );
     if (!bot) return left(new ResourceNotFoundError());
 

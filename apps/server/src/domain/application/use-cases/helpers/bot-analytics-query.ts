@@ -1,8 +1,8 @@
 import { InvalidBotAnalyticsQueryError } from '../errors/invalid-bot-analytics-query-error';
-import type { OrganizationMember } from '../../../enterprise/entities/organization-member';
+import type { UniqueEntityId } from '@/core/entities/unique-entity-id';
 
 export interface BotAnalyticsRequest {
-  organizationMember: OrganizationMember;
+  orgId: UniqueEntityId;
   botSlug: string;
   from: string;
   to: string;

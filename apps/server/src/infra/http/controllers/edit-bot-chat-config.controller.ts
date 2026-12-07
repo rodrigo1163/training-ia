@@ -157,7 +157,7 @@ export class EditBotChatConfigController {
     @OrganizationMemberContext() organizationMember: OrganizationMember,
   ) {
     const result = await this.editChatConfig.execute({
-      organizationMember,
+      orgId: organizationMember.orgId,
       botSlug,
       patch: body as BotChatConfigPatch,
     });

@@ -52,7 +52,7 @@ describe('Edit document text', () => {
     const markdown = '## Texto atualizado.';
 
     const result = await sut.execute({
-      organizationMember,
+      orgId: organizationMember.orgId,
       botSlug: 'support-bot',
       documentId: 'document-1',
       markdown,
@@ -72,7 +72,7 @@ describe('Edit document text', () => {
 
   it('rejects empty text before changing the document', async () => {
     const result = await sut.execute({
-      organizationMember,
+      orgId: organizationMember.orgId,
       botSlug: 'support-bot',
       documentId: 'document-1',
       markdown: '  ',
@@ -86,7 +86,7 @@ describe('Edit document text', () => {
 
   it('rejects an unknown bot', async () => {
     const result = await sut.execute({
-      organizationMember,
+      orgId: organizationMember.orgId,
       botSlug: 'missing-bot',
       documentId: 'document-1',
       markdown: 'Texto atualizado.',
@@ -99,7 +99,7 @@ describe('Edit document text', () => {
 
   it('rejects an unknown document', async () => {
     const result = await sut.execute({
-      organizationMember,
+      orgId: organizationMember.orgId,
       botSlug: 'support-bot',
       documentId: 'missing-document',
       markdown: 'Texto atualizado.',

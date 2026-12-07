@@ -31,7 +31,7 @@ export class DocumentStatusEventsController {
   ): Promise<Observable<MessageEvent>> {
     const result = await this.getBot.execute({
       botSlug,
-      organizationMember,
+      orgId: organizationMember.orgId,
     })
 
     if (result.isLeft()) {

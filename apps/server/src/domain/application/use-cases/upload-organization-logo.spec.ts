@@ -45,7 +45,7 @@ describe('Upload organization logo', () => {
     ).execute({
       body,
       fileType,
-      organizationMember,
+      orgId: organizationMember.orgId,
       orgSlug: organization.slug,
       size,
     });
@@ -77,7 +77,7 @@ describe('Upload organization logo', () => {
     ).execute({
       body,
       fileType: 'image/png',
-      organizationMember,
+      orgId: organizationMember.orgId,
       orgSlug: organization.slug,
       size: body.length,
     });

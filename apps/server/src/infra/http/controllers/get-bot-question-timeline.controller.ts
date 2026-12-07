@@ -38,7 +38,7 @@ export class GetBotQuestionTimelineController {
     @OrganizationMemberContext() organizationMember: OrganizationMember,
   ) {
     const result = await this.getQuestionTimeline.execute({
-      organizationMember,
+      orgId: organizationMember.orgId,
       botSlug,
       ...query,
     });

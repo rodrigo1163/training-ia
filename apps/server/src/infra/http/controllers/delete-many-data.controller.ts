@@ -36,7 +36,7 @@ export class DeleteManyDataController {
     @OrganizationMemberContext() organizationMember: OrganizationMember,
   ): Promise<void> {
     const result = await this.deleteManyData.execute({
-      organizationMember,
+      orgId: organizationMember.orgId,
       botSlug,
       documentIds: body.documentIds,
     });

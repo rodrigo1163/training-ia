@@ -70,7 +70,7 @@ describe('Fetch data', () => {
     );
 
     const result = await sut.execute({
-      organizationMember,
+      orgId: organizationMember.orgId,
       botSlug: 'a',
       pagination: { page: 1, pageSize: 5 },
     });
@@ -109,7 +109,7 @@ describe('Fetch data', () => {
     );
 
     const result = await sut.execute({
-      organizationMember,
+      orgId: organizationMember.orgId,
       botSlug: 'a',
       pagination: { page: 2, pageSize: 1 },
       search: 'pdf',
@@ -128,7 +128,7 @@ describe('Fetch data', () => {
 
   it('should reject an unknown bot', async () => {
     const result = await sut.execute({
-      organizationMember,
+      orgId: organizationMember.orgId,
       botSlug: 'missing-bot',
       pagination: { page: 1, pageSize: 5 },
     });

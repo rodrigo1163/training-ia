@@ -20,7 +20,7 @@ describe('Create bot', () => {
 
   it('creates a bot with a normalized immutable slug', async () => {
     const result = await new CreateBotUseCase(bots).execute({
-      organizationMember,
+      orgId: organizationMember.orgId,
       name: '  Suporte agil  ',
     });
 
@@ -33,7 +33,7 @@ describe('Create bot', () => {
 
   it('creates a bot with its AI configuration', async () => {
     const result = await new CreateBotUseCase(bots).execute({
-      organizationMember,
+      orgId: organizationMember.orgId,
       name: 'Support Bot',
       description: 'Ajuda clientes.',
       personality: 'PROFESSIONAL',
@@ -51,11 +51,11 @@ describe('Create bot', () => {
   it('rejects another name that normalizes to the same slug', async () => {
     const create = new CreateBotUseCase(bots);
     await create.execute({
-      organizationMember,
+      orgId: organizationMember.orgId,
       name: 'Suporte agil',
     });
     const result = await create.execute({
-      organizationMember,
+      orgId: organizationMember.orgId,
       name: 'Suporte agil',
     });
 

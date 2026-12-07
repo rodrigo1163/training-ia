@@ -49,7 +49,7 @@ describe('Get document details', () => {
 
   it('returns the document details for a document from the bot', async () => {
     const result = await sut.execute({
-      organizationMember,
+      orgId: organizationMember.orgId,
       botSlug: 'support-bot',
       documentId: 'document-1',
     })
@@ -65,7 +65,7 @@ describe('Get document details', () => {
 
   it('rejects an unknown bot', async () => {
     const result = await sut.execute({
-      organizationMember,
+      orgId: organizationMember.orgId,
       botSlug: 'missing-bot',
       documentId: 'document-1',
     })
@@ -77,7 +77,7 @@ describe('Get document details', () => {
 
   it('rejects an unknown document', async () => {
     const result = await sut.execute({
-      organizationMember,
+      orgId: organizationMember.orgId,
       botSlug: 'support-bot',
       documentId: 'missing-document',
     })

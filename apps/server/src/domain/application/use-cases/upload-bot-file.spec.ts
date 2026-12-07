@@ -48,7 +48,7 @@ describe('Upload bot file', () => {
     async (fileName, fileType, contentType, extension) => {
       const body = Buffer.from(`file contents for ${extension}`);
       const result = await sut.execute({
-        organizationMember,
+        orgId: organizationMember.orgId,
         botSlug: 'support-bot',
         fileName,
         fileType,
@@ -72,7 +72,7 @@ describe('Upload bot file', () => {
   it('rejects an unknown bot', async () => {
     const body = Buffer.from('valid body');
     const result = await sut.execute({
-      organizationMember,
+      orgId: organizationMember.orgId,
       botSlug: 'missing-bot',
       fileName: 'document.txt',
       fileType: 'text/plain',

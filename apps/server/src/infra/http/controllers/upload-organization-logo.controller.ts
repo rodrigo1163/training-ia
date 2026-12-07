@@ -39,7 +39,7 @@ export class UploadOrganizationLogoController {
     if (!file) throw new BadRequestException('O arquivo do logo é obrigatório.');
 
     const result = await this.uploadLogo.execute({
-      organizationMember,
+      orgId: organizationMember.orgId,
       orgSlug,
       fileType: file.mimetype,
       size: file.size,

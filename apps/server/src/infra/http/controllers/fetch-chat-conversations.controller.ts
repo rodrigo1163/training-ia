@@ -41,7 +41,7 @@ export class FetchChatConversationsController {
     @OrganizationMemberContext() organizationMember: OrganizationMember,
   ) {
     const result = await this.fetchChatConversations.execute({
-      organizationMember,
+      orgId: organizationMember.orgId,
       botSlug,
       pagination: {
         page: query.page,

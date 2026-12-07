@@ -39,7 +39,7 @@ export class CreateBotController {
     @OrganizationMemberContext() organizationMember: OrganizationMember,
   ) {
     const result = await this.createBot.execute({
-      organizationMember,
+      orgId: organizationMember.orgId,
       name: body.name,
       description: body.description,
       personality: body.personality,

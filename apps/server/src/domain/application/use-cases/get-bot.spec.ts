@@ -30,7 +30,7 @@ describe('Get bot', () => {
       ),
     );
     const result = await new GetBotUseCase(bots).execute({
-      organizationMember,
+      orgId: organizationMember.orgId,
       botSlug: 'bot',
     });
 
@@ -50,7 +50,7 @@ describe('Get bot', () => {
     bots.items.push(bot);
 
     const result = await new GetBotUseCase(bots).execute({
-      organizationMember,
+      orgId: organizationMember.orgId,
       botSlug: 'support-bot',
     });
 

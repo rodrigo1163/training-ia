@@ -3,7 +3,6 @@ import { Either, left, right } from '@/core/either';
 import { ResourceNotFoundError } from '@/core/errors/errors/resource-not-found-error';
 import { Document } from '../../enterprise/entities/document';
 import { UniqueEntityId } from '@/core/entities/unique-entity-id'
-import type { OrganizationMember } from '../../enterprise/entities/organization-member';
 import { DocumentRepository } from '../repositories/document-repository';
 import { BotRepository } from '../repositories/bot-repository';
 import { Uploader } from '../storage/uploader';
@@ -30,16 +29,16 @@ export class UploadBotWebsiteUseCase {
 
   async execute({
     botSlug,
-    organizationMember,
+    orgId,
     url,
   }: {
     botSlug: string;
-    organizationMember: OrganizationMember;
+    orgId: UniqueEntityId;
     url: string;
   }): Promise<Either<UploadBotWebsiteError, { document: Document }>> {
     const bot = await this.botsRepository.findBySlugAndOrgId(
       botSlug,
-      organizationMember.orgId.toString(),
+      orgId.toString(),
     );
     if (!bot) return left(new ResourceNotFoundError());
 
@@ -90,7 +89,7 @@ export class UploadBotWebsiteUseCase {
       await this.documentsRepository.create(document);
     };
     if (this.quotas) {
-      await this.quotas.withSourceReservation({ organizationId: organizationMember.orgId.toString(), storageKeys: [storageKey], operation });
+      await this.quotas.withSourceReservation({ organizationId: orgId.toString(), storageKeys: [storageKey], operation });
     } else {
       await operation();
     }

@@ -36,7 +36,7 @@ describe('Edit bot deployment', () => {
 
   it('updates the deployment origins and status', async () => {
     const result = await sut.execute({
-      organizationMember,
+      orgId: organizationMember.orgId,
       botSlug: 'support-bot',
       allowedOrigins: ['https://app.example.com'],
       status: 'INACTIVE',
@@ -51,7 +51,7 @@ describe('Edit bot deployment', () => {
 
   it('clears the allowed origins restriction', async () => {
     const result = await sut.execute({
-      organizationMember,
+      orgId: organizationMember.orgId,
       botSlug: 'support-bot',
       allowedOrigins: [],
     });
@@ -63,7 +63,7 @@ describe('Edit bot deployment', () => {
 
   it('rejects an unknown bot', async () => {
     const result = await sut.execute({
-      organizationMember,
+      orgId: organizationMember.orgId,
       botSlug: 'missing-bot',
       status: 'INACTIVE',
     });
@@ -77,7 +77,7 @@ describe('Edit bot deployment', () => {
     deployments.items = [];
 
     const result = await sut.execute({
-      organizationMember,
+      orgId: organizationMember.orgId,
       botSlug: 'support-bot',
       status: 'INACTIVE',
     });

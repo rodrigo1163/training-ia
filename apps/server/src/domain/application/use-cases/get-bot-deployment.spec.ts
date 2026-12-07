@@ -36,7 +36,7 @@ describe('Get bot deployment', () => {
 
   it('returns the bot deployment', async () => {
     const result = await sut.execute({
-      organizationMember,
+      orgId: organizationMember.orgId,
       botSlug: 'support-bot',
     });
 
@@ -50,7 +50,7 @@ describe('Get bot deployment', () => {
     deployments.items = [];
 
     const result = await sut.execute({
-      organizationMember,
+      orgId: organizationMember.orgId,
       botSlug: 'support-bot',
     });
 
@@ -61,7 +61,7 @@ describe('Get bot deployment', () => {
 
   it('rejects an unknown bot', async () => {
     const result = await sut.execute({
-      organizationMember,
+      orgId: organizationMember.orgId,
       botSlug: 'missing-bot',
     });
 

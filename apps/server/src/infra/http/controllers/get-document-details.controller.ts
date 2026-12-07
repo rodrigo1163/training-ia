@@ -28,7 +28,7 @@ export class GetDocumentDetailsController {
     @OrganizationMemberContext() organizationMember: OrganizationMember,
   ) {
     const result = await this.getDocumentDetails.execute({
-      organizationMember,
+      orgId: organizationMember.orgId,
       botSlug,
       documentId,
     });

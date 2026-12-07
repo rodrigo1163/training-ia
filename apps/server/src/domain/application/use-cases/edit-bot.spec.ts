@@ -31,7 +31,7 @@ describe('Edit bot', () => {
     const originalBot = bots.items[0];
 
     const result = await sut.execute({
-      organizationMember,
+      orgId: organizationMember.orgId,
       botSlug: 'support-bot',
       name: 'Support Bot Updated',
       description: 'Ajuda clientes.',
@@ -56,7 +56,7 @@ describe('Edit bot', () => {
 
   it('rejects an unknown bot', async () => {
     const result = await sut.execute({
-      organizationMember,
+      orgId: organizationMember.orgId,
       botSlug: 'missing-bot',
       name: 'Missing Bot',
       description: null,

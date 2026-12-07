@@ -1,12 +1,12 @@
 import { Injectable } from '@nestjs/common';
 import { Either, left, right } from '@/core/either';
 import { ResourceNotFoundError } from '@/core/errors/errors/resource-not-found-error';
+import type { UniqueEntityId } from '@/core/entities/unique-entity-id';
 import { BotRepository } from '../repositories/bot-repository';
 import { Bot, type BotPersonality } from '../../enterprise/entities/bot';
-import type { OrganizationMember } from '../../enterprise/entities/organization-member';
 
 interface EditBotUseCaseRequest {
-  organizationMember: OrganizationMember;
+  orgId: UniqueEntityId;
   botSlug: string;
   name: string;
   description: string | null;
@@ -27,7 +27,7 @@ export class EditBotUseCase {
   constructor(private readonly bots: BotRepository) { }
 
   async execute({
-    organizationMember,
+    orgId,
     botSlug,
     name,
     description,
@@ -37,7 +37,7 @@ export class EditBotUseCase {
   }: EditBotUseCaseRequest): Promise<EditBotUseCaseResponse> {
     const bot = await this.bots.findBySlugAndOrgId(
       botSlug,
-      organizationMember.orgId.toString(),
+      orgId.toString(),
     );
 
     if (!bot) {

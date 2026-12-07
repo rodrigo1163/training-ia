@@ -38,7 +38,7 @@ export class GetBotQuestionHeatmapController {
     @OrganizationMemberContext() organizationMember: OrganizationMember,
   ) {
     const result = await this.getQuestionHeatmap.execute({
-      organizationMember,
+      orgId: organizationMember.orgId,
       botSlug,
       ...query,
     });

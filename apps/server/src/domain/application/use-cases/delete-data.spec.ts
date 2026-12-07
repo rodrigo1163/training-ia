@@ -52,7 +52,7 @@ describe('Delete data', () => {
 
   it('should delete the document from storage and the repository', async () => {
     const result = await sut.execute({
-      organizationMember,
+      orgId: organizationMember.orgId,
       botSlug: 'bot',
       documentId: 'document-1',
     });
@@ -66,7 +66,7 @@ describe('Delete data', () => {
 
   it('should not delete an unknown document', async () => {
     const result = await sut.execute({
-      organizationMember,
+      orgId: organizationMember.orgId,
       botSlug: 'bot',
       documentId: 'missing-document',
     });
@@ -91,7 +91,7 @@ describe('Delete data', () => {
     );
 
     const result = await sut.execute({
-      organizationMember,
+      orgId: organizationMember.orgId,
       botSlug: 'other-bot',
       documentId: 'document-1',
     });
@@ -105,7 +105,7 @@ describe('Delete data', () => {
 
   it('should not delete data from an unknown bot', async () => {
     const result = await sut.execute({
-      organizationMember,
+      orgId: organizationMember.orgId,
       botSlug: 'missing-bot',
       documentId: 'document-1',
     });

@@ -37,7 +37,7 @@ export class EditDocumentTextController {
     @OrganizationMemberContext() organizationMember: OrganizationMember,
   ) {
     const result = await this.editDocumentText.execute({
-      organizationMember,
+      orgId: organizationMember.orgId,
       botSlug,
       documentId,
       markdown: body.markdown,

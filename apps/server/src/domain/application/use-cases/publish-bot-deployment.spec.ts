@@ -34,7 +34,7 @@ describe('Publish bot deployment', () => {
 
   it('publishes a bot with its allowed origins', async () => {
     const result = await sut.execute({
-      organizationMember,
+      orgId: organizationMember.orgId,
       botSlug: 'support-bot',
       allowedOrigins: ['https://app.example.com'],
     });
@@ -49,7 +49,7 @@ describe('Publish bot deployment', () => {
 
   it('publishes a bot without restricting origins', async () => {
     const result = await sut.execute({
-      organizationMember,
+      orgId: organizationMember.orgId,
       botSlug: 'support-bot',
     });
 
@@ -60,7 +60,7 @@ describe('Publish bot deployment', () => {
 
   it('rejects an unknown bot', async () => {
     const result = await sut.execute({
-      organizationMember,
+      orgId: organizationMember.orgId,
       botSlug: 'missing-bot',
       allowedOrigins: ['https://app.example.com'],
     });
@@ -80,7 +80,7 @@ describe('Publish bot deployment', () => {
     }));
 
     const result = await sut.execute({
-      organizationMember,
+      orgId: organizationMember.orgId,
       botSlug: 'support-bot',
       allowedOrigins: ['https://app.example.com'],
     });

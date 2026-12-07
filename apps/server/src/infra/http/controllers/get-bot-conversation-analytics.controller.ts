@@ -38,7 +38,7 @@ export class GetBotConversationAnalyticsController {
     @OrganizationMemberContext() organizationMember: OrganizationMember,
   ) {
     const result = await this.getConversationAnalytics.execute({
-      organizationMember,
+      orgId: organizationMember.orgId,
       botSlug,
       ...query,
     });

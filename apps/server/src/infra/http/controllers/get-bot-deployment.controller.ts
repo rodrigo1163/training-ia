@@ -25,7 +25,7 @@ export class GetBotDeploymentController {
   ) {
     const result = await this.getDeployment.execute({
       botSlug,
-      organizationMember,
+      orgId: organizationMember.orgId,
     });
 
     if (result.isLeft()) {

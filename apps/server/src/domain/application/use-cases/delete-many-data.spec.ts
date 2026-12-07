@@ -69,7 +69,7 @@ describe('Delete many data', () => {
   it('should delete all requested documents from storage and repository', async () => {
     const result = await sut.execute({
       botSlug: 'bot',
-      organizationMember,
+      orgId: organizationMember.orgId,
       documentIds: ['document-1', 'document-2'],
     });
 
@@ -89,7 +89,7 @@ describe('Delete many data', () => {
   it('should reject the entire operation when one document is missing', async () => {
     const result = await sut.execute({
       botSlug: 'bot',
-      organizationMember,
+      orgId: organizationMember.orgId,
       documentIds: ['document-1', 'missing-document'],
     });
 
@@ -114,7 +114,7 @@ describe('Delete many data', () => {
 
     const result = await sut.execute({
       botSlug: 'other-bot',
-      organizationMember,
+      orgId: organizationMember.orgId,
       documentIds: ['document-1'],
     });
 
@@ -127,7 +127,7 @@ describe('Delete many data', () => {
 
   it('should reject an empty document list', async () => {
     const result = await sut.execute({
-      organizationMember,
+      orgId: organizationMember.orgId,
       botSlug: 'bot',
       documentIds: [],
     });
@@ -142,7 +142,7 @@ describe('Delete many data', () => {
 
   it('should reject an unknown bot', async () => {
     const result = await sut.execute({
-      organizationMember,
+      orgId: organizationMember.orgId,
       botSlug: 'missing-bot',
       documentIds: ['document-1'],
     });
@@ -155,7 +155,7 @@ describe('Delete many data', () => {
 
   it('should ignore duplicated document ids', async () => {
     const result = await sut.execute({
-      organizationMember,
+      orgId: organizationMember.orgId,
       botSlug: 'bot',
       documentIds: ['document-1', 'document-1'],
     });

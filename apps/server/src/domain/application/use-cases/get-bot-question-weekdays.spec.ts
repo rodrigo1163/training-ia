@@ -1,7 +1,6 @@
 import { UniqueEntityId } from '@/core/entities/unique-entity-id';
 import { ResourceNotFoundError } from '@/core/errors/errors/resource-not-found-error';
 import { makeBot } from '../../../../test/factories/make-bot';
-import { makeOrganizationMember } from '../../../../test/factories/make-organization-member';
 import { InMemoryBotAnalyticsRepository } from '../../../../test/repositories/in-memory-bot-analytics-repository';
 import { InMemoryBotRepository } from '../../../../test/repositories/in-memory-bot-repository';
 import { InvalidBotAnalyticsQueryError } from './errors/invalid-bot-analytics-query-error';
@@ -15,7 +14,7 @@ describe('GetBotQuestionWeekdaysUseCase', () => {
     await bots.create(bot);
 
     const result = await new GetBotQuestionWeekdaysUseCase(bots, analytics).execute({
-      organizationMember: makeOrganizationMember({ orgId: new UniqueEntityId('org-1') }),
+      orgId: new UniqueEntityId('org-1'),
       botSlug: bot.slug.value,
       from: '2026-11-01',
       to: '2026-11-30',
@@ -35,7 +34,7 @@ describe('GetBotQuestionWeekdaysUseCase', () => {
     await bots.create(bot);
 
     const result = await new GetBotQuestionWeekdaysUseCase(bots, analytics).execute({
-      organizationMember: makeOrganizationMember({ orgId: new UniqueEntityId('org-1') }),
+      orgId: new UniqueEntityId('org-1'),
       botSlug: bot.slug.value,
       from: '2026-11-01',
       to: '2026-11-30',
@@ -55,7 +54,7 @@ describe('GetBotQuestionWeekdaysUseCase', () => {
     await bots.create(bot);
 
     const result = await new GetBotQuestionWeekdaysUseCase(bots, analytics).execute({
-      organizationMember: makeOrganizationMember({ orgId: new UniqueEntityId('org-1') }),
+      orgId: new UniqueEntityId('org-1'),
       botSlug: bot.slug.value,
       from: '2026-11-01',
       to: '2026-11-30',

@@ -33,7 +33,7 @@ describe('Edit bot chat config', () => {
 
   it('applies a partial update and normalizes optional empty values', async () => {
     const result = await sut.execute({
-      organizationMember,
+      orgId: organizationMember.orgId,
       botSlug: 'support-bot',
       patch: {
         inputPlaceholder: '  Ask a question  ',
@@ -52,7 +52,7 @@ describe('Edit bot chat config', () => {
 
   it('returns domain validation errors without persisting the update', async () => {
     const result = await sut.execute({
-      organizationMember,
+      orgId: organizationMember.orgId,
       botSlug: 'support-bot',
       patch: { temperature: 3 },
     });
@@ -64,7 +64,7 @@ describe('Edit bot chat config', () => {
 
   it('rejects a model outside the shared catalog', async () => {
     const result = await sut.execute({
-      organizationMember,
+      orgId: organizationMember.orgId,
       botSlug: 'support-bot',
       patch: { model: 'provider/unknown-model' },
     });
@@ -76,7 +76,7 @@ describe('Edit bot chat config', () => {
 
   it('saves valid message limits and clears them with null', async () => {
     const result = await sut.execute({
-      organizationMember,
+      orgId: organizationMember.orgId,
       botSlug: 'support-bot',
       patch: {
         maxMessagesPerDay: 100,
@@ -91,7 +91,7 @@ describe('Edit bot chat config', () => {
     });
 
     const clearResult = await sut.execute({
-      organizationMember,
+      orgId: organizationMember.orgId,
       botSlug: 'support-bot',
       patch: {
         maxMessagesPerDay: null,
@@ -110,7 +110,7 @@ describe('Edit bot chat config', () => {
     'rejects an invalid message limit: %s',
     async (limit) => {
       const result = await sut.execute({
-        organizationMember,
+        orgId: organizationMember.orgId,
         botSlug: 'support-bot',
         patch: { maxMessagesPerDay: limit },
       });
@@ -123,7 +123,7 @@ describe('Edit bot chat config', () => {
 
   it('persists the chat style settings', async () => {
     const result = await sut.execute({
-      organizationMember,
+      orgId: organizationMember.orgId,
       botSlug: 'support-bot',
       patch: {
         footerBackgroundColor: '#111827',

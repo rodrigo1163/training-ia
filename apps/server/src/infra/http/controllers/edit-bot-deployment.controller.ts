@@ -53,7 +53,7 @@ export class EditBotDeploymentController {
   ) {
     const result = await this.editDeployment.execute({
       botSlug,
-      organizationMember,
+      orgId: organizationMember.orgId,
       ...body,
     });
 

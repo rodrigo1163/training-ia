@@ -38,7 +38,7 @@ export class GetBotAssistantResponseAnalyticsController {
     @OrganizationMemberContext() organizationMember: OrganizationMember,
   ) {
     const result = await this.getAssistantResponseAnalytics.execute({
-      organizationMember,
+      orgId: organizationMember.orgId,
       botSlug,
       ...query,
     });

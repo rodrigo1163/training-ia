@@ -49,7 +49,7 @@ describe('Upload bot website', () => {
 
     const result = await sut.execute({
       botSlug: 'support-bot',
-      organizationMember,
+      orgId: organizationMember.orgId,
       url: 'https://example.com/docs',
     });
 

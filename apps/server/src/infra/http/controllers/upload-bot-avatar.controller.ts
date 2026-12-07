@@ -39,7 +39,7 @@ export class UploadBotAvatarController {
     if (!file) throw new BadRequestException('O arquivo de avatar é obrigatório.');
 
     const result = await this.uploadAvatar.execute({
-      organizationMember,
+      orgId: organizationMember.orgId,
       botSlug,
       fileType: file.mimetype,
       size: file.size,

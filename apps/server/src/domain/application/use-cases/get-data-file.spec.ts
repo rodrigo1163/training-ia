@@ -53,7 +53,7 @@ describe('Get data file', () => {
 
   it('downloads a document that belongs to the bot', async () => {
     const result = await sut.execute({
-      organizationMember,
+      orgId: organizationMember.orgId,
       botSlug: 'support-bot',
       documentId: 'document-1',
     });
@@ -67,7 +67,7 @@ describe('Get data file', () => {
 
   it('rejects an unknown document', async () => {
     const result = await sut.execute({
-      organizationMember,
+      orgId: organizationMember.orgId,
       botSlug: 'support-bot',
       documentId: 'missing-document',
     });
@@ -81,7 +81,7 @@ describe('Get data file', () => {
     uploader.uploads = [];
 
     const result = await sut.execute({
-      organizationMember,
+      orgId: organizationMember.orgId,
       botSlug: 'support-bot',
       documentId: 'document-1',
     });

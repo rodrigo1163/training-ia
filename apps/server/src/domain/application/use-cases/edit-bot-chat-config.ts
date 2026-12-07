@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { Either, left, right } from '@/core/either';
 import { ResourceNotFoundError } from '@/core/errors/errors/resource-not-found-error';
+import type { UniqueEntityId } from '@/core/entities/unique-entity-id';
 import type {
   InvalidChatConfigError,
   ChatConfig,
@@ -9,12 +10,11 @@ import { normalizeChatConfigPatch } from '../../enterprise/entities/chat-config'
 import type { InvalidBotStyleError } from '../../enterprise/entities/bot-style';
 import { validateBotStyle } from '../../enterprise/entities/bot-style';
 import type { Bot, BotChatConfigPatch } from '../../enterprise/entities/bot';
-import type { OrganizationMember } from '../../enterprise/entities/organization-member';
 import { BotRepository } from '../repositories/bot-repository';
 import { validateChatGenerationConfig } from '../ai/chat-generation-config';
 
 interface EditBotChatConfigUseCaseRequest {
-  organizationMember: OrganizationMember;
+  orgId: UniqueEntityId;
   botSlug: string;
   patch: BotChatConfigPatch;
 }
@@ -29,13 +29,13 @@ export class EditBotChatConfigUseCase {
   constructor(private readonly bots: BotRepository) {}
 
   async execute({
-    organizationMember,
+    orgId,
     botSlug,
     patch,
   }: EditBotChatConfigUseCaseRequest): Promise<EditBotChatConfigUseCaseResponse> {
     const bot = await this.bots.findBySlugAndOrgId(
       botSlug,
-      organizationMember.orgId.toString(),
+      orgId.toString(),
     );
 
     if (!bot) return left(new ResourceNotFoundError());

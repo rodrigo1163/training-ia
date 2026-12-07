@@ -104,7 +104,7 @@ describe('FetchChatMessagesUseCase', () => {
       deployments,
       chats,
     ).execute({
-      organizationMember: makeMember('org-1'),
+      orgId: makeMember('org-1').orgId,
       botSlug: 'history-bot',
       conversationId: 'conversation-1',
       pagination: { page: 1, pageSize: 100 },
@@ -141,7 +141,7 @@ describe('FetchChatMessagesUseCase', () => {
       deployments,
       chats,
     ).execute({
-      organizationMember: makeMember('org-1'),
+      orgId: makeMember('org-1').orgId,
       botSlug: 'history-bot',
       conversationId: 'conversation-from-another-bot',
       pagination: { page: 1, pageSize: 100 },

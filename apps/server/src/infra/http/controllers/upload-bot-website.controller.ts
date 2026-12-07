@@ -44,7 +44,7 @@ export class UploadBotWebsiteController {
     @OrganizationMemberContext() organizationMember: OrganizationMember,
   ) {
     const result = await this.uploadWebsite.execute({
-      organizationMember,
+      orgId: organizationMember.orgId,
       botSlug,
       url: body.url,
     });
