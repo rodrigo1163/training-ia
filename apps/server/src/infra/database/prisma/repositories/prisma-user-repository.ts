@@ -13,7 +13,11 @@ export class PrismaUserRepository implements UserRepository {
       where: { id: userId },
     });
 
-    return user ? PrismaUserMapper.toDomain(user) : null;
+    if (!user) {
+      return null;
+    }
+
+    return PrismaUserMapper.toDomain(user);
   }
 
   async update(user: User): Promise<void> {
