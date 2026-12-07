@@ -51,7 +51,11 @@ export class PrismaOrganizationBillingRepository extends OrganizationBillingRepo
       where: { organizationId },
     });
 
-    return billing ? PrismaOrganizationBillingMapper.toDomain(billing) : null;
+    if (!billing) {
+      return null;
+    }
+
+    return PrismaOrganizationBillingMapper.toDomain(billing);
   }
 
   async findByStripeCustomerId(stripeCustomerId: string) {
@@ -64,7 +68,11 @@ export class PrismaOrganizationBillingRepository extends OrganizationBillingRepo
       },
     });
 
-    return billing ? PrismaOrganizationBillingMapper.toDomain(billing) : null;
+    if (!billing) {
+      return null;
+    }
+
+    return PrismaOrganizationBillingMapper.toDomain(billing);
   }
 
   async findByStripeSubscriptionId(stripeSubscriptionId: string) {
@@ -77,7 +85,11 @@ export class PrismaOrganizationBillingRepository extends OrganizationBillingRepo
       },
     });
 
-    return billing ? PrismaOrganizationBillingMapper.toDomain(billing) : null;
+    if (!billing) {
+      return null;
+    }
+
+    return PrismaOrganizationBillingMapper.toDomain(billing);
   }
 
   async reserveCheckoutIntent(input: {

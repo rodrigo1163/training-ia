@@ -27,7 +27,11 @@ class FakeUserRepository extends UserRepository {
   );
 
   async findById(userId: string) {
-    return userId === this.user.id.toString() ? this.user : null;
+    if (userId !== this.user.id.toString()) {
+      return null;
+    }
+
+    return this.user;
   }
 
   async update(user: User) {
