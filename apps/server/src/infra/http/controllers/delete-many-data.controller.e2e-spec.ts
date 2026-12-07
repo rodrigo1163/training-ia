@@ -5,6 +5,7 @@ import { DatabaseModule } from '@/infra/database/database.module';
 import { PrismaService } from '@/infra/database/prisma/prisma.service';
 import { EnvService } from '@/infra/env/env.service';
 import { BotFactory } from '../../../../test/factories/make-bot';
+import { OrganizationBillingFactory } from '../../../../test/factories/make-organization-billing';
 import {
   createAuthenticatedTestContext,
   type AuthenticatedTestContext,
@@ -19,17 +20,19 @@ import { UniqueEntityId } from '@/core/entities/unique-entity-id';
 describe('Delete many data (E2E)', () => {
   let app: INestApplication;
   let botFactory: BotFactory;
+  let billingFactory: OrganizationBillingFactory;
   let prisma: PrismaService;
   let storage: R2TestStorage;
 
   beforeAll(async () => {
     const moduleRef = await Test.createTestingModule({
       imports: [AppModule, DatabaseModule],
-      providers: [BotFactory],
+      providers: [BotFactory, OrganizationBillingFactory],
     }).compile();
 
     app = moduleRef.createNestApplication();
     botFactory = moduleRef.get(BotFactory);
+    billingFactory = moduleRef.get(OrganizationBillingFactory);
     prisma = moduleRef.get(PrismaService);
     storage = new R2TestStorage(moduleRef.get(EnvService));
 
@@ -55,6 +58,10 @@ describe('Delete many data (E2E)', () => {
 
   test('[DELETE] /organization/:orgSlug/bots/:botSlug/fetch-data', async () => {
     const auth = await createAuthenticatedTestContext(app);
+
+    await billingFactory.makePrismaOrganizationBilling({
+      organizationId: new UniqueEntityId(auth.organization.id),
+    });
 
     await botFactory.makePrismaBot({
       orgId: new UniqueEntityId(auth.organization.id),
