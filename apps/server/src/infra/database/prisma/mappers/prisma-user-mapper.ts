@@ -20,7 +20,7 @@ export class PrismaUserMapper {
     );
   }
 
-  static toPrismaUpdate(user: User): Prisma.UserUncheckedUpdateInput {
+  static toPrisma(user: User): Prisma.UserUncheckedUpdateInput {
     return {
       name: user.name,
       email: user.email,

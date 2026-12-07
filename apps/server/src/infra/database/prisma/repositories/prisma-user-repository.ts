@@ -19,7 +19,7 @@ export class PrismaUserRepository implements UserRepository {
   async update(user: User): Promise<void> {
     await this.prisma.user.update({
       where: { id: user.id.toString() },
-      data: PrismaUserMapper.toPrismaUpdate(user),
+      data: PrismaUserMapper.toPrisma(user),
     });
   }
 }
