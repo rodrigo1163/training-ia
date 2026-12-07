@@ -2,15 +2,11 @@ import {
   BadRequestException,
   Controller,
   Post,
-  Req,
-  Res,
   UploadedFile,
   UseInterceptors,
 } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
-import { fromNodeHeaders } from 'better-auth/node';
 import { Session, type UserSession } from '@thallesp/nestjs-better-auth';
-import type { Request, Response } from 'express';
 import { MAX_AVATAR_FILE_SIZE } from '@/domain/application/use-cases/errors/invalid-avatar-file-error';
 import { UploadUserAvatarUseCase } from '@/domain/application/use-cases/upload-user-avatar';
 
@@ -27,8 +23,6 @@ export class UploadUserAvatarController {
   async handle(
     @UploadedFile() file: Express.Multer.File | undefined,
     @Session() session: UserSession,
-    @Req() request: Request,
-    @Res({ passthrough: true }) response: Response,
   ) {
     if (!file)
       throw new BadRequestException('O arquivo de avatar é obrigatório.');
@@ -36,7 +30,6 @@ export class UploadUserAvatarController {
     const result = await this.uploadAvatar.execute({
       body: file.buffer,
       fileType: file.mimetype,
-      headers: fromNodeHeaders(request.headers),
       size: file.size,
       userId: session.user.id,
     });
@@ -45,19 +38,6 @@ export class UploadUserAvatarController {
       throw new BadRequestException(result.value.message);
     }
 
-    forwardSessionCookie(result.value.headers, response);
-
     return { imageUrl: result.value.imageUrl };
   }
-}
-
-function forwardSessionCookie(headers: Headers, response: Response): void {
-  const cookies = headers.getSetCookie?.();
-  if (cookies?.length) {
-    response.setHeader('set-cookie', cookies);
-    return;
-  }
-
-  const cookie = headers.get('set-cookie');
-  if (cookie) response.setHeader('set-cookie', cookie);
 }

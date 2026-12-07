@@ -70,10 +70,8 @@ import { RemoveBotAvatarController } from './controllers/remove-bot-avatar.contr
 import { GetPublicChatAvatarController } from './controllers/get-public-chat-avatar.controller';
 import { UploadBotAvatarUseCase } from '@/domain/application/use-cases/upload-bot-avatar';
 import { RemoveBotAvatarUseCase } from '@/domain/application/use-cases/remove-bot-avatar';
-import { UserProfileUpdater } from '@/domain/application/auth/user-profile-updater';
 import { UploadUserAvatarUseCase } from '@/domain/application/use-cases/upload-user-avatar';
 import { UploadOrganizationLogoUseCase } from '@/domain/application/use-cases/upload-organization-logo';
-import { BetterAuthUserProfileUpdater } from '@/infra/auth/better-auth-user-profile-updater';
 import { StripeModule } from '@/infra/payments/stripe/stripe.module';
 import { EnvModule } from '@/infra/env/env.module';
 import { EnvService } from '@/infra/env/env.service';
@@ -155,10 +153,6 @@ import { GetPublicChatAvatarUseCase } from '@/domain/application/use-cases/get-p
     RemoveBotAvatarUseCase,
     UploadUserAvatarUseCase,
     UploadOrganizationLogoUseCase,
-    {
-      provide: UserProfileUpdater,
-      useClass: BetterAuthUserProfileUpdater,
-    },
     UploadBotWebsiteUseCase,
     FetchDataUseCase,
     GetDocumentDetailsUseCase,

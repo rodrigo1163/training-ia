@@ -9,6 +9,7 @@ import { GeneratedStarterQuestionUsageRepository } from '@/domain/application/re
 import { DocumentRepository } from '@/domain/application/repositories/document-repository'
 import { OrganizationMemberRepository } from '@/domain/application/repositories/organization-member-repository'
 import { OrganizationRepository } from '@/domain/application/repositories/organization-repository'
+import { UserRepository } from '@/domain/application/repositories/user-repository'
 import { DocumentProcessingRepository } from '@/domain/application/repositories/document-processing-repository'
 import { KnowledgeRepository } from '@/domain/application/repositories/knowledge-repository'
 import { PrismaService } from './prisma/prisma.service'
@@ -21,6 +22,7 @@ import { PrismaGeneratedStarterQuestionUsageRepository } from './prisma/reposito
 import { PrismaDocumentRepository } from './prisma/repositories/prisma-document-repository'
 import { PrismaOrganizationMemberRepository } from './prisma/repositories/prisma-organization-member-repository'
 import { PrismaOrganizationRepository } from './prisma/repositories/prisma-organization-repository'
+import { PrismaUserRepository } from './prisma/repositories/prisma-user-repository'
 import { PrismaDocumentProcessingRepository } from './prisma/repositories/prisma-document-processing-repository'
 import { PrismaKnowledgeRepository } from './prisma/repositories/prisma-knowledge-repository'
 import { OrganizationBillingRepository } from '@/domain/application/billing/billing-repository'
@@ -43,6 +45,7 @@ import { PrismaBillingWebhookRepository } from './prisma/repositories/prisma-bil
     PrismaDocumentRepository,
     PrismaOrganizationMemberRepository,
     PrismaOrganizationRepository,
+    PrismaUserRepository,
     PrismaDocumentProcessingRepository,
     PrismaKnowledgeRepository,
     PrismaOrganizationBillingRepository,
@@ -85,6 +88,10 @@ import { PrismaBillingWebhookRepository } from './prisma/repositories/prisma-bil
       useExisting: PrismaOrganizationRepository,
     },
     {
+      provide: UserRepository,
+      useExisting: PrismaUserRepository,
+    },
+    {
       provide: DocumentProcessingRepository,
       useExisting: PrismaDocumentProcessingRepository,
     },
@@ -116,6 +123,7 @@ import { PrismaBillingWebhookRepository } from './prisma/repositories/prisma-bil
     DocumentRepository,
     OrganizationMemberRepository,
     OrganizationRepository,
+    UserRepository,
     DocumentProcessingRepository,
     KnowledgeRepository,
     OrganizationBillingRepository,
