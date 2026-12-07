@@ -70,11 +70,11 @@ Estes itens não devem ser resolvidos com `FakeUploader`, `FakePaymentProvider`,
 - [ ] OpenRouter/IA: substituir os overrides de `ChatModelFactory` e `KnowledgeRetriever` no E2E de `generate-starter-question` por uma integração controlada com o ambiente de teste, ou documentar o cenário como bloqueado até existir um ambiente de IA de teste.
 - [ ] OpenRouter/streaming: revisar `send-bot-message.controller.e2e-spec.ts`, que depende de resposta real do modelo; definir credencial, modelo, timeout e custo máximos do ambiente de teste.
 - [ ] Redis/RabbitMQ: substituir os overrides de `BillingEventHub`/`BillingEventPublisher` e revisar os controllers de eventos para executarem contra serviços de teste reais, preferencialmente containers isolados.
-- [ ] R2/storage: converter os E2E novos de avatar e documentos que usam `FakeUploader` para o mesmo `R2TestStorage` real já usado pelos uploads existentes: `get-public-chat-avatar`, `get-public-organization-logo`, `get-public-user-avatar`, `upload-bot-avatar`, `remove-bot-avatar`, `upload-docs-bot` e `upload-docxs-bot`.
+- [ ] R2/storage: converter os E2E novos de avatar que usam `FakeUploader` para o mesmo `R2TestStorage` real já usado pelos uploads existentes: `get-public-chat-avatar`, `get-public-organization-logo`, `get-public-user-avatar`, `upload-bot-avatar` e `remove-bot-avatar`.
 - [ ] Definir limpeza dos objetos externos criados por cada teste e garantir que o teste falhe de forma clara quando as credenciais de integração não estiverem configuradas.
 
 ### Cobertura e execução
 
-- [x] Manter um `.e2e-spec.ts` para cada um dos 49 controllers; os quatro antigos `.controller.spec.ts` foram removidos por serem testes diretos de controller.
+- [x] Manter um `.e2e-spec.ts` para cada um dos 41 controllers; os quatro antigos `.controller.spec.ts` foram removidos por serem testes diretos de controller.
 - [ ] Executar todos os E2E depois de disponibilizar PostgreSQL em `127.0.0.1:5433`, Redis, RabbitMQ, R2 e as integrações externas necessárias.
 - [x] Separar os testes de domínio/use case, que podem usar memória, dos testes de controller, que passam pela aplicação Nest e por HTTP real.
