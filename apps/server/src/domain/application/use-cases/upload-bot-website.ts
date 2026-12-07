@@ -24,7 +24,7 @@ export class UploadBotWebsiteUseCase {
     private readonly documentsRepository: DocumentRepository,
     private readonly uploader: Uploader,
     private readonly botsRepository: BotRepository,
-    private readonly quotas?: QuotaService,
+    private readonly quotas: QuotaService,
   ) { }
 
   async execute({
@@ -88,11 +88,11 @@ export class UploadBotWebsiteUseCase {
       await this.uploader.upload({ key: storageKey, contentType: 'text/html', body });
       await this.documentsRepository.create(document);
     };
-    if (this.quotas) {
-      await this.quotas.withSourceReservation({ organizationId: orgId.toString(), storageKeys: [storageKey], operation });
-    } else {
-      await operation();
-    }
+    await this.quotas.withSourceReservation({
+      organizationId: orgId.toString(),
+      storageKeys: [storageKey],
+      operation,
+    });
 
     return right({ document });
   }

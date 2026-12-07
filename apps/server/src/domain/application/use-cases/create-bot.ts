@@ -21,14 +21,13 @@ type CreateBotResponse = Either<BotAlreadyExistsError, { bot: Bot }>;
 export class CreateBotUseCase {
   constructor(
     private readonly bots: BotRepository,
-    private readonly quotas?: QuotaService,
+    private readonly quotas: QuotaService,
   ) { }
 
   async execute(request: CreateBotRequest): Promise<CreateBotResponse> {
-    let effectivePlan;
-    if (this.quotas) {
-      effectivePlan = await this.quotas.assertCanCreateBot(request.orgId.toString());
-    }
+    const effectivePlan = await this.quotas.assertCanCreateBot(
+      request.orgId.toString(),
+    );
     const bot = Bot.create({
       orgId: request.orgId,
       name: request.name.trim(),

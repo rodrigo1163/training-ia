@@ -1,4 +1,5 @@
 import { UniqueEntityId } from '@/core/entities/unique-entity-id';
+import { vi } from 'vitest';
 import { ResourceNotFoundError } from '@/core/errors/errors/resource-not-found-error';
 import { makeBot } from '../../../../test/factories/make-bot';
 import { makeOrganizationMember } from '../../../../test/factories/make-organization-member';
@@ -6,6 +7,7 @@ import { InMemoryBotRepository } from '../../../../test/repositories/in-memory-b
 import { InMemoryDocumentRepository } from '../../../../test/repositories/in-memory-document-repository';
 import { FakeUploader } from '../../../../test/storage/fake-uploader';
 import type { OrganizationMember } from '../../enterprise/entities/organization-member';
+import type { QuotaService } from '../billing/quota-service';
 import { UploadBotFileUseCase } from './upload-bot-file';
 
 const docxContentType =
@@ -34,7 +36,13 @@ describe('Upload bot file', () => {
       ),
     );
 
-    sut = new UploadBotFileUseCase(documents, uploader, bots);
+    const quotas = {
+      withSourceReservation: vi.fn(
+        async ({ operation }: { operation: () => Promise<void> }) => operation(),
+      ),
+    } as unknown as QuotaService;
+
+    sut = new UploadBotFileUseCase(documents, uploader, bots, quotas);
   });
 
   it.each([

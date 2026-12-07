@@ -4,13 +4,18 @@ import { CreateBotUseCase } from './create-bot';
 import { UniqueEntityId } from '@/core/entities/unique-entity-id'
 import { makeOrganizationMember } from '../../../../test/factories/make-organization-member';
 import type { OrganizationMember } from '../../enterprise/entities/organization-member';
+import type { QuotaService } from '../billing/quota-service';
 
 let bots: InMemoryBotRepository;
+let quotas: QuotaService;
 let organizationMember: OrganizationMember;
 
 describe('Create bot', () => {
   beforeEach(() => {
     bots = new InMemoryBotRepository();
+    quotas = {
+      assertCanCreateBot: async () => ({ limits: { maxBots: 10 } }),
+    } as unknown as QuotaService;
     organizationMember = makeOrganizationMember({
       orgId: new UniqueEntityId('organization-1'),
       userId: new UniqueEntityId('user-1'),
@@ -19,7 +24,7 @@ describe('Create bot', () => {
   });
 
   it('creates a bot with a normalized immutable slug', async () => {
-    const result = await new CreateBotUseCase(bots).execute({
+    const result = await new CreateBotUseCase(bots, quotas).execute({
       orgId: organizationMember.orgId,
       name: '  Suporte agil  ',
     });
@@ -32,7 +37,7 @@ describe('Create bot', () => {
   });
 
   it('creates a bot with its AI configuration', async () => {
-    const result = await new CreateBotUseCase(bots).execute({
+    const result = await new CreateBotUseCase(bots, quotas).execute({
       orgId: organizationMember.orgId,
       name: 'Support Bot',
       description: 'Ajuda clientes.',
@@ -49,7 +54,7 @@ describe('Create bot', () => {
   });
 
   it('rejects another name that normalizes to the same slug', async () => {
-    const create = new CreateBotUseCase(bots);
+    const create = new CreateBotUseCase(bots, quotas);
     await create.execute({
       orgId: organizationMember.orgId,
       name: 'Suporte agil',
