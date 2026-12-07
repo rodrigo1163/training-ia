@@ -1,8 +1,11 @@
 import {
   BadRequestException,
   Controller,
+  FileTypeValidator,
+  MaxFileSizeValidator,
   NotFoundException,
   Param,
+  ParseFilePipe,
   Post,
   UploadedFile,
   UseGuards,
@@ -20,6 +23,8 @@ import { UploadOrganizationLogoUseCase } from '@/domain/application/use-cases/up
 import { OrganizationMemberContext } from '@/infra/http/decorators/organization-member.decorator';
 import { OrganizationGuard } from '@/infra/http/guards/organization.guard';
 
+const LOGO_FILE_TYPES_REGEX = /^image\/(jpeg|jpg|png|webp)$/;
+
 @Controller('organization/:orgSlug/logo')
 @UseGuards(OrganizationGuard)
 @UseInterceptors(
@@ -32,12 +37,18 @@ export class UploadOrganizationLogoController {
 
   @Post()
   async handle(
-    @UploadedFile() file: Express.Multer.File | undefined,
+    @UploadedFile(
+      new ParseFilePipe({
+        validators: [
+          new MaxFileSizeValidator({ maxSize: MAX_AVATAR_FILE_SIZE }),
+          new FileTypeValidator({ fileType: LOGO_FILE_TYPES_REGEX }),
+        ],
+      }),
+    )
+    file: Express.Multer.File,
     @Param('orgSlug') orgSlug: string,
     @OrganizationMemberContext() organizationMember: OrganizationMember,
   ) {
-    if (!file) throw new BadRequestException('O arquivo do logo é obrigatório.');
-
     const result = await this.uploadLogo.execute({
       orgId: organizationMember.orgId,
       orgSlug,

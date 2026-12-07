@@ -39,7 +39,7 @@ export class UploadOrganizationLogoUseCase {
     body,
   }: UploadOrganizationLogoRequest): Promise<UploadOrganizationLogoResponse> {
     const contentType = fileType === 'image/jpg' ? 'image/jpeg' : fileType;
-    if (!['image/png', 'image/jpeg', 'image/webp'].includes(contentType)) {
+    if (!/^image\/(jpeg|png|webp)$/.test(contentType)) {
       return left(
         new InvalidAvatarFileError(
           'O logo deve ser uma imagem PNG, JPG, JPEG ou WebP.',

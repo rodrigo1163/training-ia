@@ -1,8 +1,11 @@
 import {
   BadRequestException,
   Controller,
+  FileTypeValidator,
+  MaxFileSizeValidator,
   NotFoundException,
   Param,
+  ParseFilePipe,
   Post,
   UploadedFile,
   UseGuards,
@@ -20,6 +23,8 @@ import { OrganizationGuard } from '@/infra/http/guards/organization.guard';
 import { OrganizationMemberContext } from '@/infra/http/decorators/organization-member.decorator';
 import { BotPresenter } from '@/infra/http/presenters/bot-presenter';
 
+const AVATAR_FILE_TYPES_REGEX = /^image\/(jpeg|jpg|png|webp)$/;
+
 @Controller('organization/:orgSlug/bots/:botSlug/avatar')
 @UseGuards(OrganizationGuard)
 @UseInterceptors(
@@ -32,12 +37,18 @@ export class UploadBotAvatarController {
 
   @Post()
   async handle(
-    @UploadedFile() file: Express.Multer.File | undefined,
+    @UploadedFile(
+      new ParseFilePipe({
+        validators: [
+          new MaxFileSizeValidator({ maxSize: MAX_AVATAR_FILE_SIZE }),
+          new FileTypeValidator({ fileType: AVATAR_FILE_TYPES_REGEX }),
+        ],
+      }),
+    )
+    file: Express.Multer.File,
     @Param('botSlug') botSlug: string,
     @OrganizationMemberContext() organizationMember: OrganizationMember,
   ) {
-    if (!file) throw new BadRequestException('O arquivo de avatar é obrigatório.');
-
     const result = await this.uploadAvatar.execute({
       orgId: organizationMember.orgId,
       botSlug,
