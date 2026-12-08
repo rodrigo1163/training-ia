@@ -29,9 +29,11 @@ export class DocumentStatusEventsController {
     @Param('botSlug') botSlug: string,
     @OrganizationMemberContext() organizationMember: OrganizationMember,
   ): Promise<Observable<MessageEvent>> {
+    const { orgId } = organizationMember
+
     const result = await this.getBot.execute({
       botSlug,
-      orgId: organizationMember.orgId,
+      orgId,
     })
 
     if (result.isLeft()) {

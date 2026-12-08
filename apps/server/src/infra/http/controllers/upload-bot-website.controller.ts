@@ -43,10 +43,13 @@ export class UploadBotWebsiteController {
     @Param('botSlug') botSlug: string,
     @OrganizationMemberContext() organizationMember: OrganizationMember,
   ) {
+    const { url } = body;
+    const { orgId } = organizationMember;
+
     const result = await this.uploadWebsite.execute({
-      orgId: organizationMember.orgId,
+      orgId,
       botSlug,
-      url: body.url,
+      url,
     });
 
     if (result.isLeft()) {

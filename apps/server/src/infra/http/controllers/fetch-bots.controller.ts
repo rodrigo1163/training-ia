@@ -18,8 +18,10 @@ export class FetchBotsController {
   async handle(
     @OrganizationMemberContext() organizationMember: OrganizationMember,
   ) {
+    const { orgId } = organizationMember;
+
     const result = await this.fetchBots.execute({
-      orgId: organizationMember.orgId,
+      orgId,
     });
 
     return { bots: result.value.bots.map(BotPresenter.toHTTP) };

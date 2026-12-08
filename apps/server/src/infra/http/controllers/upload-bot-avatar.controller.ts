@@ -49,12 +49,15 @@ export class UploadBotAvatarController {
     @Param('botSlug') botSlug: string,
     @OrganizationMemberContext() organizationMember: OrganizationMember,
   ) {
+    const { mimetype: fileType, size, buffer: body } = file;
+    const { orgId } = organizationMember;
+
     const result = await this.uploadAvatar.execute({
-      orgId: organizationMember.orgId,
+      orgId,
       botSlug,
-      fileType: file.mimetype,
-      size: file.size,
-      body: file.buffer,
+      fileType,
+      size,
+      body,
     });
 
     if (result.isLeft()) {

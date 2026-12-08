@@ -35,10 +35,13 @@ export class DeleteManyDataController {
     @Param('botSlug') botSlug: string,
     @OrganizationMemberContext() organizationMember: OrganizationMember,
   ): Promise<void> {
+    const { documentIds } = body;
+    const { orgId } = organizationMember;
+
     const result = await this.deleteManyData.execute({
-      orgId: organizationMember.orgId,
+      orgId,
       botSlug,
-      documentIds: body.documentIds,
+      documentIds,
     });
 
     if (result.isLeft()) {

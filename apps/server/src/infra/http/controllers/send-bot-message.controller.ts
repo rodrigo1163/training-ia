@@ -32,6 +32,13 @@ export class SendBotMessageController {
     @Req() request: Request,
     @Res() response: Response,
   ) {
+    const {
+      conversationId,
+      clientMessageId,
+      content,
+      context,
+      displayedStarterQuestions,
+    } = body;
     const abortController = new AbortController();
     response.on('close', () => {
       if (!response.writableEnded) abortController.abort();
@@ -40,11 +47,11 @@ export class SendBotMessageController {
     const result = await this.sendBotMessage.execute({
       deploymentKey,
       origin: request.get('origin'),
-      conversationId: body.conversationId,
-      clientMessageId: body.clientMessageId,
-      content: body.content,
-      context: body.context,
-      displayedStarterQuestions: body.displayedStarterQuestions,
+      conversationId,
+      clientMessageId,
+      content,
+      context,
+      displayedStarterQuestions,
       signal: abortController.signal,
     });
 

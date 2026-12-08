@@ -49,13 +49,21 @@ export class UploadBotFileController {
     @Param('botSlug') botSlug: string,
     @OrganizationMemberContext() organizationMember: OrganizationMember,
   ) {
+    const {
+      originalname: fileName,
+      mimetype: fileType,
+      size,
+      buffer: body,
+    } = file;
+    const { orgId } = organizationMember;
+
     const result = await this.uploadFile.execute({
-      orgId: organizationMember.orgId,
+      orgId,
       botSlug,
-      fileName: file.originalname,
-      fileType: file.mimetype,
-      size: file.size,
-      body: file.buffer,
+      fileName,
+      fileType,
+      size,
+      body,
     });
 
     if (result.isLeft()) {

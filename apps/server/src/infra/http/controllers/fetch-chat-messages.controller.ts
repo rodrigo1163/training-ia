@@ -37,13 +37,16 @@ export class FetchChatMessagesController {
     @Query(queryValidationPipe) query: FetchChatMessagesQuery,
     @OrganizationMemberContext() organizationMember: OrganizationMember,
   ) {
+    const { page, pageSize } = query;
+    const { orgId } = organizationMember;
+
     const result = await this.fetchChatMessages.execute({
-      orgId: organizationMember.orgId,
+      orgId,
       botSlug,
       conversationId,
       pagination: {
-        page: query.page,
-        pageSize: query.pageSize,
+        page,
+        pageSize,
       },
     });
 
@@ -61,8 +64,8 @@ export class FetchChatMessagesController {
     return {
       messages: result.value.items.map(ChatMessagePresenter.toHTTP),
       pagination: {
-        page: query.page,
-        pageSize: query.pageSize,
+        page,
+        pageSize,
         totalItems: result.value.totalItems,
       },
     };

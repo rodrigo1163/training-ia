@@ -23,8 +23,10 @@ export class RemoveBotAvatarController {
     @Param('botSlug') botSlug: string,
     @OrganizationMemberContext() organizationMember: OrganizationMember,
   ) {
+    const { orgId } = organizationMember;
+
     const result = await this.removeAvatar.execute({
-      orgId: organizationMember.orgId,
+      orgId,
       botSlug,
     });
 

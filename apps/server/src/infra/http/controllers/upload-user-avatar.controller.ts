@@ -37,11 +37,16 @@ export class UploadUserAvatarController {
     file: Express.Multer.File,
     @Session() session: UserSession,
   ) {
+    const { mimetype: fileType, size, buffer: body } = file;
+    const {
+      user: { id: userId },
+    } = session;
+
     const result = await this.uploadAvatar.execute({
-      body: file.buffer,
-      fileType: file.mimetype,
-      size: file.size,
-      userId: session.user.id,
+      body,
+      fileType,
+      size,
+      userId,
     });
 
     if (result.isLeft()) {

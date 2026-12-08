@@ -51,10 +51,14 @@ export class EditBotDeploymentController {
     @Body(bodyValidationPipe) body: EditBotDeploymentBody,
     @OrganizationMemberContext() organizationMember: OrganizationMember,
   ) {
+    const { allowedOrigins, status } = body;
+    const { orgId } = organizationMember;
+
     const result = await this.editDeployment.execute({
       botSlug,
-      orgId: organizationMember.orgId,
-      ...body,
+      orgId,
+      allowedOrigins,
+      status,
     });
 
     if (result.isLeft()) {

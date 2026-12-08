@@ -41,6 +41,7 @@ export class GenerateStarterQuestionController {
     @Body(bodyPipe) body: GenerateStarterQuestionBody,
     @Req() request: Request,
   ) {
+    const { conversationId, userMessageId, slot, clickedQuestion } = body;
     const abortController = new AbortController();
     const onClose = () => abortController.abort();
     request.on('aborted', onClose);
@@ -49,10 +50,10 @@ export class GenerateStarterQuestionController {
       const result = await this.generateStarterQuestion.execute({
         deploymentKey,
         origin: request.get('origin'),
-        conversationId: body.conversationId,
-        userMessageId: body.userMessageId,
-        slot: body.slot,
-        clickedQuestion: body.clickedQuestion,
+        conversationId,
+        userMessageId,
+        slot,
+        clickedQuestion,
         signal: abortController.signal,
       });
 

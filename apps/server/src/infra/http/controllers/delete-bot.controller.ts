@@ -27,8 +27,10 @@ export class DeleteBotController {
     @Param('botSlug') botSlug: string,
     @OrganizationMemberContext() organizationMember: OrganizationMember,
   ): Promise<void> {
+    const { orgId } = organizationMember;
+
     const result = await this.deleteBot.execute({
-      orgId: organizationMember.orgId,
+      orgId,
       botSlug,
     });
 

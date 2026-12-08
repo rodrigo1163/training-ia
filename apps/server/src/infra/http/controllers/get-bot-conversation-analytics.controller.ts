@@ -38,10 +38,15 @@ export class GetBotConversationAnalyticsController {
     @Query(queryPipe) query: QueryInput,
     @OrganizationMemberContext() organizationMember: OrganizationMember,
   ) {
+    const { from, to, timezone } = query;
+    const { orgId } = organizationMember;
+
     const result = await this.getConversationAnalytics.execute({
-      orgId: organizationMember.orgId,
+      orgId,
       botSlug,
-      ...query,
+      from,
+      to,
+      timezone,
     });
 
     if (result.isLeft()) {

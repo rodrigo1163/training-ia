@@ -27,7 +27,8 @@ export class GetPublicChatAvatarController {
   @Get()
   @Header('Cache-Control', 'public, max-age=31536000, immutable')
   async handle(@Query(queryPipe) query: GetPublicChatAvatarQuery) {
-    const result = await this.getAvatar.execute(query.key);
+    const { key } = query;
+    const result = await this.getAvatar.execute(key);
 
     if (result.isLeft()) {
       throw new NotFoundException('Avatar do chat não encontrado.');

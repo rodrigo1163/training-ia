@@ -38,10 +38,15 @@ export class GetBotAssistantResponseAnalyticsController {
     @Query(queryPipe) query: QueryInput,
     @OrganizationMemberContext() organizationMember: OrganizationMember,
   ) {
+    const { from, to, timezone } = query;
+    const { orgId } = organizationMember;
+
     const result = await this.getAssistantResponseAnalytics.execute({
-      orgId: organizationMember.orgId,
+      orgId,
       botSlug,
-      ...query,
+      from,
+      to,
+      timezone,
     });
 
     if (result.isLeft()) {

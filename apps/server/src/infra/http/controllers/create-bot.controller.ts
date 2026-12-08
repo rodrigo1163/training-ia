@@ -38,13 +38,16 @@ export class CreateBotController {
     @Body(bodyValidationPipe) body: CreateBotBody,
     @OrganizationMemberContext() organizationMember: OrganizationMember,
   ) {
+    const { name, description, personality, language, systemMessage } = body;
+    const { orgId } = organizationMember;
+
     const result = await this.createBot.execute({
-      orgId: organizationMember.orgId,
-      name: body.name,
-      description: body.description,
-      personality: body.personality,
-      language: body.language,
-      systemMessage: body.systemMessage,
+      orgId,
+      name,
+      description,
+      personality,
+      language,
+      systemMessage,
     });
 
     if (result.isLeft()) {

@@ -23,9 +23,11 @@ export class GetBotDeploymentController {
     @Param('botSlug') botSlug: string,
     @OrganizationMemberContext() organizationMember: OrganizationMember,
   ) {
+    const { orgId } = organizationMember;
+
     const result = await this.getDeployment.execute({
       botSlug,
-      orgId: organizationMember.orgId,
+      orgId,
     });
 
     if (result.isLeft()) {

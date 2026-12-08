@@ -27,8 +27,10 @@ export class GetDocumentDetailsController {
     @Param('documentId') documentId: string,
     @OrganizationMemberContext() organizationMember: OrganizationMember,
   ) {
+    const { orgId } = organizationMember;
+
     const result = await this.getDocumentDetails.execute({
-      orgId: organizationMember.orgId,
+      orgId,
       botSlug,
       documentId,
     });

@@ -23,8 +23,10 @@ export class GetBotController {
     @Param('botSlug') botSlug: string,
     @OrganizationMemberContext() organizationMember: OrganizationMember,
   ) {
+    const { orgId } = organizationMember;
+
     const result = await this.getBot.execute({
-      orgId: organizationMember.orgId,
+      orgId,
       botSlug,
     });
 

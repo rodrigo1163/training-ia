@@ -27,7 +27,8 @@ export class GetPublicOrganizationLogoController {
   @Get()
   @Header('Cache-Control', 'public, max-age=31536000, immutable')
   async handle(@Query(queryPipe) query: GetPublicOrganizationLogoQuery) {
-    const result = await this.getLogo.execute(query.key);
+    const { key } = query;
+    const result = await this.getLogo.execute(key);
 
     if (result.isLeft()) {
       throw new NotFoundException('Logo da organização não encontrada.');

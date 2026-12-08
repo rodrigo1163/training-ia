@@ -36,11 +36,14 @@ export class EditDocumentTextController {
     @Body(bodyValidationPipe) body: EditDocumentTextBody,
     @OrganizationMemberContext() organizationMember: OrganizationMember,
   ) {
+    const { markdown } = body;
+    const { orgId } = organizationMember;
+
     const result = await this.editDocumentText.execute({
-      orgId: organizationMember.orgId,
+      orgId,
       botSlug,
       documentId,
-      markdown: body.markdown,
+      markdown,
     });
 
     if (result.isLeft()) {

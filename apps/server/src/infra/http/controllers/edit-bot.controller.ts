@@ -42,14 +42,17 @@ export class EditBotController {
     @Body(bodyValidationPipe) body: EditBotBody,
     @OrganizationMemberContext() organizationMember: OrganizationMember,
   ) {
+    const { name, description, personality, language, systemMessage } = body;
+    const { orgId } = organizationMember;
+
     const result = await this.editBot.execute({
-      orgId: organizationMember.orgId,
+      orgId,
       botSlug,
-      name: body.name,
-      description: body.description,
-      personality: body.personality,
-      language: body.language,
-      systemMessage: body.systemMessage,
+      name,
+      description,
+      personality,
+      language,
+      systemMessage,
     });
 
     if (result.isLeft()) {

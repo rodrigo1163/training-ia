@@ -27,8 +27,10 @@ export class GetDataFileController {
     @OrganizationMemberContext() organizationMember: OrganizationMember,
     @Res({ passthrough: true }) response: Response,
   ): Promise<StreamableFile> {
+    const { orgId } = organizationMember;
+
     const result = await this.getDataFile.execute({
-      orgId: organizationMember.orgId,
+      orgId,
       botSlug,
       documentId,
     });

@@ -32,9 +32,11 @@ export class GetPublicChatConfigController {
     @Param('deploymentKey') deploymentKey: string,
     @Query(queryPipe) query: GetPublicChatConfigQuery,
   ) {
+    const { conversationId } = query;
+
     const result = await this.getPublicChatConfig.execute({
       deploymentKey,
-      conversationId: query.conversationId,
+      conversationId,
     });
 
     if (result.isLeft()) {

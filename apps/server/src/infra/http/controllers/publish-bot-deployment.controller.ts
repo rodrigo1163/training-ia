@@ -48,10 +48,13 @@ export class PublishBotDeploymentController {
     @Body(bodyValidationPipe) body: PublishBotDeploymentBody,
     @OrganizationMemberContext() organizationMember: OrganizationMember,
   ) {
+    const { allowedOrigins } = body;
+    const { orgId } = organizationMember;
+
     const result = await this.publishDeployment.execute({
       botSlug,
-      orgId: organizationMember.orgId,
-      allowedOrigins: body.allowedOrigins,
+      orgId,
+      allowedOrigins,
     });
 
     if (result.isLeft()) {

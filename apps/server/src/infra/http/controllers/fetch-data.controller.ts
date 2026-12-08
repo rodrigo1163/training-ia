@@ -33,14 +33,17 @@ export class FetchDataController {
     @Query(queryValidationPipe) query: FetchDataQuery,
     @OrganizationMemberContext() organizationMember: OrganizationMember,
   ) {
+    const { page, pageSize, search } = query;
+    const { orgId } = organizationMember;
+
     const result = await this.fetchData.execute({
-      orgId: organizationMember.orgId,
+      orgId,
       botSlug,
       pagination: {
-        page: query.page,
-        pageSize: query.pageSize,
+        page,
+        pageSize,
       },
-      search: query.search,
+      search,
     });
 
     if (result.isLeft()) {
@@ -51,8 +54,8 @@ export class FetchDataController {
       documents: result.value.items.map(DocumentPresenter.toHTTP),
       totalSize: result.value.totalSize,
       pagination: {
-        page: query.page,
-        pageSize: query.pageSize,
+        page,
+        pageSize,
         totalItems: result.value.totalItems,
       },
     };
