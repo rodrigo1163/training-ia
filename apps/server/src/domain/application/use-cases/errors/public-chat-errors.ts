@@ -1,24 +1,37 @@
 import type { UseCaseError } from '@/core/errors/use-case-error';
-import { CHAT_LIMIT_ERROR_CODES, type ChatLimitErrorCode } from '@training-ia/contracts';
+import {
+  CHAT_LIMIT_ERROR_CODES,
+  type ChatLimitErrorCode,
+} from '@training-ia/contracts';
 
 export class PublicChatNotFoundError extends Error implements UseCaseError {
-  constructor() { super('Publicação do chat ou conversa não encontrada.'); }
+  constructor() {
+    super('Publicação do chat ou conversa não encontrada.');
+  }
 }
 
 export class OriginNotAllowedError extends Error implements UseCaseError {
-  constructor() { super('Esta origem não tem permissão para usar o chatbot.'); }
+  constructor() {
+    super('Esta origem não tem permissão para usar o chatbot.');
+  }
 }
 
 export class InvalidStarterQuestionError extends Error implements UseCaseError {
-  constructor() { super('A solicitação de pergunta inicial é inválida.'); }
+  constructor() {
+    super('A solicitação de pergunta inicial é inválida.');
+  }
 }
 
 export class DuplicateChatMessageError extends Error implements UseCaseError {
-  constructor() { super('Esta mensagem do cliente já foi enviada.'); }
+  constructor() {
+    super('Esta mensagem do cliente já foi enviada.');
+  }
 }
 
 export class ConversationBusyError extends Error implements UseCaseError {
-  constructor() { super('A conversa já possui uma resposta em andamento.'); }
+  constructor() {
+    super('A conversa já possui uma resposta em andamento.');
+  }
 }
 
 export class ChatLimitReachedError extends Error implements UseCaseError {
@@ -45,12 +58,5 @@ export class ChatConversationMessageLimitReachedError extends ChatLimitReachedEr
       CHAT_LIMIT_ERROR_CODES.conversation,
       'Esta conversa atingiu o limite de mensagens. Inicie uma nova conversa para continuar.',
     );
-  }
-}
-
-export class ChatMonthlyMessageLimitReachedError extends Error {
-  constructor() {
-    super('A organização atingiu a quota mensal de mensagens do plano atual.');
-    this.name = 'ChatMonthlyMessageLimitReachedError';
   }
 }

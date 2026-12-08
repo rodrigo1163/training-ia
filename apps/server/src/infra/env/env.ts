@@ -21,32 +21,6 @@ export const envSchema = z.object({
   BETTER_AUTH_SECRET: z.string().min(32),
   BETTER_AUTH_URL: z.url(),
   CLIENT_ORIGIN: z.url(),
-  STRIPE_SECRET_KEY: z.preprocess(
-    (value) => (value === '' ? undefined : value),
-    z.string().min(1).optional(),
-  ),
-  STRIPE_WEBHOOK_SECRET: z.preprocess(
-    (value) => (value === '' ? undefined : value),
-    z.string().min(1).optional(),
-  ),
-  STRIPE_API_VERSION: z.preprocess(
-    (value) => (value === '' ? undefined : value),
-    z.string().min(1).optional(),
-  ),
-  STRIPE_CHECKOUT_SUCCESS_URL: z.url().default('http://localhost:3000/billing'),
-  STRIPE_CHECKOUT_CANCEL_URL: z.url().default('http://localhost:3000/billing'),
-  STRIPE_PORTAL_RETURN_URL: z.url().default('http://localhost:3000/billing'),
-  STRIPE_PAST_DUE_GRACE_DAYS: z.coerce.number().int().positive().default(3),
-  STRIPE_PRICE_FREE_MONTH: z.string().default(''),
-  STRIPE_PRICE_FREE_YEAR: z.string().default(''),
-  STRIPE_PRICE_BASIC_MONTH: z.string().default(''),
-  STRIPE_PRICE_BASIC_YEAR: z.string().default(''),
-  STRIPE_PRICE_STANDARD_MONTH: z.string().default(''),
-  STRIPE_PRICE_STANDARD_YEAR: z.string().default(''),
-  STRIPE_PRICE_PREMIUM_MONTH: z.string().default(''),
-  STRIPE_PRICE_PREMIUM_YEAR: z.string().default(''),
-  STRIPE_PRICE_ENTERPRISE_MONTH: z.string().default(''),
-  STRIPE_PRICE_ENTERPRISE_YEAR: z.string().default(''),
 });
 
 export type Env = z.infer<typeof envSchema>;

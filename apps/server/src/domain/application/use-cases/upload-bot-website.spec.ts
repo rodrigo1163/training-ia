@@ -6,7 +6,6 @@ import { InMemoryBotRepository } from '../../../../test/repositories/in-memory-b
 import { InMemoryDocumentRepository } from '../../../../test/repositories/in-memory-document-repository';
 import { FakeUploader } from '../../../../test/storage/fake-uploader';
 import type { OrganizationMember } from '../../enterprise/entities/organization-member';
-import type { QuotaService } from '../billing/quota-service';
 import { UploadBotWebsiteUseCase } from './upload-bot-website';
 
 describe('Upload bot website', () => {
@@ -32,13 +31,7 @@ describe('Upload bot website', () => {
       ),
     );
 
-    const quotas = {
-      withSourceReservation: vi.fn(
-        async ({ operation }: { operation: () => Promise<void> }) => operation(),
-      ),
-    } as unknown as QuotaService;
-
-    sut = new UploadBotWebsiteUseCase(documents, uploader, bots, quotas);
+    sut = new UploadBotWebsiteUseCase(documents, uploader, bots);
   });
 
   it('fetches, extracts, stores and registers a website', async () => {

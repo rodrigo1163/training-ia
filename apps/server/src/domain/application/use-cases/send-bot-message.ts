@@ -31,10 +31,7 @@ import {
   PublicChatNotFoundError,
   ChatDailyMessageLimitReachedError,
   ChatConversationMessageLimitReachedError,
-  ChatMonthlyMessageLimitReachedError,
 } from './errors/public-chat-errors';
-import { EffectivePlanService } from '../billing/effective-plan-service';
-import { DocumentRepository } from '../repositories/document-repository';
 
 export type SendBotMessageError =
   | PublicChatNotFoundError
@@ -42,8 +39,7 @@ export type SendBotMessageError =
   | DuplicateChatMessageError
   | ConversationBusyError
   | ChatDailyMessageLimitReachedError
-  | ChatConversationMessageLimitReachedError
-  | ChatMonthlyMessageLimitReachedError;
+  | ChatConversationMessageLimitReachedError;
 
 export type SendBotMessageEvent =
   | {
@@ -95,7 +91,6 @@ interface StreamResponseRequest {
   userMessageId: string;
   assistantMessageId: string;
   signal: AbortSignal;
-  eligibleDocumentIds?: string[];
 }
 
 @Injectable()
@@ -108,8 +103,6 @@ export class SendBotMessageUseCase {
     private readonly questionUsages: GeneratedStarterQuestionUsageRepository,
     private readonly knowledge: KnowledgeRetriever,
     private readonly chatModelFactory: ChatModelFactory,
-    private readonly effectivePlans?: EffectivePlanService,
-    private readonly documents?: DocumentRepository,
   ) {}
 
   private readonly logger = new Logger(SendBotMessageUseCase.name);
@@ -174,42 +167,11 @@ export class SendBotMessageUseCase {
       return left(new PublicChatNotFoundError());
     }
 
-    const effectivePlan = this.effectivePlans
-      ? await this.effectivePlans.resolve(bot.orgId.toString())
-      : null;
-    if (effectivePlan) {
-      const organizationBots = await this.bots.findManyByOrgId(
-        bot.orgId.toString(),
-      );
-      const eligibleBots = organizationBots
-        .sort(
-          (leftBot, rightBot) =>
-            leftBot.createdAt.getTime() - rightBot.createdAt.getTime(),
-        )
-        .slice(0, effectivePlan.limits.maxBots);
-      if (!eligibleBots.some((eligibleBot) => eligibleBot.id.equals(bot.id))) {
-        return left(new PublicChatNotFoundError());
-      }
-    }
-    const eligibleDocumentIds =
-      effectivePlan && this.documents?.findOldestIdsByOrgId
-        ? await this.documents.findOldestIdsByOrgId(
-            bot.orgId.toString(),
-            effectivePlan.limits.maxSources,
-          )
-        : undefined;
-
     let turn;
 
     try {
       turn = await this.chats.createTurn({
         botId: bot.id.toString(),
-        ...(effectivePlan
-          ? {
-              monthlyMessageLimit: effectivePlan.limits.monthlyMessages,
-              orgId: bot.orgId.toString(),
-            }
-          : {}),
         deploymentId: deployment.id.toString(),
         conversationId,
         origin: normalizedOrigin,
@@ -232,10 +194,6 @@ export class SendBotMessageUseCase {
       }
 
       if (error instanceof ChatConversationMessageLimitReachedError) {
-        return left(error);
-      }
-
-      if (error instanceof ChatMonthlyMessageLimitReachedError) {
         return left(error);
       }
 
@@ -275,7 +233,6 @@ export class SendBotMessageUseCase {
       userMessageId: createdUserMessageId,
       assistantMessageId: createdAssistantMessageId,
       signal,
-      eligibleDocumentIds,
     });
 
     return right({
@@ -338,7 +295,6 @@ export class SendBotMessageUseCase {
     userMessageId,
     assistantMessageId,
     signal,
-    eligibleDocumentIds,
   }: StreamResponseRequest): AsyncIterable<SendBotMessageEvent> {
     try {
       if (signal.aborted) {
@@ -369,7 +325,6 @@ export class SendBotMessageUseCase {
               botId: bot.id.toString(),
               query,
               limit: 5,
-              documentIds: eligibleDocumentIds,
             })
           : Promise.resolve([]),
       ]);

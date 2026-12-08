@@ -25,12 +25,6 @@ import { PrismaOrganizationRepository } from './prisma/repositories/prisma-organ
 import { PrismaUserRepository } from './prisma/repositories/prisma-user-repository'
 import { PrismaDocumentProcessingRepository } from './prisma/repositories/prisma-document-processing-repository'
 import { PrismaKnowledgeRepository } from './prisma/repositories/prisma-knowledge-repository'
-import { OrganizationBillingRepository } from '@/domain/application/billing/billing-repository'
-import { QuotaRepository } from '@/domain/application/billing/quota-repository'
-import { BillingWebhookRepository } from '@/domain/application/billing/webhook-repository'
-import { PrismaOrganizationBillingRepository } from './prisma/repositories/prisma-organization-billing-repository'
-import { PrismaQuotaRepository } from './prisma/repositories/prisma-quota-repository'
-import { PrismaBillingWebhookRepository } from './prisma/repositories/prisma-billing-webhook-repository'
 
 @Module({
   imports: [EnvModule],
@@ -48,9 +42,6 @@ import { PrismaBillingWebhookRepository } from './prisma/repositories/prisma-bil
     PrismaUserRepository,
     PrismaDocumentProcessingRepository,
     PrismaKnowledgeRepository,
-    PrismaOrganizationBillingRepository,
-    PrismaQuotaRepository,
-    PrismaBillingWebhookRepository,
     {
       provide: BotDeploymentRepository,
       useExisting: PrismaBotDeploymentRepository,
@@ -99,18 +90,6 @@ import { PrismaBillingWebhookRepository } from './prisma/repositories/prisma-bil
       provide: KnowledgeRepository,
       useExisting: PrismaKnowledgeRepository,
     },
-    {
-      provide: OrganizationBillingRepository,
-      useExisting: PrismaOrganizationBillingRepository,
-    },
-    {
-      provide: QuotaRepository,
-      useExisting: PrismaQuotaRepository,
-    },
-    {
-      provide: BillingWebhookRepository,
-      useExisting: PrismaBillingWebhookRepository,
-    },
   ],
   exports: [
     PrismaService,
@@ -126,9 +105,6 @@ import { PrismaBillingWebhookRepository } from './prisma/repositories/prisma-bil
     UserRepository,
     DocumentProcessingRepository,
     KnowledgeRepository,
-    OrganizationBillingRepository,
-    QuotaRepository,
-    BillingWebhookRepository,
   ],
 })
 export class DatabaseModule { }

@@ -8,7 +8,6 @@ import { BotRepository } from '../repositories/bot-repository';
 import { Uploader } from '../storage/uploader';
 import { InvalidDocumentSizeError } from './errors/invalid-document-size-error';
 import { WebsiteFetchError } from './errors/website-fetch-error';
-import { QuotaService } from '../billing/quota-service';
 
 const MAX_WEBSITE_SIZE = 10 * 1024 * 1024;
 const WEBSITE_FETCH_TIMEOUT_MS = 15_000;
@@ -22,7 +21,6 @@ export class UploadBotWebsiteUseCase {
     private readonly documentsRepository: DocumentRepository,
     private readonly uploader: Uploader,
     private readonly botsRepository: BotRepository,
-    private readonly quotas: QuotaService,
   ) {}
 
   async execute({
@@ -82,19 +80,12 @@ export class UploadBotWebsiteUseCase {
 
     document.startProcessing();
 
-    const operation = async () => {
-      await this.uploader.upload({
-        key: storageKey,
-        contentType: 'text/html',
-        body,
-      });
-      await this.documentsRepository.create(document);
-    };
-    await this.quotas.withSourceReservation({
-      orgId: orgId.toString(),
-      storageKeys: [storageKey],
-      operation,
+    await this.uploader.upload({
+      key: storageKey,
+      contentType: 'text/html',
+      body,
     });
+    await this.documentsRepository.create(document);
 
     return right({ document });
   }

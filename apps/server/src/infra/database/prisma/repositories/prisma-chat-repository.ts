@@ -16,14 +16,11 @@ import type { ChatConversation } from '@/domain/enterprise/entities/chat-convers
 import type { ChatMessage } from '@/domain/enterprise/entities/chat-message';
 import {
   ChatConversationMessageLimitReachedError,
-  ChatMonthlyMessageLimitReachedError,
   ChatDailyMessageLimitReachedError,
   DuplicateChatMessageError,
 } from '@/domain/application/use-cases/errors/public-chat-errors';
 import { PrismaService } from '@/infra/database/prisma/prisma.service';
 import { PrismaChatMapper } from '@/infra/database/prisma/mappers/prisma-chat-mapper';
-import { PrismaOrganizationBillingMapper } from '@/infra/database/prisma/mappers/prisma-organization-billing-mapper';
-import { PrismaQuotaMapper } from '@/infra/database/prisma/mappers/prisma-quota-mapper';
 
 @Injectable()
 export class PrismaChatRepository implements ChatRepository {
@@ -154,15 +151,6 @@ export class PrismaChatRepository implements ChatRepository {
 
       if (!dailyUsage) {
         throw new ChatDailyMessageLimitReachedError();
-      }
-
-      if (input.orgId && input.monthlyMessageLimit !== undefined) {
-        await this.incrementMonthlyUsage(
-          tx,
-          input.orgId,
-          now,
-          input.monthlyMessageLimit,
-        );
       }
 
       const conversation = input.conversationId
@@ -302,75 +290,6 @@ export class PrismaChatRepository implements ChatRepository {
     return rows[0] ?? null;
   }
 
-  private async incrementMonthlyUsage(
-    tx: Prisma.TransactionClient,
-    orgId: string,
-    now: Date,
-    limit: number,
-  ) {
-    const billing = await tx.organizationBilling.upsert({
-      where: { organizationId: orgId },
-      create: PrismaOrganizationBillingMapper.toPrismaCreate({
-        orgId,
-        anchorAt: now,
-      }),
-      update: {},
-    });
-
-    let period = await tx.organizationQuotaPeriod.findFirst({
-      where: { organizationId: orgId },
-      orderBy: { periodEnd: 'desc' },
-    });
-    let start = period?.periodStart ?? billing.quotaAnchorAt;
-    let end = quotaMonthEnd(start, billing.quotaAnchorDay);
-
-    while (now >= end) {
-      start = end;
-      end = quotaMonthEnd(start, billing.quotaAnchorDay);
-      period = await tx.organizationQuotaPeriod.upsert({
-        where: {
-          organizationId_periodStart_periodEnd: {
-            organizationId: orgId,
-            periodStart: start,
-            periodEnd: end,
-          },
-        },
-        create: PrismaQuotaMapper.periodToPrismaCreate({
-          id: randomUUID(),
-          orgId,
-          periodStart: start,
-          periodEnd: end,
-        }),
-        update: {},
-      });
-    }
-
-    period ??= await tx.organizationQuotaPeriod.upsert({
-      where: {
-        organizationId_periodStart_periodEnd: {
-          organizationId: orgId,
-          periodStart: start,
-          periodEnd: end,
-        },
-      },
-      create: PrismaQuotaMapper.periodToPrismaCreate({
-        id: randomUUID(),
-        orgId,
-        periodStart: start,
-        periodEnd: end,
-      }),
-      update: {},
-    });
-
-    const updated = await tx.organizationQuotaPeriod.updateMany({
-      where: { id: period.id, messagesUsed: { lt: limit } },
-      data: PrismaQuotaMapper.periodToPrismaUpdate(),
-    });
-    if (updated.count !== 1) {
-      throw new ChatMonthlyMessageLimitReachedError();
-    }
-  }
-
   async findRecentCompletedMessages(
     conversationId: string,
     excludedMessageId: string,
@@ -450,21 +369,4 @@ function utcDay(date: Date): string {
   )
     .toISOString()
     .slice(0, 10);
-}
-
-function quotaMonthEnd(start: Date, anchorDay: number): Date {
-  const year = start.getUTCFullYear();
-  const month = start.getUTCMonth() + 1;
-  const lastDay = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
-  return new Date(
-    Date.UTC(
-      year,
-      month,
-      Math.min(anchorDay, lastDay),
-      start.getUTCHours(),
-      start.getUTCMinutes(),
-      start.getUTCSeconds(),
-      start.getUTCMilliseconds(),
-    ),
-  );
 }

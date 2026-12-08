@@ -20,7 +20,6 @@ export class PrismaKnowledgeRepository implements KnowledgeRepository {
     embedding,
     model,
     limit,
-    documentIds,
   }: FindRelevantKnowledgeChunksInput): Promise<KnowledgeChunk[]> {
     const vector = `[${embedding.join(',')}]`;
     const rows = await this.prisma.$queryRaw<PrismaKnowledgeChunkRow[]>(Prisma.sql`
@@ -36,11 +35,6 @@ export class PrismaKnowledgeRepository implements KnowledgeRepository {
       JOIN document_content dc ON dc."documentId" = d.id
       WHERE d."botId" = ${botId}
         AND d.status = 'READY'::"DocumentStatus"
-        ${documentIds && documentIds.length > 0
-          ? Prisma.sql`AND d.id IN (${Prisma.join(documentIds)})`
-          : documentIds
-            ? Prisma.sql`AND 1 = 0`
-            : Prisma.empty}
         AND c."contentVersion" = dc.version
         AND e.model = ${model}
         AND e.embedding IS NOT NULL

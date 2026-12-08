@@ -1,10 +1,8 @@
 import { Injectable } from '@nestjs/common';
-import { Prisma } from '../../../../../prisma/generated/prisma/client';
 import type { BotRepository } from '../../../../domain/application/repositories/bot-repository';
 import type { Bot } from '../../../../domain/enterprise/entities/bot';
 import { PrismaService } from '../prisma.service';
 import { PrismaBotMapper } from '../mappers/prisma-bot-mapper';
-import { BillingQuotaExceededError } from '@/domain/application/billing/quota-service';
 
 @Injectable()
 export class PrismaBotRepository implements BotRepository {
@@ -14,24 +12,6 @@ export class PrismaBotRepository implements BotRepository {
     const data = PrismaBotMapper.toPrisma(bot);
 
     await this.prisma.bot.create({ data });
-  }
-
-  async createWithQuota(bot: Bot, maxBots: number): Promise<void> {
-    const data = PrismaBotMapper.toPrisma(bot);
-    await this.prisma.$transaction(async (transaction) => {
-      await transaction.$queryRaw(Prisma.sql`
-        SELECT "id" FROM "organization_billing"
-        WHERE "organizationId" = ${bot.orgId.toString()}
-        FOR UPDATE
-      `);
-      const count = await transaction.bot.count({
-        where: { organizationId: bot.orgId.toString() },
-      });
-      if (count >= maxBots) {
-        throw new BillingQuotaExceededError('bots', maxBots, count);
-      }
-      await transaction.bot.create({ data });
-    });
   }
 
   async update(bot: Bot): Promise<void> {

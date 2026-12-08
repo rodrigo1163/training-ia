@@ -18,11 +18,6 @@ export abstract class DocumentRepository {
 
   abstract getTotalSizeByBotId(botId: string): Promise<number>;
 
-  abstract findOldestIdsByOrgId?(
-    orgId: string,
-    limit: number,
-  ): Promise<string[]>;
-
   abstract findByIdAndBotId(
     documentId: string,
     botId: string,

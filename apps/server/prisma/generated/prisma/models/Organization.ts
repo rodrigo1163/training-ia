@@ -193,7 +193,6 @@ export type OrganizationWhereInput = {
   members?: Prisma.MemberListRelationFilter
   invitations?: Prisma.InvitationListRelationFilter
   bots?: Prisma.BotListRelationFilter
-  billing?: Prisma.XOR<Prisma.OrganizationBillingNullableScalarRelationFilter, Prisma.OrganizationBillingWhereInput> | null
 }
 
 export type OrganizationOrderByWithRelationInput = {
@@ -206,7 +205,6 @@ export type OrganizationOrderByWithRelationInput = {
   members?: Prisma.MemberOrderByRelationAggregateInput
   invitations?: Prisma.InvitationOrderByRelationAggregateInput
   bots?: Prisma.BotOrderByRelationAggregateInput
-  billing?: Prisma.OrganizationBillingOrderByWithRelationInput
 }
 
 export type OrganizationWhereUniqueInput = Prisma.AtLeast<{
@@ -222,7 +220,6 @@ export type OrganizationWhereUniqueInput = Prisma.AtLeast<{
   members?: Prisma.MemberListRelationFilter
   invitations?: Prisma.InvitationListRelationFilter
   bots?: Prisma.BotListRelationFilter
-  billing?: Prisma.XOR<Prisma.OrganizationBillingNullableScalarRelationFilter, Prisma.OrganizationBillingWhereInput> | null
 }, "id" | "slug">
 
 export type OrganizationOrderByWithAggregationInput = {
@@ -259,7 +256,6 @@ export type OrganizationCreateInput = {
   members?: Prisma.MemberCreateNestedManyWithoutOrganizationInput
   invitations?: Prisma.InvitationCreateNestedManyWithoutOrganizationInput
   bots?: Prisma.BotCreateNestedManyWithoutOrganizationInput
-  billing?: Prisma.OrganizationBillingCreateNestedOneWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateInput = {
@@ -272,7 +268,6 @@ export type OrganizationUncheckedCreateInput = {
   members?: Prisma.MemberUncheckedCreateNestedManyWithoutOrganizationInput
   invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutOrganizationInput
   bots?: Prisma.BotUncheckedCreateNestedManyWithoutOrganizationInput
-  billing?: Prisma.OrganizationBillingUncheckedCreateNestedOneWithoutOrganizationInput
 }
 
 export type OrganizationUpdateInput = {
@@ -285,7 +280,6 @@ export type OrganizationUpdateInput = {
   members?: Prisma.MemberUpdateManyWithoutOrganizationNestedInput
   invitations?: Prisma.InvitationUpdateManyWithoutOrganizationNestedInput
   bots?: Prisma.BotUpdateManyWithoutOrganizationNestedInput
-  billing?: Prisma.OrganizationBillingUpdateOneWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateInput = {
@@ -298,7 +292,6 @@ export type OrganizationUncheckedUpdateInput = {
   members?: Prisma.MemberUncheckedUpdateManyWithoutOrganizationNestedInput
   invitations?: Prisma.InvitationUncheckedUpdateManyWithoutOrganizationNestedInput
   bots?: Prisma.BotUncheckedUpdateManyWithoutOrganizationNestedInput
-  billing?: Prisma.OrganizationBillingUncheckedUpdateOneWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateManyInput = {
@@ -360,20 +353,6 @@ export type OrganizationScalarRelationFilter = {
   isNot?: Prisma.OrganizationWhereInput
 }
 
-export type OrganizationCreateNestedOneWithoutBillingInput = {
-  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutBillingInput, Prisma.OrganizationUncheckedCreateWithoutBillingInput>
-  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutBillingInput
-  connect?: Prisma.OrganizationWhereUniqueInput
-}
-
-export type OrganizationUpdateOneRequiredWithoutBillingNestedInput = {
-  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutBillingInput, Prisma.OrganizationUncheckedCreateWithoutBillingInput>
-  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutBillingInput
-  upsert?: Prisma.OrganizationUpsertWithoutBillingInput
-  connect?: Prisma.OrganizationWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutBillingInput, Prisma.OrganizationUpdateWithoutBillingInput>, Prisma.OrganizationUncheckedUpdateWithoutBillingInput>
-}
-
 export type OrganizationCreateNestedOneWithoutBotsInput = {
   create?: Prisma.XOR<Prisma.OrganizationCreateWithoutBotsInput, Prisma.OrganizationUncheckedCreateWithoutBotsInput>
   connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutBotsInput
@@ -416,70 +395,6 @@ export type OrganizationUpdateOneRequiredWithoutInvitationsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutInvitationsInput, Prisma.OrganizationUpdateWithoutInvitationsInput>, Prisma.OrganizationUncheckedUpdateWithoutInvitationsInput>
 }
 
-export type OrganizationCreateWithoutBillingInput = {
-  id: string
-  name: string
-  slug: string
-  logo?: string | null
-  createdAt: Date | string
-  metadata?: string | null
-  members?: Prisma.MemberCreateNestedManyWithoutOrganizationInput
-  invitations?: Prisma.InvitationCreateNestedManyWithoutOrganizationInput
-  bots?: Prisma.BotCreateNestedManyWithoutOrganizationInput
-}
-
-export type OrganizationUncheckedCreateWithoutBillingInput = {
-  id: string
-  name: string
-  slug: string
-  logo?: string | null
-  createdAt: Date | string
-  metadata?: string | null
-  members?: Prisma.MemberUncheckedCreateNestedManyWithoutOrganizationInput
-  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutOrganizationInput
-  bots?: Prisma.BotUncheckedCreateNestedManyWithoutOrganizationInput
-}
-
-export type OrganizationCreateOrConnectWithoutBillingInput = {
-  where: Prisma.OrganizationWhereUniqueInput
-  create: Prisma.XOR<Prisma.OrganizationCreateWithoutBillingInput, Prisma.OrganizationUncheckedCreateWithoutBillingInput>
-}
-
-export type OrganizationUpsertWithoutBillingInput = {
-  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutBillingInput, Prisma.OrganizationUncheckedUpdateWithoutBillingInput>
-  create: Prisma.XOR<Prisma.OrganizationCreateWithoutBillingInput, Prisma.OrganizationUncheckedCreateWithoutBillingInput>
-  where?: Prisma.OrganizationWhereInput
-}
-
-export type OrganizationUpdateToOneWithWhereWithoutBillingInput = {
-  where?: Prisma.OrganizationWhereInput
-  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutBillingInput, Prisma.OrganizationUncheckedUpdateWithoutBillingInput>
-}
-
-export type OrganizationUpdateWithoutBillingInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  slug?: Prisma.StringFieldUpdateOperationsInput | string
-  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  metadata?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  members?: Prisma.MemberUpdateManyWithoutOrganizationNestedInput
-  invitations?: Prisma.InvitationUpdateManyWithoutOrganizationNestedInput
-  bots?: Prisma.BotUpdateManyWithoutOrganizationNestedInput
-}
-
-export type OrganizationUncheckedUpdateWithoutBillingInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  slug?: Prisma.StringFieldUpdateOperationsInput | string
-  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  metadata?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  members?: Prisma.MemberUncheckedUpdateManyWithoutOrganizationNestedInput
-  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutOrganizationNestedInput
-  bots?: Prisma.BotUncheckedUpdateManyWithoutOrganizationNestedInput
-}
-
 export type OrganizationCreateWithoutBotsInput = {
   id: string
   name: string
@@ -489,7 +404,6 @@ export type OrganizationCreateWithoutBotsInput = {
   metadata?: string | null
   members?: Prisma.MemberCreateNestedManyWithoutOrganizationInput
   invitations?: Prisma.InvitationCreateNestedManyWithoutOrganizationInput
-  billing?: Prisma.OrganizationBillingCreateNestedOneWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutBotsInput = {
@@ -501,7 +415,6 @@ export type OrganizationUncheckedCreateWithoutBotsInput = {
   metadata?: string | null
   members?: Prisma.MemberUncheckedCreateNestedManyWithoutOrganizationInput
   invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutOrganizationInput
-  billing?: Prisma.OrganizationBillingUncheckedCreateNestedOneWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutBotsInput = {
@@ -529,7 +442,6 @@ export type OrganizationUpdateWithoutBotsInput = {
   metadata?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   members?: Prisma.MemberUpdateManyWithoutOrganizationNestedInput
   invitations?: Prisma.InvitationUpdateManyWithoutOrganizationNestedInput
-  billing?: Prisma.OrganizationBillingUpdateOneWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutBotsInput = {
@@ -541,7 +453,6 @@ export type OrganizationUncheckedUpdateWithoutBotsInput = {
   metadata?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   members?: Prisma.MemberUncheckedUpdateManyWithoutOrganizationNestedInput
   invitations?: Prisma.InvitationUncheckedUpdateManyWithoutOrganizationNestedInput
-  billing?: Prisma.OrganizationBillingUncheckedUpdateOneWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutMembersInput = {
@@ -553,7 +464,6 @@ export type OrganizationCreateWithoutMembersInput = {
   metadata?: string | null
   invitations?: Prisma.InvitationCreateNestedManyWithoutOrganizationInput
   bots?: Prisma.BotCreateNestedManyWithoutOrganizationInput
-  billing?: Prisma.OrganizationBillingCreateNestedOneWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutMembersInput = {
@@ -565,7 +475,6 @@ export type OrganizationUncheckedCreateWithoutMembersInput = {
   metadata?: string | null
   invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutOrganizationInput
   bots?: Prisma.BotUncheckedCreateNestedManyWithoutOrganizationInput
-  billing?: Prisma.OrganizationBillingUncheckedCreateNestedOneWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutMembersInput = {
@@ -593,7 +502,6 @@ export type OrganizationUpdateWithoutMembersInput = {
   metadata?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   invitations?: Prisma.InvitationUpdateManyWithoutOrganizationNestedInput
   bots?: Prisma.BotUpdateManyWithoutOrganizationNestedInput
-  billing?: Prisma.OrganizationBillingUpdateOneWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutMembersInput = {
@@ -605,7 +513,6 @@ export type OrganizationUncheckedUpdateWithoutMembersInput = {
   metadata?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   invitations?: Prisma.InvitationUncheckedUpdateManyWithoutOrganizationNestedInput
   bots?: Prisma.BotUncheckedUpdateManyWithoutOrganizationNestedInput
-  billing?: Prisma.OrganizationBillingUncheckedUpdateOneWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutInvitationsInput = {
@@ -617,7 +524,6 @@ export type OrganizationCreateWithoutInvitationsInput = {
   metadata?: string | null
   members?: Prisma.MemberCreateNestedManyWithoutOrganizationInput
   bots?: Prisma.BotCreateNestedManyWithoutOrganizationInput
-  billing?: Prisma.OrganizationBillingCreateNestedOneWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutInvitationsInput = {
@@ -629,7 +535,6 @@ export type OrganizationUncheckedCreateWithoutInvitationsInput = {
   metadata?: string | null
   members?: Prisma.MemberUncheckedCreateNestedManyWithoutOrganizationInput
   bots?: Prisma.BotUncheckedCreateNestedManyWithoutOrganizationInput
-  billing?: Prisma.OrganizationBillingUncheckedCreateNestedOneWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutInvitationsInput = {
@@ -657,7 +562,6 @@ export type OrganizationUpdateWithoutInvitationsInput = {
   metadata?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   members?: Prisma.MemberUpdateManyWithoutOrganizationNestedInput
   bots?: Prisma.BotUpdateManyWithoutOrganizationNestedInput
-  billing?: Prisma.OrganizationBillingUpdateOneWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutInvitationsInput = {
@@ -669,7 +573,6 @@ export type OrganizationUncheckedUpdateWithoutInvitationsInput = {
   metadata?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   members?: Prisma.MemberUncheckedUpdateManyWithoutOrganizationNestedInput
   bots?: Prisma.BotUncheckedUpdateManyWithoutOrganizationNestedInput
-  billing?: Prisma.OrganizationBillingUncheckedUpdateOneWithoutOrganizationNestedInput
 }
 
 
@@ -731,7 +634,6 @@ export type OrganizationSelect<ExtArgs extends runtime.Types.Extensions.Internal
   members?: boolean | Prisma.Organization$membersArgs<ExtArgs>
   invitations?: boolean | Prisma.Organization$invitationsArgs<ExtArgs>
   bots?: boolean | Prisma.Organization$botsArgs<ExtArgs>
-  billing?: boolean | Prisma.Organization$billingArgs<ExtArgs>
   _count?: boolean | Prisma.OrganizationCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["organization"]>
 
@@ -767,7 +669,6 @@ export type OrganizationInclude<ExtArgs extends runtime.Types.Extensions.Interna
   members?: boolean | Prisma.Organization$membersArgs<ExtArgs>
   invitations?: boolean | Prisma.Organization$invitationsArgs<ExtArgs>
   bots?: boolean | Prisma.Organization$botsArgs<ExtArgs>
-  billing?: boolean | Prisma.Organization$billingArgs<ExtArgs>
   _count?: boolean | Prisma.OrganizationCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type OrganizationIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -779,7 +680,6 @@ export type $OrganizationPayload<ExtArgs extends runtime.Types.Extensions.Intern
     members: Prisma.$MemberPayload<ExtArgs>[]
     invitations: Prisma.$InvitationPayload<ExtArgs>[]
     bots: Prisma.$BotPayload<ExtArgs>[]
-    billing: Prisma.$OrganizationBillingPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1185,7 +1085,6 @@ export interface Prisma__OrganizationClient<T, Null = never, ExtArgs extends run
   members<T extends Prisma.Organization$membersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$membersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MemberPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   invitations<T extends Prisma.Organization$invitationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$invitationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvitationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   bots<T extends Prisma.Organization$botsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$botsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BotPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  billing<T extends Prisma.Organization$billingArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$billingArgs<ExtArgs>>): Prisma.Prisma__OrganizationBillingClient<runtime.Types.Result.GetResult<Prisma.$OrganizationBillingPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1683,25 +1582,6 @@ export type Organization$botsArgs<ExtArgs extends runtime.Types.Extensions.Inter
   take?: number
   skip?: number
   distinct?: Prisma.BotScalarFieldEnum | Prisma.BotScalarFieldEnum[]
-}
-
-/**
- * Organization.billing
- */
-export type Organization$billingArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the OrganizationBilling
-   */
-  select?: Prisma.OrganizationBillingSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the OrganizationBilling
-   */
-  omit?: Prisma.OrganizationBillingOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.OrganizationBillingInclude<ExtArgs> | null
-  where?: Prisma.OrganizationBillingWhereInput
 }
 
 /**

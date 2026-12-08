@@ -4,7 +4,6 @@ import { BotRepository } from '../repositories/bot-repository';
 import { Bot, type BotPersonality } from '../../enterprise/entities/bot';
 import type { UniqueEntityId } from '@/core/entities/unique-entity-id';
 import { BotAlreadyExistsError } from './errors/bot-already-exists-error';
-import { QuotaService } from '../billing/quota-service';
 
 export interface CreateBotRequest {
   orgId: UniqueEntityId;
@@ -19,10 +18,7 @@ type CreateBotResponse = Either<BotAlreadyExistsError, { bot: Bot }>;
 
 @Injectable()
 export class CreateBotUseCase {
-  constructor(
-    private readonly bots: BotRepository,
-    private readonly quotas: QuotaService,
-  ) {}
+  constructor(private readonly bots: BotRepository) {}
 
   async execute({
     orgId,
@@ -32,9 +28,6 @@ export class CreateBotUseCase {
     language,
     systemMessage,
   }: CreateBotRequest): Promise<CreateBotResponse> {
-    const effectivePlan = await this.quotas.assertCanCreateBot(
-      orgId.toString(),
-    );
     const bot = Bot.create({
       orgId,
       name: name.trim(),
@@ -53,11 +46,7 @@ export class CreateBotUseCase {
       return left(new BotAlreadyExistsError());
     }
 
-    if (effectivePlan && this.bots.createWithQuota) {
-      await this.bots.createWithQuota(bot, effectivePlan.limits.maxBots);
-    } else {
-      await this.bots.create(bot);
-    }
+    await this.bots.create(bot);
 
     return right({ bot });
   }

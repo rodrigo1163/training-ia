@@ -11,7 +11,6 @@ import { DocumentRepository } from '../repositories/document-repository';
 import { Uploader } from '../storage/uploader';
 import { InvalidDocumentSizeError } from './errors/invalid-document-size-error';
 import { InvalidDocumentTypeError } from './errors/invalid-document-type-error';
-import { QuotaService } from '../billing/quota-service';
 
 const SUPPORTED_FILE_TYPES_REGEX =
   /^(application\/(pdf|msword|octet-stream|x-cfb)|application\/vnd\.openxmlformats-officedocument\.wordprocessingml\.document|text\/plain)$/;
@@ -38,7 +37,6 @@ export class UploadBotFileUseCase {
     private readonly documentsRepository: DocumentRepository,
     private readonly uploader: Uploader,
     private readonly botsRepository: BotRepository,
-    private readonly quotas: QuotaService,
   ) {}
 
   async execute({
@@ -97,15 +95,8 @@ export class UploadBotFileUseCase {
 
     document.startProcessing();
 
-    const operation = async () => {
-      await this.uploader.upload({ key: storageKey, contentType, body });
-      await this.documentsRepository.create(document);
-    };
-    await this.quotas.withSourceReservation({
-      orgId: orgId.toString(),
-      storageKeys: [storageKey],
-      operation,
-    });
+    await this.uploader.upload({ key: storageKey, contentType, body });
+    await this.documentsRepository.create(document);
 
     return right({ document });
   }

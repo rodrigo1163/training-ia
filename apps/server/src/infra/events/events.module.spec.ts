@@ -6,7 +6,6 @@ import { Document } from '@/domain/enterprise/entities/document';
 import { OnDocumentProcessingRequested } from '@/domain/application/subscribers/on-document-processing-requested';
 import { RabbitMqService } from '@/infra/messaging/rabbitmq/rabbitmq.service';
 import { RedisService } from '@/infra/messaging/redis/redis.service';
-import { RedisBillingEventHub } from '@/infra/messaging/redis/redis-billing-event-hub';
 import { RedisDocumentStatusEventHub } from '@/infra/messaging/redis/redis-document-status-event-hub';
 
 describe('EventsModule', () => {
@@ -58,8 +57,6 @@ describe('EventsModule', () => {
       .overrideProvider(RabbitMqService)
       .useValue({})
       .overrideProvider(RedisService)
-      .useValue({})
-      .overrideProvider(RedisBillingEventHub)
       .useValue({})
       .overrideProvider(RedisDocumentStatusEventHub)
       .useValue({})

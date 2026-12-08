@@ -14,7 +14,6 @@ import { DeleteBotController } from './controllers/delete-bot.controller';
 import { DeleteDataController } from './controllers/delete-data.controller';
 import { DeleteManyDataController } from './controllers/delete-many-data.controller';
 import { DocumentStatusEventsController } from './controllers/document-status-events.controller';
-import { BillingEventsController } from './controllers/billing-events.controller';
 import { EditBotController } from './controllers/edit-bot.controller';
 import { EditBotChatConfigController } from './controllers/edit-bot-chat-config.controller';
 import { EditBotDeploymentController } from './controllers/edit-bot-deployment.controller';
@@ -72,24 +71,7 @@ import { UploadBotAvatarUseCase } from '@/domain/application/use-cases/upload-bo
 import { RemoveBotAvatarUseCase } from '@/domain/application/use-cases/remove-bot-avatar';
 import { UploadUserAvatarUseCase } from '@/domain/application/use-cases/upload-user-avatar';
 import { UploadOrganizationLogoUseCase } from '@/domain/application/use-cases/upload-organization-logo';
-import { StripeModule } from '@/infra/payments/stripe/stripe.module';
 import { EnvModule } from '@/infra/env/env.module';
-import { EnvService } from '@/infra/env/env.service';
-import { BillingPolicy } from '@/domain/application/billing/billing-policy';
-import { EffectivePlanService } from '@/domain/application/billing/effective-plan-service';
-import { QuotaService } from '@/domain/application/billing/quota-service';
-import { CreateBillingCheckoutUseCase } from '@/domain/application/use-cases/create-billing-checkout';
-import { CreateBillingPortalUseCase } from '@/domain/application/use-cases/create-billing-portal';
-import { GetBillingUseCase } from '@/domain/application/use-cases/get-billing';
-import { HandleStripeWebhookUseCase } from '@/domain/application/use-cases/handle-stripe-webhook';
-import { GetBillingPlansUseCase } from '@/domain/application/use-cases/get-billing-plans';
-import { OrganizationOwnerGuard } from './guards/organization-owner.guard';
-import { EntitlementGuard } from './guards/entitlement.guard';
-import { CreateBillingCheckoutController } from './controllers/create-billing-checkout.controller';
-import { CreateBillingPortalController } from './controllers/create-billing-portal.controller';
-import { GetBillingController } from './controllers/get-billing.controller';
-import { GetBillingPlansController } from './controllers/get-billing-plans.controller';
-import { StripeWebhookController } from './controllers/stripe-webhook.controller';
 import { GetPublicUserAvatarUseCase } from '@/domain/application/use-cases/get-public-user-avatar';
 import { GetPublicOrganizationLogoUseCase } from '@/domain/application/use-cases/get-public-organization-logo';
 import { GetPublicChatAvatarUseCase } from '@/domain/application/use-cases/get-public-chat-avatar';
@@ -101,7 +83,6 @@ import { GetPublicChatAvatarUseCase } from '@/domain/application/use-cases/get-p
     AiModule,
     ContentModule,
     MessagingModule,
-    StripeModule,
     EnvModule,
   ],
   controllers: [
@@ -109,7 +90,6 @@ import { GetPublicChatAvatarUseCase } from '@/domain/application/use-cases/get-p
     UploadBotWebsiteController,
     FetchDataController,
     DocumentStatusEventsController,
-    BillingEventsController,
     GetDocumentDetailsController,
     GetDataFileController,
     EditDocumentTextController,
@@ -141,11 +121,6 @@ import { GetPublicChatAvatarUseCase } from '@/domain/application/use-cases/get-p
     GetPublicUserAvatarController,
     UploadOrganizationLogoController,
     GetPublicOrganizationLogoController,
-    CreateBillingCheckoutController,
-    CreateBillingPortalController,
-    GetBillingController,
-    GetBillingPlansController,
-    StripeWebhookController,
   ],
   providers: [
     UploadBotFileUseCase,
@@ -180,25 +155,9 @@ import { GetPublicChatAvatarUseCase } from '@/domain/application/use-cases/get-p
     GetBotQuestionWeekdaysUseCase,
     GetBotQuestionTimelineUseCase,
     OrganizationGuard,
-    OrganizationOwnerGuard,
-    EntitlementGuard,
-    EffectivePlanService,
-    QuotaService,
-    CreateBillingCheckoutUseCase,
-    CreateBillingPortalUseCase,
-    GetBillingUseCase,
-    HandleStripeWebhookUseCase,
-    GetBillingPlansUseCase,
     GetPublicUserAvatarUseCase,
     GetPublicOrganizationLogoUseCase,
     GetPublicChatAvatarUseCase,
-    {
-      provide: BillingPolicy,
-      inject: [EnvService],
-      useFactory: (env: EnvService) => ({
-        pastDueGraceDays: env.get('STRIPE_PAST_DUE_GRACE_DAYS'),
-      }),
-    },
   ],
 })
 export class HttpModule {}

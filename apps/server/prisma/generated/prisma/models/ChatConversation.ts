@@ -466,6 +466,14 @@ export type ChatConversationUncheckedUpdateManyWithoutDeploymentNestedInput = {
   deleteMany?: Prisma.ChatConversationScalarWhereInput | Prisma.ChatConversationScalarWhereInput[]
 }
 
+export type IntFieldUpdateOperationsInput = {
+  set?: number
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
+}
+
 export type ChatConversationCreateNestedOneWithoutStarterQuestionUsagesInput = {
   create?: Prisma.XOR<Prisma.ChatConversationCreateWithoutStarterQuestionUsagesInput, Prisma.ChatConversationUncheckedCreateWithoutStarterQuestionUsagesInput>
   connectOrCreate?: Prisma.ChatConversationCreateOrConnectWithoutStarterQuestionUsagesInput

@@ -21,12 +21,10 @@ export class PrismaKnowledgeRetriever implements KnowledgeRetriever {
     botId,
     query,
     limit: requestedLimit,
-    documentIds,
   }: {
     botId: string;
     query: string;
     limit?: number;
-    documentIds?: string[];
   }): Promise<KnowledgeChunk[]> {
     const embedding = await this.embeddings.embedQuery(query);
     if (
@@ -42,7 +40,6 @@ export class PrismaKnowledgeRetriever implements KnowledgeRetriever {
       embedding,
       model: OPENROUTER_EMBEDDING_MODEL,
       limit,
-      documentIds,
     });
 
     return knowledgeChunks;

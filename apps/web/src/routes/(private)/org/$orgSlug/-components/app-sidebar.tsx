@@ -2,9 +2,8 @@ import type { ComponentProps } from "react";
 import { Link, getRouteApi, useMatchRoute } from "@tanstack/react-router";
 
 import { OrganizationSwitcher } from "./organization-switcher";
-import { SubscriptionSummary } from "./subscription-summary";
 import { cn } from "@/lib/utils";
-import { CreditCardIcon, Settings2Icon } from "lucide-react";
+import { Settings2Icon } from "lucide-react";
 import {
   Sidebar,
   SidebarContent,
@@ -39,11 +38,6 @@ const navSecondary = [
   {
     title: "Configurações",
     items: [
-      {
-        title: "Billing",
-        to: "/org/$orgSlug/billing" as const,
-        icon: CreditCardIcon,
-      },
       {
         title: "Organização",
         to: "/org/$orgSlug/settings" as const,
@@ -125,9 +119,6 @@ export function AppSidebar({ ...props }: ComponentProps<typeof Sidebar>) {
               </SidebarGroupContent>
             </SidebarGroup>
           ))}
-          <SidebarGroup>
-            <SubscriptionSummary orgSlug={orgSlug} />
-          </SidebarGroup>
         </div>
       </SidebarContent>
     </Sidebar>
