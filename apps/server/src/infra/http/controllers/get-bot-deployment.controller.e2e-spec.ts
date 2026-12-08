@@ -60,4 +60,21 @@ describe('Get bot deployment (E2E)', () => {
       },
     });
   });
+
+  test('[GET] /organization/:orgSlug/bots/:botSlug/deployment without a publication', async () => {
+    const auth = await createAuthenticatedTestContext(app);
+
+    await botFactory.makePrismaBot({
+      orgId: new UniqueEntityId(auth.organization.id),
+      name: 'Unpublished Bot',
+    });
+
+    const response = await auth.agent
+      .get(
+        `/organization/${auth.organization.slug}/bots/unpublished-bot/deployment`,
+      )
+      .expect(200);
+
+    expect(response.body).toEqual({ deployment: null });
+  });
 });

@@ -14,7 +14,7 @@ interface GetBotDeploymentUseCaseRequest {
 type GetBotDeploymentUseCaseResponse = Either<
   ResourceNotFoundError,
   {
-    deployment: BotDeployment;
+    deployment: BotDeployment | null;
   }
 >;
 
@@ -37,8 +37,6 @@ export class GetBotDeploymentUseCase {
     if (!bot) return left(new ResourceNotFoundError());
 
     const deployment = await this.deployments.findByBotId(bot.id.toString());
-
-    if (!deployment) return left(new ResourceNotFoundError());
 
     return right({ deployment });
   }

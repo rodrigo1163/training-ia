@@ -16,7 +16,7 @@ import {
 @Controller('organization/:orgSlug/bots/:botSlug/deployment')
 @UseGuards(OrganizationGuard)
 export class GetBotDeploymentController {
-  constructor(private readonly getDeployment: GetBotDeploymentUseCase) {}
+  constructor(private readonly getDeployment: GetBotDeploymentUseCase) { }
 
   @Get()
   async handle(
@@ -41,8 +41,10 @@ export class GetBotDeploymentController {
       }
     }
 
-    return {
-      deployment: BotDeploymentPresenter.toHTTP(result.value.deployment),
-    };
+    const deployment = result.value.deployment
+      ? BotDeploymentPresenter.toHTTP(result.value.deployment)
+      : null;
+
+    return { deployment };
   }
 }
