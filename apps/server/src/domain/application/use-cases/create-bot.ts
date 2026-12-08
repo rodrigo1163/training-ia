@@ -22,24 +22,31 @@ export class CreateBotUseCase {
   constructor(
     private readonly bots: BotRepository,
     private readonly quotas: QuotaService,
-  ) { }
+  ) {}
 
-  async execute(request: CreateBotRequest): Promise<CreateBotResponse> {
+  async execute({
+    orgId,
+    name,
+    description,
+    personality,
+    language,
+    systemMessage,
+  }: CreateBotRequest): Promise<CreateBotResponse> {
     const effectivePlan = await this.quotas.assertCanCreateBot(
-      request.orgId.toString(),
+      orgId.toString(),
     );
     const bot = Bot.create({
-      orgId: request.orgId,
-      name: request.name.trim(),
-      description: request.description?.trim() || null,
-      personality: request.personality,
-      language: request.language?.trim() || undefined,
-      systemMessage: request.systemMessage?.trim() || null,
+      orgId,
+      name: name.trim(),
+      description: description?.trim() || null,
+      personality,
+      language: language?.trim() || undefined,
+      systemMessage: systemMessage?.trim() || null,
     });
 
     const existingBot = await this.bots.findBySlugAndOrgId(
       bot.slug.value,
-      request.orgId.toString(),
+      orgId.toString(),
     );
 
     if (existingBot) {

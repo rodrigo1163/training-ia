@@ -8,7 +8,7 @@ export class PrismaQuotaMapper {
   static periodToDomain(raw: PrismaOrganizationQuotaPeriod): QuotaPeriod {
     return {
       id: raw.id,
-      organizationId: raw.organizationId,
+      orgId: raw.organizationId,
       periodStart: raw.periodStart,
       periodEnd: raw.periodEnd,
       messagesUsed: raw.messagesUsed,
@@ -17,11 +17,16 @@ export class PrismaQuotaMapper {
 
   static periodToPrismaCreate(input: {
     id: string;
-    organizationId: string;
+    orgId: string;
     periodStart: Date;
     periodEnd: Date;
   }): Prisma.OrganizationQuotaPeriodUncheckedCreateInput {
-    return input;
+    return {
+      id: input.id,
+      organizationId: input.orgId,
+      periodStart: input.periodStart,
+      periodEnd: input.periodEnd,
+    };
   }
 
   static periodToPrismaUpdate(): Prisma.OrganizationQuotaPeriodUncheckedUpdateInput {
@@ -32,15 +37,24 @@ export class PrismaQuotaMapper {
 
   static reservationToPrismaCreate(input: {
     id: string;
-    organizationId: string;
+    orgId: string;
     quantity: number;
     storageKeys: string[];
     expiresAt: Date;
   }): Prisma.SourceQuotaReservationUncheckedCreateInput {
-    return input;
+    return {
+      id: input.id,
+      organizationId: input.orgId,
+      quantity: input.quantity,
+      storageKeys: input.storageKeys,
+      expiresAt: input.expiresAt,
+    };
   }
 
-  static reservationToPrismaUpdate(status: 'COMMITTED' | 'RELEASED', committedAt?: Date): Prisma.SourceQuotaReservationUncheckedUpdateInput {
+  static reservationToPrismaUpdate(
+    status: 'COMMITTED' | 'RELEASED',
+    committedAt?: Date,
+  ): Prisma.SourceQuotaReservationUncheckedUpdateInput {
     return {
       status,
       committedAt,

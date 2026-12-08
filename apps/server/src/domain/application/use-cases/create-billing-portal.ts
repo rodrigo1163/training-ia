@@ -6,6 +6,11 @@ import { OrganizationBillingRepository } from '../billing/billing-repository';
 import { PaymentProvider } from '../payments/payment-provider';
 import { OrganizationRepository } from '../repositories/organization-repository';
 
+export interface CreateBillingPortalRequest {
+  orgId: string;
+  orgSlug: string;
+}
+
 @Injectable()
 export class CreateBillingPortalUseCase {
   constructor(
@@ -14,10 +19,14 @@ export class CreateBillingPortalUseCase {
     private readonly organizations: OrganizationRepository,
   ) {}
 
-  async execute(
-    orgId: string,
-  ): Promise<
-    Either<ResourceNotFoundError | BillingPortalUnavailableError, { url: string }>
+  async execute({
+    orgId,
+    orgSlug,
+  }: CreateBillingPortalRequest): Promise<
+    Either<
+      ResourceNotFoundError | BillingPortalUnavailableError,
+      { url: string }
+    >
   > {
     const organization = await this.organizations.findById(orgId);
     if (!organization) {
@@ -31,7 +40,7 @@ export class CreateBillingPortalUseCase {
 
     const session = await this.payments.createPortalSession({
       customerId: current.stripeCustomerId,
-      organizationSlug: organization.slug,
+      orgSlug,
     });
 
     return right(session);

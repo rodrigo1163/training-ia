@@ -9,7 +9,7 @@ import type {
 } from '@/core/repositories/pagination-params';
 
 export interface CreateChatTurnInput {
-  organizationId?: string;
+  orgId?: string;
   monthlyMessageLimit?: number;
   botId: string;
   deploymentId: string;

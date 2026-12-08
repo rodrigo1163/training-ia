@@ -37,6 +37,11 @@ export interface BillingProjection {
   features: Awaited<ReturnType<QuotaService['getUsage']>>['plan']['features'];
 }
 
+export interface GetBillingRequest {
+  orgId: string;
+  userCanManageBilling: boolean;
+}
+
 export function toBillingEventBilling(
   projection: BillingProjection,
 ): BillingEventBilling {
@@ -76,7 +81,7 @@ export class GetBillingUseCase {
     private readonly quotas: QuotaService,
   ) {}
 
-  async execute(orgId: string, userCanManageBilling: boolean) {
+  async execute({ orgId, userCanManageBilling }: GetBillingRequest) {
     return {
       ...(await this.getProjection(orgId)),
       canManageBilling: userCanManageBilling,

@@ -25,7 +25,7 @@ export interface CheckoutSessionDetails {
 
 export interface SubscriptionSnapshot {
   provider: PaymentProviderType;
-  organizationId: string;
+  orgId: string;
   stripeCustomerId: string | null;
   stripeSubscriptionId: string | null;
   plan: BillingPlanCode | null;
@@ -42,12 +42,12 @@ export interface SubscriptionSnapshot {
 
 export abstract class OrganizationBillingRepository {
   abstract ensureForOrganization(
-    organizationId: string,
+    orgId: string,
     anchorAt?: Date,
   ): Promise<OrganizationBilling>;
 
   abstract findByOrganizationId(
-    organizationId: string,
+    orgId: string,
   ): Promise<OrganizationBilling | null>;
 
   abstract findByStripeCustomerId(
@@ -59,7 +59,7 @@ export abstract class OrganizationBillingRepository {
   ): Promise<OrganizationBilling | null>;
 
   abstract reserveCheckoutIntent(input: {
-    organizationId: string;
+    orgId: string;
     provider: PaymentProviderType;
     plan: BillingPlanCode;
     interval: BillingInterval;
@@ -68,12 +68,12 @@ export abstract class OrganizationBillingRepository {
   }): Promise<CheckoutIntentReservation>;
 
   abstract attachCheckoutSession(
-    organizationId: string,
+    orgId: string,
     details: CheckoutSessionDetails,
   ): Promise<void>;
 
   abstract markCheckoutCompleted(
-    organizationId: string,
+    orgId: string,
     stripeCustomerId: string,
     stripeSubscriptionId: string,
   ): Promise<void>;
@@ -83,7 +83,7 @@ export abstract class OrganizationBillingRepository {
   ): Promise<OrganizationBilling>;
 
   abstract updateCustomerId(
-    organizationId: string,
+    orgId: string,
     stripeCustomerId: string,
   ): Promise<void>;
 }

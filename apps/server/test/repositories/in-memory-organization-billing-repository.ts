@@ -15,22 +15,22 @@ import { UniqueEntityId } from '../../src/core/entities/unique-entity-id';
 export class InMemoryOrganizationBillingRepository extends OrganizationBillingRepository {
   readonly items = new Map<string, OrganizationBilling>();
   readonly checkoutReservations: Array<{
-    organizationId: string;
+    orgId: string;
     plan: BillingPlanCode;
     interval: BillingInterval;
     now: Date;
     expiresAt: Date;
   }> = [];
   readonly attachedSessions: Array<{
-    organizationId: string;
+    orgId: string;
     details: CheckoutSessionDetails;
   }> = [];
   readonly updatedCustomers: Array<{
-    organizationId: string;
+    orgId: string;
     customerId: string;
   }> = [];
   readonly completedCheckouts: Array<{
-    organizationId: string;
+    orgId: string;
     customerId: string;
     subscriptionId: string;
   }> = [];
@@ -45,20 +45,20 @@ export class InMemoryOrganizationBillingRepository extends OrganizationBillingRe
     existingSessionUrl: null,
   };
 
-  async ensureForOrganization(organizationId: string, anchorAt?: Date) {
-    let billing = this.items.get(organizationId);
+  async ensureForOrganization(orgId: string, anchorAt?: Date) {
+    let billing = this.items.get(orgId);
     if (!billing) {
       billing = makeOrganizationBilling({
-        organizationId: new UniqueEntityId(organizationId),
+        organizationId: new UniqueEntityId(orgId),
         quotaAnchorAt: anchorAt ?? new Date('2026-01-01T00:00:00.000Z'),
       });
-      this.items.set(organizationId, billing);
+      this.items.set(orgId, billing);
     }
     return billing;
   }
 
-  async findByOrganizationId(organizationId: string) {
-    return this.items.get(organizationId) ?? null;
+  async findByOrganizationId(orgId: string) {
+    return this.items.get(orgId) ?? null;
   }
 
   async findByStripeCustomerId(stripeCustomerId: string) {
@@ -78,7 +78,7 @@ export class InMemoryOrganizationBillingRepository extends OrganizationBillingRe
   }
 
   async reserveCheckoutIntent(input: {
-    organizationId: string;
+    orgId: string;
     provider: 'stripe' | 'mercado_pago' | 'asaas';
     plan: BillingPlanCode;
     interval: BillingInterval;
@@ -94,20 +94,17 @@ export class InMemoryOrganizationBillingRepository extends OrganizationBillingRe
     };
   }
 
-  async attachCheckoutSession(
-    organizationId: string,
-    details: CheckoutSessionDetails,
-  ) {
-    this.attachedSessions.push({ organizationId, details });
+  async attachCheckoutSession(orgId: string, details: CheckoutSessionDetails) {
+    this.attachedSessions.push({ orgId, details });
   }
 
   async markCheckoutCompleted(
-    organizationId: string,
+    orgId: string,
     stripeCustomerId: string,
     stripeSubscriptionId: string,
   ) {
     this.completedCheckouts.push({
-      organizationId,
+      orgId,
       customerId: stripeCustomerId,
       subscriptionId: stripeSubscriptionId,
     });
@@ -115,12 +112,12 @@ export class InMemoryOrganizationBillingRepository extends OrganizationBillingRe
 
   async applySubscriptionSnapshot(snapshot: SubscriptionSnapshot) {
     this.appliedSnapshots.push(snapshot);
-    return this.ensureForOrganization(snapshot.organizationId);
+    return this.ensureForOrganization(snapshot.orgId);
   }
 
-  async updateCustomerId(organizationId: string, stripeCustomerId: string) {
+  async updateCustomerId(orgId: string, stripeCustomerId: string) {
     this.updatedCustomers.push({
-      organizationId,
+      orgId,
       customerId: stripeCustomerId,
     });
   }

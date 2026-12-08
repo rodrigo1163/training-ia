@@ -4,13 +4,19 @@ import { RedisBillingEventHub } from './redis-billing-event-hub';
 
 describe('RedisBillingEventHub', () => {
   it('delivers valid events only to listeners of the matching organization', async () => {
-    const messageHandlers: Array<(channel: string, payload: string) => void> = [];
+    const messageHandlers: Array<(channel: string, payload: string) => void> =
+      [];
     const redis = {
       subscriber: {
         subscribe: vi.fn(),
-        on: vi.fn((_event: string, handler: (channel: string, payload: string) => void) => {
-          messageHandlers.push(handler);
-        }),
+        on: vi.fn(
+          (
+            _event: string,
+            handler: (channel: string, payload: string) => void,
+          ) => {
+            messageHandlers.push(handler);
+          },
+        ),
         off: vi.fn(),
       },
     };
@@ -37,9 +43,17 @@ describe('RedisBillingEventHub', () => {
     const redis = {
       subscriber: {
         subscribe: vi.fn(),
-        on: vi.fn((_event: string, callback: (channel: string, payload: string) => void) => {
-          callback('billing.updated', JSON.stringify({ type: 'billing.updated' }));
-        }),
+        on: vi.fn(
+          (
+            _event: string,
+            callback: (channel: string, payload: string) => void,
+          ) => {
+            callback(
+              'billing.updated',
+              JSON.stringify({ type: 'billing.updated' }),
+            );
+          },
+        ),
         off: vi.fn(),
       },
     };
@@ -52,11 +66,11 @@ describe('RedisBillingEventHub', () => {
   });
 });
 
-function makeEvent(organizationId: string) {
+function makeEvent(orgId: string) {
   const date = '2026-12-01T00:00:00.000Z';
   return {
     type: 'billing.updated',
-    organizationId,
+    organizationId: orgId,
     updatedAt: date,
     billing: {
       effectivePlan: 'standard',

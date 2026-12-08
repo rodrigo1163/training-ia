@@ -23,7 +23,7 @@ export class RedisBillingEventHub
   implements OnModuleInit, OnApplicationShutdown
 {
   private readonly logger = new Logger(RedisBillingEventHub.name);
-  private readonly listenersByOrganizationId = new Map<
+  private readonly listenersByOrgId = new Map<
     string,
     Set<BillingEventListener>
   >();
@@ -37,47 +37,42 @@ export class RedisBillingEventHub
     this.redis.subscriber.on('message', this.handleMessage);
   }
 
-  subscribe(
-    organizationId: string,
-    listener: BillingEventListener,
-  ): () => void {
+  subscribe(orgId: string, listener: BillingEventListener): () => void {
     const listeners =
-      this.listenersByOrganizationId.get(organizationId) ??
-      new Set<BillingEventListener>();
+      this.listenersByOrgId.get(orgId) ?? new Set<BillingEventListener>();
 
     listeners.add(listener);
-    this.listenersByOrganizationId.set(organizationId, listeners);
+    this.listenersByOrgId.set(orgId, listeners);
 
     return () => {
       listeners.delete(listener);
 
       if (listeners.size === 0) {
-        this.listenersByOrganizationId.delete(organizationId);
+        this.listenersByOrgId.delete(orgId);
       }
     };
   }
 
   async onApplicationShutdown(): Promise<void> {
     this.redis.subscriber.off('message', this.handleMessage);
-    this.listenersByOrganizationId.clear();
+    this.listenersByOrgId.clear();
   }
 
-  private readonly handleMessage = (
-    channel: string,
-    payload: string,
-  ): void => {
+  private readonly handleMessage = (channel: string, payload: string): void => {
     if (channel !== BILLING_UPDATED_CHANNEL) {
       return;
     }
 
-    const parsedEvent = billingEventSchema.safeParse(this.parsePayload(payload));
+    const parsedEvent = billingEventSchema.safeParse(
+      this.parsePayload(payload),
+    );
 
     if (!parsedEvent.success) {
       this.logger.warn('Discarding an invalid billing event');
       return;
     }
 
-    const listeners = this.listenersByOrganizationId.get(
+    const listeners = this.listenersByOrgId.get(
       parsedEvent.data.organizationId,
     );
 

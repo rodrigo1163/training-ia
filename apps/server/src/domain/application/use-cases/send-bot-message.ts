@@ -133,8 +133,7 @@ export class SendBotMessageUseCase {
 
     const normalizedOrigin = this.normalizeOrigin(origin);
     const isOriginAllowed =
-      normalizedOrigin !== null &&
-      deployment.isOriginAllowed(normalizedOrigin);
+      normalizedOrigin !== null && deployment.isOriginAllowed(normalizedOrigin);
 
     if (!isOriginAllowed) {
       return left(new OriginNotAllowedError());
@@ -179,20 +178,26 @@ export class SendBotMessageUseCase {
       ? await this.effectivePlans.resolve(bot.orgId.toString())
       : null;
     if (effectivePlan) {
-      const organizationBots = await this.bots.findManyByOrgId(bot.orgId.toString());
+      const organizationBots = await this.bots.findManyByOrgId(
+        bot.orgId.toString(),
+      );
       const eligibleBots = organizationBots
-        .sort((leftBot, rightBot) => leftBot.createdAt.getTime() - rightBot.createdAt.getTime())
+        .sort(
+          (leftBot, rightBot) =>
+            leftBot.createdAt.getTime() - rightBot.createdAt.getTime(),
+        )
         .slice(0, effectivePlan.limits.maxBots);
       if (!eligibleBots.some((eligibleBot) => eligibleBot.id.equals(bot.id))) {
         return left(new PublicChatNotFoundError());
       }
     }
-    const eligibleDocumentIds = effectivePlan && this.documents?.findOldestIdsByOrganizationId
-      ? await this.documents.findOldestIdsByOrganizationId(
-          bot.orgId.toString(),
-          effectivePlan.limits.maxSources,
-        )
-      : undefined;
+    const eligibleDocumentIds =
+      effectivePlan && this.documents?.findOldestIdsByOrgId
+        ? await this.documents.findOldestIdsByOrgId(
+            bot.orgId.toString(),
+            effectivePlan.limits.maxSources,
+          )
+        : undefined;
 
     let turn;
 
@@ -202,7 +207,7 @@ export class SendBotMessageUseCase {
         ...(effectivePlan
           ? {
               monthlyMessageLimit: effectivePlan.limits.monthlyMessages,
-              organizationId: bot.orgId.toString(),
+              orgId: bot.orgId.toString(),
             }
           : {}),
         deploymentId: deployment.id.toString(),

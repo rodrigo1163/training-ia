@@ -31,6 +31,11 @@ type HandleStripeWebhookResponse = Either<
   HandleStripeWebhookResult
 >;
 
+export interface HandleStripeWebhookRequest {
+  rawBody: Buffer;
+  signature: string;
+}
+
 @Injectable()
 export class HandleStripeWebhookUseCase {
   constructor(
@@ -42,10 +47,10 @@ export class HandleStripeWebhookUseCase {
     private readonly getBilling: GetBillingUseCase,
   ) {}
 
-  async execute(
-    rawBody: Buffer,
-    signature: string,
-  ): Promise<HandleStripeWebhookResponse> {
+  async execute({
+    rawBody,
+    signature,
+  }: HandleStripeWebhookRequest): Promise<HandleStripeWebhookResponse> {
     let event: PaymentEvent;
 
     try {
@@ -71,7 +76,7 @@ export class HandleStripeWebhookUseCase {
 
     try {
       const current = await this.findBilling(
-        event.organizationId,
+        event.orgId,
         event.customerId,
         event.subscriptionId,
       );
@@ -108,7 +113,7 @@ export class HandleStripeWebhookUseCase {
       await this.events.markProcessed('stripe', event.id);
 
       await this.billingEvents.publish({
-        organizationId: current.organizationId.toString(),
+        orgId: current.organizationId.toString(),
         billing: toBillingEventBilling(projection),
       });
 
@@ -124,12 +129,12 @@ export class HandleStripeWebhookUseCase {
   }
 
   private async findBilling(
-    organizationId: string | null,
+    orgId: string | null,
     customerId: string | null,
     subscriptionId: string | null,
   ) {
-    if (organizationId) {
-      return this.billing.findByOrganizationId(organizationId);
+    if (orgId) {
+      return this.billing.findByOrganizationId(orgId);
     }
     if (subscriptionId) {
       const billing =
@@ -152,7 +157,7 @@ export class HandleStripeWebhookUseCase {
     if (!subscription) {
       return {
         provider: 'stripe',
-        organizationId: current.organizationId.toString(),
+        orgId: current.organizationId.toString(),
         stripeCustomerId: event.customerId ?? current.stripeCustomerId,
         stripeSubscriptionId:
           event.subscriptionId ?? current.stripeSubscriptionId,
@@ -193,7 +198,7 @@ export class HandleStripeWebhookUseCase {
 
     return {
       provider: 'stripe' as const,
-      organizationId: current.organizationId.toString(),
+      orgId: current.organizationId.toString(),
       stripeCustomerId: subscription.customerId,
       stripeSubscriptionId: subscription.id,
       plan: isBillingPlan(subscription.plan) ? subscription.plan : null,

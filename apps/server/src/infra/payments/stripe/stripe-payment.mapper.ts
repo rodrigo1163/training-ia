@@ -7,7 +7,9 @@ import type {
 import type { StripePriceCatalog } from './stripe-price-catalog';
 
 export class StripePaymentMapper {
-  static toCheckoutSession(session: Stripe.Checkout.Session): PaymentCheckoutSession {
+  static toCheckoutSession(
+    session: Stripe.Checkout.Session,
+  ): PaymentCheckoutSession {
     if (!session.url) throw new Error('Stripe não retornou a URL do Checkout.');
     return {
       id: session.id,
@@ -24,7 +26,8 @@ export class StripePaymentMapper {
     const priceId = resourceId(item?.price) ?? null;
     const price = priceId ? catalog.identifyPrice(priceId) : null;
     const customerId = resourceId(subscription.customer);
-    if (!customerId) throw new Error('Stripe não retornou o identificador do cliente.');
+    if (!customerId)
+      throw new Error('Stripe não retornou o identificador do cliente.');
 
     return {
       id: subscription.id,
@@ -46,7 +49,8 @@ export class StripePaymentMapper {
     const metadata = asRecord(object.metadata) ?? {};
     const parent = asRecord(object.parent);
     const subscriptionDetails = asRecord(parent?.subscription_details);
-    const subscription = object.subscription ?? subscriptionDetails?.subscription;
+    const subscription =
+      object.subscription ?? subscriptionDetails?.subscription;
     const objectId = stringValue(object.id);
     const isCheckoutEvent = event.type.startsWith('checkout.session.');
     const isSubscriptionEvent = event.type.startsWith('customer.subscription.');
@@ -56,8 +60,9 @@ export class StripePaymentMapper {
       type: event.type,
       createdAt: fromUnixTimestamp(event.created),
       objectId,
-      organizationId:
-        stringValue(metadata.organizationId) ?? stringValue(object.client_reference_id),
+      orgId:
+        stringValue(metadata.organizationId) ??
+        stringValue(object.client_reference_id),
       checkoutSessionId: isCheckoutEvent ? objectId : null,
       subscriptionId:
         resourceId(subscription) ?? (isSubscriptionEvent ? objectId : null),
@@ -81,7 +86,7 @@ function resourceId(value: unknown): string | null {
 
 function asRecord(value: unknown): Record<string, unknown> | null {
   return typeof value === 'object' && value !== null
-    ? value as Record<string, unknown>
+    ? (value as Record<string, unknown>)
     : null;
 }
 

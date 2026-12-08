@@ -4,22 +4,10 @@ import {
   BillingTrialAlreadyUsedError,
 } from '../billing/errors';
 import { makeOrganizationBilling } from '../../../../test/factories/make-organization-billing';
-import { makeOrganization } from '../../../../test/factories/make-organization';
+import { makeOrganizations } from '../../../../test/factories/make-organization';
 import { InMemoryOrganizationBillingRepository } from '../../../../test/repositories/in-memory-organization-billing-repository';
-import { InMemoryOrganizationRepository } from '../../../../test/repositories/in-memory-organization-repository';
 import { FakePaymentProvider } from '../../../../test/stubs/fake-payment-provider';
 import { CreateBillingCheckoutUseCase } from './create-billing-checkout';
-
-function makeOrganizations() {
-  const organizations = new InMemoryOrganizationRepository();
-  organizations.items.push(
-    makeOrganization(
-      { slug: 'organization-1' },
-      new UniqueEntityId('org-1'),
-    ),
-  );
-  return organizations;
-}
 
 describe('CreateBillingCheckoutUseCase', () => {
   it('rejects checkout when the organization already has a manageable subscription', async () => {
@@ -41,6 +29,7 @@ describe('CreateBillingCheckoutUseCase', () => {
       organizations,
     ).execute({
       orgId: 'org-1',
+      orgSlug: 'organization-1',
       plan: 'basic',
       interval: 'month',
     });
@@ -70,6 +59,7 @@ describe('CreateBillingCheckoutUseCase', () => {
       organizations,
     ).execute({
       orgId: 'org-1',
+      orgSlug: 'organization-1',
       plan: 'basic',
       interval: 'month',
     });
@@ -95,6 +85,7 @@ describe('CreateBillingCheckoutUseCase', () => {
       organizations,
     ).execute({
       orgId: 'org-1',
+      orgSlug: 'organization-1',
       plan: 'standard',
       interval: 'year',
     });
@@ -104,17 +95,17 @@ describe('CreateBillingCheckoutUseCase', () => {
       url: payments.checkoutSession.url,
       reused: false,
     });
-    expect(payments.createdCustomers).toEqual([{ organizationId: 'org-1' }]);
+    expect(payments.createdCustomers).toEqual([{ orgId: 'org-1' }]);
     expect(billing.updatedCustomers).toEqual([
-      { organizationId: 'org-1', customerId: 'customer-created' },
+      { orgId: 'org-1', customerId: 'customer-created' },
     ]);
     expect(payments.checkoutSessions).toEqual([
       {
         customerId: 'customer-created',
         plan: 'standard',
         interval: 'year',
-        organizationId: 'org-1',
-        organizationSlug: 'organization-1',
+        orgId: 'org-1',
+        orgSlug: 'organization-1',
         intentId: 'intent-1',
         trialDays: null,
         idempotencyKey: 'checkout:org-1:intent-1',
@@ -122,7 +113,7 @@ describe('CreateBillingCheckoutUseCase', () => {
     ]);
     expect(billing.attachedSessions).toEqual([
       {
-        organizationId: 'org-1',
+        orgId: 'org-1',
         details: {
           intentId: 'intent-1',
           sessionId: payments.checkoutSession.id,
@@ -144,6 +135,7 @@ describe('CreateBillingCheckoutUseCase', () => {
       organizations,
     ).execute({
       orgId: 'org-1',
+      orgSlug: 'organization-1',
       plan: 'basic',
       interval: 'month',
     });
@@ -169,6 +161,7 @@ describe('CreateBillingCheckoutUseCase', () => {
       organizations,
     ).execute({
       orgId: 'org-1',
+      orgSlug: 'organization-1',
       plan: 'basic',
       interval: 'month',
     });

@@ -1,8 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { Prisma } from '../../../../../prisma/generated/prisma/client';
-import {
-  PaymentProviderType as PrismaPaymentProviderType,
-} from '../../../../../prisma/generated/prisma/enums';
+import { PaymentProviderType as PrismaPaymentProviderType } from '../../../../../prisma/generated/prisma/enums';
 import { UniqueEntityId } from '@/core/entities/unique-entity-id';
 import type {
   BillingInterval,
@@ -27,17 +25,17 @@ export class PrismaOrganizationBillingRepository extends OrganizationBillingRepo
     super();
   }
 
-  async ensureForOrganization(organizationId: string, anchorAt = new Date()) {
+  async ensureForOrganization(orgId: string, anchorAt = new Date()) {
     const existing = await this.prisma.organizationBilling.findUnique({
-      where: { organizationId },
+      where: { organizationId: orgId },
     });
 
     if (existing) return PrismaOrganizationBillingMapper.toDomain(existing);
 
     const created = await this.prisma.organizationBilling.upsert({
-      where: { organizationId },
+      where: { organizationId: orgId },
       create: PrismaOrganizationBillingMapper.toPrismaCreate({
-        organizationId,
+        orgId,
         anchorAt,
       }),
       update: {},
@@ -46,9 +44,9 @@ export class PrismaOrganizationBillingRepository extends OrganizationBillingRepo
     return PrismaOrganizationBillingMapper.toDomain(created);
   }
 
-  async findByOrganizationId(organizationId: string) {
+  async findByOrganizationId(orgId: string) {
     const billing = await this.prisma.organizationBilling.findUnique({
-      where: { organizationId },
+      where: { organizationId: orgId },
     });
 
     if (!billing) {
@@ -93,26 +91,28 @@ export class PrismaOrganizationBillingRepository extends OrganizationBillingRepo
   }
 
   async reserveCheckoutIntent(input: {
-    organizationId: string;
+    orgId: string;
     provider: DomainPaymentProviderType;
     plan: BillingPlanCode;
     interval: BillingInterval;
     now: Date;
     expiresAt: Date;
   }): Promise<CheckoutIntentReservation> {
-    await this.ensureForOrganization(input.organizationId, input.now);
+    await this.ensureForOrganization(input.orgId, input.now);
     const schema = this.prisma.databaseSchema ?? 'public';
     const billingTable = Prisma.raw(
       `"${schema.replaceAll('"', '""')}"."organization_billing"`,
     );
     return this.prisma.$transaction(async (transaction) => {
-      const rows = await transaction.$queryRaw<PrismaCheckoutIntentRow[]>(Prisma.sql`
+      const rows = await transaction.$queryRaw<
+        PrismaCheckoutIntentRow[]
+      >(Prisma.sql`
         SELECT "id", "activeCheckoutIntentId", "activeCheckoutExternalId", "activeCheckoutProvider",
           "activeCheckoutUrl", "activeCheckoutExpiresAt", "activeCheckoutStatus",
           "activeCheckoutPlan", "activeCheckoutInterval", "activeCheckoutIncludeTrial",
           "trialUsedAt"
         FROM ${billingTable}
-        WHERE "organizationId" = ${input.organizationId}
+        WHERE "organizationId" = ${input.orgId}
         FOR UPDATE
       `);
 
@@ -136,7 +136,7 @@ export class PrismaOrganizationBillingRepository extends OrganizationBillingRepo
       const intentId = new UniqueEntityId().toString();
       const includeTrial = current.trialUsedAt === null;
       await transaction.organizationBilling.update({
-        where: { organizationId: input.organizationId },
+        where: { organizationId: input.orgId },
         data: PrismaOrganizationBillingMapper.checkoutIntentToPrismaUpdate({
           intentId,
           provider: input.provider,
@@ -159,26 +159,25 @@ export class PrismaOrganizationBillingRepository extends OrganizationBillingRepo
     });
   }
 
-  async attachCheckoutSession(
-    organizationId: string,
-    details: CheckoutSessionDetails,
-  ) {
+  async attachCheckoutSession(orgId: string, details: CheckoutSessionDetails) {
     await this.prisma.organizationBilling.updateMany({
       where: {
-        organizationId,
+        organizationId: orgId,
         activeCheckoutIntentId: details.intentId,
       },
-      data: PrismaOrganizationBillingMapper.attachCheckoutSessionToPrismaUpdate(details),
+      data: PrismaOrganizationBillingMapper.attachCheckoutSessionToPrismaUpdate(
+        details,
+      ),
     });
   }
 
   async markCheckoutCompleted(
-    organizationId: string,
+    orgId: string,
     stripeCustomerId: string,
     stripeSubscriptionId: string,
   ) {
     await this.prisma.organizationBilling.update({
-      where: { organizationId },
+      where: { organizationId: orgId },
       data: PrismaOrganizationBillingMapper.checkoutCompletedToPrismaUpdate({
         customerId: stripeCustomerId,
         subscriptionId: stripeSubscriptionId,
@@ -187,7 +186,7 @@ export class PrismaOrganizationBillingRepository extends OrganizationBillingRepo
   }
 
   async applySubscriptionSnapshot(snapshot: SubscriptionSnapshot) {
-    const current = await this.ensureForOrganization(snapshot.organizationId);
+    const current = await this.ensureForOrganization(snapshot.orgId);
 
     if (
       current.lastStripeEventCreatedAt !== null &&
@@ -197,7 +196,7 @@ export class PrismaOrganizationBillingRepository extends OrganizationBillingRepo
     }
 
     const updated = await this.prisma.organizationBilling.update({
-      where: { organizationId: snapshot.organizationId },
+      where: { organizationId: snapshot.orgId },
       data: PrismaOrganizationBillingMapper.subscriptionToPrismaUpdate(
         snapshot,
         current.trialUsedAt,
@@ -207,10 +206,12 @@ export class PrismaOrganizationBillingRepository extends OrganizationBillingRepo
     return PrismaOrganizationBillingMapper.toDomain(updated);
   }
 
-  async updateCustomerId(organizationId: string, stripeCustomerId: string) {
+  async updateCustomerId(orgId: string, stripeCustomerId: string) {
     await this.prisma.organizationBilling.update({
-      where: { organizationId },
-      data: PrismaOrganizationBillingMapper.customerToPrismaUpdate(stripeCustomerId),
+      where: { organizationId: orgId },
+      data: PrismaOrganizationBillingMapper.customerToPrismaUpdate(
+        stripeCustomerId,
+      ),
     });
   }
 }

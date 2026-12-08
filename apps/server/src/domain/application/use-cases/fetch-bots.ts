@@ -8,17 +8,11 @@ type Response = Either<never, { bots: Bot[] }>;
 
 @Injectable()
 export class FetchBotsUseCase {
-  constructor(
-    private readonly bots: BotRepository,
-  ) { }
+  constructor(private readonly bots: BotRepository) {}
 
-  async execute(input: {
-    orgId: UniqueEntityId;
-  }): Promise<Response> {
+  async execute({ orgId }: { orgId: UniqueEntityId }): Promise<Response> {
     return right({
-      bots: await this.bots.findManyByOrgId(
-        input.orgId.toString(),
-      ),
+      bots: await this.bots.findManyByOrgId(orgId.toString()),
     });
   }
 }

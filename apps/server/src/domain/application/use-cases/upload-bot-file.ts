@@ -102,7 +102,7 @@ export class UploadBotFileUseCase {
       await this.documentsRepository.create(document);
     };
     await this.quotas.withSourceReservation({
-      organizationId: orgId.toString(),
+      orgId: orgId.toString(),
       storageKeys: [storageKey],
       operation,
     });

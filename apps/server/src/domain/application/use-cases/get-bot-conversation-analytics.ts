@@ -23,21 +23,24 @@ export class GetBotConversationAnalyticsUseCase {
     private readonly analytics: BotAnalyticsRepository,
   ) {}
 
-  async execute(input: BotAnalyticsRequest): Promise<Response> {
-    const bot = await this.bots.findBySlugAndOrgId(
-      input.botSlug,
-      input.orgId.toString(),
-    );
+  async execute({
+    orgId,
+    botSlug,
+    from,
+    to,
+    timezone,
+  }: BotAnalyticsRequest): Promise<Response> {
+    const bot = await this.bots.findBySlugAndOrgId(botSlug, orgId.toString());
     if (!bot) return left(new ResourceNotFoundError());
 
-    const invalidQuery = validateBotAnalyticsQuery(input);
+    const invalidQuery = validateBotAnalyticsQuery({ from, to, timezone });
     if (invalidQuery) return left(invalidQuery);
 
     const conversationCount = await this.analytics.countConversations({
       botId: bot.id.toString(),
-      from: input.from,
-      to: input.to,
-      timezone: input.timezone,
+      from,
+      to,
+      timezone,
     });
 
     return right({ conversationCount });

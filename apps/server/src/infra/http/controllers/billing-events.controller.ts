@@ -16,29 +16,26 @@ import { OrganizationGuard } from '../guards/organization.guard';
 @Controller('organization/:orgSlug/billing')
 @UseGuards(OrganizationGuard)
 export class BillingEventsController {
-  constructor(private readonly billingEvents: BillingEventHub) { }
+  constructor(private readonly billingEvents: BillingEventHub) {}
 
   @Sse('events')
   handle(
     @Param('orgSlug') _orgSlug: string,
     @OrganizationMemberContext() organizationMember: OrganizationMember,
   ): Observable<MessageEvent> {
-    const organizationId = organizationMember.orgId.toString();
+    const orgId = organizationMember.orgId.toString();
 
     return new Observable<MessageEvent>((subscriber) => {
-      const unsubscribe = this.billingEvents.subscribe(
-        organizationId,
-        (event) => {
-          subscriber.next({
-            type: event.type,
-            data: event,
-          });
-        },
-      );
+      const unsubscribe = this.billingEvents.subscribe(orgId, (event) => {
+        subscriber.next({
+          type: event.type,
+          data: event,
+        });
+      });
 
       subscriber.next({
         type: 'connected',
-        data: { organizationId },
+        data: { organizationId: orgId },
       });
 
       const heartbeat = setInterval(() => {

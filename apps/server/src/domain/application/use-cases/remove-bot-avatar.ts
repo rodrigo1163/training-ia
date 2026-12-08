@@ -15,14 +15,14 @@ export class RemoveBotAvatarUseCase {
     private readonly uploader: Uploader,
   ) {}
 
-  async execute(input: {
+  async execute({
+    orgId,
+    botSlug,
+  }: {
     orgId: UniqueEntityId;
     botSlug: string;
   }): Promise<RemoveBotAvatarResponse> {
-    const bot = await this.bots.findBySlugAndOrgId(
-      input.botSlug,
-      input.orgId.toString(),
-    );
+    const bot = await this.bots.findBySlugAndOrgId(botSlug, orgId.toString());
     if (!bot) return left(new ResourceNotFoundError());
 
     const previousStorageKey = bot.chatConfig.avatarStorageKey;

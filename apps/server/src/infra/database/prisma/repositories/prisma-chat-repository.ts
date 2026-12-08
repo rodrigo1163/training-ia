@@ -156,10 +156,10 @@ export class PrismaChatRepository implements ChatRepository {
         throw new ChatDailyMessageLimitReachedError();
       }
 
-      if (input.organizationId && input.monthlyMessageLimit !== undefined) {
+      if (input.orgId && input.monthlyMessageLimit !== undefined) {
         await this.incrementMonthlyUsage(
           tx,
-          input.organizationId,
+          input.orgId,
           now,
           input.monthlyMessageLimit,
         );
@@ -304,21 +304,21 @@ export class PrismaChatRepository implements ChatRepository {
 
   private async incrementMonthlyUsage(
     tx: Prisma.TransactionClient,
-    organizationId: string,
+    orgId: string,
     now: Date,
     limit: number,
   ) {
     const billing = await tx.organizationBilling.upsert({
-      where: { organizationId },
+      where: { organizationId: orgId },
       create: PrismaOrganizationBillingMapper.toPrismaCreate({
-        organizationId,
+        orgId,
         anchorAt: now,
       }),
       update: {},
     });
 
     let period = await tx.organizationQuotaPeriod.findFirst({
-      where: { organizationId },
+      where: { organizationId: orgId },
       orderBy: { periodEnd: 'desc' },
     });
     let start = period?.periodStart ?? billing.quotaAnchorAt;
@@ -330,14 +330,14 @@ export class PrismaChatRepository implements ChatRepository {
       period = await tx.organizationQuotaPeriod.upsert({
         where: {
           organizationId_periodStart_periodEnd: {
-            organizationId,
+            organizationId: orgId,
             periodStart: start,
             periodEnd: end,
           },
         },
         create: PrismaQuotaMapper.periodToPrismaCreate({
           id: randomUUID(),
-          organizationId,
+          orgId,
           periodStart: start,
           periodEnd: end,
         }),
@@ -348,14 +348,14 @@ export class PrismaChatRepository implements ChatRepository {
     period ??= await tx.organizationQuotaPeriod.upsert({
       where: {
         organizationId_periodStart_periodEnd: {
-          organizationId,
+          organizationId: orgId,
           periodStart: start,
           periodEnd: end,
         },
       },
       create: PrismaQuotaMapper.periodToPrismaCreate({
         id: randomUUID(),
-        organizationId,
+        orgId,
         periodStart: start,
         periodEnd: end,
       }),
@@ -409,11 +409,13 @@ export class PrismaChatRepository implements ChatRepository {
       });
       if (input.citations.length > 0) {
         await tx.chatMessageCitation.createMany({
-          data: input.citations.map((citation) => PrismaChatMapper.citationToPrismaCreate({
-            id: randomUUID(),
-            messageId: input.assistantMessageId,
-            ...citation,
-          })),
+          data: input.citations.map((citation) =>
+            PrismaChatMapper.citationToPrismaCreate({
+              id: randomUUID(),
+              messageId: input.assistantMessageId,
+              ...citation,
+            }),
+          ),
         });
       }
     });
@@ -454,13 +456,15 @@ function quotaMonthEnd(start: Date, anchorDay: number): Date {
   const year = start.getUTCFullYear();
   const month = start.getUTCMonth() + 1;
   const lastDay = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
-  return new Date(Date.UTC(
-    year,
-    month,
-    Math.min(anchorDay, lastDay),
-    start.getUTCHours(),
-    start.getUTCMinutes(),
-    start.getUTCSeconds(),
-    start.getUTCMilliseconds(),
-  ));
+  return new Date(
+    Date.UTC(
+      year,
+      month,
+      Math.min(anchorDay, lastDay),
+      start.getUTCHours(),
+      start.getUTCMinutes(),
+      start.getUTCSeconds(),
+      start.getUTCMilliseconds(),
+    ),
+  );
 }

@@ -1,6 +1,6 @@
 export interface QuotaPeriod {
   id: string;
-  organizationId: string;
+  orgId: string;
   periodStart: Date;
   periodEnd: Date;
   messagesUsed: number;
@@ -8,25 +8,25 @@ export interface QuotaPeriod {
 
 export abstract class QuotaRepository {
   abstract getCurrentMessagePeriod(
-    organizationId: string,
+    orgId: string,
     now: Date,
   ): Promise<QuotaPeriod>;
 
   abstract reserveMessage(
-    organizationId: string,
+    orgId: string,
     now: Date,
     limit: number,
     clientMessageId: string,
   ): Promise<QuotaPeriod>;
 
-  abstract countBots(organizationId: string): Promise<number>;
+  abstract countBots(orgId: string): Promise<number>;
 
-  abstract countSources(organizationId: string): Promise<number>;
+  abstract countSources(orgId: string): Promise<number>;
 
-  abstract countReservedSources(organizationId: string): Promise<number>;
+  abstract countReservedSources(orgId: string): Promise<number>;
 
   abstract reserveSources(input: {
-    organizationId: string;
+    orgId: string;
     quantity: number;
     limit: number;
     storageKeys: string[];
@@ -35,12 +35,12 @@ export abstract class QuotaRepository {
 
   abstract commitSourceReservation(
     reservationId: string,
-    organizationId: string,
+    orgId: string,
   ): Promise<void>;
 
   abstract releaseSourceReservation(
     reservationId: string,
-    organizationId: string,
+    orgId: string,
   ): Promise<void>;
 
   abstract releaseExpiredSourceReservations(now: Date): Promise<void>;

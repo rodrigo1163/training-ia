@@ -26,7 +26,7 @@ export class FakePaymentProvider implements PaymentProvider {
     type: 'customer.subscription.updated',
     createdAt: new Date('2026-11-01T00:00:00.000Z'),
     objectId: 'subscription-1',
-    organizationId: 'org-1',
+    orgId: 'org-1',
     checkoutSessionId: null,
     subscriptionId: 'subscription-1',
     customerId: 'customer-1',

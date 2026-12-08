@@ -24,18 +24,10 @@ export interface EffectivePlan {
 
 @Injectable()
 export class EffectivePlanService {
-  constructor(
-    private readonly billing: OrganizationBillingRepository,
-  ) {}
+  constructor(private readonly billing: OrganizationBillingRepository) {}
 
-  async resolve(
-    organizationId: string,
-    now = new Date(),
-  ): Promise<EffectivePlan> {
-    const billing = await this.billing.ensureForOrganization(
-      organizationId,
-      now,
-    );
+  async resolve(orgId: string, now = new Date()): Promise<EffectivePlan> {
+    const billing = await this.billing.ensureForOrganization(orgId, now);
 
     const contractedPlan = billing.contractedPlan;
     const hasValidPlan =
@@ -61,14 +53,18 @@ export class EffectivePlanService {
   }
 
   private isContractedPlanValid(
-    billing: Awaited<ReturnType<OrganizationBillingRepository['ensureForOrganization']>>,
+    billing: Awaited<
+      ReturnType<OrganizationBillingRepository['ensureForOrganization']>
+    >,
     now: Date,
   ) {
     switch (billing.subscriptionStatus) {
       case 'trialing':
         return billing.trialEndsAt !== null && now < billing.trialEndsAt;
       case 'active':
-        return billing.currentPeriodEnd !== null && now < billing.currentPeriodEnd;
+        return (
+          billing.currentPeriodEnd !== null && now < billing.currentPeriodEnd
+        );
       case 'past_due':
         return (
           billing.gracePeriodEndsAt !== null && now < billing.gracePeriodEndsAt

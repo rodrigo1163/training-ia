@@ -1,7 +1,10 @@
 import { Injectable } from '@nestjs/common';
 import { Prisma } from '../../../../../prisma/generated/prisma/client';
 import { UniqueEntityId } from '@/core/entities/unique-entity-id';
-import { QuotaRepository, type QuotaPeriod } from '@/domain/application/billing/quota-repository';
+import {
+  QuotaRepository,
+  type QuotaPeriod,
+} from '@/domain/application/billing/quota-repository';
 import { PrismaService } from '../prisma.service';
 import { BillingQuotaExceededError } from '@/domain/application/billing/quota-service';
 import { PrismaQuotaMapper } from '../mappers/prisma-quota-mapper';
@@ -31,20 +34,20 @@ export class PrismaQuotaRepository extends QuotaRepository {
     super();
   }
 
-  async getCurrentMessagePeriod(organizationId: string, now: Date) {
+  async getCurrentMessagePeriod(orgId: string, now: Date) {
     return this.prisma.$transaction((transaction) =>
-      this.ensureCurrentPeriod(transaction, organizationId, now),
+      this.ensureCurrentPeriod(transaction, orgId, now),
     );
   }
 
   async reserveMessage(
-    organizationId: string,
+    orgId: string,
     now: Date,
     limit: number,
     _clientMessageId: string,
   ) {
     return this.prisma.$transaction(async (transaction) => {
-      const period = await this.ensureCurrentPeriod(transaction, organizationId, now);
+      const period = await this.ensureCurrentPeriod(transaction, orgId, now);
       const result = await transaction.organizationQuotaPeriod.updateMany({
         where: {
           id: period.id,
@@ -64,19 +67,19 @@ export class PrismaQuotaRepository extends QuotaRepository {
     });
   }
 
-  async countBots(organizationId: string) {
-    return this.prisma.bot.count({ where: { organizationId } });
+  async countBots(orgId: string) {
+    return this.prisma.bot.count({ where: { organizationId: orgId } });
   }
 
-  async countSources(organizationId: string) {
+  async countSources(orgId: string) {
     return this.prisma.document.count({
-      where: { bot: { organizationId } },
+      where: { bot: { organizationId: orgId } },
     });
   }
 
-  async countReservedSources(organizationId: string) {
+  async countReservedSources(orgId: string) {
     const result = await this.prisma.sourceQuotaReservation.aggregate({
-      where: { organizationId, status: 'RESERVED' },
+      where: { organizationId: orgId, status: 'RESERVED' },
       _sum: { quantity: true },
     });
 
@@ -84,7 +87,7 @@ export class PrismaQuotaRepository extends QuotaRepository {
   }
 
   async reserveSources(input: {
-    organizationId: string;
+    orgId: string;
     quantity: number;
     limit: number;
     storageKeys: string[];
@@ -93,28 +96,32 @@ export class PrismaQuotaRepository extends QuotaRepository {
     return this.prisma.$transaction(async (transaction) => {
       await transaction.$queryRaw(Prisma.sql`
         SELECT "id" FROM "organization_billing"
-        WHERE "organizationId" = ${input.organizationId}
+        WHERE "organizationId" = ${input.orgId}
         FOR UPDATE
       `);
 
       const [sources, reservations] = await Promise.all([
         transaction.document.count({
-          where: { bot: { organizationId: input.organizationId } },
+          where: { bot: { organizationId: input.orgId } },
         }),
         transaction.sourceQuotaReservation.aggregate({
-          where: { organizationId: input.organizationId, status: 'RESERVED' },
+          where: { organizationId: input.orgId, status: 'RESERVED' },
           _sum: { quantity: true },
         }),
       ]);
       const reserved = reservations._sum.quantity ?? 0;
       if (sources + reserved + input.quantity > input.limit) {
-        throw new BillingQuotaExceededError('sources', input.limit, sources + reserved);
+        throw new BillingQuotaExceededError(
+          'sources',
+          input.limit,
+          sources + reserved,
+        );
       }
 
       const reservation = await transaction.sourceQuotaReservation.create({
         data: PrismaQuotaMapper.reservationToPrismaCreate({
           id: new UniqueEntityId().toString(),
-          organizationId: input.organizationId,
+          orgId: input.orgId,
           quantity: input.quantity,
           storageKeys: input.storageKeys,
           expiresAt: input.expiresAt,
@@ -125,16 +132,19 @@ export class PrismaQuotaRepository extends QuotaRepository {
     });
   }
 
-  async commitSourceReservation(reservationId: string, organizationId: string) {
+  async commitSourceReservation(reservationId: string, orgId: string) {
     await this.prisma.sourceQuotaReservation.updateMany({
-      where: { id: reservationId, organizationId, status: 'RESERVED' },
-      data: PrismaQuotaMapper.reservationToPrismaUpdate('COMMITTED', new Date()),
+      where: { id: reservationId, organizationId: orgId, status: 'RESERVED' },
+      data: PrismaQuotaMapper.reservationToPrismaUpdate(
+        'COMMITTED',
+        new Date(),
+      ),
     });
   }
 
-  async releaseSourceReservation(reservationId: string, organizationId: string) {
+  async releaseSourceReservation(reservationId: string, orgId: string) {
     await this.prisma.sourceQuotaReservation.updateMany({
-      where: { id: reservationId, organizationId, status: 'RESERVED' },
+      where: { id: reservationId, organizationId: orgId, status: 'RESERVED' },
       data: PrismaQuotaMapper.reservationToPrismaUpdate('RELEASED'),
     });
   }
@@ -148,11 +158,11 @@ export class PrismaQuotaRepository extends QuotaRepository {
 
   private async ensureCurrentPeriod(
     transaction: Prisma.TransactionClient,
-    organizationId: string,
+    orgId: string,
     now: Date,
   ): Promise<QuotaPeriod> {
     const billing = await transaction.organizationBilling.findUnique({
-      where: { organizationId },
+      where: { organizationId: orgId },
     });
 
     if (!billing) {
@@ -160,7 +170,7 @@ export class PrismaQuotaRepository extends QuotaRepository {
     }
 
     let period = await transaction.organizationQuotaPeriod.findFirst({
-      where: { organizationId },
+      where: { organizationId: orgId },
       orderBy: { periodEnd: 'desc' },
     });
 
@@ -173,14 +183,14 @@ export class PrismaQuotaRepository extends QuotaRepository {
       period = await transaction.organizationQuotaPeriod.upsert({
         where: {
           organizationId_periodStart_periodEnd: {
-            organizationId,
+            organizationId: orgId,
             periodStart: start,
             periodEnd: end,
           },
         },
         create: PrismaQuotaMapper.periodToPrismaCreate({
           id: new UniqueEntityId().toString(),
-          organizationId,
+          orgId,
           periodStart: start,
           periodEnd: end,
         }),
@@ -192,14 +202,14 @@ export class PrismaQuotaRepository extends QuotaRepository {
       period = await transaction.organizationQuotaPeriod.upsert({
         where: {
           organizationId_periodStart_periodEnd: {
-            organizationId,
+            organizationId: orgId,
             periodStart: start,
             periodEnd: end,
           },
         },
         create: PrismaQuotaMapper.periodToPrismaCreate({
           id: new UniqueEntityId().toString(),
-          organizationId,
+          orgId,
           periodStart: start,
           periodEnd: end,
         }),

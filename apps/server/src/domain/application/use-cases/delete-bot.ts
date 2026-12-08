@@ -5,25 +5,20 @@ import type { UniqueEntityId } from '@/core/entities/unique-entity-id';
 import { BotRepository } from '../repositories/bot-repository';
 import { BotNotEmptyError } from './errors/bot-not-empty-error';
 
-type Response = Either<
-  ResourceNotFoundError | BotNotEmptyError,
-  null
->;
+type Response = Either<ResourceNotFoundError | BotNotEmptyError, null>;
 
 @Injectable()
 export class DeleteBotUseCase {
-  constructor(
-    private readonly bots: BotRepository,
-  ) { }
+  constructor(private readonly bots: BotRepository) {}
 
-  async execute(input: {
+  async execute({
+    orgId,
+    botSlug,
+  }: {
     orgId: UniqueEntityId;
     botSlug: string;
   }): Promise<Response> {
-    const bot = await this.bots.findBySlugAndOrgId(
-      input.botSlug,
-      input.orgId.toString(),
-    );
+    const bot = await this.bots.findBySlugAndOrgId(botSlug, orgId.toString());
 
     if (!bot) {
       return left(new ResourceNotFoundError());

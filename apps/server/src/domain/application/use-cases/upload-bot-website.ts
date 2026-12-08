@@ -2,7 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { Either, left, right } from '@/core/either';
 import { ResourceNotFoundError } from '@/core/errors/errors/resource-not-found-error';
 import { Document } from '../../enterprise/entities/document';
-import { UniqueEntityId } from '@/core/entities/unique-entity-id'
+import { UniqueEntityId } from '@/core/entities/unique-entity-id';
 import { DocumentRepository } from '../repositories/document-repository';
 import { BotRepository } from '../repositories/bot-repository';
 import { Uploader } from '../storage/uploader';
@@ -14,9 +14,7 @@ const MAX_WEBSITE_SIZE = 10 * 1024 * 1024;
 const WEBSITE_FETCH_TIMEOUT_MS = 15_000;
 
 type UploadBotWebsiteError =
-  | InvalidDocumentSizeError
-  | WebsiteFetchError
-  | ResourceNotFoundError;
+  InvalidDocumentSizeError | WebsiteFetchError | ResourceNotFoundError;
 
 @Injectable()
 export class UploadBotWebsiteUseCase {
@@ -25,7 +23,7 @@ export class UploadBotWebsiteUseCase {
     private readonly uploader: Uploader,
     private readonly botsRepository: BotRepository,
     private readonly quotas: QuotaService,
-  ) { }
+  ) {}
 
   async execute({
     botSlug,
@@ -85,16 +83,19 @@ export class UploadBotWebsiteUseCase {
     document.startProcessing();
 
     const operation = async () => {
-      await this.uploader.upload({ key: storageKey, contentType: 'text/html', body });
+      await this.uploader.upload({
+        key: storageKey,
+        contentType: 'text/html',
+        body,
+      });
       await this.documentsRepository.create(document);
     };
     await this.quotas.withSourceReservation({
-      organizationId: orgId.toString(),
+      orgId: orgId.toString(),
       storageKeys: [storageKey],
       operation,
     });
 
     return right({ document });
   }
-
 }

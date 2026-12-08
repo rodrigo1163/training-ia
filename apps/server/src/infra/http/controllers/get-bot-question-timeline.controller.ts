@@ -1,5 +1,6 @@
 import { ResourceNotFoundError } from '@/core/errors/errors/resource-not-found-error';
 import { GetBotQuestionTimelineUseCase } from '@/domain/application/use-cases/get-bot-question-timeline';
+import { InvalidBotAnalyticsQueryError } from '@/domain/application/use-cases/errors/invalid-bot-analytics-query-error';
 import type { BotAnalyticsRequest } from '@/domain/application/use-cases/helpers/bot-analytics-query';
 import type { OrganizationMember } from '@/domain/enterprise/entities/organization-member';
 import { OrganizationMemberContext } from '@/infra/http/decorators/organization-member.decorator';
@@ -46,11 +47,14 @@ export class GetBotQuestionTimelineController {
     if (result.isLeft()) {
       const error = result.value;
 
-      if (error instanceof ResourceNotFoundError) {
-        throw new NotFoundException(error.message);
+      switch (error.constructor) {
+        case ResourceNotFoundError:
+          throw new NotFoundException(error.message);
+        case InvalidBotAnalyticsQueryError:
+          throw new BadRequestException(error.message);
+        default:
+          throw new BadRequestException(error.message);
       }
-
-      throw new BadRequestException(error.message);
     }
 
     const { questionTimeline } = result.value;

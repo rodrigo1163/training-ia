@@ -9,9 +9,9 @@ import { GetBillingUseCase } from './get-billing';
 import { HandleStripeWebhookUseCase } from './handle-stripe-webhook';
 
 class FakeBillingEventPublisher extends BillingEventPublisher {
-  readonly events: Array<{ organizationId: string; billing: BillingEventBilling }> = [];
+  readonly events: Array<{ orgId: string; billing: BillingEventBilling }> = [];
 
-  async publish(input: { organizationId: string; billing: BillingEventBilling }) {
+  async publish(input: { orgId: string; billing: BillingEventBilling }) {
     this.events.push(input);
   }
 }
@@ -81,7 +81,10 @@ describe('HandleStripeWebhookUseCase', () => {
     events.registration = 'processed';
     const sut = makeSut(stripe, billing, events);
 
-    const result = await sut.execute(Buffer.from('{}'), 'signature');
+    const result = await sut.execute({
+      rawBody: Buffer.from('{}'),
+      signature: 'signature',
+    });
 
     expect(result.isRight()).toBe(true);
     expect(result.value).toEqual({ received: true, duplicate: true });
@@ -106,15 +109,21 @@ describe('HandleStripeWebhookUseCase', () => {
       canceledAt: null,
     };
     const billing = new InMemoryOrganizationBillingRepository();
-    billing.items.set('org-1', makeOrganizationBilling({
-      organizationId: new UniqueEntityId('org-1'),
-      stripeCustomerId: 'customer-1',
-    }));
+    billing.items.set(
+      'org-1',
+      makeOrganizationBilling({
+        organizationId: new UniqueEntityId('org-1'),
+        stripeCustomerId: 'customer-1',
+      }),
+    );
     const events = new InMemoryBillingWebhookRepository();
     const publisher = new FakeBillingEventPublisher();
     const sut = makeSut(stripe, billing, events, publisher);
 
-    const result = await sut.execute(Buffer.from('{}'), 'signature');
+    const result = await sut.execute({
+      rawBody: Buffer.from('{}'),
+      signature: 'signature',
+    });
 
     expect(result.isRight()).toBe(true);
     expect(result.value).toEqual({ received: true, duplicate: false });
@@ -122,7 +131,7 @@ describe('HandleStripeWebhookUseCase', () => {
     expect(billing.appliedSnapshots).toEqual([
       {
         provider: 'stripe',
-        organizationId: 'org-1',
+        orgId: 'org-1',
         stripeCustomerId: 'customer-1',
         stripeSubscriptionId: 'subscription-1',
         plan: 'standard',
@@ -140,17 +149,24 @@ describe('HandleStripeWebhookUseCase', () => {
     expect(events.processedEvents).toEqual(['event-1']);
     expect(events.failures).toHaveLength(0);
     expect(publisher.events).toHaveLength(1);
-    expect(publisher.events[0]).toMatchObject({ organizationId: 'org-1' });
+    expect(publisher.events[0]).toMatchObject({ orgId: 'org-1' });
   });
 
   it('marks unknown organization events as ignored and processed', async () => {
     const stripe = new FakePaymentProvider();
-    stripe.event = { ...stripe.event, organizationId: null, customerId: 'unknown-customer' };
+    stripe.event = {
+      ...stripe.event,
+      orgId: null,
+      customerId: 'unknown-customer',
+    };
     const billing = new InMemoryOrganizationBillingRepository();
     const events = new InMemoryBillingWebhookRepository();
     const sut = makeSut(stripe, billing, events);
 
-    const result = await sut.execute(Buffer.from('{}'), 'signature');
+    const result = await sut.execute({
+      rawBody: Buffer.from('{}'),
+      signature: 'signature',
+    });
 
     expect(result.isRight()).toBe(true);
     expect(result.value).toEqual({ received: true, ignored: true });

@@ -7,6 +7,7 @@ import {
 } from '../../src/domain/enterprise/entities/organization';
 import { PrismaOrganizationMapper } from '../../src/infra/database/prisma/mappers/prisma-organization-mapper';
 import { PrismaService } from '../../src/infra/database/prisma/prisma.service';
+import { InMemoryOrganizationRepository } from '../repositories/in-memory-organization-repository';
 
 export function makeOrganization(
   override: Partial<OrganizationProps> = {},
@@ -22,6 +23,15 @@ export function makeOrganization(
     },
     id,
   );
+}
+
+export function makeOrganizations() {
+  const organizations = new InMemoryOrganizationRepository();
+  organizations.items.push(
+    makeOrganization({ slug: 'organization-1' }, new UniqueEntityId('org-1')),
+  );
+
+  return organizations;
 }
 
 @Injectable()

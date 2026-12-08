@@ -5,7 +5,9 @@ import { RedisBillingEventPublisher } from './redis-billing-event-publisher';
 describe('RedisBillingEventPublisher', () => {
   it('publishes the complete billing projection to the billing channel', async () => {
     const publish = vi.fn(async (_channel: string, _payload: string) => 1);
-    const publisher = new RedisBillingEventPublisher({ client: { publish } } as never);
+    const publisher = new RedisBillingEventPublisher({
+      client: { publish },
+    } as never);
     const billing = {
       effectivePlan: 'free' as const,
       contractedPlan: null,
@@ -27,7 +29,7 @@ describe('RedisBillingEventPublisher', () => {
       features: ['ai_model' as const],
     };
 
-    await publisher.publish({ organizationId: 'org-1', billing });
+    await publisher.publish({ orgId: 'org-1', billing });
 
     expect(publish).toHaveBeenCalledWith(
       'billing.updated',
@@ -47,7 +49,7 @@ describe('RedisBillingEventPublisher', () => {
 
     await expect(
       publisher.publish({
-        organizationId: 'org-1',
+        orgId: 'org-1',
         billing: {
           effectivePlan: 'free',
           contractedPlan: null,

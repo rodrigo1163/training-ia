@@ -1,7 +1,7 @@
 import type { BillingEventBilling } from './contracts/billing';
 
 export interface PublishBillingEventInput {
-  organizationId: string;
+  orgId: string;
   billing: BillingEventBilling;
 }
 

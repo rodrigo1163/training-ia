@@ -24,7 +24,10 @@ export class StripeWebhookController {
       throw new BadRequestException('Webhook Stripe inválido.');
     }
 
-    const result = await this.handleWebhook.execute(request.rawBody, signature);
+    const result = await this.handleWebhook.execute({
+      rawBody: request.rawBody,
+      signature,
+    });
 
     if (result.isLeft()) {
       throw new BadRequestException(result.value.message);

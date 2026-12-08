@@ -9,18 +9,16 @@ type Response = Either<ResourceNotFoundError, { bot: Bot }>;
 
 @Injectable()
 export class GetBotUseCase {
-  constructor(
-    private readonly bots: BotRepository,
-  ) { }
+  constructor(private readonly bots: BotRepository) {}
 
-  async execute(input: {
+  async execute({
+    orgId,
+    botSlug,
+  }: {
     orgId: UniqueEntityId;
     botSlug: string;
   }): Promise<Response> {
-    const bot = await this.bots.findBySlugAndOrgId(
-      input.botSlug,
-      input.orgId.toString(),
-    );
+    const bot = await this.bots.findBySlugAndOrgId(botSlug, orgId.toString());
     if (!bot) {
       return left(new ResourceNotFoundError());
     }

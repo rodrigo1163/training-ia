@@ -15,7 +15,10 @@ export class BillingQuotaExceededError extends Error {
 
 export class SourceReservationCommitError extends Error {
   constructor(cause: unknown) {
-    super('Os documentos foram salvos, mas a reserva de fontes não foi confirmada.', { cause });
+    super(
+      'Os documentos foram salvos, mas a reserva de fontes não foi confirmada.',
+      { cause },
+    );
     this.name = 'SourceReservationCommitError';
   }
 }
@@ -27,9 +30,9 @@ export class QuotaService {
     private readonly effectivePlans: EffectivePlanService,
   ) {}
 
-  async assertCanCreateBot(organizationId: string) {
-    const plan = await this.effectivePlans.resolve(organizationId);
-    const used = await this.quotas.countBots(organizationId);
+  async assertCanCreateBot(orgId: string) {
+    const plan = await this.effectivePlans.resolve(orgId);
+    const used = await this.quotas.countBots(orgId);
 
     if (used >= plan.limits.maxBots) {
       throw new BillingQuotaExceededError('bots', plan.limits.maxBots, used);
@@ -39,12 +42,12 @@ export class QuotaService {
   }
 
   async reserveSources(input: {
-    organizationId: string;
+    orgId: string;
     quantity: number;
     storageKeys: string[];
     expiresAt: Date;
   }) {
-    const plan = await this.effectivePlans.resolve(input.organizationId);
+    const plan = await this.effectivePlans.resolve(input.orgId);
     return this.quotas.reserveSources({
       ...input,
       limit: plan.limits.maxSources,
@@ -52,12 +55,12 @@ export class QuotaService {
   }
 
   async withSourceReservation<T>(input: {
-    organizationId: string;
+    orgId: string;
     storageKeys: string[];
     operation: () => Promise<T>;
   }): Promise<T> {
     const reservationId = await this.reserveSources({
-      organizationId: input.organizationId,
+      orgId: input.orgId,
       quantity: input.storageKeys.length,
       storageKeys: input.storageKeys,
       expiresAt: new Date(Date.now() + 30 * 60 * 1000),
@@ -66,43 +69,40 @@ export class QuotaService {
     try {
       const result = await input.operation();
       try {
-        await this.quotas.commitSourceReservation(reservationId, input.organizationId);
+        await this.quotas.commitSourceReservation(reservationId, input.orgId);
       } catch (error) {
         throw new SourceReservationCommitError(error);
       }
       return result;
     } catch (error) {
       if (!(error instanceof SourceReservationCommitError)) {
-        await this.quotas.releaseSourceReservation(reservationId, input.organizationId);
+        await this.quotas.releaseSourceReservation(reservationId, input.orgId);
       }
       throw error;
     }
   }
 
   async reserveMessage(input: {
-    organizationId: string;
+    orgId: string;
     clientMessageId: string;
     now?: Date;
   }) {
     const now = input.now ?? new Date();
-    const plan = await this.effectivePlans.resolve(input.organizationId, now);
+    const plan = await this.effectivePlans.resolve(input.orgId, now);
     return this.quotas.reserveMessage(
-      input.organizationId,
+      input.orgId,
       now,
       plan.limits.monthlyMessages,
       input.clientMessageId,
     );
   }
 
-  async getUsage(organizationId: string, now = new Date()) {
-    const plan = await this.effectivePlans.resolve(organizationId, now);
-    const period = await this.quotas.getCurrentMessagePeriod(
-      organizationId,
-      now,
-    );
+  async getUsage(orgId: string, now = new Date()) {
+    const plan = await this.effectivePlans.resolve(orgId, now);
+    const period = await this.quotas.getCurrentMessagePeriod(orgId, now);
     const [bots, sources] = await Promise.all([
-      this.quotas.countBots(organizationId),
-      this.quotas.countSources(organizationId),
+      this.quotas.countBots(orgId),
+      this.quotas.countSources(orgId),
     ]);
 
     return {
@@ -116,7 +116,10 @@ export class QuotaService {
       available: {
         bots: Math.max(plan.limits.maxBots - bots, 0),
         sources: Math.max(plan.limits.maxSources - sources, 0),
-        messages: Math.max(plan.limits.monthlyMessages - period.messagesUsed, 0),
+        messages: Math.max(
+          plan.limits.monthlyMessages - period.messagesUsed,
+          0,
+        ),
       },
       exceeded: {
         bots: bots > plan.limits.maxBots,

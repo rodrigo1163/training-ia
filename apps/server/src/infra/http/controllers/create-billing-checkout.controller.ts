@@ -1,8 +1,20 @@
-import { BadRequestException, Body, ConflictException, Controller, NotFoundException, Post, UseGuards } from '@nestjs/common';
+import {
+  BadRequestException,
+  Body,
+  ConflictException,
+  Controller,
+  NotFoundException,
+  Param,
+  Post,
+  UseGuards,
+} from '@nestjs/common';
 import z from 'zod';
 import { ResourceNotFoundError } from '@/core/errors/errors/resource-not-found-error';
 import { CreateBillingCheckoutUseCase } from '@/domain/application/use-cases/create-billing-checkout';
-import { BillingSubscriptionAlreadyExistsError, BillingTrialAlreadyUsedError } from '@/domain/application/billing/errors';
+import {
+  BillingSubscriptionAlreadyExistsError,
+  BillingTrialAlreadyUsedError,
+} from '@/domain/application/billing/errors';
 import { OrganizationGuard } from '../guards/organization.guard';
 import { OrganizationOwnerGuard } from '../guards/organization-owner.guard';
 import { OrganizationMemberContext } from '../decorators/organization-member.decorator';
@@ -24,10 +36,12 @@ export class CreateBillingCheckoutController {
   @Post()
   async handle(
     @Body(bodyPipe) body: Body,
+    @Param('orgSlug') orgSlug: string,
     @OrganizationMemberContext() member: OrganizationMember,
   ) {
     const result = await this.createCheckout.execute({
       orgId: member.orgId.toString(),
+      orgSlug,
       plan: body.plan,
       interval: body.interval,
     });

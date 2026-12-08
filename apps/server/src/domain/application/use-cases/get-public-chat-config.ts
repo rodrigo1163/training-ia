@@ -24,13 +24,14 @@ export class GetPublicChatConfigUseCase {
     private readonly effectivePlans?: EffectivePlanService,
   ) {}
 
-  async execute(input: {
+  async execute({
+    deploymentKey,
+    conversationId,
+  }: {
     deploymentKey: string;
     conversationId?: string;
   }): Promise<GetPublicChatConfigUseCaseResponse> {
-    const deployment = await this.deployments.findByPublicKey(
-      input.deploymentKey,
-    );
+    const deployment = await this.deployments.findByPublicKey(deploymentKey);
 
     if (!deployment || deployment.status !== 'ACTIVE') {
       return left(new PublicChatNotFoundError());
@@ -42,17 +43,22 @@ export class GetPublicChatConfigUseCase {
 
     if (this.effectivePlans) {
       const plan = await this.effectivePlans.resolve(bot.orgId.toString());
-      const eligibleBots = (await this.bots.findManyByOrgId(bot.orgId.toString()))
-        .sort((leftBot, rightBot) => leftBot.createdAt.getTime() - rightBot.createdAt.getTime())
+      const eligibleBots = (
+        await this.bots.findManyByOrgId(bot.orgId.toString())
+      )
+        .sort(
+          (leftBot, rightBot) =>
+            leftBot.createdAt.getTime() - rightBot.createdAt.getTime(),
+        )
         .slice(0, plan.limits.maxBots);
       if (!eligibleBots.some((eligibleBot) => eligibleBot.id.equals(bot.id))) {
         return left(new PublicChatNotFoundError());
       }
     }
 
-    if (input.conversationId !== undefined) {
+    if (conversationId !== undefined) {
       const conversation = await this.chats.findConversationByIdAndDeploymentId(
-        input.conversationId,
+        conversationId,
         deployment.id.toString(),
       );
 
@@ -62,7 +68,7 @@ export class GetPublicChatConfigUseCase {
     const generatedQuestions =
       await this.generatedQuestions.findByBotIdForConversation(
         bot.id.toString(),
-        input.conversationId,
+        conversationId,
       );
 
     return right({

@@ -17,6 +17,7 @@ const BILLING_TRIAL_DAYS = 7;
 
 export interface CreateBillingCheckoutRequest {
   orgId: string;
+  orgSlug: string;
   plan: Exclude<BillingPlanCode, 'free'>;
   interval: BillingInterval;
 }
@@ -36,17 +37,18 @@ export class CreateBillingCheckoutUseCase {
     private readonly organizations: OrganizationRepository,
   ) {}
 
-  async execute(
-    input: CreateBillingCheckoutRequest,
-  ): Promise<CreateBillingCheckoutResponse> {
-    const organization = await this.organizations.findById(input.orgId);
+  async execute({
+    orgId,
+    orgSlug,
+    plan,
+    interval,
+  }: CreateBillingCheckoutRequest): Promise<CreateBillingCheckoutResponse> {
+    const organization = await this.organizations.findById(orgId);
     if (!organization) {
       return left(new ResourceNotFoundError());
     }
 
-    const current = await this.billing.ensureForOrganization(
-      input.orgId,
-    );
+    const current = await this.billing.ensureForOrganization(orgId);
 
     if (
       current.stripeSubscriptionId &&
@@ -59,10 +61,10 @@ export class CreateBillingCheckoutUseCase {
     const now = new Date();
     const expiresAt = new Date(now.getTime() + 24 * 60 * 60 * 1000);
     const intent = await this.billing.reserveCheckoutIntent({
-      organizationId: input.orgId,
+      orgId,
       provider: 'stripe',
-      plan: input.plan,
-      interval: input.interval,
+      plan,
+      interval,
       now,
       expiresAt,
     });
@@ -78,24 +80,24 @@ export class CreateBillingCheckoutUseCase {
     let customerId = current.stripeCustomerId;
     if (!customerId) {
       const customer = await this.payments.createCustomer({
-        organizationId: input.orgId,
+        orgId,
       });
       customerId = customer.id;
-      await this.billing.updateCustomerId(input.orgId, customerId);
+      await this.billing.updateCustomerId(orgId, customerId);
     }
 
     const session = await this.payments.createCheckoutSession({
       customerId,
-      plan: input.plan,
-      interval: input.interval,
-      organizationId: input.orgId,
+      plan,
+      interval,
+      orgId,
       intentId: intent.intentId,
       trialDays: intent.includeTrial ? BILLING_TRIAL_DAYS : null,
-      idempotencyKey: `checkout:${input.orgId}:${intent.intentId}`,
-      organizationSlug: organization.slug,
+      idempotencyKey: `checkout:${orgId}:${intent.intentId}`,
+      orgSlug,
     });
 
-    await this.billing.attachCheckoutSession(input.orgId, {
+    await this.billing.attachCheckoutSession(orgId, {
       intentId: intent.intentId,
       sessionId: session.id,
       url: session.url,

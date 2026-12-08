@@ -6,7 +6,7 @@ import type {
 export type PaymentProviderType = 'stripe' | 'mercado_pago' | 'asaas';
 
 export interface CreateCustomerInput {
-  organizationId: string;
+  orgId: string;
   email?: string;
   name?: string;
 }
@@ -19,11 +19,11 @@ export interface CreateCheckoutInput {
   customerId: string;
   plan: Exclude<BillingPlanCode, 'free'>;
   interval: BillingInterval;
-  organizationId: string;
+  orgId: string;
   intentId: string;
   trialDays: number | null;
   idempotencyKey: string;
-  organizationSlug?: string;
+  orgSlug?: string;
 }
 
 export interface PaymentCheckoutSession {
@@ -34,7 +34,7 @@ export interface PaymentCheckoutSession {
 
 export interface CreatePortalInput {
   customerId: string;
-  organizationSlug?: string;
+  orgSlug?: string;
 }
 
 export interface PaymentPortalSession {
@@ -71,7 +71,7 @@ export interface PaymentEvent {
   type: string;
   createdAt: Date;
   objectId: string | null;
-  organizationId: string | null;
+  orgId: string | null;
   checkoutSessionId: string | null;
   subscriptionId: string | null;
   customerId: string | null;
@@ -86,7 +86,9 @@ export abstract class PaymentProvider {
     input: CreateCheckoutInput,
   ): Promise<PaymentCheckoutSession>;
 
-  abstract createPortalSession(input: CreatePortalInput): Promise<PaymentPortalSession>;
+  abstract createPortalSession(
+    input: CreatePortalInput,
+  ): Promise<PaymentPortalSession>;
 
   abstract retrieveSubscription(
     subscriptionId: string,
@@ -94,5 +96,8 @@ export abstract class PaymentProvider {
 
   abstract cancelSubscriptionImmediately(subscriptionId: string): Promise<void>;
 
-  abstract parseWebhookEvent(rawBody: Buffer, signature: string): Promise<PaymentEvent>;
+  abstract parseWebhookEvent(
+    rawBody: Buffer,
+    signature: string,
+  ): Promise<PaymentEvent>;
 }

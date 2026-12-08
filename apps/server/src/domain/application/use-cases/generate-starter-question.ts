@@ -2,9 +2,7 @@ import { createHash } from 'node:crypto';
 import { Injectable, Logger } from '@nestjs/common';
 import { STARTER_QUESTIONS_MODEL_ID } from '@training-ia/contracts';
 import { Either, left, right } from '@/core/either';
-import {
-  normalizeStarterQuestion,
-} from '../../enterprise/entities/generated-starter-question';
+import { normalizeStarterQuestion } from '../../enterprise/entities/generated-starter-question';
 import { ChatModelFactory } from '../ai/chat-model';
 import { buildStarterQuestionPrompt } from '../ai/starter-question-prompt-builder';
 import { KnowledgeRetriever } from '../ai/knowledge-retriever';
@@ -20,9 +18,7 @@ import {
 } from './errors/public-chat-errors';
 
 export type GenerateStarterQuestionError =
-  | PublicChatNotFoundError
-  | OriginNotAllowedError
-  | InvalidStarterQuestionError;
+  PublicChatNotFoundError | OriginNotAllowedError | InvalidStarterQuestionError;
 
 export interface GenerateStarterQuestionOutput {
   question: string | null;
@@ -55,20 +51,24 @@ export class GenerateStarterQuestionUseCase {
     private readonly questionUsages: GeneratedStarterQuestionUsageRepository,
     private readonly knowledge: KnowledgeRetriever,
     private readonly chatModelFactory: ChatModelFactory,
-  ) { }
+  ) {}
 
-  async execute(
-    input: GenerateStarterQuestionRequest,
-  ): Promise<GenerateStarterQuestionResponse> {
-    const deployment = await this.deployments.findByPublicKey(
-      input.deploymentKey,
-    );
+  async execute({
+    deploymentKey,
+    origin,
+    conversationId,
+    userMessageId,
+    slot,
+    clickedQuestion: clickedQuestionText,
+    signal,
+  }: GenerateStarterQuestionRequest): Promise<GenerateStarterQuestionResponse> {
+    const deployment = await this.deployments.findByPublicKey(deploymentKey);
 
     if (!deployment || deployment.status !== 'ACTIVE') {
       return left(new PublicChatNotFoundError());
     }
 
-    const normalizedOrigin = this.normalizeOrigin(input.origin);
+    const normalizedOrigin = this.normalizeOrigin(origin);
     if (
       normalizedOrigin === null ||
       !deployment.isOriginAllowed(normalizedOrigin)
@@ -77,7 +77,7 @@ export class GenerateStarterQuestionUseCase {
     }
 
     const conversation = await this.chats.findConversationByIdAndDeploymentId(
-      input.conversationId,
+      conversationId,
       deployment.id.toString(),
     );
     if (!conversation) {
@@ -93,12 +93,12 @@ export class GenerateStarterQuestionUseCase {
       return left(new PublicChatNotFoundError());
     }
 
-    if (!Number.isInteger(input.slot) || input.slot < 0 || input.slot > 2) {
+    if (!Number.isInteger(slot) || slot < 0 || slot > 2) {
       return left(new InvalidStarterQuestionError());
     }
 
-    const clickedQuestion = normalizeStarterQuestion(input.clickedQuestion);
-    const configuredQuestion = bot.chatConfig.starterQuestions[input.slot];
+    const clickedQuestion = normalizeStarterQuestion(clickedQuestionText);
+    const configuredQuestion = bot.chatConfig.starterQuestions[slot];
     const generatedQuestions = await this.generatedQuestions.findByBotId(
       bot.id.toString(),
     );
@@ -113,15 +113,15 @@ export class GenerateStarterQuestionUseCase {
     }
 
     const userMessage = await this.chats.findMessageByIdAndConversationId(
-      input.userMessageId,
-      input.conversationId,
+      userMessageId,
+      conversationId,
     );
     if (
       !userMessage ||
       userMessage.role !== 'USER' ||
       userMessage.status !== 'COMPLETED' ||
       normalizeStarterQuestion(userMessage.content) !==
-        normalizeStarterQuestion(input.clickedQuestion)
+        normalizeStarterQuestion(clickedQuestionText)
     ) {
       return left(new InvalidStarterQuestionError());
     }
@@ -129,13 +129,13 @@ export class GenerateStarterQuestionUseCase {
     const clickedGeneratedQuestion = isConfiguredQuestion
       ? undefined
       : generatedQuestions.find(
-        (question) => question.normalizedText === clickedQuestion,
-      );
+          (question) => question.normalizedText === clickedQuestion,
+        );
     if (clickedGeneratedQuestion) {
       try {
         await this.questionUsages.recordClicked({
           generatedStarterQuestionId: clickedGeneratedQuestion.id.toString(),
-          conversationId: input.conversationId,
+          conversationId,
         });
       } catch (error) {
         this.logger.warn(
@@ -149,9 +149,9 @@ export class GenerateStarterQuestionUseCase {
 
     const idempotencyKey = createStarterQuestionIdempotencyKey({
       botId: bot.id.toString(),
-      conversationId: input.conversationId,
-      userMessageId: input.userMessageId,
-      slot: input.slot,
+      conversationId,
+      userMessageId,
+      slot,
     });
     const existing = await this.generatedQuestions.findByIdempotencyKey(
       bot.id.toString(),
@@ -166,24 +166,20 @@ export class GenerateStarterQuestionUseCase {
     }
 
     const [historyWithCurrent, knowledge] = await Promise.all([
-      this.chats.findRecentCompletedMessages(
-        input.conversationId,
-        input.userMessageId,
-        20,
-      ),
+      this.chats.findRecentCompletedMessages(conversationId, userMessageId, 20),
       bot.documentCount > 0
         ? this.knowledge.retrieve({
-          botId: bot.id.toString(),
-          query: input.clickedQuestion,
-          limit: 5,
-        })
+            botId: bot.id.toString(),
+            query: clickedQuestionText,
+            limit: 5,
+          })
         : Promise.resolve([]),
     ]);
     const history = historyWithCurrent.filter(
-      (message) => message.id.toString() !== input.userMessageId,
+      (message) => message.id.toString() !== userMessageId,
     );
 
-    if (input.signal.aborted) {
+    if (signal.aborted) {
       throw new DOMException('The client disconnected.', 'AbortError');
     }
 
@@ -193,11 +189,11 @@ export class GenerateStarterQuestionUseCase {
         .filter((message) => message.role === 'USER')
         .map((message) => message.content),
       ...generatedQuestions.map((question) => question.originalText),
-      input.clickedQuestion,
+      clickedQuestionText,
     ];
     const prompt = buildStarterQuestionPrompt({
       bot,
-      clickedQuestion: input.clickedQuestion,
+      clickedQuestion: clickedQuestionText,
       history,
       knowledge,
       usedQuestions,
@@ -210,7 +206,7 @@ export class GenerateStarterQuestionUseCase {
     let content = '';
 
     try {
-      for await (const chunk of model.stream(prompt, { signal: input.signal })) {
+      for await (const chunk of model.stream(prompt, { signal })) {
         content += chunk.content;
       }
     } catch (error) {
@@ -247,7 +243,7 @@ export class GenerateStarterQuestionUseCase {
       try {
         await this.questionUsages.recordShown({
           generatedStarterQuestionId: persisted.id.toString(),
-          conversationId: input.conversationId,
+          conversationId,
         });
       } catch (error) {
         this.logger.warn(
@@ -293,11 +289,12 @@ export function createStarterQuestionIdempotencyKey(input: {
 }
 
 function parseGeneratedQuestion(content: string): string | null {
-  let question = content
-    .replaceAll('```', '')
-    .split(/\r?\n/)
-    .map((line) => line.trim())
-    .find((line) => line.length > 0) ?? '';
+  let question =
+    content
+      .replaceAll('```', '')
+      .split(/\r?\n/)
+      .map((line) => line.trim())
+      .find((line) => line.length > 0) ?? '';
 
   question = question
     .replace(/^(?:[-*•]|\d+[.)])\s+/, '')
@@ -308,9 +305,10 @@ function parseGeneratedQuestion(content: string): string | null {
   if (!question) return null;
 
   const questionMark = question.indexOf('?');
-  question = questionMark >= 0
-    ? question.slice(0, questionMark + 1).trim()
-    : `${question.replace(/[.!]+$/, '')}?`;
+  question =
+    questionMark >= 0
+      ? question.slice(0, questionMark + 1).trim()
+      : `${question.replace(/[.!]+$/, '')}?`;
 
   if (question.length < 3 || question.length > 120) return null;
 

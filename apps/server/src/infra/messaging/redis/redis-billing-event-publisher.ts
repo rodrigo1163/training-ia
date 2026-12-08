@@ -22,7 +22,7 @@ export class RedisBillingEventPublisher extends BillingEventPublisher {
   async publish(input: PublishBillingEventInput): Promise<void> {
     const event: BillingEvent = {
       type: BILLING_UPDATED_CHANNEL,
-      organizationId: input.organizationId,
+      organizationId: input.orgId,
       updatedAt: new Date().toISOString(),
       billing: input.billing,
     };
@@ -34,7 +34,7 @@ export class RedisBillingEventPublisher extends BillingEventPublisher {
       );
     } catch {
       this.logger.warn(
-        `Failed to publish billing update for organization ${input.organizationId}`,
+        `Failed to publish billing update for organization ${input.orgId}`,
       );
     }
   }

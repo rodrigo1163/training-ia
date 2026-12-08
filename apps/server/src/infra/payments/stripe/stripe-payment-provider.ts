@@ -54,9 +54,9 @@ export class StripePaymentProvider extends PaymentProvider {
       {
         email: input.email,
         name: input.name,
-        metadata: { organizationId: input.organizationId },
+        metadata: { organizationId: input.orgId },
       },
-      { idempotencyKey: `customer:organization:${input.organizationId}` },
+      { idempotencyKey: `customer:organization:${input.orgId}` },
     );
 
     return { id: customer.id };
@@ -73,26 +73,36 @@ export class StripePaymentProvider extends PaymentProvider {
     return StripePaymentMapper.toCheckoutSession(session);
   }
 
-  async createPortalSession(input: CreatePortalInput): Promise<PaymentPortalSession> {
+  async createPortalSession(
+    input: CreatePortalInput,
+  ): Promise<PaymentPortalSession> {
     const session = await this.getClient().billingPortal.sessions.create({
       customer: input.customerId,
-      return_url: input.organizationSlug
-        ? this.billingUrl(input.organizationSlug)
+      return_url: input.orgSlug
+        ? this.billingUrl(input.orgSlug)
         : this.env.get('STRIPE_PORTAL_RETURN_URL'),
     });
 
     return { url: session.url };
   }
 
-  async retrieveSubscription(subscriptionId: string): Promise<PaymentSubscription | null> {
+  async retrieveSubscription(
+    subscriptionId: string,
+  ): Promise<PaymentSubscription | null> {
     try {
       const subscription = await this.getClient().subscriptions.retrieve(
         subscriptionId,
         { expand: ['items.data.price'] },
       );
-      return StripePaymentMapper.toSubscription(subscription, this.priceCatalog);
+      return StripePaymentMapper.toSubscription(
+        subscription,
+        this.priceCatalog,
+      );
     } catch (error) {
-      if (error instanceof Stripe.errors.StripeError && error.code === 'resource_missing') {
+      if (
+        error instanceof Stripe.errors.StripeError &&
+        error.code === 'resource_missing'
+      ) {
         return null;
       }
       throw error;
@@ -103,15 +113,24 @@ export class StripePaymentProvider extends PaymentProvider {
     await this.getClient().subscriptions.cancel(subscriptionId);
   }
 
-  async parseWebhookEvent(rawBody: Buffer, signature: string): Promise<PaymentEvent> {
+  async parseWebhookEvent(
+    rawBody: Buffer,
+    signature: string,
+  ): Promise<PaymentEvent> {
     const webhookSecret = this.env.get('STRIPE_WEBHOOK_SECRET');
     if (!webhookSecret) {
-      throw new StripeNotConfiguredError('STRIPE_WEBHOOK_SECRET não configurado.');
+      throw new StripeNotConfiguredError(
+        'STRIPE_WEBHOOK_SECRET não configurado.',
+      );
     }
 
     let event: Stripe.Event;
     try {
-      event = this.getClient().webhooks.constructEvent(rawBody, signature, webhookSecret);
+      event = this.getClient().webhooks.constructEvent(
+        rawBody,
+        signature,
+        webhookSecret,
+      );
     } catch (error) {
       if (error instanceof Stripe.errors.StripeSignatureVerificationError) {
         throw new InvalidWebhookSignatureError(error.message);
@@ -122,48 +141,56 @@ export class StripePaymentProvider extends PaymentProvider {
     return StripePaymentMapper.toPaymentEvent(event);
   }
 
-  private buildCheckoutParams(input: CreateCheckoutInput): Stripe.Checkout.SessionCreateParams {
-    const trialConfig = input.trialDays === null
-      ? {}
-      : {
-          trial_period_days: input.trialDays,
-          trial_settings: {
-            end_behavior: { missing_payment_method: 'cancel' as const },
-          },
-        };
+  private buildCheckoutParams(
+    input: CreateCheckoutInput,
+  ): Stripe.Checkout.SessionCreateParams {
+    const trialConfig =
+      input.trialDays === null
+        ? {}
+        : {
+            trial_period_days: input.trialDays,
+            trial_settings: {
+              end_behavior: { missing_payment_method: 'cancel' as const },
+            },
+          };
 
     return {
       mode: 'subscription',
       customer: input.customerId,
-      line_items: [{ price: this.priceCatalog.resolvePriceId(input.plan, input.interval), quantity: 1 }],
+      line_items: [
+        {
+          price: this.priceCatalog.resolvePriceId(input.plan, input.interval),
+          quantity: 1,
+        },
+      ],
       payment_method_collection: 'if_required',
       subscription_data: {
         metadata: {
-          organizationId: input.organizationId,
+          organizationId: input.orgId,
           checkoutIntentId: input.intentId,
         },
         ...trialConfig,
       },
       metadata: {
-        organizationId: input.organizationId,
+        organizationId: input.orgId,
         checkoutIntentId: input.intentId,
       },
-      client_reference_id: input.organizationId,
-      success_url: input.organizationSlug
-        ? this.billingUrl(input.organizationSlug, 'success')
+      client_reference_id: input.orgId,
+      success_url: input.orgSlug
+        ? this.billingUrl(input.orgSlug, 'success')
         : this.env.get('STRIPE_CHECKOUT_SUCCESS_URL'),
-      cancel_url: input.organizationSlug
-        ? this.billingUrl(input.organizationSlug, 'cancelled')
+      cancel_url: input.orgSlug
+        ? this.billingUrl(input.orgSlug, 'cancelled')
         : this.env.get('STRIPE_CHECKOUT_CANCEL_URL'),
     };
   }
 
   private billingUrl(
-    organizationSlug: string,
+    orgSlug: string,
     checkoutState?: 'success' | 'cancelled',
   ): string {
     const url = new URL(
-      `${this.env.get('CLIENT_ORIGIN').replace(/\/$/, '')}/org/${encodeURIComponent(organizationSlug)}/billing`,
+      `${this.env.get('CLIENT_ORIGIN').replace(/\/$/, '')}/org/${encodeURIComponent(orgSlug)}/billing`,
     );
 
     if (checkoutState) {
@@ -175,7 +202,9 @@ export class StripePaymentProvider extends PaymentProvider {
 
   private getClient(): Stripe {
     if (!this.client) {
-      throw new StripeNotConfiguredError('Stripe não está configurado neste ambiente.');
+      throw new StripeNotConfiguredError(
+        'Stripe não está configurado neste ambiente.',
+      );
     }
     return this.client;
   }

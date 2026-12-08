@@ -12,17 +12,20 @@ describe('GetBillingUseCase', () => {
     const trialUsedAt = new Date('2026-01-15T00:00:00.000Z');
     const currentPeriodStart = new Date('2026-11-01T00:00:00.000Z');
     const currentPeriodEnd = new Date('2026-12-01T00:00:00.000Z');
-    billing.items.set('org-1', makeOrganizationBilling({
-      organizationId: new UniqueEntityId('org-1'),
-      stripeCustomerId: 'customer-1',
-      contractedPlan: 'standard',
-      billingInterval: 'month',
-      subscriptionStatus: 'active',
-      trialUsedAt,
-      currentPeriodStart,
-      currentPeriodEnd,
-      cancelAtPeriodEnd: true,
-    }));
+    billing.items.set(
+      'org-1',
+      makeOrganizationBilling({
+        organizationId: new UniqueEntityId('org-1'),
+        stripeCustomerId: 'customer-1',
+        contractedPlan: 'standard',
+        billingInterval: 'month',
+        subscriptionStatus: 'active',
+        trialUsedAt,
+        currentPeriodStart,
+        currentPeriodEnd,
+        cancelAtPeriodEnd: true,
+      }),
+    );
 
     const plan: EffectivePlan = {
       plan: 'standard',
@@ -42,7 +45,7 @@ describe('GetBillingUseCase', () => {
         plan,
         period: {
           id: 'period-1',
-          organizationId: 'org-1',
+          orgId: 'org-1',
           periodStart,
           periodEnd,
           messagesUsed: 12,
@@ -53,7 +56,10 @@ describe('GetBillingUseCase', () => {
       }),
     } as unknown as QuotaService;
 
-    const result = await new GetBillingUseCase(billing, quotas).execute('org-1', true);
+    const result = await new GetBillingUseCase(billing, quotas).execute({
+      orgId: 'org-1',
+      userCanManageBilling: true,
+    });
 
     expect(result).toMatchObject({
       effectivePlan: 'standard',
@@ -91,7 +97,7 @@ describe('GetBillingUseCase', () => {
         },
         period: {
           id: 'period-1',
-          organizationId: 'org-1',
+          orgId: 'org-1',
           periodStart: new Date('2026-11-01T00:00:00.000Z'),
           periodEnd: new Date('2026-12-01T00:00:00.000Z'),
           messagesUsed: 0,
@@ -102,10 +108,16 @@ describe('GetBillingUseCase', () => {
       }),
     } as unknown as QuotaService;
 
-    const result = await new GetBillingUseCase(billing, quotas).execute('org-1', false);
+    const result = await new GetBillingUseCase(billing, quotas).execute({
+      orgId: 'org-1',
+      userCanManageBilling: false,
+    });
 
     expect(result.trial).toEqual({ used: false, usedAt: null, endsAt: null });
-    expect(result.cancellation).toEqual({ scheduled: false, effectiveAt: null });
+    expect(result.cancellation).toEqual({
+      scheduled: false,
+      effectiveAt: null,
+    });
     expect(result.canManageBilling).toBe(false);
   });
 });

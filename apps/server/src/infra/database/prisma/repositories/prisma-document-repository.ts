@@ -15,7 +15,7 @@ import { PrismaDocumentContentMapper } from '../mappers/prisma-document-content-
 
 @Injectable()
 export class PrismaDocumentRepository implements DocumentRepository {
-  constructor(private readonly prisma: PrismaService) { }
+  constructor(private readonly prisma: PrismaService) {}
 
   async create(document: Document): Promise<void> {
     const data = PrismaDocumentMapper.toPrisma(document);
@@ -26,8 +26,12 @@ export class PrismaDocumentRepository implements DocumentRepository {
           ...data,
           ...(document.content
             ? {
-              content: { create: PrismaDocumentContentMapper.toPrisma(document.content) },
-            }
+                content: {
+                  create: PrismaDocumentContentMapper.toPrisma(
+                    document.content,
+                  ),
+                },
+              }
             : {}),
         },
       });
@@ -46,8 +50,12 @@ export class PrismaDocumentRepository implements DocumentRepository {
             ...data,
             ...(document.content
               ? {
-                content: { create: PrismaDocumentContentMapper.toPrisma(document.content) },
-              }
+                  content: {
+                    create: PrismaDocumentContentMapper.toPrisma(
+                      document.content,
+                    ),
+                  },
+                }
               : {}),
           },
         });
@@ -95,9 +103,9 @@ export class PrismaDocumentRepository implements DocumentRepository {
     return result._sum.size ?? 0;
   }
 
-  async findOldestIdsByOrganizationId(organizationId: string, limit: number) {
+  async findOldestIdsByOrgId(orgId: string, limit: number) {
     const documents = await this.prisma.document.findMany({
-      where: { bot: { organizationId } },
+      where: { bot: { organizationId: orgId } },
       orderBy: [{ createdAt: 'asc' }, { id: 'asc' }],
       take: limit,
       select: { id: true },

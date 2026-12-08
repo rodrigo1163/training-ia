@@ -121,12 +121,12 @@ export class PrismaOrganizationBillingMapper {
   }
 
   static toPrismaCreate(input: {
-    organizationId: string;
+    orgId: string;
     anchorAt: Date;
   }): Prisma.OrganizationBillingUncheckedCreateInput {
     return {
-      id: `organization-billing:${input.organizationId}`,
-      organizationId: input.organizationId,
+      id: `organization-billing:${input.orgId}`,
+      organizationId: input.orgId,
       quotaAnchorAt: input.anchorAt,
       quotaAnchorDay: input.anchorAt.getUTCDate(),
       activeCheckoutIncludeTrial: false,
