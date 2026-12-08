@@ -27,18 +27,10 @@ describe('Create bot (E2E)', () => {
   test('[POST] /organization/:orgSlug/bots', async () => {
     const auth = await createAuthenticatedTestContext(app);
 
-    const response = await auth.agent
+    await auth.agent
       .post(`/organization/${auth.organization.slug}/bots`)
       .send({ name: 'Suporte Ágil' })
-      .expect(201);
-
-    expect(response.body.bot).toMatchObject({
-      id: expect.any(String),
-      name: 'Suporte Ágil',
-      slug: 'suporte-agil',
-      documentCount: 0,
-      createdAt: expect.any(String),
-    });
+      .expect(204);
 
     const botOnDatabase = await prisma.bot.findUnique({
       where: {

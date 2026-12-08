@@ -2,6 +2,8 @@ import {
   BadRequestException,
   Controller,
   Delete,
+  HttpCode,
+  HttpStatus,
   NotFoundException,
   Param,
   UseGuards,
@@ -11,7 +13,6 @@ import type { OrganizationMember } from '@/domain/enterprise/entities/organizati
 import { RemoveBotAvatarUseCase } from '@/domain/application/use-cases/remove-bot-avatar';
 import { OrganizationGuard } from '@/infra/http/guards/organization.guard';
 import { OrganizationMemberContext } from '@/infra/http/decorators/organization-member.decorator';
-import { BotPresenter } from '@/infra/http/presenters/bot-presenter';
 
 @Controller('organization/:orgSlug/bots/:botSlug/avatar')
 @UseGuards(OrganizationGuard)
@@ -19,10 +20,11 @@ export class RemoveBotAvatarController {
   constructor(private readonly removeAvatar: RemoveBotAvatarUseCase) {}
 
   @Delete()
+  @HttpCode(HttpStatus.NO_CONTENT)
   async handle(
     @Param('botSlug') botSlug: string,
     @OrganizationMemberContext() organizationMember: OrganizationMember,
-  ) {
+  ): Promise<void> {
     const { orgId } = organizationMember;
 
     const result = await this.removeAvatar.execute({
@@ -39,7 +41,5 @@ export class RemoveBotAvatarController {
           throw new BadRequestException(error.message);
       }
     }
-
-    return { bot: BotPresenter.toHTTP(result.value.bot) };
   }
 }

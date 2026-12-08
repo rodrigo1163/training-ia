@@ -13,7 +13,7 @@ import { fetchBot } from "@/api/bots/fetch-bot";
 import { fetchBots } from "@/api/bots/fetch-bots";
 import { removeAvatar } from "@/api/bots/remove-avatar";
 import { uploadAvatar } from "@/api/bots/upload-avatar";
-import type { ChatConfigPatch, EditBotInput } from "@/api/bots/types";
+import type { Bot, ChatConfigPatch, EditBotInput } from "@/api/bots/types";
 
 export const botsQueryKey = (orgSlug: string) => ["bots", orgSlug] as const;
 export const botQueryKey = (orgSlug: string, botSlug: string) =>
@@ -84,8 +84,17 @@ export function useUploadBotAvatarMutation(orgSlug: string, botSlug: string) {
 
   return useMutation({
     mutationFn: (file: File) => uploadAvatar(orgSlug, botSlug, file),
-    onSuccess: (bot) => {
-      queryClient.setQueryData(botQueryKey(orgSlug, botSlug), bot);
+    onSuccess: (avatarUrl) => {
+      queryClient.setQueryData<Bot | undefined>(
+        botQueryKey(orgSlug, botSlug),
+        (bot) =>
+          bot
+            ? {
+                ...bot,
+                style: { ...bot.style, avatarUrl },
+              }
+            : bot,
+      );
     },
   });
 }
@@ -95,8 +104,11 @@ export function useRemoveBotAvatarMutation(orgSlug: string, botSlug: string) {
 
   return useMutation({
     mutationFn: () => removeAvatar(orgSlug, botSlug),
-    onSuccess: (bot) => {
-      queryClient.setQueryData(botQueryKey(orgSlug, botSlug), bot);
+    onSuccess: () => {
+      queryClient.removeQueries({
+        exact: true,
+        queryKey: botQueryKey(orgSlug, botSlug),
+      });
     },
   });
 }

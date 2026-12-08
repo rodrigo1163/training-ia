@@ -1,8 +1,6 @@
 import { env } from "@/env";
 
-import type { Bot, BotResponse } from "./types";
-
-export async function createBot(orgSlug: string, name: string): Promise<Bot> {
+export async function createBot(orgSlug: string, name: string): Promise<void> {
   const response = await fetch(
     `${env.VITE_API_URL}/organization/${encodeURIComponent(orgSlug)}/bots`,
     {
@@ -20,9 +18,4 @@ export async function createBot(orgSlug: string, name: string): Promise<Bot> {
         : "Não foi possível criar o bot.",
     );
   }
-
-  const payload = (await response.json()) as BotResponse;
-  if (!payload.bot) throw new Error("O backend retornou um bot inválido.");
-
-  return payload.bot;
 }

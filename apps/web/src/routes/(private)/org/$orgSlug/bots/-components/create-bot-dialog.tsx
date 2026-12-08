@@ -1,4 +1,3 @@
-import { useNavigate } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import { PlusIcon } from "lucide-react";
 
@@ -21,7 +20,6 @@ import { toast } from "@training-ia/ui/components/ui/toast";
 export function CreateBotDialog({ orgSlug }: { orgSlug: string }) {
   const [open, setOpen] = useState(false);
   const [name, setName] = useState("");
-  const navigate = useNavigate();
   const normalizedName = name.trim();
   const mutation = useCreateBotMutation(orgSlug);
 
@@ -30,14 +28,10 @@ export function CreateBotDialog({ orgSlug }: { orgSlug: string }) {
     if (normalizedName.length < 2 || normalizedName.length > 80) return;
     mutation.mutate(normalizedName, {
       onError: (error) => toast.add({ title: error.message, type: "error" }),
-      onSuccess: async (bot) => {
+      onSuccess: () => {
         setOpen(false);
         setName("");
         toast.add({ title: "Bot criado com sucesso.", type: "success" });
-        await navigate({
-          to: "/org/$orgSlug/bots/$botSlug",
-          params: { orgSlug, botSlug: bot.slug },
-        });
       },
     });
   }

@@ -3,6 +3,8 @@ import {
   Body,
   ConflictException,
   Controller,
+  HttpCode,
+  HttpStatus,
   NotFoundException,
   Param,
   Post,
@@ -15,7 +17,6 @@ import { DeploymentAlreadyExistsError } from '@/domain/application/use-cases/err
 import { PublishBotDeploymentUseCase } from '@/domain/application/use-cases/publish-bot-deployment';
 import { OrganizationGuard } from '@/infra/http/guards/organization.guard';
 import { OrganizationMemberContext } from '@/infra/http/decorators/organization-member.decorator';
-import { BotDeploymentPresenter } from '@/infra/http/presenters/bot-deployment-presenter';
 import { ZodValidationPipe } from '@/infra/http/pipes/zod-validation-pipe';
 
 const publishBodySchema = z.object({
@@ -43,11 +44,12 @@ export class PublishBotDeploymentController {
   ) {}
 
   @Post()
+  @HttpCode(HttpStatus.NO_CONTENT)
   async handle(
     @Param('botSlug') botSlug: string,
     @Body(bodyValidationPipe) body: PublishBotDeploymentBody,
     @OrganizationMemberContext() organizationMember: OrganizationMember,
-  ) {
+  ): Promise<void> {
     const { allowedOrigins } = body;
     const { orgId } = organizationMember;
 
@@ -69,9 +71,5 @@ export class PublishBotDeploymentController {
           throw new BadRequestException(error.message);
       }
     }
-
-    return {
-      deployment: BotDeploymentPresenter.toHTTP(result.value.deployment),
-    };
   }
 }

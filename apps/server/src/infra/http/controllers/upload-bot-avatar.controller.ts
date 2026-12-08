@@ -21,7 +21,6 @@ import {
 } from '@/domain/application/use-cases/errors/invalid-avatar-file-error';
 import { OrganizationGuard } from '@/infra/http/guards/organization.guard';
 import { OrganizationMemberContext } from '@/infra/http/decorators/organization-member.decorator';
-import { BotPresenter } from '@/infra/http/presenters/bot-presenter';
 
 const AVATAR_FILE_TYPES_REGEX = /^image\/(jpeg|jpg|png|webp)$/;
 
@@ -72,6 +71,6 @@ export class UploadBotAvatarController {
       }
     }
 
-    return { bot: BotPresenter.toHTTP(result.value.bot) };
+    return { avatarUrl: result.value.bot.style.avatarUrl };
   }
 }

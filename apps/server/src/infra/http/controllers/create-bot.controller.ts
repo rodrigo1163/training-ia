@@ -1,7 +1,6 @@
 import { BotAlreadyExistsError } from '@/domain/application/use-cases/errors/bot-already-exists-error';
 import { CreateBotUseCase } from '@/domain/application/use-cases/create-bot';
 import { ZodValidationPipe } from '@/infra/http/pipes/zod-validation-pipe';
-import { BotPresenter } from '@/infra/http/presenters/bot-presenter';
 import { OrganizationMemberContext } from '@/infra/http/decorators/organization-member.decorator';
 import { OrganizationGuard } from '@/infra/http/guards/organization.guard';
 import type { OrganizationMember } from '@/domain/enterprise/entities/organization-member';
@@ -11,6 +10,8 @@ import {
   Body,
   ConflictException,
   Controller,
+  HttpCode,
+  HttpStatus,
   Post,
   UseGuards,
 } from '@nestjs/common';
@@ -31,13 +32,14 @@ const bodyValidationPipe = new ZodValidationPipe(createBotBodySchema);
 @Controller('organization/:orgSlug/bots')
 @UseGuards(OrganizationGuard)
 export class CreateBotController {
-  constructor(private readonly createBot: CreateBotUseCase) {}
+  constructor(private readonly createBot: CreateBotUseCase) { }
 
   @Post()
+  @HttpCode(HttpStatus.NO_CONTENT)
   async handle(
     @Body(bodyValidationPipe) body: CreateBotBody,
     @OrganizationMemberContext() organizationMember: OrganizationMember,
-  ) {
+  ): Promise<void> {
     const { name, description, personality, language, systemMessage } = body;
     const { orgId } = organizationMember;
 
@@ -60,7 +62,5 @@ export class CreateBotController {
           throw new BadRequestException(error.message);
       }
     }
-
-    return { bot: BotPresenter.toHTTP(result.value.bot) };
   }
 }

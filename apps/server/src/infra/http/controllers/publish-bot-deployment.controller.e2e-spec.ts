@@ -34,22 +34,11 @@ describe('Publish bot deployment (E2E)', () => {
       name: 'Support Bot',
     });
 
-    const response = await auth.agent
+    await auth.agent
       .post(
         `/organization/${auth.organization.slug}/bots/support-bot/deployment`,
       )
       .send({})
-      .expect(201);
-
-    expect(response.body).toEqual({
-      deployment: {
-        id: expect.any(String),
-        publicKey: expect.stringMatching(/^dep_/),
-        status: 'ACTIVE',
-        allowedOrigins: [],
-        createdAt: expect.any(String),
-        updatedAt: null,
-      },
-    });
+      .expect(204);
   });
 });

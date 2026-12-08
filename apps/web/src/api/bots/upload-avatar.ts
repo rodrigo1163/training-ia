@@ -1,12 +1,10 @@
 import { env } from "@/env";
 
-import type { Bot, BotResponse } from "./types";
-
 export async function uploadAvatar(
   orgSlug: string,
   botSlug: string,
   file: File,
-): Promise<Bot> {
+): Promise<string> {
   const formData = new FormData();
   formData.append("file", file);
 
@@ -29,7 +27,10 @@ export async function uploadAvatar(
     throw new Error(message || "Não foi possível enviar o avatar.");
   }
 
-  const payload = (await response.json()) as BotResponse;
-  if (!payload.bot) throw new Error("O servidor retornou um bot inválido.");
-  return payload.bot;
+  const payload = (await response.json()) as { avatarUrl?: string };
+  if (!payload.avatarUrl) {
+    throw new Error("O servidor não retornou a URL do avatar.");
+  }
+
+  return payload.avatarUrl;
 }
