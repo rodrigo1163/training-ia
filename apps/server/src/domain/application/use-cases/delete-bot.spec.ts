@@ -1,4 +1,3 @@
-import { BotNotEmptyError } from './errors/bot-not-empty-error';
 import { ResourceNotFoundError } from '@/core/errors/errors/resource-not-found-error';
 import { InMemoryBotRepository } from '../../../../test/repositories/in-memory-bot-repository';
 import { DeleteBotUseCase } from './delete-bot';
@@ -39,7 +38,7 @@ describe('Delete bot', () => {
     expect(bots.items).toHaveLength(0);
   });
 
-  it('blocks deleting a bot that has documents', async () => {
+  it('deletes a bot that has documents', async () => {
     bots.items.push(
       makeBot(
         {
@@ -55,9 +54,8 @@ describe('Delete bot', () => {
       botSlug: 'bot',
     });
 
-    expect(result.isLeft()).toBe(true);
-    if (result.isRight()) throw new Error('Expected non-empty bot error');
-    expect(result.value).toBeInstanceOf(BotNotEmptyError);
+    expect(result.isRight()).toBe(true);
+    expect(bots.items).toHaveLength(0);
   });
 
   it('rejects an unknown bot', async () => {

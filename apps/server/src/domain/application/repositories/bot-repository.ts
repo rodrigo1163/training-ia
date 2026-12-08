@@ -9,5 +9,5 @@ export abstract class BotRepository {
     slug: string,
     orgId: string,
   ): Promise<Bot | null>;
-  abstract deleteIfEmpty(bot: Bot): Promise<boolean>;
+  abstract delete(bot: Bot): Promise<void>;
 }

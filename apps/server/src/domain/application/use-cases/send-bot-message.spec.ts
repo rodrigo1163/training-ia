@@ -132,9 +132,7 @@ class FakeBotRepository implements BotRepository {
     return this.bot;
   }
 
-  async deleteIfEmpty() {
-    return false;
-  }
+  async delete() {}
 }
 
 class FakeGeneratedStarterQuestionRepository extends GeneratedStarterQuestionRepository {

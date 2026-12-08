@@ -116,9 +116,7 @@ class FakeBotRepository implements BotRepository {
   async findBySlugAndOrgId() {
     return this.bot;
   }
-  async deleteIfEmpty() {
-    return false;
-  }
+  async delete() {}
 }
 
 class FakeChatRepository implements ChatRepository {

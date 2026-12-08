@@ -38,12 +38,11 @@ export class InMemoryBotRepository implements BotRepository {
     );
   }
 
-  async deleteIfEmpty(bot: Bot): Promise<boolean> {
+  async delete(bot: Bot): Promise<void> {
     const index = this.items.findIndex((item) => item.id.equals(bot.id));
 
-    if (index < 0 || this.items[index].documentCount > 0) return false;
+    if (index < 0) return;
 
     this.items.splice(index, 1);
-    return true;
   }
 }

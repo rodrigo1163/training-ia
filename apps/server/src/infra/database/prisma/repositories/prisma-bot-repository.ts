@@ -57,15 +57,12 @@ export class PrismaBotRepository implements BotRepository {
     return PrismaBotMapper.toDomain(bot);
   }
 
-  async deleteIfEmpty(bot: Bot): Promise<boolean> {
-    const result = await this.prisma.bot.deleteMany({
+  async delete(bot: Bot): Promise<void> {
+    await this.prisma.bot.deleteMany({
       where: {
         id: bot.id.toString(),
         organizationId: bot.orgId.toString(),
-        documents: { none: {} },
       },
     });
-
-    return result.count === 1;
   }
 }

@@ -3,9 +3,13 @@ import { Either, left, right } from '@/core/either';
 import { ResourceNotFoundError } from '@/core/errors/errors/resource-not-found-error';
 import type { UniqueEntityId } from '@/core/entities/unique-entity-id';
 import { BotRepository } from '../repositories/bot-repository';
-import { BotNotEmptyError } from './errors/bot-not-empty-error';
 
-type Response = Either<ResourceNotFoundError | BotNotEmptyError, null>;
+interface DeleteBotUseCaseRequest {
+  botSlug: string;
+  orgId: UniqueEntityId;
+}
+
+type DeleteBotUseCaseResponse = Either<ResourceNotFoundError, null>;
 
 @Injectable()
 export class DeleteBotUseCase {
@@ -14,21 +18,14 @@ export class DeleteBotUseCase {
   async execute({
     orgId,
     botSlug,
-  }: {
-    orgId: UniqueEntityId;
-    botSlug: string;
-  }): Promise<Response> {
+  }: DeleteBotUseCaseRequest): Promise<DeleteBotUseCaseResponse> {
     const bot = await this.bots.findBySlugAndOrgId(botSlug, orgId.toString());
 
     if (!bot) {
       return left(new ResourceNotFoundError());
     }
 
-    const deleted = await this.bots.deleteIfEmpty(bot);
-
-    if (!deleted) {
-      return left(new BotNotEmptyError());
-    }
+    await this.bots.delete(bot);
 
     return right(null);
   }
