@@ -1,10 +1,15 @@
-import { describe, expect, it, vi } from 'vitest';
+import { Logger } from '@nestjs/common';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { ConsumeMessage } from 'amqplib';
 
 import { ProcessDocumentUseCase } from '@/domain/application/use-cases/process-document';
 import { RabbitMqProcessDocumentConsumer } from './rabbitmq-process-document.consumer';
 import { RabbitMqService } from './rabbitmq.service';
 import { DOCUMENT_PROCESSING_QUEUE } from '@/domain/application/messaging/contracts/document-processing';
+
+afterEach(() => {
+  vi.restoreAllMocks();
+});
 
 type ConsumerCallback = (message: ConsumeMessage | null) => void;
 
@@ -93,6 +98,8 @@ describe('RabbitMqProcessDocumentConsumer', () => {
   });
 
   it('acknowledges messages when the use case fails', async () => {
+    vi.spyOn(Logger.prototype, 'error').mockImplementation(() => undefined);
+
     const { channel, consumer, processDocument } = makeSut();
     vi.mocked(processDocument.execute).mockRejectedValueOnce(new Error('failed'));
     await consumer.onModuleInit();

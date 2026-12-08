@@ -41,8 +41,8 @@ export class RabbitMqProcessDocumentConsumer implements OnModuleInit {
       }
 
       await this.processDocument.execute(parsedMessage.data)
-    } catch {
-      this.logger.error('Failed to handle a document processing message')
+    } catch (error) {
+      this.logger.error('Failed to handle a document processing message', error)
     } finally {
       const channel = await this.rabbitMq.getConsumerChannel()
       channel.ack(message)
