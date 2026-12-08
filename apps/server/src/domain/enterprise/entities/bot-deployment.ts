@@ -1,5 +1,6 @@
 import { Entity } from '@/core/entities/entity';
 import { UniqueEntityId } from '@/core/entities/unique-entity-id';
+import { WatchedList } from '@/core/entities/watched-list';
 import type { Optional } from '@/core/types/optional';
 
 export const botDeploymentStatuses = ['ACTIVE', 'INACTIVE'] as const;
@@ -37,6 +38,12 @@ export function normalizeAllowedOrigins(origins: string[]): string[] {
   return unique;
 }
 
+export class AllowedOriginsList extends WatchedList<string> {
+  compareItems(a: string, b: string): boolean {
+    return a === b;
+  }
+}
+
 export interface BotDeploymentProps {
   botId: UniqueEntityId;
   publicKey: string;
@@ -47,10 +54,21 @@ export interface BotDeploymentProps {
 }
 
 export class BotDeployment extends Entity<BotDeploymentProps> {
+  private readonly allowedOriginsList: AllowedOriginsList;
+
+  private constructor(props: BotDeploymentProps, id?: UniqueEntityId) {
+    super(props, id);
+    this.allowedOriginsList = new AllowedOriginsList(props.allowedOrigins);
+  }
+
   get botId() { return this.props.botId; }
   get publicKey() { return this.props.publicKey; }
   get status() { return this.props.status; }
-  get allowedOrigins() { return this.props.allowedOrigins; }
+  get allowedOrigins() { return [...this.allowedOriginsList.currentItems]; }
+  get newAllowedOrigins() { return [...this.allowedOriginsList.getNewItems()]; }
+  get removedAllowedOrigins() {
+    return [...this.allowedOriginsList.getRemovedItems()];
+  }
   get createdAt() { return this.props.createdAt; }
   get updatedAt() { return this.props.updatedAt; }
 
@@ -60,14 +78,16 @@ export class BotDeployment extends Entity<BotDeploymentProps> {
   }
 
   set allowedOrigins(origins: string[]) {
-    this.props.allowedOrigins = normalizeAllowedOrigins(origins);
+    const normalizedOrigins = normalizeAllowedOrigins(origins);
+    this.allowedOriginsList.update(normalizedOrigins);
+    this.props.allowedOrigins = normalizedOrigins;
     this.touch();
   }
 
   isOriginAllowed(origin: string) {
     return (
-      this.props.allowedOrigins.length === 0 ||
-      this.props.allowedOrigins.includes(origin)
+      this.allowedOriginsList.currentItems.length === 0 ||
+      this.allowedOriginsList.currentItems.includes(origin)
     );
   }
 

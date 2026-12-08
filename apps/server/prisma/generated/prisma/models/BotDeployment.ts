@@ -47,7 +47,6 @@ export type BotDeploymentCountAggregateOutputType = {
   botId: number
   publicKey: number
   status: number
-  allowedOrigins: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -77,7 +76,6 @@ export type BotDeploymentCountAggregateInputType = {
   botId?: true
   publicKey?: true
   status?: true
-  allowedOrigins?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -160,7 +158,6 @@ export type BotDeploymentGroupByOutputType = {
   botId: string
   publicKey: string
   status: $Enums.BotDeploymentStatus
-  allowedOrigins: string[]
   createdAt: Date
   updatedAt: Date
   _count: BotDeploymentCountAggregateOutputType | null
@@ -191,10 +188,10 @@ export type BotDeploymentWhereInput = {
   botId?: Prisma.StringFilter<"BotDeployment"> | string
   publicKey?: Prisma.StringFilter<"BotDeployment"> | string
   status?: Prisma.EnumBotDeploymentStatusFilter<"BotDeployment"> | $Enums.BotDeploymentStatus
-  allowedOrigins?: Prisma.StringNullableListFilter<"BotDeployment">
   createdAt?: Prisma.DateTimeFilter<"BotDeployment"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"BotDeployment"> | Date | string
   bot?: Prisma.XOR<Prisma.BotScalarRelationFilter, Prisma.BotWhereInput>
+  allowedOrigins?: Prisma.BotDeploymentAllowedOriginListRelationFilter
   conversations?: Prisma.ChatConversationListRelationFilter
 }
 
@@ -203,10 +200,10 @@ export type BotDeploymentOrderByWithRelationInput = {
   botId?: Prisma.SortOrder
   publicKey?: Prisma.SortOrder
   status?: Prisma.SortOrder
-  allowedOrigins?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   bot?: Prisma.BotOrderByWithRelationInput
+  allowedOrigins?: Prisma.BotDeploymentAllowedOriginOrderByRelationAggregateInput
   conversations?: Prisma.ChatConversationOrderByRelationAggregateInput
 }
 
@@ -218,10 +215,10 @@ export type BotDeploymentWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.BotDeploymentWhereInput[]
   NOT?: Prisma.BotDeploymentWhereInput | Prisma.BotDeploymentWhereInput[]
   status?: Prisma.EnumBotDeploymentStatusFilter<"BotDeployment"> | $Enums.BotDeploymentStatus
-  allowedOrigins?: Prisma.StringNullableListFilter<"BotDeployment">
   createdAt?: Prisma.DateTimeFilter<"BotDeployment"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"BotDeployment"> | Date | string
   bot?: Prisma.XOR<Prisma.BotScalarRelationFilter, Prisma.BotWhereInput>
+  allowedOrigins?: Prisma.BotDeploymentAllowedOriginListRelationFilter
   conversations?: Prisma.ChatConversationListRelationFilter
 }, "id" | "botId" | "publicKey">
 
@@ -230,7 +227,6 @@ export type BotDeploymentOrderByWithAggregationInput = {
   botId?: Prisma.SortOrder
   publicKey?: Prisma.SortOrder
   status?: Prisma.SortOrder
-  allowedOrigins?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.BotDeploymentCountOrderByAggregateInput
@@ -246,7 +242,6 @@ export type BotDeploymentScalarWhereWithAggregatesInput = {
   botId?: Prisma.StringWithAggregatesFilter<"BotDeployment"> | string
   publicKey?: Prisma.StringWithAggregatesFilter<"BotDeployment"> | string
   status?: Prisma.EnumBotDeploymentStatusWithAggregatesFilter<"BotDeployment"> | $Enums.BotDeploymentStatus
-  allowedOrigins?: Prisma.StringNullableListFilter<"BotDeployment">
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"BotDeployment"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"BotDeployment"> | Date | string
 }
@@ -255,10 +250,10 @@ export type BotDeploymentCreateInput = {
   id: string
   publicKey: string
   status?: $Enums.BotDeploymentStatus
-  allowedOrigins?: Prisma.BotDeploymentCreateallowedOriginsInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
   bot: Prisma.BotCreateNestedOneWithoutDeploymentInput
+  allowedOrigins?: Prisma.BotDeploymentAllowedOriginCreateNestedManyWithoutDeploymentInput
   conversations?: Prisma.ChatConversationCreateNestedManyWithoutDeploymentInput
 }
 
@@ -267,9 +262,9 @@ export type BotDeploymentUncheckedCreateInput = {
   botId: string
   publicKey: string
   status?: $Enums.BotDeploymentStatus
-  allowedOrigins?: Prisma.BotDeploymentCreateallowedOriginsInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
+  allowedOrigins?: Prisma.BotDeploymentAllowedOriginUncheckedCreateNestedManyWithoutDeploymentInput
   conversations?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutDeploymentInput
 }
 
@@ -277,10 +272,10 @@ export type BotDeploymentUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   publicKey?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumBotDeploymentStatusFieldUpdateOperationsInput | $Enums.BotDeploymentStatus
-  allowedOrigins?: Prisma.BotDeploymentUpdateallowedOriginsInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   bot?: Prisma.BotUpdateOneRequiredWithoutDeploymentNestedInput
+  allowedOrigins?: Prisma.BotDeploymentAllowedOriginUpdateManyWithoutDeploymentNestedInput
   conversations?: Prisma.ChatConversationUpdateManyWithoutDeploymentNestedInput
 }
 
@@ -289,9 +284,9 @@ export type BotDeploymentUncheckedUpdateInput = {
   botId?: Prisma.StringFieldUpdateOperationsInput | string
   publicKey?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumBotDeploymentStatusFieldUpdateOperationsInput | $Enums.BotDeploymentStatus
-  allowedOrigins?: Prisma.BotDeploymentUpdateallowedOriginsInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  allowedOrigins?: Prisma.BotDeploymentAllowedOriginUncheckedUpdateManyWithoutDeploymentNestedInput
   conversations?: Prisma.ChatConversationUncheckedUpdateManyWithoutDeploymentNestedInput
 }
 
@@ -300,7 +295,6 @@ export type BotDeploymentCreateManyInput = {
   botId: string
   publicKey: string
   status?: $Enums.BotDeploymentStatus
-  allowedOrigins?: Prisma.BotDeploymentCreateallowedOriginsInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -309,7 +303,6 @@ export type BotDeploymentUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   publicKey?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumBotDeploymentStatusFieldUpdateOperationsInput | $Enums.BotDeploymentStatus
-  allowedOrigins?: Prisma.BotDeploymentUpdateallowedOriginsInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -319,7 +312,6 @@ export type BotDeploymentUncheckedUpdateManyInput = {
   botId?: Prisma.StringFieldUpdateOperationsInput | string
   publicKey?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumBotDeploymentStatusFieldUpdateOperationsInput | $Enums.BotDeploymentStatus
-  allowedOrigins?: Prisma.BotDeploymentUpdateallowedOriginsInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -334,7 +326,6 @@ export type BotDeploymentCountOrderByAggregateInput = {
   botId?: Prisma.SortOrder
   publicKey?: Prisma.SortOrder
   status?: Prisma.SortOrder
-  allowedOrigins?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -394,17 +385,22 @@ export type BotDeploymentUncheckedUpdateOneWithoutBotNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.BotDeploymentUpdateToOneWithWhereWithoutBotInput, Prisma.BotDeploymentUpdateWithoutBotInput>, Prisma.BotDeploymentUncheckedUpdateWithoutBotInput>
 }
 
-export type BotDeploymentCreateallowedOriginsInput = {
-  set: string[]
-}
-
 export type EnumBotDeploymentStatusFieldUpdateOperationsInput = {
   set?: $Enums.BotDeploymentStatus
 }
 
-export type BotDeploymentUpdateallowedOriginsInput = {
-  set?: string[]
-  push?: string | string[]
+export type BotDeploymentCreateNestedOneWithoutAllowedOriginsInput = {
+  create?: Prisma.XOR<Prisma.BotDeploymentCreateWithoutAllowedOriginsInput, Prisma.BotDeploymentUncheckedCreateWithoutAllowedOriginsInput>
+  connectOrCreate?: Prisma.BotDeploymentCreateOrConnectWithoutAllowedOriginsInput
+  connect?: Prisma.BotDeploymentWhereUniqueInput
+}
+
+export type BotDeploymentUpdateOneRequiredWithoutAllowedOriginsNestedInput = {
+  create?: Prisma.XOR<Prisma.BotDeploymentCreateWithoutAllowedOriginsInput, Prisma.BotDeploymentUncheckedCreateWithoutAllowedOriginsInput>
+  connectOrCreate?: Prisma.BotDeploymentCreateOrConnectWithoutAllowedOriginsInput
+  upsert?: Prisma.BotDeploymentUpsertWithoutAllowedOriginsInput
+  connect?: Prisma.BotDeploymentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BotDeploymentUpdateToOneWithWhereWithoutAllowedOriginsInput, Prisma.BotDeploymentUpdateWithoutAllowedOriginsInput>, Prisma.BotDeploymentUncheckedUpdateWithoutAllowedOriginsInput>
 }
 
 export type BotDeploymentCreateNestedOneWithoutConversationsInput = {
@@ -425,9 +421,9 @@ export type BotDeploymentCreateWithoutBotInput = {
   id: string
   publicKey: string
   status?: $Enums.BotDeploymentStatus
-  allowedOrigins?: Prisma.BotDeploymentCreateallowedOriginsInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
+  allowedOrigins?: Prisma.BotDeploymentAllowedOriginCreateNestedManyWithoutDeploymentInput
   conversations?: Prisma.ChatConversationCreateNestedManyWithoutDeploymentInput
 }
 
@@ -435,9 +431,9 @@ export type BotDeploymentUncheckedCreateWithoutBotInput = {
   id: string
   publicKey: string
   status?: $Enums.BotDeploymentStatus
-  allowedOrigins?: Prisma.BotDeploymentCreateallowedOriginsInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
+  allowedOrigins?: Prisma.BotDeploymentAllowedOriginUncheckedCreateNestedManyWithoutDeploymentInput
   conversations?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutDeploymentInput
 }
 
@@ -461,9 +457,9 @@ export type BotDeploymentUpdateWithoutBotInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   publicKey?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumBotDeploymentStatusFieldUpdateOperationsInput | $Enums.BotDeploymentStatus
-  allowedOrigins?: Prisma.BotDeploymentUpdateallowedOriginsInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  allowedOrigins?: Prisma.BotDeploymentAllowedOriginUpdateManyWithoutDeploymentNestedInput
   conversations?: Prisma.ChatConversationUpdateManyWithoutDeploymentNestedInput
 }
 
@@ -471,7 +467,63 @@ export type BotDeploymentUncheckedUpdateWithoutBotInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   publicKey?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumBotDeploymentStatusFieldUpdateOperationsInput | $Enums.BotDeploymentStatus
-  allowedOrigins?: Prisma.BotDeploymentUpdateallowedOriginsInput | string[]
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  allowedOrigins?: Prisma.BotDeploymentAllowedOriginUncheckedUpdateManyWithoutDeploymentNestedInput
+  conversations?: Prisma.ChatConversationUncheckedUpdateManyWithoutDeploymentNestedInput
+}
+
+export type BotDeploymentCreateWithoutAllowedOriginsInput = {
+  id: string
+  publicKey: string
+  status?: $Enums.BotDeploymentStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  bot: Prisma.BotCreateNestedOneWithoutDeploymentInput
+  conversations?: Prisma.ChatConversationCreateNestedManyWithoutDeploymentInput
+}
+
+export type BotDeploymentUncheckedCreateWithoutAllowedOriginsInput = {
+  id: string
+  botId: string
+  publicKey: string
+  status?: $Enums.BotDeploymentStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  conversations?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutDeploymentInput
+}
+
+export type BotDeploymentCreateOrConnectWithoutAllowedOriginsInput = {
+  where: Prisma.BotDeploymentWhereUniqueInput
+  create: Prisma.XOR<Prisma.BotDeploymentCreateWithoutAllowedOriginsInput, Prisma.BotDeploymentUncheckedCreateWithoutAllowedOriginsInput>
+}
+
+export type BotDeploymentUpsertWithoutAllowedOriginsInput = {
+  update: Prisma.XOR<Prisma.BotDeploymentUpdateWithoutAllowedOriginsInput, Prisma.BotDeploymentUncheckedUpdateWithoutAllowedOriginsInput>
+  create: Prisma.XOR<Prisma.BotDeploymentCreateWithoutAllowedOriginsInput, Prisma.BotDeploymentUncheckedCreateWithoutAllowedOriginsInput>
+  where?: Prisma.BotDeploymentWhereInput
+}
+
+export type BotDeploymentUpdateToOneWithWhereWithoutAllowedOriginsInput = {
+  where?: Prisma.BotDeploymentWhereInput
+  data: Prisma.XOR<Prisma.BotDeploymentUpdateWithoutAllowedOriginsInput, Prisma.BotDeploymentUncheckedUpdateWithoutAllowedOriginsInput>
+}
+
+export type BotDeploymentUpdateWithoutAllowedOriginsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  publicKey?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumBotDeploymentStatusFieldUpdateOperationsInput | $Enums.BotDeploymentStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  bot?: Prisma.BotUpdateOneRequiredWithoutDeploymentNestedInput
+  conversations?: Prisma.ChatConversationUpdateManyWithoutDeploymentNestedInput
+}
+
+export type BotDeploymentUncheckedUpdateWithoutAllowedOriginsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  botId?: Prisma.StringFieldUpdateOperationsInput | string
+  publicKey?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumBotDeploymentStatusFieldUpdateOperationsInput | $Enums.BotDeploymentStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   conversations?: Prisma.ChatConversationUncheckedUpdateManyWithoutDeploymentNestedInput
@@ -481,10 +533,10 @@ export type BotDeploymentCreateWithoutConversationsInput = {
   id: string
   publicKey: string
   status?: $Enums.BotDeploymentStatus
-  allowedOrigins?: Prisma.BotDeploymentCreateallowedOriginsInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
   bot: Prisma.BotCreateNestedOneWithoutDeploymentInput
+  allowedOrigins?: Prisma.BotDeploymentAllowedOriginCreateNestedManyWithoutDeploymentInput
 }
 
 export type BotDeploymentUncheckedCreateWithoutConversationsInput = {
@@ -492,9 +544,9 @@ export type BotDeploymentUncheckedCreateWithoutConversationsInput = {
   botId: string
   publicKey: string
   status?: $Enums.BotDeploymentStatus
-  allowedOrigins?: Prisma.BotDeploymentCreateallowedOriginsInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
+  allowedOrigins?: Prisma.BotDeploymentAllowedOriginUncheckedCreateNestedManyWithoutDeploymentInput
 }
 
 export type BotDeploymentCreateOrConnectWithoutConversationsInput = {
@@ -517,10 +569,10 @@ export type BotDeploymentUpdateWithoutConversationsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   publicKey?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumBotDeploymentStatusFieldUpdateOperationsInput | $Enums.BotDeploymentStatus
-  allowedOrigins?: Prisma.BotDeploymentUpdateallowedOriginsInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   bot?: Prisma.BotUpdateOneRequiredWithoutDeploymentNestedInput
+  allowedOrigins?: Prisma.BotDeploymentAllowedOriginUpdateManyWithoutDeploymentNestedInput
 }
 
 export type BotDeploymentUncheckedUpdateWithoutConversationsInput = {
@@ -528,9 +580,9 @@ export type BotDeploymentUncheckedUpdateWithoutConversationsInput = {
   botId?: Prisma.StringFieldUpdateOperationsInput | string
   publicKey?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumBotDeploymentStatusFieldUpdateOperationsInput | $Enums.BotDeploymentStatus
-  allowedOrigins?: Prisma.BotDeploymentUpdateallowedOriginsInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  allowedOrigins?: Prisma.BotDeploymentAllowedOriginUncheckedUpdateManyWithoutDeploymentNestedInput
 }
 
 
@@ -539,10 +591,12 @@ export type BotDeploymentUncheckedUpdateWithoutConversationsInput = {
  */
 
 export type BotDeploymentCountOutputType = {
+  allowedOrigins: number
   conversations: number
 }
 
 export type BotDeploymentCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  allowedOrigins?: boolean | BotDeploymentCountOutputTypeCountAllowedOriginsArgs
   conversations?: boolean | BotDeploymentCountOutputTypeCountConversationsArgs
 }
 
@@ -559,6 +613,13 @@ export type BotDeploymentCountOutputTypeDefaultArgs<ExtArgs extends runtime.Type
 /**
  * BotDeploymentCountOutputType without action
  */
+export type BotDeploymentCountOutputTypeCountAllowedOriginsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.BotDeploymentAllowedOriginWhereInput
+}
+
+/**
+ * BotDeploymentCountOutputType without action
+ */
 export type BotDeploymentCountOutputTypeCountConversationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.ChatConversationWhereInput
 }
@@ -569,10 +630,10 @@ export type BotDeploymentSelect<ExtArgs extends runtime.Types.Extensions.Interna
   botId?: boolean
   publicKey?: boolean
   status?: boolean
-  allowedOrigins?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   bot?: boolean | Prisma.BotDefaultArgs<ExtArgs>
+  allowedOrigins?: boolean | Prisma.BotDeployment$allowedOriginsArgs<ExtArgs>
   conversations?: boolean | Prisma.BotDeployment$conversationsArgs<ExtArgs>
   _count?: boolean | Prisma.BotDeploymentCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["botDeployment"]>
@@ -582,7 +643,6 @@ export type BotDeploymentSelectCreateManyAndReturn<ExtArgs extends runtime.Types
   botId?: boolean
   publicKey?: boolean
   status?: boolean
-  allowedOrigins?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   bot?: boolean | Prisma.BotDefaultArgs<ExtArgs>
@@ -593,7 +653,6 @@ export type BotDeploymentSelectUpdateManyAndReturn<ExtArgs extends runtime.Types
   botId?: boolean
   publicKey?: boolean
   status?: boolean
-  allowedOrigins?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   bot?: boolean | Prisma.BotDefaultArgs<ExtArgs>
@@ -604,14 +663,14 @@ export type BotDeploymentSelectScalar = {
   botId?: boolean
   publicKey?: boolean
   status?: boolean
-  allowedOrigins?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type BotDeploymentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "botId" | "publicKey" | "status" | "allowedOrigins" | "createdAt" | "updatedAt", ExtArgs["result"]["botDeployment"]>
+export type BotDeploymentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "botId" | "publicKey" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["botDeployment"]>
 export type BotDeploymentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   bot?: boolean | Prisma.BotDefaultArgs<ExtArgs>
+  allowedOrigins?: boolean | Prisma.BotDeployment$allowedOriginsArgs<ExtArgs>
   conversations?: boolean | Prisma.BotDeployment$conversationsArgs<ExtArgs>
   _count?: boolean | Prisma.BotDeploymentCountOutputTypeDefaultArgs<ExtArgs>
 }
@@ -626,6 +685,7 @@ export type $BotDeploymentPayload<ExtArgs extends runtime.Types.Extensions.Inter
   name: "BotDeployment"
   objects: {
     bot: Prisma.$BotPayload<ExtArgs>
+    allowedOrigins: Prisma.$BotDeploymentAllowedOriginPayload<ExtArgs>[]
     conversations: Prisma.$ChatConversationPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -633,7 +693,6 @@ export type $BotDeploymentPayload<ExtArgs extends runtime.Types.Extensions.Inter
     botId: string
     publicKey: string
     status: $Enums.BotDeploymentStatus
-    allowedOrigins: string[]
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["botDeployment"]>
@@ -1031,6 +1090,7 @@ readonly fields: BotDeploymentFieldRefs;
 export interface Prisma__BotDeploymentClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   bot<T extends Prisma.BotDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BotDefaultArgs<ExtArgs>>): Prisma.Prisma__BotClient<runtime.Types.Result.GetResult<Prisma.$BotPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  allowedOrigins<T extends Prisma.BotDeployment$allowedOriginsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BotDeployment$allowedOriginsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BotDeploymentAllowedOriginPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   conversations<T extends Prisma.BotDeployment$conversationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BotDeployment$conversationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ChatConversationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1065,7 +1125,6 @@ export interface BotDeploymentFieldRefs {
   readonly botId: Prisma.FieldRef<"BotDeployment", 'String'>
   readonly publicKey: Prisma.FieldRef<"BotDeployment", 'String'>
   readonly status: Prisma.FieldRef<"BotDeployment", 'BotDeploymentStatus'>
-  readonly allowedOrigins: Prisma.FieldRef<"BotDeployment", 'String[]'>
   readonly createdAt: Prisma.FieldRef<"BotDeployment", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"BotDeployment", 'DateTime'>
 }
@@ -1466,6 +1525,30 @@ export type BotDeploymentDeleteManyArgs<ExtArgs extends runtime.Types.Extensions
    * Limit how many BotDeployments to delete.
    */
   limit?: number
+}
+
+/**
+ * BotDeployment.allowedOrigins
+ */
+export type BotDeployment$allowedOriginsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BotDeploymentAllowedOrigin
+   */
+  select?: Prisma.BotDeploymentAllowedOriginSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the BotDeploymentAllowedOrigin
+   */
+  omit?: Prisma.BotDeploymentAllowedOriginOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BotDeploymentAllowedOriginInclude<ExtArgs> | null
+  where?: Prisma.BotDeploymentAllowedOriginWhereInput
+  orderBy?: Prisma.BotDeploymentAllowedOriginOrderByWithRelationInput | Prisma.BotDeploymentAllowedOriginOrderByWithRelationInput[]
+  cursor?: Prisma.BotDeploymentAllowedOriginWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.BotDeploymentAllowedOriginScalarFieldEnum | Prisma.BotDeploymentAllowedOriginScalarFieldEnum[]
 }
 
 /**

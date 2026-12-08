@@ -35,9 +35,19 @@ export class BotDeploymentFactory {
     id?: UniqueEntityId,
   ): Promise<BotDeployment> {
     const deployment = makeBotDeployment(data, id);
+    const prismaData = PrismaBotDeploymentMapper.toPrisma(deployment);
+    const allowedOrigins = deployment.allowedOrigins.map((origin) =>
+      PrismaBotDeploymentMapper.toPrismaAllowedOrigin(deployment, origin),
+    );
 
-    await this.prisma.botDeployment.create({
-      data: PrismaBotDeploymentMapper.toPrisma(deployment),
+    await this.prisma.$transaction(async (tx) => {
+      await tx.botDeployment.create({ data: prismaData });
+
+      if (allowedOrigins.length > 0) {
+        await tx.botDeploymentAllowedOrigin.createMany({
+          data: allowedOrigins,
+        });
+      }
     });
 
     return deployment;

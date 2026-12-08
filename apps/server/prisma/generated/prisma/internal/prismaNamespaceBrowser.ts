@@ -58,6 +58,7 @@ export const ModelName = {
   Organization: 'Organization',
   Bot: 'Bot',
   BotDeployment: 'BotDeployment',
+  BotDeploymentAllowedOrigin: 'BotDeploymentAllowedOrigin',
   ChatConversation: 'ChatConversation',
   ChatDailyUsage: 'ChatDailyUsage',
   BotGeneratedStarterQuestion: 'BotGeneratedStarterQuestion',
@@ -209,12 +210,19 @@ export const BotDeploymentScalarFieldEnum = {
   botId: 'botId',
   publicKey: 'publicKey',
   status: 'status',
-  allowedOrigins: 'allowedOrigins',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type BotDeploymentScalarFieldEnum = (typeof BotDeploymentScalarFieldEnum)[keyof typeof BotDeploymentScalarFieldEnum]
+
+
+export const BotDeploymentAllowedOriginScalarFieldEnum = {
+  deploymentId: 'deploymentId',
+  origin: 'origin'
+} as const
+
+export type BotDeploymentAllowedOriginScalarFieldEnum = (typeof BotDeploymentAllowedOriginScalarFieldEnum)[keyof typeof BotDeploymentAllowedOriginScalarFieldEnum]
 
 
 export const ChatConversationScalarFieldEnum = {

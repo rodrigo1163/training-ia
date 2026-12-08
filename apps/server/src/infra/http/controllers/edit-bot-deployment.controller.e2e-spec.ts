@@ -57,6 +57,7 @@ describe('Edit bot deployment (E2E)', () => {
 
     const deploymentOnDatabase = await prisma.botDeployment.findUniqueOrThrow({
       where: { id: deployment.id.toString() },
+      include: { allowedOrigins: true },
     });
 
     expect(deploymentOnDatabase.allowedOrigins).toEqual([]);

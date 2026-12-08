@@ -9,7 +9,10 @@ export class PrismaBotDeploymentRepository implements BotDeploymentRepository {
   constructor(private readonly prisma: PrismaService) {}
 
   async findByBotId(botId: string): Promise<BotDeployment | null> {
-    const deployment = await this.prisma.botDeployment.findUnique({ where: { botId } });
+    const deployment = await this.prisma.botDeployment.findUnique({
+      where: { botId },
+      include: { allowedOrigins: true },
+    });
 
     if (!deployment) {
       return null;
@@ -19,7 +22,10 @@ export class PrismaBotDeploymentRepository implements BotDeploymentRepository {
   }
 
   async findByPublicKey(publicKey: string): Promise<BotDeployment | null> {
-    const deployment = await this.prisma.botDeployment.findUnique({ where: { publicKey } });
+    const deployment = await this.prisma.botDeployment.findUnique({
+      where: { publicKey },
+      include: { allowedOrigins: true },
+    });
 
     if (!deployment) {
       return null;
@@ -29,13 +35,48 @@ export class PrismaBotDeploymentRepository implements BotDeploymentRepository {
   }
 
   async create(deployment: BotDeployment): Promise<void> {
-    await this.prisma.botDeployment.create({ data: PrismaBotDeploymentMapper.toPrisma(deployment) });
+    const data = PrismaBotDeploymentMapper.toPrisma(deployment);
+    const allowedOrigins = deployment.allowedOrigins.map((origin) =>
+      PrismaBotDeploymentMapper.toPrismaAllowedOrigin(deployment, origin),
+    );
+
+    await this.prisma.$transaction(async (tx) => {
+      await tx.botDeployment.create({ data });
+
+      if (allowedOrigins.length > 0) {
+        await tx.botDeploymentAllowedOrigin.createMany({
+          data: allowedOrigins,
+        });
+      }
+    });
   }
 
   async update(deployment: BotDeployment): Promise<void> {
-    await this.prisma.botDeployment.update({
-      where: { id: deployment.id.toString() },
-      data: PrismaBotDeploymentMapper.toPrismaUpdate(deployment),
+    const deploymentId = deployment.id.toString();
+    const newAllowedOrigins = deployment.newAllowedOrigins.map((origin) =>
+      PrismaBotDeploymentMapper.toPrismaAllowedOrigin(deployment, origin),
+    );
+
+    await this.prisma.$transaction(async (tx) => {
+      await tx.botDeployment.update({
+        where: { id: deploymentId },
+        data: PrismaBotDeploymentMapper.toPrismaUpdate(deployment),
+      });
+
+      if (deployment.removedAllowedOrigins.length > 0) {
+        await tx.botDeploymentAllowedOrigin.deleteMany({
+          where: {
+            deploymentId,
+            origin: { in: deployment.removedAllowedOrigins },
+          },
+        });
+      }
+
+      if (newAllowedOrigins.length > 0) {
+        await tx.botDeploymentAllowedOrigin.createMany({
+          data: newAllowedOrigins,
+        });
+      }
     });
   }
 }

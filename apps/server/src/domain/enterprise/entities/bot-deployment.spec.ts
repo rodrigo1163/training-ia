@@ -26,6 +26,29 @@ describe('BotDeployment', () => {
     }).toThrow();
   });
 
+  it('tracks added and removed origins when they are edited', () => {
+    const deployment = BotDeployment.create({
+      botId: new UniqueEntityId('bot-1'),
+      publicKey: 'public-key',
+      allowedOrigins: [
+        'https://keep.example.com',
+        'https://remove.example.com',
+      ],
+    });
+
+    deployment.allowedOrigins = [
+      'https://keep.example.com',
+      'https://new.example.com',
+    ];
+
+    expect(deployment.newAllowedOrigins).toEqual([
+      'https://new.example.com',
+    ]);
+    expect(deployment.removedAllowedOrigins).toEqual([
+      'https://remove.example.com',
+    ]);
+  });
+
   it('allows any origin when no allowed origins are configured', () => {
     const deployment = BotDeployment.create({
       botId: new UniqueEntityId('bot-1'),

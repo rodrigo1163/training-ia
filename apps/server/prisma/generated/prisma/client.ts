@@ -75,6 +75,11 @@ export type Bot = Prisma.BotModel
  */
 export type BotDeployment = Prisma.BotDeploymentModel
 /**
+ * Model BotDeploymentAllowedOrigin
+ * 
+ */
+export type BotDeploymentAllowedOrigin = Prisma.BotDeploymentAllowedOriginModel
+/**
  * Model ChatConversation
  * 
  */

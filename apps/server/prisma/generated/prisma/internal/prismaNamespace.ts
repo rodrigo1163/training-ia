@@ -404,6 +404,7 @@ export const ModelName = {
   Organization: 'Organization',
   Bot: 'Bot',
   BotDeployment: 'BotDeployment',
+  BotDeploymentAllowedOrigin: 'BotDeploymentAllowedOrigin',
   ChatConversation: 'ChatConversation',
   ChatDailyUsage: 'ChatDailyUsage',
   BotGeneratedStarterQuestion: 'BotGeneratedStarterQuestion',
@@ -431,7 +432,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "session" | "account" | "verification" | "organization" | "bot" | "botDeployment" | "chatConversation" | "chatDailyUsage" | "botGeneratedStarterQuestion" | "botGeneratedStarterQuestionUsage" | "chatMessage" | "chatMessageCitation" | "document" | "documentContent" | "documentChunk" | "documentChunkEmbedding" | "member" | "invitation"
+    modelProps: "user" | "session" | "account" | "verification" | "organization" | "bot" | "botDeployment" | "botDeploymentAllowedOrigin" | "chatConversation" | "chatDailyUsage" | "botGeneratedStarterQuestion" | "botGeneratedStarterQuestionUsage" | "chatMessage" | "chatMessageCitation" | "document" | "documentContent" | "documentChunk" | "documentChunkEmbedding" | "member" | "invitation"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -950,6 +951,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.BotDeploymentCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.BotDeploymentCountAggregateOutputType> | number
+        }
+      }
+    }
+    BotDeploymentAllowedOrigin: {
+      payload: Prisma.$BotDeploymentAllowedOriginPayload<ExtArgs>
+      fields: Prisma.BotDeploymentAllowedOriginFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.BotDeploymentAllowedOriginFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BotDeploymentAllowedOriginPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.BotDeploymentAllowedOriginFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BotDeploymentAllowedOriginPayload>
+        }
+        findFirst: {
+          args: Prisma.BotDeploymentAllowedOriginFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BotDeploymentAllowedOriginPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.BotDeploymentAllowedOriginFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BotDeploymentAllowedOriginPayload>
+        }
+        findMany: {
+          args: Prisma.BotDeploymentAllowedOriginFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BotDeploymentAllowedOriginPayload>[]
+        }
+        create: {
+          args: Prisma.BotDeploymentAllowedOriginCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BotDeploymentAllowedOriginPayload>
+        }
+        createMany: {
+          args: Prisma.BotDeploymentAllowedOriginCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.BotDeploymentAllowedOriginCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BotDeploymentAllowedOriginPayload>[]
+        }
+        delete: {
+          args: Prisma.BotDeploymentAllowedOriginDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BotDeploymentAllowedOriginPayload>
+        }
+        update: {
+          args: Prisma.BotDeploymentAllowedOriginUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BotDeploymentAllowedOriginPayload>
+        }
+        deleteMany: {
+          args: Prisma.BotDeploymentAllowedOriginDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.BotDeploymentAllowedOriginUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.BotDeploymentAllowedOriginUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BotDeploymentAllowedOriginPayload>[]
+        }
+        upsert: {
+          args: Prisma.BotDeploymentAllowedOriginUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BotDeploymentAllowedOriginPayload>
+        }
+        aggregate: {
+          args: Prisma.BotDeploymentAllowedOriginAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateBotDeploymentAllowedOrigin>
+        }
+        groupBy: {
+          args: Prisma.BotDeploymentAllowedOriginGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BotDeploymentAllowedOriginGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.BotDeploymentAllowedOriginCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BotDeploymentAllowedOriginCountAggregateOutputType> | number
         }
       }
     }
@@ -2001,12 +2076,19 @@ export const BotDeploymentScalarFieldEnum = {
   botId: 'botId',
   publicKey: 'publicKey',
   status: 'status',
-  allowedOrigins: 'allowedOrigins',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type BotDeploymentScalarFieldEnum = (typeof BotDeploymentScalarFieldEnum)[keyof typeof BotDeploymentScalarFieldEnum]
+
+
+export const BotDeploymentAllowedOriginScalarFieldEnum = {
+  deploymentId: 'deploymentId',
+  origin: 'origin'
+} as const
+
+export type BotDeploymentAllowedOriginScalarFieldEnum = (typeof BotDeploymentAllowedOriginScalarFieldEnum)[keyof typeof BotDeploymentAllowedOriginScalarFieldEnum]
 
 
 export const ChatConversationScalarFieldEnum = {
@@ -2541,6 +2623,7 @@ export type GlobalOmitConfig = {
   organization?: Prisma.OrganizationOmit
   bot?: Prisma.BotOmit
   botDeployment?: Prisma.BotDeploymentOmit
+  botDeploymentAllowedOrigin?: Prisma.BotDeploymentAllowedOriginOmit
   chatConversation?: Prisma.ChatConversationOmit
   chatDailyUsage?: Prisma.ChatDailyUsageOmit
   botGeneratedStarterQuestion?: Prisma.BotGeneratedStarterQuestionOmit
