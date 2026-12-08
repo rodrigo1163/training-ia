@@ -1,4 +1,5 @@
 import { UniqueEntityId } from '@/core/entities/unique-entity-id';
+import { BotStyle, InvalidBotStyleError } from '../value-objects/bot-style';
 import { Bot } from './bot';
 
 describe('Bot', () => {
@@ -56,6 +57,22 @@ describe('Bot', () => {
     expect(bot.personality).toBe('FRIENDLY');
     expect(bot.language).toBe('pt-BR');
     expect(bot.systemMessage).toBe('Responda com clareza e objetividade.');
+  });
+
+  it('keeps its style unchanged when a new style is invalid', () => {
+    const bot = Bot.create({
+      orgId: new UniqueEntityId('organization-1'),
+      name: 'Support Bot',
+    });
+    const previousStyle = bot.style;
+    const input = bot.style.toContract();
+    input.colors.light.chatBackgroundColor = 'invalid';
+
+    const style = BotStyle.create(input);
+    expect(style.isValid()).toBe(false);
+    expect(bot.updateStyle(style)).toBeInstanceOf(InvalidBotStyleError);
+    expect(bot.style).toBe(previousStyle);
+    expect(bot.updatedAt).toBeNull();
   });
 
 });

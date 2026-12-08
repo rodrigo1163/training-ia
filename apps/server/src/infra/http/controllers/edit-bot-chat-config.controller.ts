@@ -21,7 +21,7 @@ import {
   chatShadows,
   floatingPositions,
   launcherIcons,
-} from '@/domain/enterprise/entities/bot-style';
+} from '@/domain/enterprise/value-objects/bot-style';
 import { EditBotChatConfigUseCase } from '@/domain/application/use-cases/edit-bot-chat-config';
 import { ResourceNotFoundError } from '@/core/errors/errors/resource-not-found-error';
 import { OrganizationGuard } from '@/infra/http/guards/organization.guard';

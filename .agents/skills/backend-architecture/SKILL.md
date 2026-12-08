@@ -19,4 +19,4 @@ The following are mandatory local conventions, not optional style preferences:
 - controller tests are HTTP E2E tests, with authentication and scenario data created inside each test;
 - external services are real integrations in E2E tests; unavailable integrations remain explicit `test.todo` items instead of in-memory substitutes.
 
-When the existing code conflicts with these rules, preserve unrelated user changes and call out the conflict. Fix it only when the requested change includes the correction. The known legacy deviation currently documented by the project is the `EditBotUseCase` entity-copy pattern. The document-processing subscriber currently follows the semantic name `OnDocumentProcessingRequested`.
+When the existing code conflicts with these rules, preserve unrelated user changes and call out the conflict. Fix it only when the requested change includes the correction. The document-processing subscriber currently follows the semantic name `OnDocumentProcessingRequested`.

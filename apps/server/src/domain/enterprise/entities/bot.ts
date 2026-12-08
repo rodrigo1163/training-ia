@@ -2,6 +2,7 @@ import { Entity } from '@/core/entities/entity';
 import { UniqueEntityId } from '@/core/entities/unique-entity-id';
 import type { Optional } from '@/core/types/optional';
 import { Slug } from '../value-objects/slug';
+import type { BotStyle as BotStyleContract } from '@training-ia/contracts';
 import {
   createDefaultChatConfig,
   normalizeChatConfigPatch,
@@ -9,13 +10,9 @@ import {
   type ChatConfig,
   type ChatConfigPatch,
 } from './chat-config';
-import {
-  createDefaultBotStyle,
-  validateBotStyle,
-  type BotStyle,
-} from './bot-style';
+import { BotStyle, type InvalidBotStyleError } from '../value-objects/bot-style';
 
-export type BotChatConfigPatch = ChatConfigPatch & { style?: BotStyle };
+export type BotChatConfigPatch = ChatConfigPatch & { style?: BotStyleContract };
 
 export const botPersonalities = [
   'NEUTRAL',
@@ -138,10 +135,8 @@ export class Bot extends Entity<BotProps> {
     return null;
   }
 
-  updateStyle(style: BotStyle) {
-    const error = validateBotStyle(style);
-    if (error) return error;
-
+  updateStyle(style: BotStyle): InvalidBotStyleError | null {
+    if (!style.isValid()) return style.error;
     this.props.style = style;
     this.touch();
     return null;
@@ -166,9 +161,8 @@ export class Bot extends Entity<BotProps> {
     const chatConfig = props.chatConfig ?? createDefaultChatConfig();
     const chatConfigError = validateChatConfig(chatConfig);
     if (chatConfigError) throw chatConfigError;
-    const style = props.style ?? createDefaultBotStyle();
-    const styleError = validateBotStyle(style);
-    if (styleError) throw styleError;
+    const style = props.style ?? BotStyle.createDefault();
+    if (!style.isValid()) throw style.error;
 
     return new Bot(
       {

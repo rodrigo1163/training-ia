@@ -18,7 +18,7 @@ type CreateBotResponse = Either<BotAlreadyExistsError, { bot: Bot }>;
 
 @Injectable()
 export class CreateBotUseCase {
-  constructor(private readonly bots: BotRepository) {}
+  constructor(private readonly bots: BotRepository) { }
 
   async execute({
     orgId,

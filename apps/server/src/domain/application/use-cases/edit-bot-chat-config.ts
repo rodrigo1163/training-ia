@@ -7,8 +7,7 @@ import type {
   ChatConfig,
 } from '../../enterprise/entities/chat-config';
 import { normalizeChatConfigPatch } from '../../enterprise/entities/chat-config';
-import type { InvalidBotStyleError } from '../../enterprise/entities/bot-style';
-import { validateBotStyle } from '../../enterprise/entities/bot-style';
+import { BotStyle, type InvalidBotStyleError } from '../../enterprise/value-objects/bot-style';
 import type { Bot, BotChatConfigPatch } from '../../enterprise/entities/bot';
 import { BotRepository } from '../repositories/bot-repository';
 import { validateChatGenerationConfig } from '../ai/chat-generation-config';
@@ -50,16 +49,17 @@ export class EditBotChatConfigUseCase {
 
     if (generationError) return left(generationError);
 
+    let nextStyle: BotStyle | undefined;
     if (style) {
-      const styleError = validateBotStyle(style);
-      if (styleError) return left(styleError);
+      nextStyle = BotStyle.create(style);
+      if (!nextStyle.isValid()) return left(nextStyle.error!);
     }
 
     const error = bot.updateChatConfig(normalizedPatch);
     if (error) return left(error);
 
-    if (style) {
-      const styleError = bot.updateStyle(style);
+    if (nextStyle) {
+      const styleError = bot.updateStyle(nextStyle);
       if (styleError) return left(styleError);
     }
 

@@ -4,6 +4,7 @@ import { makeOrganizationMember } from '../../../../test/factories/make-organiza
 import { InMemoryBotRepository } from '../../../../test/repositories/in-memory-bot-repository';
 import type { OrganizationMember } from '../../enterprise/entities/organization-member';
 import { InvalidChatConfigError } from '../../enterprise/entities/chat-config';
+import { InvalidBotStyleError } from '../../enterprise/value-objects/bot-style';
 import { EditBotChatConfigUseCase } from './edit-bot-chat-config';
 
 describe('Edit bot chat config', () => {
@@ -72,6 +73,23 @@ describe('Edit bot chat config', () => {
     expect(result.isLeft()).toBe(true);
     expect(result.value).toBeInstanceOf(InvalidChatConfigError);
     expect(bots.items[0]?.chatConfig.model).toBeNull();
+  });
+
+  it('returns an invalid style error without changing the bot', async () => {
+    const bot = bots.items[0]!;
+    const previousStyle = bot.style;
+    const style = bot.style.toContract();
+    style.launcherSize = 49;
+
+    const result = await sut.execute({
+      orgId: organizationMember.orgId,
+      botSlug: 'support-bot',
+      patch: { style },
+    });
+
+    expect(result.isLeft()).toBe(true);
+    expect(result.value).toBeInstanceOf(InvalidBotStyleError);
+    expect(bot.style).toBe(previousStyle);
   });
 
   it('saves valid message limits and clears them with null', async () => {

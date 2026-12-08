@@ -1,5 +1,6 @@
 import { UniqueEntityId } from '@/core/entities/unique-entity-id';
 import { ResourceNotFoundError } from '@/core/errors/errors/resource-not-found-error';
+import { BotStyle } from '../../enterprise/value-objects/bot-style';
 import { makeBot } from '../../../../test/factories/make-bot';
 import { makeOrganizationMember } from '../../../../test/factories/make-organization-member';
 import { InMemoryBotRepository } from '../../../../test/repositories/in-memory-bot-repository';
@@ -18,7 +19,12 @@ describe('RemoveBotAvatarUseCase', () => {
       avatarUrl: 'https://storage.example/avatar.webp',
       avatarStorageKey: previousKey,
     });
-    bot.updateStyle({ ...bot.style, avatarUrl: 'https://storage.example/avatar.webp' });
+    const nextStyle = BotStyle.create({
+      ...bot.style.toContract(),
+      avatarUrl: 'https://storage.example/avatar.webp',
+    });
+    if (!nextStyle.isValid()) throw nextStyle.error;
+    bot.updateStyle(nextStyle);
     await bots.create(bot);
     const uploader = new FakeUploader();
 

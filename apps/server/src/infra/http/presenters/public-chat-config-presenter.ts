@@ -1,5 +1,5 @@
 import type { ChatConfig } from '@/domain/enterprise/entities/chat-config';
-import type { BotStyle } from '@/domain/enterprise/entities/bot-style';
+import type { BotStyle } from '@/domain/enterprise/value-objects/bot-style';
 
 export class PublicChatConfigPresenter {
   static toHTTP(
@@ -17,7 +17,7 @@ export class PublicChatConfigPresenter {
       initialMessage: config.initialMessage,
       assistantName: null,
       headerStatusText: config.headerStatusText,
-      style,
+      style: style.toContract(),
     };
   }
 }

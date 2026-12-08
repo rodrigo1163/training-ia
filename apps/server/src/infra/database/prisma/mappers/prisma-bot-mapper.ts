@@ -1,6 +1,11 @@
 import { UniqueEntityId } from '@/core/entities/unique-entity-id';
 import { Bot } from '@/domain/enterprise/entities/bot';
-import { normalizeBotStyle } from '@/domain/enterprise/entities/bot-style';
+import { BotStyle } from '@/domain/enterprise/value-objects/bot-style';
+import {
+  CHAT_COLOR_FIELDS,
+  type BotStyle as BotStyleContract,
+  type ChatColorPalette,
+} from '@training-ia/contracts';
 import type { ChatConfig } from '@/domain/enterprise/entities/chat-config';
 import { Slug } from '@/domain/enterprise/value-objects/slug';
 import type {
@@ -56,7 +61,7 @@ export class PrismaBotMapper {
           maxMessagesPerDay: raw.maxMessagesPerDay,
           maxUserMessagesPerConversation: raw.maxUserMessagesPerConversation,
         },
-        style: normalizeBotStyle(raw.style),
+        style: styleFromPersistence(raw.style),
         slug: Slug.create(raw.slug),
         createdAt: raw.createdAt,
         updatedAt: raw.updatedAt,
@@ -75,7 +80,7 @@ export class PrismaBotMapper {
       personality: bot.personality,
       language: bot.language,
       systemMessage: bot.systemMessage,
-      style: bot.style,
+      style: bot.style.toContract(),
       avatarUrl: bot.chatConfig.avatarUrl,
       avatarStorageKey: bot.chatConfig.avatarStorageKey,
       inputPlaceholder: bot.chatConfig.inputPlaceholder,
@@ -120,7 +125,7 @@ export class PrismaBotMapper {
       personality: bot.personality,
       language: bot.language,
       systemMessage: bot.systemMessage,
-      style: bot.style,
+      style: bot.style.toContract(),
       avatarUrl: bot.chatConfig.avatarUrl,
       avatarStorageKey: bot.chatConfig.avatarStorageKey,
       inputPlaceholder: bot.chatConfig.inputPlaceholder,
@@ -155,4 +160,72 @@ export class PrismaBotMapper {
       updatedAt: bot.updatedAt ?? undefined,
     };
   }
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function nullableString(value: unknown): string | null {
+  return typeof value === 'string' ? value : null;
+}
+
+function nullableNumber(value: unknown): number | null {
+  return typeof value === 'number' ? value : null;
+}
+
+function normalizePalette(value: unknown): ChatColorPalette {
+  const palette = BotStyle.createDefault().colors.light;
+  if (!isRecord(value)) return palette;
+
+  for (const field of CHAT_COLOR_FIELDS) {
+    palette[field] = nullableString(value[field]);
+  }
+
+  return palette;
+}
+
+function normalizeBotStyle(value: unknown): BotStyleContract {
+  const source = isRecord(value) ? value : {};
+  const colors = isRecord(source.colors) ? source.colors : {};
+
+  return {
+    colors: {
+      light: normalizePalette(colors.light),
+      dark: normalizePalette(colors.dark),
+    },
+    avatarUrl: nullableString(source.avatarUrl),
+    launcherSize: nullableNumber(source.launcherSize),
+    launcherIcon:
+      typeof source.launcherIcon === 'string'
+        ? source.launcherIcon as BotStyleContract['launcherIcon']
+        : null,
+    chatBorderWidth: nullableNumber(source.chatBorderWidth),
+    chatFontFamily:
+      typeof source.chatFontFamily === 'string'
+        ? source.chatFontFamily as BotStyleContract['chatFontFamily']
+        : null,
+    chatMessageFontSize:
+      typeof source.chatMessageFontSize === 'string'
+        ? source.chatMessageFontSize as BotStyleContract['chatMessageFontSize']
+        : null,
+    chatWidth: nullableNumber(source.chatWidth),
+    chatHeight: nullableNumber(source.chatHeight),
+    chatRadius: nullableNumber(source.chatRadius),
+    messageRadius: nullableNumber(source.messageRadius),
+    chatShadow:
+      typeof source.chatShadow === 'string'
+        ? source.chatShadow as BotStyleContract['chatShadow']
+        : null,
+    floatingPosition:
+      typeof source.floatingPosition === 'string'
+        ? source.floatingPosition as BotStyleContract['floatingPosition']
+        : null,
+  };
+}
+
+function styleFromPersistence(value: unknown): BotStyle {
+  const style = BotStyle.create(normalizeBotStyle(value));
+  if (!style.isValid()) throw style.error;
+  return style;
 }

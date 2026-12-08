@@ -6,7 +6,6 @@ Estas regras se aplicam a:
 
 - `apps/server/`;
 - `apps/worker/`;
-- `packages/core/`;
 - `packages/contracts/`;
 - `packages/database/`;
 - `packages/storage/`;
@@ -27,7 +26,7 @@ infra → application → enterprise → core
 Regras:
 
 - `enterprise` não importa NestJS, Prisma, HTTP, Redis, RabbitMQ, IA, storage ou classes de `infra`;
-- `enterprise` pode usar as primitivas genéricas de `@training-ia/core`;
+- `enterprise` pode usar as primitivas genéricas de `apps/server/src/core/`;
 - `application` contém casos de uso, contratos de persistência e contratos de capacidades externas;
 - `application` não importa implementações de `infra`;
 - `infra` implementa contratos da aplicação e faz a composição do NestJS;
@@ -100,9 +99,9 @@ Contratos usados como token de injeção do NestJS devem ser `abstract class`, p
 
 ## Packages compartilhados
 
-### `packages/core`
+### `core` do server
 
-Contém primitivas reutilizáveis e independentes de negócio:
+No estado atual, `apps/server/src/core/` contém primitivas reutilizáveis e independentes de negócio:
 
 - `Entity`;
 - `AggregateRoot`;
@@ -113,11 +112,13 @@ Contém primitivas reutilizáveis e independentes de negócio:
 - tipos genéricos, como paginação;
 - erros genéricos, como recurso não encontrado ou operação não permitida.
 
-Não colocar em `core` erros específicos de bot, documento ou chat. `BotAlreadyExistsError` e `BotNotEmptyError`, por exemplo, pertencem à aplicação do server e devem ser tratados como legado a ser reorganizado.
+Não existe `packages/core/` neste workspace. Só extraia essas primitivas para um package se outra aplicação realmente precisar compartilhá-las.
+
+Não colocar em `core` erros específicos de bot, documento ou chat. `BotAlreadyExistsError` e `BotNotEmptyError`, por exemplo, já pertencem à aplicação do server.
 
 ### `packages/contracts`
 
-Contém contratos de comunicação entre processos, especialmente mensagens compartilhadas entre server e worker:
+Contém contratos compartilhados entre aplicações ou processos. Hoje inclui o catálogo de modelos de chat, códigos de erro e tipos de estilo usados por web e server. Quando houver mensagens compartilhadas entre server e worker, também poderá incluir:
 
 - payloads RabbitMQ;
 - payloads Redis;
@@ -125,6 +126,8 @@ Contém contratos de comunicação entre processos, especialmente mensagens comp
 - tipos que precisam ser idênticos nos dois processos.
 
 Não colocar aqui entidades, casos de uso ou portas específicas de uma aplicação.
+
+Um pacote de contratos puro em TypeScript não é automaticamente uma dependência de infraestrutura. Ainda assim, quando o domínio importa um tipo ou constantes de um contrato público, passa a acompanhar as mudanças desse contrato. Mantenha invariantes e conceitos de negócio sob responsabilidade do domínio e faça a conversão para contratos de comunicação na borda quando as representações tiverem motivos diferentes para mudar.
 
 ### `packages/database`
 
@@ -179,7 +182,7 @@ Classificações atuais/provisórias:
 - `DocumentContent` é uma entidade interna do agregado `Document`;
 - `ChatConversation` e `ChatMessage` são agregados separados;
 - `ChatMessageCitation` pertence ao ciclo de vida da mensagem e não é agregado raiz;
-- `ProcessingDocument` do worker é uma projeção de processamento, não uma entidade DDD completa;
+- `ProcessingDocument` do server é uma projeção de processamento, não uma entidade DDD completa;
 - `Bot`, `BotDeployment`, `Organization` e `OrganizationMember` devem ser classificados conforme seus limites de consistência e eventos, não apenas pela tabela correspondente.
 
 O chat não deve carregar todas as mensagens dentro de `ChatConversation`: o histórico é potencialmente ilimitado e a mensagem possui transições próprias durante streaming. O relacionamento é feito por identidade (`conversationId`), e o fluxo transacional de criação de turno pode continuar em um contrato específico de aplicação.
@@ -204,13 +207,15 @@ chatMessage.markStreaming();
 chatMessage.complete(content, model);
 ```
 
-O caso de uso de edição deve buscar a entidade, validar a autorização, aplicar setters na instância carregada e persistir essa instância. Não recriar uma cópia da entidade apenas para editá-la. O `EditBotUseCase` atual é uma exceção legada e deve ser tratado como fora do padrão.
+O caso de uso de edição deve buscar a entidade, validar a autorização, aplicar setters na instância carregada e persistir essa instância. Não recriar uma cópia da entidade apenas para editá-la. O `EditBotUseCase` atual já segue esse padrão.
 
 Setters não substituem validações que precisam proteger invariantes. A validação deve continuar no setter, método de domínio ou value object adequado.
 
 ### Value objects e projeções
 
-Use value objects para valores sem identidade própria, como `Slug`. Use objetos de leitura, como `DocumentDetails`, quando o retorno for uma composição para consulta e não uma entidade mutável do domínio.
+Use value objects para conceitos definidos pelos seus valores, sem identidade própria, como `Slug` e `BotStyle`. Um value object não precisa obrigatoriamente estender `ValueObject`: um tipo imutável com validação adequada também pode representar esse conceito. `BotStyle` usa o contrato compartilhado como formato de entrada e saída, valida seu estado e copia os dados para impedir mutação externa. `BotStyle.create` retorna a instância; o chamador usa `isValid()` e `error` antes de aplicá-la a uma entidade. `ChatConfig` ainda é uma configuração sem identidade armazenada em `enterprise/entities/`; é candidata a `enterprise/value-objects/`. Mover o arquivo, por si só, não a torna um value object: sua estrutura atual contém objetos e arrays mutáveis que podem contornar a validação da entidade. Ao promovê-la, preserve as invariantes com cópias defensivas ou estruturas imutáveis. A lista `allowedOrigins` de `BotDeployment` é outro candidato se precisar proteger sua normalização contra mutação externa.
+
+Use objetos de leitura quando o retorno for uma composição para consulta e não uma entidade mutável do domínio. `DocumentDetails`, `BotAnalytics` e `KnowledgeChunk` cumprem principalmente esse papel, embora hoje estendam `ValueObject` e fiquem em `enterprise/value-objects/`. Essa herança não transforma automaticamente uma projeção de consulta em conceito de negócio. `ProcessingDocument` também é uma projeção e não deve ser promovida a entidade só por conter um ID.
 
 Use uma lista observável, como `WatchedList`, quando um agregado possuir uma coleção limitada de entidades e precisar detectar itens adicionados/removidos. Não introduzir listas observáveis para históricos potencialmente ilimitados, como mensagens de chat.
 
