@@ -51,7 +51,7 @@ export class GetDataFileUseCase {
       bot.id.toString(),
     );
 
-    if (!document) {
+    if (!document?.storageKey) {
       return left(new ResourceNotFoundError());
     }
 

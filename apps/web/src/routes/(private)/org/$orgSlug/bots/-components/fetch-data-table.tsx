@@ -175,7 +175,7 @@ function DataRow({
           <AlertDialogHeader>
             <AlertDialogTitle>Excluir documento?</AlertDialogTitle>
             <AlertDialogDescription>
-              Esta ação excluirá permanentemente o arquivo &quot;{item.url}&quot;.
+              Esta ação excluirá permanentemente a fonte &quot;{item.url}&quot;.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
@@ -326,7 +326,7 @@ function DocumentCard({
           <AlertDialogHeader>
             <AlertDialogTitle>Excluir documento?</AlertDialogTitle>
             <AlertDialogDescription>
-              Esta ação excluirá permanentemente o arquivo &quot;{item.url}&quot;.
+              Esta ação excluirá permanentemente a fonte &quot;{item.url}&quot;.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
@@ -727,7 +727,7 @@ export function FetchDataTable({
                   itens
                 </span>
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
-                  <span>Tamanho total: {formatDocumentBytes(totalSize)}</span>
+                  <span>Tamanho total importado: {formatDocumentBytes(totalSize)}</span>
                   <div className="flex items-center justify-end gap-1">
                     <Button
                       aria-label="Página anterior"

@@ -58,6 +58,7 @@ describe('Upload bot file (E2E)', () => {
     const document = await prisma.document.findUniqueOrThrow({
       where: { id: response.body.documentId },
     });
+    if (!document.storageKey) throw new Error('Uploaded PDF has no storage key.');
     const storedObject = await storage.get(document.storageKey);
 
     expect(document).toMatchObject({
@@ -70,5 +71,36 @@ describe('Upload bot file (E2E)', () => {
     expect(storedObject.contentType).toBe('application/pdf');
 
     storage.track(document.storageKey);
+  });
+
+  test('[POST] /organization/:orgSlug/bots/:botSlug/upload-file stores TXT without R2', async () => {
+    const auth = await createAuthenticatedTestContext(app);
+    await botFactory.makePrismaBot({
+      orgId: new UniqueEntityId(auth.organization.id),
+      name: 'Text Content Bot',
+    });
+
+    const response = await auth.agent
+      .post(`/organization/${auth.organization.slug}/bots/text-content-bot/upload-file`)
+      .attach('file', Buffer.from('Useful text for RAG.'), {
+        filename: 'notes.txt',
+        contentType: 'text/plain',
+      })
+      .expect(201);
+
+    const documentId = response.body.documentId as string;
+    const document = await prisma.document.findUniqueOrThrow({ where: { id: documentId } });
+    const content = await prisma.documentContent.findUniqueOrThrow({ where: { documentId } });
+
+    expect(document).toMatchObject({
+      sourceType: 'TEXT',
+      sourceUrl: null,
+      storageKey: null,
+      contentType: 'text/plain',
+    });
+    expect(content).toMatchObject({
+      markdown: 'Useful text for RAG.',
+      version: 1,
+    });
   });
 });

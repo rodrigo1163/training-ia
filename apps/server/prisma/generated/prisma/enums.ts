@@ -66,3 +66,12 @@ export const DocumentStatus = {
 } as const
 
 export type DocumentStatus = (typeof DocumentStatus)[keyof typeof DocumentStatus]
+
+
+export const DocumentSourceType = {
+  FILE: 'FILE',
+  WEBSITE: 'WEBSITE',
+  TEXT: 'TEXT'
+} as const
+
+export type DocumentSourceType = (typeof DocumentSourceType)[keyof typeof DocumentSourceType]

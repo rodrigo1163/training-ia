@@ -48,7 +48,9 @@ export class DeleteDataUseCase {
       return left(new ResourceNotFoundError());
     }
 
-    await this.storage.deleteObject({ key: document.storageKey });
+    if (document.storageKey) {
+      await this.storage.deleteObject({ key: document.storageKey });
+    }
 
     await this.documents.delete(document);
 

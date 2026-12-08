@@ -122,11 +122,13 @@ export class ProcessDocumentUseCase {
       };
     }
 
-    const { body } = await this.storage.download({
-      key: document.storageKey,
-    });
+    if (!document.storageKey) {
+      throw new Error('Document has neither content nor a stored file');
+    }
 
-    const extracted = await this.extractor.extract({
+    const { body } = await this.storage.download({ key: document.storageKey });
+
+    const extracted = await this.extractor.markdown({
       contentType: document.contentType,
       body,
     });

@@ -304,11 +304,19 @@ enum DocumentStatus {
   FAILED
 }
 
+enum DocumentSourceType {
+  FILE
+  WEBSITE
+  TEXT
+}
+
 model Document {
   id            String                @id
   botId         String
   name          String
-  storageKey    String                @unique
+  sourceType    DocumentSourceType    @default(FILE)
+  sourceUrl     String?
+  storageKey    String?               @unique
   contentType   String
   size          Int
   status        DocumentStatus

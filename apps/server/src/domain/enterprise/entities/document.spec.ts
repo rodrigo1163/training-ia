@@ -76,4 +76,19 @@ describe('Document', () => {
       DocumentProcessingRequestedEvent,
     );
   });
+
+  it('rejects processing when neither content nor a stored file exists', () => {
+    const document = Document.create({
+      botId: new UniqueEntityId('bot-1'),
+      name: 'https://example.com',
+      sourceType: 'WEBSITE',
+      sourceUrl: 'https://example.com',
+      contentType: 'text/html',
+      size: 100,
+    });
+
+    expect(() => document.startProcessing()).toThrow(
+      'Document requires content or a stored file to process.',
+    );
+  });
 });

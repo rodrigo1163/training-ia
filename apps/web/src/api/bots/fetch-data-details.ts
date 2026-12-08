@@ -8,7 +8,8 @@ function isFetchDataType(value: unknown): value is FetchDataDetails["type"] {
     value === "TXT" ||
     value === "DOC" ||
     value === "DOCX" ||
-    value === "WEBSITE"
+    value === "WEBSITE" ||
+    value === "TEXT"
   );
 }
 
@@ -44,7 +45,8 @@ export async function fetchDataDetails(
     typeof document.id !== "string" ||
     typeof document.title !== "string" ||
     typeof document.markdown !== "string" ||
-    typeof document.url !== "string" ||
+    !(document.sourceUrl === null || typeof document.sourceUrl === "string") ||
+    !(document.downloadUrl === null || typeof document.downloadUrl === "string") ||
     !isFetchDataType(document.type) ||
     !isFetchDataStatus(document.status) ||
     typeof document.lastUpdatedAt !== "string"
@@ -55,8 +57,8 @@ export async function fetchDataDetails(
   return {
     ...document,
     markdown: document.markdown,
-    url: document.url.startsWith("http")
-      ? document.url
-      : `${env.VITE_API_URL}${document.url}`,
+    downloadUrl: document.downloadUrl
+      ? `${env.VITE_API_URL}${document.downloadUrl}`
+      : null,
   } as FetchDataDetails;
 }

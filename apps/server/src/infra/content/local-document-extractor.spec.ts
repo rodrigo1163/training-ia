@@ -38,7 +38,7 @@ describe('LocalDocumentExtractor', () => {
   })
 
   it('extracts TXT content as Markdown without using a PDF extractor', async () => {
-    const result = await new LocalDocumentExtractor().extract({
+    const result = await new LocalDocumentExtractor().markdown({
       contentType: 'text/plain',
       body: Buffer.from('# Title\n\nDocument text.', 'utf8'),
     })
@@ -48,13 +48,22 @@ describe('LocalDocumentExtractor', () => {
   })
 
   it('converts HTML content to Markdown without using a PDF extractor', async () => {
-    const result = await new LocalDocumentExtractor().extract({
+    const result = await new LocalDocumentExtractor().markdown({
       contentType: 'text/html',
       body: Buffer.from('<h1>Title</h1><p>Document text.</p>', 'utf8'),
     })
 
     expect(result.markdown).toBe('# Title\n\nDocument text.')
     expect(getDocument).not.toHaveBeenCalled()
+  })
+
+  it('returns empty Markdown for HTML without visible text', async () => {
+    const result = await new LocalDocumentExtractor().markdown({
+      contentType: 'text/html',
+      body: Buffer.from('<html><body><script>hidden</script></body></html>'),
+    })
+
+    expect(result.markdown).toBe('')
   })
 
   it('extracts PDF text in page and line order without formatting it', async () => {
@@ -86,7 +95,7 @@ describe('LocalDocumentExtractor', () => {
       destroy,
     })
 
-    const result = await new LocalDocumentExtractor().extract({
+    const result = await new LocalDocumentExtractor().markdown({
       contentType: 'application/pdf',
       body,
     })
@@ -112,7 +121,7 @@ describe('LocalDocumentExtractor', () => {
     })
 
     await expect(
-      new LocalDocumentExtractor().extract({
+      new LocalDocumentExtractor().markdown({
         contentType: 'application/pdf',
         body: Buffer.from('%PDF-empty', 'utf8'),
       }),
@@ -123,7 +132,7 @@ describe('LocalDocumentExtractor', () => {
 
   it('rejects unsupported document types', async () => {
     await expect(
-      new LocalDocumentExtractor().extract({
+      new LocalDocumentExtractor().markdown({
         contentType: 'application/octet-stream',
         body: Buffer.from('content'),
       }),
@@ -136,7 +145,7 @@ describe('LocalDocumentExtractor', () => {
     const body = Buffer.from('doc-binary')
     toMarkdownBytes.mockResolvedValueOnce('# Title\n\nDocument text.\n')
 
-    const result = await new LocalDocumentExtractor().extract({
+    const result = await new LocalDocumentExtractor().markdown({
       contentType: 'application/msword',
       body,
     })
@@ -157,7 +166,7 @@ describe('LocalDocumentExtractor', () => {
       messages: [],
     })
 
-    const result = await new LocalDocumentExtractor().extract({
+    const result = await new LocalDocumentExtractor().markdown({
       contentType:
         'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
       body,
@@ -181,7 +190,7 @@ describe('LocalDocumentExtractor', () => {
     convertToHtml.mockResolvedValueOnce({ value: '<p> </p>', messages: [] })
 
     await expect(
-      new LocalDocumentExtractor().extract({
+      new LocalDocumentExtractor().markdown({
         contentType:
           'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
         body: Buffer.from('docx-binary'),
@@ -202,7 +211,7 @@ describe('LocalDocumentExtractor', () => {
     })
 
     await expect(
-      new LocalDocumentExtractor().extract({
+      new LocalDocumentExtractor().markdown({
         contentType:
           'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
         body: Buffer.from('docx-binary'),
@@ -223,7 +232,7 @@ describe('LocalDocumentExtractor', () => {
       messages: [],
     })
 
-    const result = await new LocalDocumentExtractor().extract({
+    const result = await new LocalDocumentExtractor().markdown({
       contentType:
         'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
       body: Buffer.from('docx-binary'),

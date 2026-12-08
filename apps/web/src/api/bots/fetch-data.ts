@@ -13,7 +13,8 @@ function isFetchDataType(value: unknown): value is FetchDataItem["type"] {
     value === "TXT" ||
     value === "DOC" ||
     value === "DOCX" ||
-    value === "WEBSITE"
+    value === "WEBSITE" ||
+    value === "TEXT"
   );
 }
 

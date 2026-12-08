@@ -8,5 +8,5 @@ export interface ExtractedDocumentContent {
 }
 
 export abstract class DocumentExtractor {
-  abstract extract(input: ExtractDocumentInput): Promise<ExtractedDocumentContent>;
+  abstract markdown(input: ExtractDocumentInput): Promise<ExtractedDocumentContent>;
 }

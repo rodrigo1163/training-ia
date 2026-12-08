@@ -23,6 +23,16 @@ export class PrismaDocumentContentMapper {
     };
   }
 
+  static toPrismaNestedCreate(
+    content: DocumentContent,
+  ): Prisma.DocumentContentCreateWithoutDocumentInput {
+    return {
+      markdown: content.markdown,
+      processedAt: content.processedAt,
+      version: content.version,
+    };
+  }
+
   static toPrismaUpdate(content: DocumentContent): Prisma.DocumentContentUncheckedUpdateInput {
     return {
       markdown: content.markdown,

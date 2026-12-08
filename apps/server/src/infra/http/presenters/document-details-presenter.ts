@@ -1,29 +1,29 @@
 import type { DocumentDetails } from '@/domain/enterprise/value-objects/document-details';
 
 export class DocumentDetailsPresenter {
-  private static getTypeAndUrl(document: DocumentDetails, fileUrl: string) {
+  private static getType(document: DocumentDetails) {
+    if (document.sourceType === 'WEBSITE') return 'WEBSITE' as const;
+    if (document.sourceType === 'TEXT') return 'TEXT' as const;
+
     switch (document.contentType) {
       case 'text/plain':
-        return { type: 'TXT' as const, url: fileUrl };
-      case 'text/html':
-        return { type: 'WEBSITE' as const, url: document.name };
+        return 'TXT' as const;
       case 'application/msword':
-        return { type: 'DOC' as const, url: fileUrl };
+        return 'DOC' as const;
       case 'application/vnd.openxmlformats-officedocument.wordprocessingml.document':
-        return { type: 'DOCX' as const, url: fileUrl };
+        return 'DOCX' as const;
       default:
-        return { type: 'PDF' as const, url: fileUrl };
+        return 'PDF' as const;
     }
   }
 
   static toHTTP(document: DocumentDetails, fileUrl: string) {
-    const { type, url } = this.getTypeAndUrl(document, fileUrl);
-
     return {
       id: document.documentId.toString(),
-      type,
+      type: this.getType(document),
       title: document.name,
-      url,
+      sourceUrl: document.sourceUrl ?? null,
+      downloadUrl: document.storageKey ? fileUrl : null,
       status: document.status,
       lastUpdatedAt: document.updatedAt.toISOString(),
       markdown: document.markdown,

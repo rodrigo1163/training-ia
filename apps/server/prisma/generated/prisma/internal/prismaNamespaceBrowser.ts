@@ -312,6 +312,8 @@ export const DocumentScalarFieldEnum = {
   id: 'id',
   botId: 'botId',
   name: 'name',
+  sourceType: 'sourceType',
+  sourceUrl: 'sourceUrl',
   storageKey: 'storageKey',
   contentType: 'contentType',
   size: 'size',

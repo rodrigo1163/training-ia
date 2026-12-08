@@ -1,4 +1,5 @@
 import { Injectable } from '@nestjs/common';
+import { createHash } from 'node:crypto';
 import { Either, left, right } from '@/core/either';
 import { ResourceNotFoundError } from '@/core/errors/errors/resource-not-found-error';
 import {
@@ -6,11 +7,14 @@ import {
   getSupportedDocumentExtension,
 } from '../../enterprise/entities/document';
 import { UniqueEntityId } from '@/core/entities/unique-entity-id';
+import { DocumentContent } from '../../enterprise/entities/document-content';
 import { BotRepository } from '../repositories/bot-repository';
 import { DocumentRepository } from '../repositories/document-repository';
+import { DocumentExtractor } from '../content/document-extractor';
 import { Uploader } from '../storage/uploader';
 import { InvalidDocumentSizeError } from './errors/invalid-document-size-error';
 import { InvalidDocumentTypeError } from './errors/invalid-document-type-error';
+import { InvalidDocumentTextError } from './errors/invalid-document-text-error';
 
 const SUPPORTED_FILE_TYPES_REGEX =
   /^(application\/(pdf|msword|octet-stream|x-cfb)|application\/vnd\.openxmlformats-officedocument\.wordprocessingml\.document|text\/plain)$/;
@@ -27,7 +31,10 @@ export interface UploadBotFileRequest {
 }
 
 export type UploadBotFileResponse = Either<
-  InvalidDocumentTypeError | InvalidDocumentSizeError | ResourceNotFoundError,
+  | InvalidDocumentTypeError
+  | InvalidDocumentSizeError
+  | InvalidDocumentTextError
+  | ResourceNotFoundError,
   { document: Document }
 >;
 
@@ -37,6 +44,7 @@ export class UploadBotFileUseCase {
     private readonly documentsRepository: DocumentRepository,
     private readonly uploader: Uploader,
     private readonly botsRepository: BotRepository,
+    private readonly extractor: DocumentExtractor,
   ) {}
 
   async execute({
@@ -81,11 +89,29 @@ export class UploadBotFileUseCase {
     }
 
     const documentId = new UniqueEntityId();
-    const storageKey = `${fileName}-${documentId.toString()}${extension}`;
+    const isText = contentType === 'text/plain';
+    const storageKey = isText
+      ? undefined
+      : `${fileName}-${documentId.toString()}${extension}`;
+
+    let markdown: string | undefined;
+    if (isText) {
+      try {
+        ({ markdown } = await this.extractor.markdown({ contentType, body }));
+      } catch {
+        return left(new InvalidDocumentTextError());
+      }
+
+      if (!markdown?.trim()) {
+        return left(new InvalidDocumentTextError());
+      }
+    }
+
     const document = Document.create(
       {
         botId: bot.id,
         name: fileName,
+        sourceType: isText ? 'TEXT' : 'FILE',
         storageKey,
         contentType,
         size,
@@ -93,9 +119,18 @@ export class UploadBotFileUseCase {
       documentId,
     );
 
-    document.startProcessing();
+    if (markdown !== undefined) {
+      document.updateContent(
+        DocumentContent.create({ documentId, markdown, version: 1 }),
+        createHash('sha256').update(markdown, 'utf8').digest('hex'),
+      );
+    } else {
+      document.startProcessing();
+    }
 
-    await this.uploader.upload({ key: storageKey, contentType, body });
+    if (storageKey) {
+      await this.uploader.upload({ key: storageKey, contentType, body });
+    }
     await this.documentsRepository.create(document);
 
     return right({ document });

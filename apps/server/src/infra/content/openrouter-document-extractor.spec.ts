@@ -27,7 +27,7 @@ function createExtractor() {
 
 describe('Document extraction', () => {
   it('extracts TXT content as Markdown', async () => {
-    const result = await createExtractor().extract({
+    const result = await createExtractor().markdown({
       contentType: 'text/plain',
       body: Buffer.from('# Title\n\nDocument text.', 'utf8'),
     })
@@ -36,7 +36,7 @@ describe('Document extraction', () => {
   })
 
   it('converts HTML content to Markdown', async () => {
-    const result = await createExtractor().extract({
+    const result = await createExtractor().markdown({
       contentType: 'text/html',
       body: Buffer.from('<h1>Title</h1><p>Document text.</p>', 'utf8'),
     })
@@ -44,8 +44,17 @@ describe('Document extraction', () => {
     expect(result.markdown).toBe('# Title\n\nDocument text.')
   })
 
+  it('returns empty Markdown for HTML without visible text', async () => {
+    const result = await createExtractor().markdown({
+      contentType: 'text/html',
+      body: Buffer.from('<html><body><script>hidden</script></body></html>'),
+    })
+
+    expect(result.markdown).toBe('')
+  })
+
   it('normalizes null bytes, line endings and excessive blank lines', async () => {
-    const result = await createExtractor().extract({
+    const result = await createExtractor().markdown({
       contentType: 'text/plain',
       body: Buffer.from('\u0000First\r\n\r\n\r\nSecond  ', 'utf8'),
     })
@@ -57,7 +66,7 @@ describe('Document extraction', () => {
     const body = Buffer.from('%PDF-test-content', 'utf8')
     invoke.mockResolvedValueOnce({ markdown: '# AI document\n' })
 
-    const result = await createExtractor().extract({
+    const result = await createExtractor().markdown({
       contentType: 'application/pdf',
       body,
     })
@@ -85,7 +94,7 @@ describe('Document extraction', () => {
     invoke.mockResolvedValueOnce({ markdown: '   ' })
 
     await expect(
-      createExtractor().extract({
+      createExtractor().markdown({
         contentType: 'application/pdf',
         body: Buffer.from('%PDF-test-content', 'utf8'),
       }),
@@ -94,7 +103,7 @@ describe('Document extraction', () => {
 
   it('rejects unsupported document types', async () => {
     await expect(
-      createExtractor().extract({
+      createExtractor().markdown({
         contentType: 'application/octet-stream',
         body: Buffer.from('content'),
       }),

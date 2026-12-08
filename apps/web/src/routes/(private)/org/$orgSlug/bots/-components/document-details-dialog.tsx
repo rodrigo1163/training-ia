@@ -141,20 +141,22 @@ export function DocumentDetailsDialog({
                 <DetailRow label="Título:">
                   <span className="break-words">{data.title}</span>
                 </DetailRow>
-                <DetailRow label="URL:">
-                  <a
-                    className="inline-flex max-w-full items-center gap-1 break-all text-primary underline-offset-2 hover:underline"
-                    href={data.url}
-                    rel="noreferrer"
-                    target="_blank"
-                  >
-                    <span>{data.url}</span>
-                    <ExternalLinkIcon
-                      aria-hidden="true"
-                      className="size-3.5 shrink-0"
-                    />
-                  </a>
-                </DetailRow>
+                {(data.sourceUrl || data.downloadUrl) && (
+                  <DetailRow label={data.sourceUrl ? "URL:" : "Arquivo:"}>
+                    <a
+                      className="inline-flex max-w-full items-center gap-1 break-all text-primary underline-offset-2 hover:underline"
+                      href={data.sourceUrl ?? data.downloadUrl ?? undefined}
+                      rel="noreferrer"
+                      target="_blank"
+                    >
+                      <span>{data.sourceUrl ?? data.downloadUrl}</span>
+                      <ExternalLinkIcon
+                        aria-hidden="true"
+                        className="size-3.5 shrink-0"
+                      />
+                    </a>
+                  </DetailRow>
+                )}
                 <DetailRow label="Status:">
                   <DocumentStatusBadge status={data.status} />
                 </DetailRow>
@@ -243,7 +245,7 @@ export function DocumentDetailsDialog({
           <AlertDialogHeader>
             <AlertDialogTitle>Excluir documento?</AlertDialogTitle>
             <AlertDialogDescription>
-              Esta ação excluirá permanentemente o arquivo &quot;{data?.title}
+              Esta ação excluirá permanentemente a fonte &quot;{data?.title}
               &quot;.
             </AlertDialogDescription>
           </AlertDialogHeader>

@@ -2178,6 +2178,8 @@ export const DocumentScalarFieldEnum = {
   id: 'id',
   botId: 'botId',
   name: 'name',
+  sourceType: 'sourceType',
+  sourceUrl: 'sourceUrl',
   storageKey: 'storageKey',
   contentType: 'contentType',
   size: 'size',
@@ -2450,6 +2452,20 @@ export type EnumChatMessageStatusFieldRefInput<$PrismaModel> = FieldRefInputType
  */
 export type ListEnumChatMessageStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ChatMessageStatus[]'>
     
+
+
+/**
+ * Reference to a field of type 'DocumentSourceType'
+ */
+export type EnumDocumentSourceTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DocumentSourceType'>
+
+
+
+/**
+ * Reference to a field of type 'DocumentSourceType[]'
+ */
+export type ListEnumDocumentSourceTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DocumentSourceType[]'>
+
 
 
 /**

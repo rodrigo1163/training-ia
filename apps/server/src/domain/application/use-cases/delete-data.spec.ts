@@ -64,6 +64,30 @@ describe('Delete data', () => {
     expect(await documents.findByIdAndBotId('document-1', 'bot-1')).toBeNull();
   });
 
+  it('deletes content-only sources without calling storage', async () => {
+    const website = makeDocument(
+      {
+        botId: new UniqueEntityId('bot-1'),
+        name: 'https://example.com',
+        sourceType: 'WEBSITE',
+        sourceUrl: 'https://example.com',
+        storageKey: undefined,
+      },
+      new UniqueEntityId('website-1'),
+    );
+    await documents.create(website);
+
+    const result = await sut.execute({
+      orgId: organizationMember.orgId,
+      botSlug: 'bot',
+      documentId: 'website-1',
+    });
+
+    expect(result.isRight()).toBe(true);
+    expect(storage.deletedKeys).toEqual([]);
+    expect(await documents.findByIdAndBotId('website-1', 'bot-1')).toBeNull();
+  });
+
   it('should not delete an unknown document', async () => {
     const result = await sut.execute({
       orgId: organizationMember.orgId,

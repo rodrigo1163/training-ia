@@ -86,6 +86,32 @@ describe('Delete many data', () => {
     ).toEqual([]);
   });
 
+  it('skips storage for content-only sources in a mixed batch', async () => {
+    await documents.create(
+      makeDocument(
+        {
+          botId: new UniqueEntityId('bot-1'),
+          name: 'https://example.com',
+          sourceType: 'WEBSITE',
+          sourceUrl: 'https://example.com',
+          storageKey: undefined,
+        },
+        new UniqueEntityId('website-1'),
+      ),
+    );
+
+    const result = await sut.execute({
+      botSlug: 'bot',
+      orgId: organizationMember.orgId,
+      documentIds: ['document-1', 'website-1'],
+    });
+
+    expect(result.isRight()).toBe(true);
+    expect(storage.deletedKeys).toEqual([
+      'organizations/organization-1/documents/document-1/first.pdf',
+    ]);
+  });
+
   it('should reject the entire operation when one document is missing', async () => {
     const result = await sut.execute({
       botSlug: 'bot',

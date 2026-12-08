@@ -62,13 +62,13 @@ export class OpenRouterDocumentExtractor implements DocumentExtractor {
     )
   }
 
-  async extract({
+  async markdown({
     contentType,
     body,
   }: ExtractDocumentInput): Promise<ExtractedDocumentContent> {
     const markdown = await this.extractToMarkdown(contentType, body)
 
-    if (markdown.length === 0) {
+    if (markdown.length === 0 && contentType !== 'text/html') {
       throw new Error('Document extraction produced no text')
     }
 
@@ -117,7 +117,7 @@ export class OpenRouterDocumentExtractor implements DocumentExtractor {
       'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
     ) {
       return (
-        await this.localDocumentExtractor.extract({ contentType, body })
+        await this.localDocumentExtractor.markdown({ contentType, body })
       ).markdown
     }
 

@@ -5,14 +5,14 @@ export class PrismaProcessingDocumentMapper {
   static toDomain(raw: {
     id: string;
     botId: string;
-    storageKey: string;
+    storageKey: string | null;
     contentType: string;
     content?: { markdown: string; version: number } | null;
   }) {
     return new ProcessingDocument({
       id: raw.id,
       botId: raw.botId,
-      storageKey: raw.storageKey,
+      storageKey: raw.storageKey ?? undefined,
       contentType: raw.contentType,
       content: raw.content
         ? { markdown: raw.content.markdown, version: raw.content.version }

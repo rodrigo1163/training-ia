@@ -6,7 +6,7 @@ export interface ProcessingDocumentContent {
 export interface ProcessingDocumentProps {
   id: string;
   botId: string;
-  storageKey: string;
+  storageKey?: string;
   contentType: string;
   content?: ProcessingDocumentContent;
 }
@@ -22,7 +22,7 @@ export class ProcessingDocument {
     return this.props.botId;
   }
 
-  get storageKey(): string {
+  get storageKey(): string | undefined {
     return this.props.storageKey;
   }
 

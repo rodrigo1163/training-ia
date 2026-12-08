@@ -41,7 +41,7 @@ class InMemoryDocumentProcessingRepository extends DocumentProcessingRepository 
 class FakeDocumentExtractor extends DocumentExtractor {
   calls: ExtractDocumentInput[] = []
 
-  async extract(input: ExtractDocumentInput) {
+  async markdown(input: ExtractDocumentInput) {
     this.calls.push(input)
 
     return { markdown: '# Document text.' }
@@ -128,12 +128,11 @@ describe('Process document', () => {
     ])
   })
 
-  it('reuses edited Markdown without downloading the original file', async () => {
+  it('processes stored Markdown when there is no original file', async () => {
     const { sut, documents, storage, extractor } = makeSut()
     documents.document = new ProcessingDocument({
       id: 'document-1',
       botId: 'bot-1',
-      storageKey: 'documents/document-1.txt',
       contentType: 'text/plain',
       content: { markdown: '## Edited text.', version: 3 },
     })

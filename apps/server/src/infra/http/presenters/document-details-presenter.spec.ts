@@ -20,6 +20,7 @@ describe('DocumentDetailsPresenter', () => {
           documentId: document.id,
           botId: document.botId,
           name: document.name,
+          sourceType: document.sourceType,
           storageKey: document.storageKey,
           contentType: document.contentType,
           size: document.size,
@@ -34,8 +35,43 @@ describe('DocumentDetailsPresenter', () => {
       id: 'document-doc',
       type: 'DOC',
       title: 'bot-knowledge.doc',
-      url: '/documents/document-doc/file',
+      sourceUrl: null,
+      downloadUrl: '/documents/document-doc/file',
       markdown: '# Title',
+    });
+  });
+
+  it('shows the source URL without a download link for websites', () => {
+    const document = makeDocument({
+      name: 'Example site',
+      sourceType: 'WEBSITE',
+      sourceUrl: 'https://example.com',
+      storageKey: undefined,
+      contentType: 'text/html',
+    });
+
+    expect(
+      DocumentDetailsPresenter.toHTTP(
+        DocumentDetails.create({
+          documentId: document.id,
+          botId: document.botId,
+          name: document.name,
+          sourceType: document.sourceType,
+          sourceUrl: document.sourceUrl,
+          storageKey: document.storageKey,
+          contentType: document.contentType,
+          size: document.size,
+          status: document.status,
+          markdown: 'Site content',
+          createdAt: document.createdAt,
+          updatedAt: document.updatedAt,
+        }),
+        '/documents/website/file',
+      ),
+    ).toMatchObject({
+      type: 'WEBSITE',
+      sourceUrl: 'https://example.com',
+      downloadUrl: null,
     });
   });
 });

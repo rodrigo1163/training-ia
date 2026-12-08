@@ -38,6 +38,8 @@ export type DocumentMinAggregateOutputType = {
   id: string | null
   botId: string | null
   name: string | null
+  sourceType: $Enums.DocumentSourceType | null
+  sourceUrl: string | null
   storageKey: string | null
   contentType: string | null
   size: number | null
@@ -51,6 +53,8 @@ export type DocumentMaxAggregateOutputType = {
   id: string | null
   botId: string | null
   name: string | null
+  sourceType: $Enums.DocumentSourceType | null
+  sourceUrl: string | null
   storageKey: string | null
   contentType: string | null
   size: number | null
@@ -64,6 +68,8 @@ export type DocumentCountAggregateOutputType = {
   id: number
   botId: number
   name: number
+  sourceType: number
+  sourceUrl: number
   storageKey: number
   contentType: number
   size: number
@@ -87,6 +93,8 @@ export type DocumentMinAggregateInputType = {
   id?: true
   botId?: true
   name?: true
+  sourceType?: true
+  sourceUrl?: true
   storageKey?: true
   contentType?: true
   size?: true
@@ -100,6 +108,8 @@ export type DocumentMaxAggregateInputType = {
   id?: true
   botId?: true
   name?: true
+  sourceType?: true
+  sourceUrl?: true
   storageKey?: true
   contentType?: true
   size?: true
@@ -113,6 +123,8 @@ export type DocumentCountAggregateInputType = {
   id?: true
   botId?: true
   name?: true
+  sourceType?: true
+  sourceUrl?: true
   storageKey?: true
   contentType?: true
   size?: true
@@ -213,7 +225,9 @@ export type DocumentGroupByOutputType = {
   id: string
   botId: string
   name: string
-  storageKey: string
+  sourceType: $Enums.DocumentSourceType
+  sourceUrl: string | null
+  storageKey: string | null
   contentType: string
   size: number
   status: $Enums.DocumentStatus
@@ -249,7 +263,9 @@ export type DocumentWhereInput = {
   id?: Prisma.StringFilter<"Document"> | string
   botId?: Prisma.StringFilter<"Document"> | string
   name?: Prisma.StringFilter<"Document"> | string
-  storageKey?: Prisma.StringFilter<"Document"> | string
+  sourceType?: Prisma.EnumDocumentSourceTypeFilter<"Document"> | $Enums.DocumentSourceType
+  sourceUrl?: Prisma.StringNullableFilter<"Document"> | string | null
+  storageKey?: Prisma.StringNullableFilter<"Document"> | string | null
   contentType?: Prisma.StringFilter<"Document"> | string
   size?: Prisma.IntFilter<"Document"> | number
   status?: Prisma.EnumDocumentStatusFilter<"Document"> | $Enums.DocumentStatus
@@ -266,7 +282,9 @@ export type DocumentOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   botId?: Prisma.SortOrder
   name?: Prisma.SortOrder
-  storageKey?: Prisma.SortOrder
+  sourceType?: Prisma.SortOrder
+  sourceUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  storageKey?: Prisma.SortOrderInput | Prisma.SortOrder
   contentType?: Prisma.SortOrder
   size?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -287,6 +305,8 @@ export type DocumentWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.DocumentWhereInput | Prisma.DocumentWhereInput[]
   botId?: Prisma.StringFilter<"Document"> | string
   name?: Prisma.StringFilter<"Document"> | string
+  sourceType?: Prisma.EnumDocumentSourceTypeFilter<"Document"> | $Enums.DocumentSourceType
+  sourceUrl?: Prisma.StringNullableFilter<"Document"> | string | null
   contentType?: Prisma.StringFilter<"Document"> | string
   size?: Prisma.IntFilter<"Document"> | number
   status?: Prisma.EnumDocumentStatusFilter<"Document"> | $Enums.DocumentStatus
@@ -303,7 +323,9 @@ export type DocumentOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   botId?: Prisma.SortOrder
   name?: Prisma.SortOrder
-  storageKey?: Prisma.SortOrder
+  sourceType?: Prisma.SortOrder
+  sourceUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  storageKey?: Prisma.SortOrderInput | Prisma.SortOrder
   contentType?: Prisma.SortOrder
   size?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -324,7 +346,9 @@ export type DocumentScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"Document"> | string
   botId?: Prisma.StringWithAggregatesFilter<"Document"> | string
   name?: Prisma.StringWithAggregatesFilter<"Document"> | string
-  storageKey?: Prisma.StringWithAggregatesFilter<"Document"> | string
+  sourceType?: Prisma.EnumDocumentSourceTypeWithAggregatesFilter<"Document"> | $Enums.DocumentSourceType
+  sourceUrl?: Prisma.StringNullableWithAggregatesFilter<"Document"> | string | null
+  storageKey?: Prisma.StringNullableWithAggregatesFilter<"Document"> | string | null
   contentType?: Prisma.StringWithAggregatesFilter<"Document"> | string
   size?: Prisma.IntWithAggregatesFilter<"Document"> | number
   status?: Prisma.EnumDocumentStatusWithAggregatesFilter<"Document"> | $Enums.DocumentStatus
@@ -336,7 +360,9 @@ export type DocumentScalarWhereWithAggregatesInput = {
 export type DocumentCreateInput = {
   id: string
   name: string
-  storageKey: string
+  sourceType?: $Enums.DocumentSourceType
+  sourceUrl?: string | null
+  storageKey?: string | null
   contentType: string
   size: number
   status: $Enums.DocumentStatus
@@ -353,7 +379,9 @@ export type DocumentUncheckedCreateInput = {
   id: string
   botId: string
   name: string
-  storageKey: string
+  sourceType?: $Enums.DocumentSourceType
+  sourceUrl?: string | null
+  storageKey?: string | null
   contentType: string
   size: number
   status: $Enums.DocumentStatus
@@ -368,7 +396,9 @@ export type DocumentUncheckedCreateInput = {
 export type DocumentUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  storageKey?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceType?: Prisma.EnumDocumentSourceTypeFieldUpdateOperationsInput | $Enums.DocumentSourceType
+  sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  storageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contentType?: Prisma.StringFieldUpdateOperationsInput | string
   size?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumDocumentStatusFieldUpdateOperationsInput | $Enums.DocumentStatus
@@ -385,7 +415,9 @@ export type DocumentUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   botId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  storageKey?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceType?: Prisma.EnumDocumentSourceTypeFieldUpdateOperationsInput | $Enums.DocumentSourceType
+  sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  storageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contentType?: Prisma.StringFieldUpdateOperationsInput | string
   size?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumDocumentStatusFieldUpdateOperationsInput | $Enums.DocumentStatus
@@ -401,7 +433,9 @@ export type DocumentCreateManyInput = {
   id: string
   botId: string
   name: string
-  storageKey: string
+  sourceType?: $Enums.DocumentSourceType
+  sourceUrl?: string | null
+  storageKey?: string | null
   contentType: string
   size: number
   status: $Enums.DocumentStatus
@@ -413,7 +447,9 @@ export type DocumentCreateManyInput = {
 export type DocumentUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  storageKey?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceType?: Prisma.EnumDocumentSourceTypeFieldUpdateOperationsInput | $Enums.DocumentSourceType
+  sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  storageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contentType?: Prisma.StringFieldUpdateOperationsInput | string
   size?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumDocumentStatusFieldUpdateOperationsInput | $Enums.DocumentStatus
@@ -426,7 +462,9 @@ export type DocumentUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   botId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  storageKey?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceType?: Prisma.EnumDocumentSourceTypeFieldUpdateOperationsInput | $Enums.DocumentSourceType
+  sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  storageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contentType?: Prisma.StringFieldUpdateOperationsInput | string
   size?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumDocumentStatusFieldUpdateOperationsInput | $Enums.DocumentStatus
@@ -454,6 +492,8 @@ export type DocumentCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   botId?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  sourceType?: Prisma.SortOrder
+  sourceUrl?: Prisma.SortOrder
   storageKey?: Prisma.SortOrder
   contentType?: Prisma.SortOrder
   size?: Prisma.SortOrder
@@ -471,6 +511,8 @@ export type DocumentMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   botId?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  sourceType?: Prisma.SortOrder
+  sourceUrl?: Prisma.SortOrder
   storageKey?: Prisma.SortOrder
   contentType?: Prisma.SortOrder
   size?: Prisma.SortOrder
@@ -484,6 +526,8 @@ export type DocumentMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   botId?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  sourceType?: Prisma.SortOrder
+  sourceUrl?: Prisma.SortOrder
   storageKey?: Prisma.SortOrder
   contentType?: Prisma.SortOrder
   size?: Prisma.SortOrder
@@ -560,6 +604,10 @@ export type DocumentUpdateOneWithoutChatCitationsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.DocumentUpdateToOneWithWhereWithoutChatCitationsInput, Prisma.DocumentUpdateWithoutChatCitationsInput>, Prisma.DocumentUncheckedUpdateWithoutChatCitationsInput>
 }
 
+export type EnumDocumentSourceTypeFieldUpdateOperationsInput = {
+  set?: $Enums.DocumentSourceType
+}
+
 export type EnumDocumentStatusFieldUpdateOperationsInput = {
   set?: $Enums.DocumentStatus
 }
@@ -595,7 +643,9 @@ export type DocumentUpdateOneRequiredWithoutChunksNestedInput = {
 export type DocumentCreateWithoutBotInput = {
   id: string
   name: string
-  storageKey: string
+  sourceType?: $Enums.DocumentSourceType
+  sourceUrl?: string | null
+  storageKey?: string | null
   contentType: string
   size: number
   status: $Enums.DocumentStatus
@@ -610,7 +660,9 @@ export type DocumentCreateWithoutBotInput = {
 export type DocumentUncheckedCreateWithoutBotInput = {
   id: string
   name: string
-  storageKey: string
+  sourceType?: $Enums.DocumentSourceType
+  sourceUrl?: string | null
+  storageKey?: string | null
   contentType: string
   size: number
   status: $Enums.DocumentStatus
@@ -655,7 +707,9 @@ export type DocumentScalarWhereInput = {
   id?: Prisma.StringFilter<"Document"> | string
   botId?: Prisma.StringFilter<"Document"> | string
   name?: Prisma.StringFilter<"Document"> | string
-  storageKey?: Prisma.StringFilter<"Document"> | string
+  sourceType?: Prisma.EnumDocumentSourceTypeFilter<"Document"> | $Enums.DocumentSourceType
+  sourceUrl?: Prisma.StringNullableFilter<"Document"> | string | null
+  storageKey?: Prisma.StringNullableFilter<"Document"> | string | null
   contentType?: Prisma.StringFilter<"Document"> | string
   size?: Prisma.IntFilter<"Document"> | number
   status?: Prisma.EnumDocumentStatusFilter<"Document"> | $Enums.DocumentStatus
@@ -667,7 +721,9 @@ export type DocumentScalarWhereInput = {
 export type DocumentCreateWithoutChatCitationsInput = {
   id: string
   name: string
-  storageKey: string
+  sourceType?: $Enums.DocumentSourceType
+  sourceUrl?: string | null
+  storageKey?: string | null
   contentType: string
   size: number
   status: $Enums.DocumentStatus
@@ -683,7 +739,9 @@ export type DocumentUncheckedCreateWithoutChatCitationsInput = {
   id: string
   botId: string
   name: string
-  storageKey: string
+  sourceType?: $Enums.DocumentSourceType
+  sourceUrl?: string | null
+  storageKey?: string | null
   contentType: string
   size: number
   status: $Enums.DocumentStatus
@@ -713,7 +771,9 @@ export type DocumentUpdateToOneWithWhereWithoutChatCitationsInput = {
 export type DocumentUpdateWithoutChatCitationsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  storageKey?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceType?: Prisma.EnumDocumentSourceTypeFieldUpdateOperationsInput | $Enums.DocumentSourceType
+  sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  storageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contentType?: Prisma.StringFieldUpdateOperationsInput | string
   size?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumDocumentStatusFieldUpdateOperationsInput | $Enums.DocumentStatus
@@ -729,7 +789,9 @@ export type DocumentUncheckedUpdateWithoutChatCitationsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   botId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  storageKey?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceType?: Prisma.EnumDocumentSourceTypeFieldUpdateOperationsInput | $Enums.DocumentSourceType
+  sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  storageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contentType?: Prisma.StringFieldUpdateOperationsInput | string
   size?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumDocumentStatusFieldUpdateOperationsInput | $Enums.DocumentStatus
@@ -743,7 +805,9 @@ export type DocumentUncheckedUpdateWithoutChatCitationsInput = {
 export type DocumentCreateWithoutContentInput = {
   id: string
   name: string
-  storageKey: string
+  sourceType?: $Enums.DocumentSourceType
+  sourceUrl?: string | null
+  storageKey?: string | null
   contentType: string
   size: number
   status: $Enums.DocumentStatus
@@ -759,7 +823,9 @@ export type DocumentUncheckedCreateWithoutContentInput = {
   id: string
   botId: string
   name: string
-  storageKey: string
+  sourceType?: $Enums.DocumentSourceType
+  sourceUrl?: string | null
+  storageKey?: string | null
   contentType: string
   size: number
   status: $Enums.DocumentStatus
@@ -789,7 +855,9 @@ export type DocumentUpdateToOneWithWhereWithoutContentInput = {
 export type DocumentUpdateWithoutContentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  storageKey?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceType?: Prisma.EnumDocumentSourceTypeFieldUpdateOperationsInput | $Enums.DocumentSourceType
+  sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  storageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contentType?: Prisma.StringFieldUpdateOperationsInput | string
   size?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumDocumentStatusFieldUpdateOperationsInput | $Enums.DocumentStatus
@@ -805,7 +873,9 @@ export type DocumentUncheckedUpdateWithoutContentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   botId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  storageKey?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceType?: Prisma.EnumDocumentSourceTypeFieldUpdateOperationsInput | $Enums.DocumentSourceType
+  sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  storageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contentType?: Prisma.StringFieldUpdateOperationsInput | string
   size?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumDocumentStatusFieldUpdateOperationsInput | $Enums.DocumentStatus
@@ -819,7 +889,9 @@ export type DocumentUncheckedUpdateWithoutContentInput = {
 export type DocumentCreateWithoutChunksInput = {
   id: string
   name: string
-  storageKey: string
+  sourceType?: $Enums.DocumentSourceType
+  sourceUrl?: string | null
+  storageKey?: string | null
   contentType: string
   size: number
   status: $Enums.DocumentStatus
@@ -835,7 +907,9 @@ export type DocumentUncheckedCreateWithoutChunksInput = {
   id: string
   botId: string
   name: string
-  storageKey: string
+  sourceType?: $Enums.DocumentSourceType
+  sourceUrl?: string | null
+  storageKey?: string | null
   contentType: string
   size: number
   status: $Enums.DocumentStatus
@@ -865,7 +939,9 @@ export type DocumentUpdateToOneWithWhereWithoutChunksInput = {
 export type DocumentUpdateWithoutChunksInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  storageKey?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceType?: Prisma.EnumDocumentSourceTypeFieldUpdateOperationsInput | $Enums.DocumentSourceType
+  sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  storageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contentType?: Prisma.StringFieldUpdateOperationsInput | string
   size?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumDocumentStatusFieldUpdateOperationsInput | $Enums.DocumentStatus
@@ -881,7 +957,9 @@ export type DocumentUncheckedUpdateWithoutChunksInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   botId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  storageKey?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceType?: Prisma.EnumDocumentSourceTypeFieldUpdateOperationsInput | $Enums.DocumentSourceType
+  sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  storageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contentType?: Prisma.StringFieldUpdateOperationsInput | string
   size?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumDocumentStatusFieldUpdateOperationsInput | $Enums.DocumentStatus
@@ -895,7 +973,9 @@ export type DocumentUncheckedUpdateWithoutChunksInput = {
 export type DocumentCreateManyBotInput = {
   id: string
   name: string
-  storageKey: string
+  sourceType?: $Enums.DocumentSourceType
+  sourceUrl?: string | null
+  storageKey?: string | null
   contentType: string
   size: number
   status: $Enums.DocumentStatus
@@ -907,7 +987,9 @@ export type DocumentCreateManyBotInput = {
 export type DocumentUpdateWithoutBotInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  storageKey?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceType?: Prisma.EnumDocumentSourceTypeFieldUpdateOperationsInput | $Enums.DocumentSourceType
+  sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  storageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contentType?: Prisma.StringFieldUpdateOperationsInput | string
   size?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumDocumentStatusFieldUpdateOperationsInput | $Enums.DocumentStatus
@@ -922,7 +1004,9 @@ export type DocumentUpdateWithoutBotInput = {
 export type DocumentUncheckedUpdateWithoutBotInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  storageKey?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceType?: Prisma.EnumDocumentSourceTypeFieldUpdateOperationsInput | $Enums.DocumentSourceType
+  sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  storageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contentType?: Prisma.StringFieldUpdateOperationsInput | string
   size?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumDocumentStatusFieldUpdateOperationsInput | $Enums.DocumentStatus
@@ -937,7 +1021,9 @@ export type DocumentUncheckedUpdateWithoutBotInput = {
 export type DocumentUncheckedUpdateManyWithoutBotInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  storageKey?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceType?: Prisma.EnumDocumentSourceTypeFieldUpdateOperationsInput | $Enums.DocumentSourceType
+  sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  storageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contentType?: Prisma.StringFieldUpdateOperationsInput | string
   size?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumDocumentStatusFieldUpdateOperationsInput | $Enums.DocumentStatus
@@ -990,6 +1076,8 @@ export type DocumentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   id?: boolean
   botId?: boolean
   name?: boolean
+  sourceType?: boolean
+  sourceUrl?: boolean
   storageKey?: boolean
   contentType?: boolean
   size?: boolean
@@ -1008,6 +1096,8 @@ export type DocumentSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   id?: boolean
   botId?: boolean
   name?: boolean
+  sourceType?: boolean
+  sourceUrl?: boolean
   storageKey?: boolean
   contentType?: boolean
   size?: boolean
@@ -1022,6 +1112,8 @@ export type DocumentSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   id?: boolean
   botId?: boolean
   name?: boolean
+  sourceType?: boolean
+  sourceUrl?: boolean
   storageKey?: boolean
   contentType?: boolean
   size?: boolean
@@ -1036,6 +1128,8 @@ export type DocumentSelectScalar = {
   id?: boolean
   botId?: boolean
   name?: boolean
+  sourceType?: boolean
+  sourceUrl?: boolean
   storageKey?: boolean
   contentType?: boolean
   size?: boolean
@@ -1045,7 +1139,7 @@ export type DocumentSelectScalar = {
   updatedAt?: boolean
 }
 
-export type DocumentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "botId" | "name" | "storageKey" | "contentType" | "size" | "status" | "textHash" | "createdAt" | "updatedAt", ExtArgs["result"]["document"]>
+export type DocumentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "botId" | "name" | "sourceType" | "sourceUrl" | "storageKey" | "contentType" | "size" | "status" | "textHash" | "createdAt" | "updatedAt", ExtArgs["result"]["document"]>
 export type DocumentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   bot?: boolean | Prisma.BotDefaultArgs<ExtArgs>
   content?: boolean | Prisma.Document$contentArgs<ExtArgs>
@@ -1072,7 +1166,9 @@ export type $DocumentPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     id: string
     botId: string
     name: string
-    storageKey: string
+    sourceType: $Enums.DocumentSourceType
+    sourceUrl: string | null
+    storageKey: string | null
     contentType: string
     size: number
     status: $Enums.DocumentStatus
@@ -1509,6 +1605,8 @@ export interface DocumentFieldRefs {
   readonly id: Prisma.FieldRef<"Document", 'String'>
   readonly botId: Prisma.FieldRef<"Document", 'String'>
   readonly name: Prisma.FieldRef<"Document", 'String'>
+  readonly sourceType: Prisma.FieldRef<"Document", 'DocumentSourceType'>
+  readonly sourceUrl: Prisma.FieldRef<"Document", 'String'>
   readonly storageKey: Prisma.FieldRef<"Document", 'String'>
   readonly contentType: Prisma.FieldRef<"Document", 'String'>
   readonly size: Prisma.FieldRef<"Document", 'Int'>

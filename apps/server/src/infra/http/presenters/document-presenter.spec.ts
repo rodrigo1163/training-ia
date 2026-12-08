@@ -21,6 +21,7 @@ describe('DocumentPresenter', () => {
             documentId: document.id,
             botId: document.botId,
             name: document.name,
+            sourceType: document.sourceType,
             storageKey: document.storageKey,
             contentType: document.contentType,
             size: document.size,
@@ -59,6 +60,7 @@ describe('DocumentPresenter', () => {
           documentId: document.id,
           botId: document.botId,
           name: document.name,
+          sourceType: document.sourceType,
           storageKey: document.storageKey,
           contentType: document.contentType,
           size: document.size,
@@ -87,6 +89,7 @@ describe('DocumentPresenter', () => {
           documentId: document.id,
           botId: document.botId,
           name: document.name,
+          sourceType: document.sourceType,
           storageKey: document.storageKey,
           contentType: document.contentType,
           size: document.size,
@@ -97,5 +100,27 @@ describe('DocumentPresenter', () => {
         }),
       ).type,
     ).toBe('DOC');
+  });
+
+  it('works when passed directly as an array mapping callback', () => {
+    const document = makeDocument({
+      botId: new UniqueEntityId('bot-1'),
+      name: 'knowledge.pdf',
+    });
+    const details = DocumentDetails.create({
+      documentId: document.id,
+      botId: document.botId,
+      name: document.name,
+      sourceType: document.sourceType,
+      storageKey: document.storageKey,
+      contentType: document.contentType,
+      size: document.size,
+      status: document.status,
+      markdown: '',
+      createdAt: document.createdAt,
+      updatedAt: document.updatedAt,
+    });
+
+    expect([details].map(DocumentPresenter.toHTTP)[0]?.type).toBe('PDF');
   });
 });

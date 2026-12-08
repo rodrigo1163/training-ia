@@ -93,7 +93,7 @@ export type DeploymentResponse = { deployment: BotDeployment | null };
 
 export type FetchDataItem = {
   id: string;
-  type: "PDF" | "TXT" | "DOC" | "DOCX" | "WEBSITE";
+  type: "PDF" | "TXT" | "DOC" | "DOCX" | "WEBSITE" | "TEXT";
   url: string;
   status: "PENDING" | "PROCESSING" | "READY" | "FAILED";
   size: number;
@@ -104,7 +104,8 @@ export type FetchDataDetails = {
   id: string;
   type: FetchDataItem["type"];
   title: string;
-  url: string;
+  sourceUrl: string | null;
+  downloadUrl: string | null;
   status: FetchDataItem["status"];
   lastUpdatedAt: string;
   markdown: string;

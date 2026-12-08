@@ -43,7 +43,7 @@ describe('Get data file', () => {
     );
     await documents.create(document);
     await uploader.upload({
-      key: document.storageKey,
+      key: 'documents/knowledge.pdf',
       contentType: document.contentType,
       body: Buffer.from('pdf content'),
     });
@@ -74,6 +74,31 @@ describe('Get data file', () => {
 
     expect(result.isLeft()).toBe(true);
     if (result.isRight()) throw new Error('Expected a missing document error');
+    expect(result.value).toBeInstanceOf(ResourceNotFoundError);
+  });
+
+  it('does not expose a file for a content-only source', async () => {
+    await documents.create(
+      makeDocument(
+        {
+          botId: new UniqueEntityId('bot-1'),
+          name: 'https://example.com',
+          sourceType: 'WEBSITE',
+          sourceUrl: 'https://example.com',
+          storageKey: undefined,
+        },
+        new UniqueEntityId('website-1'),
+      ),
+    );
+
+    const result = await sut.execute({
+      orgId: organizationMember.orgId,
+      botSlug: 'support-bot',
+      documentId: 'website-1',
+    });
+
+    expect(result.isLeft()).toBe(true);
+    if (result.isRight()) throw new Error('Expected a missing file');
     expect(result.value).toBeInstanceOf(ResourceNotFoundError);
   });
 

@@ -113,6 +113,8 @@ export class InMemoryDocumentRepository implements DocumentRepository {
       documentId: document.id,
       botId: document.botId,
       name: document.name,
+      sourceType: document.sourceType,
+      sourceUrl: document.sourceUrl,
       storageKey: document.storageKey,
       contentType: document.contentType,
       size: document.size,

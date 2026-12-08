@@ -1,20 +1,26 @@
 import type { DocumentDetails } from '@/domain/enterprise/value-objects/document-details';
 
 export class DocumentPresenter {
+  private static getType(document: DocumentDetails) {
+    if (document.sourceType === 'WEBSITE') return 'WEBSITE' as const;
+    if (document.sourceType === 'TEXT') return 'TEXT' as const;
+
+    switch (document.contentType) {
+      case 'text/plain':
+        return 'TXT' as const;
+      case 'application/msword':
+        return 'DOC' as const;
+      case 'application/vnd.openxmlformats-officedocument.wordprocessingml.document':
+        return 'DOCX' as const;
+      default:
+        return 'PDF' as const;
+    }
+  }
+
   static toHTTP(document: DocumentDetails) {
     return {
       id: document.documentId.toString(),
-      type:
-        document.contentType === 'text/plain'
-          ? ('TXT' as const)
-          : document.contentType === 'text/html'
-            ? ('WEBSITE' as const)
-            : document.contentType === 'application/msword'
-              ? ('DOC' as const)
-              : document.contentType ===
-                  'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
-                ? ('DOCX' as const)
-                : ('PDF' as const),
+      type: DocumentPresenter.getType(document),
       url: document.name,
       status: document.status,
       size: document.size,

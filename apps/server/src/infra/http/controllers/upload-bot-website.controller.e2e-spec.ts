@@ -4,17 +4,14 @@ import { Test } from '@nestjs/testing';
 import { AppModule } from '@/infra/app.module';
 import { DatabaseModule } from '@/infra/database/database.module';
 import { PrismaService } from '@/infra/database/prisma/prisma.service';
-import { EnvService } from '@/infra/env/env.service';
 import { BotFactory } from '../../../../test/factories/make-bot';
 import { createAuthenticatedTestContext } from '../../../../test/e2e/helpers/auth';
-import { R2TestStorage } from '../../../../test/e2e/helpers/r2-test-storage';
 import { UniqueEntityId } from '@/core/entities/unique-entity-id';
 
 describe('Upload bot website (E2E)', () => {
   let app: INestApplication;
   let botFactory: BotFactory;
   let prisma: PrismaService;
-  let storage: R2TestStorage;
   let websiteServer: Server;
   let websiteUrl: string;
 
@@ -27,13 +24,11 @@ describe('Upload bot website (E2E)', () => {
     app = moduleRef.createNestApplication();
     botFactory = moduleRef.get(BotFactory);
     prisma = moduleRef.get(PrismaService);
-    storage = new R2TestStorage(moduleRef.get(EnvService));
 
     await app.init();
   });
 
   afterAll(async () => {
-    await storage.cleanup();
     await new Promise<void>((resolve, reject) => {
       websiteServer.close((error) => (error ? reject(error) : resolve()));
     });
@@ -83,11 +78,16 @@ describe('Upload bot website (E2E)', () => {
 
     expect(document).toMatchObject({
       name: websiteUrl,
+      sourceType: 'WEBSITE',
+      sourceUrl: websiteUrl,
+      storageKey: null,
       contentType: 'text/html',
       status: 'PROCESSING',
     });
-    expect(content).toBeNull();
-
-    storage.track(document.storageKey);
+    expect(content).toMatchObject({
+      documentId,
+      version: 1,
+      markdown: expect.stringContaining('Stable test content.'),
+    });
   });
 });

@@ -27,7 +27,7 @@ export class PrismaDocumentRepository implements DocumentRepository {
           ...(document.content
             ? {
                 content: {
-                  create: PrismaDocumentContentMapper.toPrisma(
+                  create: PrismaDocumentContentMapper.toPrismaNestedCreate(
                     document.content,
                   ),
                 },
@@ -51,7 +51,7 @@ export class PrismaDocumentRepository implements DocumentRepository {
             ...(document.content
               ? {
                   content: {
-                    create: PrismaDocumentContentMapper.toPrisma(
+                    create: PrismaDocumentContentMapper.toPrismaNestedCreate(
                       document.content,
                     ),
                   },

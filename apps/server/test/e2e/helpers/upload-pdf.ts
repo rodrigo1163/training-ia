@@ -51,6 +51,10 @@ export async function uploadPdfFixture({
     where: { id: documentId },
   });
 
+  if (!document.storageKey) {
+    throw new Error('Uploaded PDF has no storage key.');
+  }
+
   storage.track(document.storageKey);
 
   return {

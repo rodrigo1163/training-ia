@@ -1,12 +1,14 @@
 import { UniqueEntityId } from '@/core/entities/unique-entity-id';
 import { ValueObject } from '@/core/entities/value-object';
-import type { DocumentStatus } from '../entities/document';
+import type { DocumentSourceType, DocumentStatus } from '../entities/document';
 
 export interface DocumentDetailsProps {
   documentId: UniqueEntityId;
   botId: UniqueEntityId;
   name: string;
-  storageKey: string;
+  sourceType: DocumentSourceType;
+  sourceUrl?: string;
+  storageKey?: string;
   contentType: string;
   size: number;
   textHash?: string;
@@ -31,6 +33,14 @@ export class DocumentDetails extends ValueObject<DocumentDetailsProps> {
 
   get storageKey() {
     return this.props.storageKey;
+  }
+
+  get sourceType() {
+    return this.props.sourceType;
+  }
+
+  get sourceUrl() {
+    return this.props.sourceUrl;
   }
 
   get contentType() {

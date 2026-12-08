@@ -55,8 +55,10 @@ export class DeleteManyDataUseCase {
     }
 
     await Promise.all(
-      documents.map((document) =>
-        this.storage.deleteObject({ key: document.storageKey }),
+      documents.flatMap((document) =>
+        document.storageKey
+          ? [this.storage.deleteObject({ key: document.storageKey })]
+          : [],
       ),
     );
 

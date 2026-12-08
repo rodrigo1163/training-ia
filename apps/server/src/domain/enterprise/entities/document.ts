@@ -5,6 +5,7 @@ import type { DocumentContent } from './document-content';
 import { DocumentProcessingRequestedEvent } from '../events/document-processing-requested-event';
 
 export type DocumentStatus = 'PENDING' | 'PROCESSING' | 'READY' | 'FAILED';
+export type DocumentSourceType = 'FILE' | 'WEBSITE' | 'TEXT';
 export const SUPPORTED_DOCUMENT_EXTENSIONS = [
   '.pdf',
   '.doc',
@@ -35,7 +36,9 @@ export function getSupportedDocumentExtension(
 export interface DocumentProps {
   botId: UniqueEntityId;
   name: string;
-  storageKey: string;
+  sourceType: DocumentSourceType;
+  sourceUrl?: string;
+  storageKey?: string;
   contentType: string;
   size: number;
   textHash?: string;
@@ -56,6 +59,14 @@ export class Document extends AggregateRoot<DocumentProps> {
 
   get storageKey() {
     return this.props.storageKey;
+  }
+
+  get sourceType() {
+    return this.props.sourceType;
+  }
+
+  get sourceUrl() {
+    return this.props.sourceUrl;
   }
 
   get contentType() {
@@ -108,6 +119,10 @@ export class Document extends AggregateRoot<DocumentProps> {
       return;
     }
 
+    if (!this.props.content && !this.props.storageKey) {
+      throw new Error('Document requires content or a stored file to process.');
+    }
+
     this.props.status = 'PROCESSING';
     this.touch();
     this.addDomainEvent(new DocumentProcessingRequestedEvent(this));
@@ -116,7 +131,7 @@ export class Document extends AggregateRoot<DocumentProps> {
   static create(
     props: Optional<
       DocumentProps,
-      'status' | 'content' | 'createdAt' | 'updatedAt'
+      'sourceType' | 'status' | 'content' | 'createdAt' | 'updatedAt'
     >,
     id?: UniqueEntityId,
   ) {
@@ -125,6 +140,7 @@ export class Document extends AggregateRoot<DocumentProps> {
     return new Document(
       {
         ...props,
+        sourceType: props.sourceType ?? 'FILE',
         status: props.status ?? 'PENDING',
         createdAt,
         updatedAt: props.updatedAt ?? createdAt,

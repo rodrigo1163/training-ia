@@ -1,25 +1,31 @@
 import { Injectable } from '@nestjs/common';
+import { createHash } from 'node:crypto';
 import { Either, left, right } from '@/core/either';
 import { ResourceNotFoundError } from '@/core/errors/errors/resource-not-found-error';
 import { Document } from '../../enterprise/entities/document';
+import { DocumentContent } from '../../enterprise/entities/document-content';
 import { UniqueEntityId } from '@/core/entities/unique-entity-id';
 import { DocumentRepository } from '../repositories/document-repository';
 import { BotRepository } from '../repositories/bot-repository';
-import { Uploader } from '../storage/uploader';
+import { DocumentExtractor } from '../content/document-extractor';
 import { InvalidDocumentSizeError } from './errors/invalid-document-size-error';
 import { WebsiteFetchError } from './errors/website-fetch-error';
+import { InvalidDocumentTextError } from './errors/invalid-document-text-error';
 
 const MAX_WEBSITE_SIZE = 10 * 1024 * 1024;
 const WEBSITE_FETCH_TIMEOUT_MS = 15_000;
 
 type UploadBotWebsiteError =
-  InvalidDocumentSizeError | WebsiteFetchError | ResourceNotFoundError;
+  | InvalidDocumentSizeError
+  | InvalidDocumentTextError
+  | WebsiteFetchError
+  | ResourceNotFoundError;
 
 @Injectable()
 export class UploadBotWebsiteUseCase {
   constructor(
     private readonly documentsRepository: DocumentRepository,
-    private readonly uploader: Uploader,
+    private readonly extractor: DocumentExtractor,
     private readonly botsRepository: BotRepository,
   ) {}
 
@@ -66,25 +72,35 @@ export class UploadBotWebsiteUseCase {
     }
 
     const documentId = new UniqueEntityId();
-    const storageKey = `website-${documentId.toString()}.html`;
+    const markdown = (
+      await this.extractor.markdown({ contentType: 'text/html', body })
+    ).markdown;
+
+    if (!markdown.trim()) {
+      return left(new InvalidDocumentTextError());
+    }
+
     const document = Document.create(
       {
         botId: bot.id,
         name: url,
-        storageKey,
+        sourceType: 'WEBSITE',
+        sourceUrl: url,
         contentType: 'text/html',
         size: body.byteLength,
       },
       documentId,
     );
 
-    document.startProcessing();
-
-    await this.uploader.upload({
-      key: storageKey,
-      contentType: 'text/html',
-      body,
+    const content = DocumentContent.create({
+      documentId,
+      markdown,
+      version: 1,
     });
+    document.updateContent(
+      content,
+      createHash('sha256').update(markdown, 'utf8').digest('hex'),
+    );
     await this.documentsRepository.create(document);
 
     return right({ document });

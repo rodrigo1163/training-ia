@@ -68,11 +68,44 @@ describe('Get document details (E2E)', () => {
         id: 'document-details-document',
         type: 'PDF',
         title: 'bot-knowledge.pdf',
-        url: `/organization/${auth.organization.slug}/bots/knowledge-bot/fetch-data/document-details-document/file`,
+        sourceUrl: null,
+        downloadUrl: `/organization/${auth.organization.slug}/bots/knowledge-bot/fetch-data/document-details-document/file`,
         status: 'PENDING',
         lastUpdatedAt: '2026-10-11T12:00:00.000Z',
         markdown: '## Texto extraído do PDF.',
       },
+    });
+  });
+
+  test('[GET] /organization/:orgSlug/bots/:botSlug/fetch-data/:documentId for a website', async () => {
+    const auth = await createAuthenticatedTestContext(app);
+    const bot = await botFactory.makePrismaBot({
+      orgId: new UniqueEntityId(auth.organization.id),
+      name: 'Website Details Bot',
+    });
+    const document = await documentFactory.makePrismaDocument({
+      botId: bot.id,
+      name: 'Example site',
+      sourceType: 'WEBSITE',
+      sourceUrl: 'https://example.com/docs',
+      storageKey: undefined,
+      contentType: 'text/html',
+    });
+    await documentContentFactory.makePrismaDocumentContent({
+      documentId: document.id,
+      markdown: '# Example site',
+      version: 1,
+    });
+
+    const response = await auth.agent
+      .get(`/organization/${auth.organization.slug}/bots/website-details-bot/fetch-data/${document.id.toString()}`)
+      .expect(200);
+
+    expect(response.body.document).toMatchObject({
+      type: 'WEBSITE',
+      sourceUrl: 'https://example.com/docs',
+      downloadUrl: null,
+      markdown: '# Example site',
     });
   });
 });
