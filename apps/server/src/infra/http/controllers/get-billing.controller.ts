@@ -1,4 +1,4 @@
-import { Controller, Get, Param, UseGuards } from '@nestjs/common';
+import { Controller, Get, UseGuards } from '@nestjs/common';
 import { GetBillingUseCase } from '@/domain/application/use-cases/get-billing';
 import { OrganizationGuard } from '../guards/organization.guard';
 import { OrganizationMemberContext } from '../decorators/organization-member.decorator';
@@ -12,7 +12,6 @@ export class GetBillingController {
 
   @Get()
   async handle(
-    @Param('orgSlug') _orgSlug: string,
     @OrganizationMemberContext() member: OrganizationMember,
   ) {
     const result = await this.getBilling.execute(

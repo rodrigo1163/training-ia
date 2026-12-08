@@ -76,16 +76,16 @@ export class GetBillingUseCase {
     private readonly quotas: QuotaService,
   ) {}
 
-  async execute(organizationId: string, userCanManageBilling: boolean) {
+  async execute(orgId: string, userCanManageBilling: boolean) {
     return {
-      ...(await this.getProjection(organizationId)),
+      ...(await this.getProjection(orgId)),
       canManageBilling: userCanManageBilling,
     };
   }
 
-  async getProjection(organizationId: string): Promise<BillingProjection> {
-    const current = await this.billing.ensureForOrganization(organizationId);
-    const usage = await this.quotas.getUsage(organizationId);
+  async getProjection(orgId: string): Promise<BillingProjection> {
+    const current = await this.billing.ensureForOrganization(orgId);
+    const usage = await this.quotas.getUsage(orgId);
 
     return {
       effectivePlan: usage.plan.plan,

@@ -4,7 +4,6 @@ import {
   FileTypeValidator,
   MaxFileSizeValidator,
   NotFoundException,
-  Param,
   ParseFilePipe,
   Post,
   UploadedFile,
@@ -46,12 +45,10 @@ export class UploadOrganizationLogoController {
       }),
     )
     file: Express.Multer.File,
-    @Param('orgSlug') orgSlug: string,
     @OrganizationMemberContext() organizationMember: OrganizationMember,
   ) {
     const result = await this.uploadLogo.execute({
       orgId: organizationMember.orgId,
-      orgSlug,
       fileType: file.mimetype,
       size: file.size,
       body: file.buffer,

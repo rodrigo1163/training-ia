@@ -4,6 +4,13 @@ import type { Organization } from '../../src/domain/enterprise/entities/organiza
 export class InMemoryOrganizationRepository implements OrganizationRepository {
   public items: Organization[] = [];
 
+  async findById(id: string): Promise<Organization | null> {
+    return (
+      this.items.find((organization) => organization.id.toString() === id) ??
+      null
+    );
+  }
+
   async findBySlug(slug: string): Promise<Organization | null> {
     return (
       this.items.find((organization) => organization.slug === slug) ?? null

@@ -13,7 +13,6 @@ import {
 
 export interface UploadOrganizationLogoRequest {
   orgId: UniqueEntityId;
-  orgSlug: string;
   fileType: string;
   size: number;
   body: Buffer;
@@ -33,7 +32,6 @@ export class UploadOrganizationLogoUseCase {
 
   async execute({
     orgId,
-    orgSlug,
     fileType,
     size,
     body,
@@ -58,8 +56,8 @@ export class UploadOrganizationLogoUseCase {
       );
     }
 
-    const organization = await this.organizations.findBySlug(orgSlug);
-    if (!organization || !organization.id.equals(orgId)) {
+    const organization = await this.organizations.findById(orgId.toString());
+    if (!organization) {
       return left(new ResourceNotFoundError());
     }
 

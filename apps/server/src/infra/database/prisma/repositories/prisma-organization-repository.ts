@@ -8,6 +8,18 @@ import { PrismaOrganizationMapper } from '../mappers/prisma-organization-mapper'
 export class PrismaOrganizationRepository implements OrganizationRepository {
   constructor(private readonly prisma: PrismaService) {}
 
+  async findById(id: string): Promise<Organization | null> {
+    const organization = await this.prisma.organization.findUnique({
+      where: { id },
+    });
+
+    if (!organization) {
+      return null;
+    }
+
+    return PrismaOrganizationMapper.toDomain(organization);
+  }
+
   async findBySlug(slug: string): Promise<Organization | null> {
     const organization = await this.prisma.organization.findUnique({
       where: { slug },

@@ -16,7 +16,7 @@ import { OrganizationGuard } from '../guards/organization.guard';
 @Controller('organization/:orgSlug/billing')
 @UseGuards(OrganizationGuard)
 export class BillingEventsController {
-  constructor(private readonly billingEvents: BillingEventHub) {}
+  constructor(private readonly billingEvents: BillingEventHub) { }
 
   @Sse('events')
   handle(

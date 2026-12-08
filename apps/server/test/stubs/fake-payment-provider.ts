@@ -13,6 +13,7 @@ export class FakePaymentProvider implements PaymentProvider {
   readonly createdCustomers: CreateCustomerInput[] = [];
   readonly checkoutSessions: CreateCheckoutInput[] = [];
   readonly portalCustomers: string[] = [];
+  readonly portalSessions: CreatePortalInput[] = [];
   readonly retrievedSubscriptions: string[] = [];
   checkoutSession: PaymentCheckoutSession = {
     id: 'checkout-1',
@@ -65,6 +66,7 @@ export class FakePaymentProvider implements PaymentProvider {
   }
 
   async createPortalSession(input: CreatePortalInput) {
+    this.portalSessions.push(input);
     this.portalCustomers.push(input.customerId);
     return { url: 'https://stripe.example/portal' };
   }

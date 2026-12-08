@@ -4,9 +4,22 @@ import {
   BillingTrialAlreadyUsedError,
 } from '../billing/errors';
 import { makeOrganizationBilling } from '../../../../test/factories/make-organization-billing';
+import { makeOrganization } from '../../../../test/factories/make-organization';
 import { InMemoryOrganizationBillingRepository } from '../../../../test/repositories/in-memory-organization-billing-repository';
+import { InMemoryOrganizationRepository } from '../../../../test/repositories/in-memory-organization-repository';
 import { FakePaymentProvider } from '../../../../test/stubs/fake-payment-provider';
 import { CreateBillingCheckoutUseCase } from './create-billing-checkout';
+
+function makeOrganizations() {
+  const organizations = new InMemoryOrganizationRepository();
+  organizations.items.push(
+    makeOrganization(
+      { slug: 'organization-1' },
+      new UniqueEntityId('org-1'),
+    ),
+  );
+  return organizations;
+}
 
 describe('CreateBillingCheckoutUseCase', () => {
   it('rejects checkout when the organization already has a manageable subscription', async () => {
@@ -20,12 +33,14 @@ describe('CreateBillingCheckoutUseCase', () => {
       }),
     );
     const payments = new FakePaymentProvider();
+    const organizations = makeOrganizations();
 
     const result = await new CreateBillingCheckoutUseCase(
       billing,
       payments,
+      organizations,
     ).execute({
-      organizationId: 'org-1',
+      orgId: 'org-1',
       plan: 'basic',
       interval: 'month',
     });
@@ -47,12 +62,14 @@ describe('CreateBillingCheckoutUseCase', () => {
       existingSessionUrl: 'https://stripe.example/existing',
     };
     const payments = new FakePaymentProvider();
+    const organizations = makeOrganizations();
 
     const result = await new CreateBillingCheckoutUseCase(
       billing,
       payments,
+      organizations,
     ).execute({
-      organizationId: 'org-1',
+      orgId: 'org-1',
       plan: 'basic',
       interval: 'month',
     });
@@ -70,12 +87,14 @@ describe('CreateBillingCheckoutUseCase', () => {
     const billing = new InMemoryOrganizationBillingRepository();
     billing.nextIntent.includeTrial = false;
     const payments = new FakePaymentProvider();
+    const organizations = makeOrganizations();
 
     const result = await new CreateBillingCheckoutUseCase(
       billing,
       payments,
+      organizations,
     ).execute({
-      organizationId: 'org-1',
+      orgId: 'org-1',
       plan: 'standard',
       interval: 'year',
     });
@@ -95,6 +114,7 @@ describe('CreateBillingCheckoutUseCase', () => {
         plan: 'standard',
         interval: 'year',
         organizationId: 'org-1',
+        organizationSlug: 'organization-1',
         intentId: 'intent-1',
         trialDays: null,
         idempotencyKey: 'checkout:org-1:intent-1',
@@ -116,9 +136,14 @@ describe('CreateBillingCheckoutUseCase', () => {
   it('passes the configured seven-day trial when the reservation allows it', async () => {
     const billing = new InMemoryOrganizationBillingRepository();
     const payments = new FakePaymentProvider();
+    const organizations = makeOrganizations();
 
-    await new CreateBillingCheckoutUseCase(billing, payments).execute({
-      organizationId: 'org-1',
+    await new CreateBillingCheckoutUseCase(
+      billing,
+      payments,
+      organizations,
+    ).execute({
+      orgId: 'org-1',
       plan: 'basic',
       interval: 'month',
     });
@@ -136,12 +161,14 @@ describe('CreateBillingCheckoutUseCase', () => {
       }),
     );
     const payments = new FakePaymentProvider();
+    const organizations = makeOrganizations();
 
     const result = await new CreateBillingCheckoutUseCase(
       billing,
       payments,
+      organizations,
     ).execute({
-      organizationId: 'org-1',
+      orgId: 'org-1',
       plan: 'basic',
       interval: 'month',
     });

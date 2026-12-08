@@ -6,6 +6,8 @@ import {
 } from '../billing/errors';
 import { OrganizationBillingRepository } from '../billing/billing-repository';
 import { PaymentProvider } from '../payments/payment-provider';
+import { OrganizationRepository } from '../repositories/organization-repository';
+import { ResourceNotFoundError } from '@/core/errors/errors/resource-not-found-error';
 import type {
   BillingInterval,
   BillingPlanCode,
@@ -14,14 +16,15 @@ import type {
 const BILLING_TRIAL_DAYS = 7;
 
 export interface CreateBillingCheckoutRequest {
-  organizationId: string;
+  orgId: string;
   plan: Exclude<BillingPlanCode, 'free'>;
   interval: BillingInterval;
-  organizationSlug?: string;
 }
 
 type CreateBillingCheckoutResponse = Either<
-  BillingSubscriptionAlreadyExistsError | BillingTrialAlreadyUsedError,
+  | ResourceNotFoundError
+  | BillingSubscriptionAlreadyExistsError
+  | BillingTrialAlreadyUsedError,
   { url: string; reused: boolean }
 >;
 
@@ -30,13 +33,19 @@ export class CreateBillingCheckoutUseCase {
   constructor(
     private readonly billing: OrganizationBillingRepository,
     private readonly payments: PaymentProvider,
+    private readonly organizations: OrganizationRepository,
   ) {}
 
   async execute(
     input: CreateBillingCheckoutRequest,
   ): Promise<CreateBillingCheckoutResponse> {
+    const organization = await this.organizations.findById(input.orgId);
+    if (!organization) {
+      return left(new ResourceNotFoundError());
+    }
+
     const current = await this.billing.ensureForOrganization(
-      input.organizationId,
+      input.orgId,
     );
 
     if (
@@ -50,7 +59,7 @@ export class CreateBillingCheckoutUseCase {
     const now = new Date();
     const expiresAt = new Date(now.getTime() + 24 * 60 * 60 * 1000);
     const intent = await this.billing.reserveCheckoutIntent({
-      organizationId: input.organizationId,
+      organizationId: input.orgId,
       provider: 'stripe',
       plan: input.plan,
       interval: input.interval,
@@ -69,26 +78,24 @@ export class CreateBillingCheckoutUseCase {
     let customerId = current.stripeCustomerId;
     if (!customerId) {
       const customer = await this.payments.createCustomer({
-        organizationId: input.organizationId,
+        organizationId: input.orgId,
       });
       customerId = customer.id;
-      await this.billing.updateCustomerId(input.organizationId, customerId);
+      await this.billing.updateCustomerId(input.orgId, customerId);
     }
 
     const session = await this.payments.createCheckoutSession({
       customerId,
       plan: input.plan,
       interval: input.interval,
-      organizationId: input.organizationId,
+      organizationId: input.orgId,
       intentId: intent.intentId,
       trialDays: intent.includeTrial ? BILLING_TRIAL_DAYS : null,
-      idempotencyKey: `checkout:${input.organizationId}:${intent.intentId}`,
-      ...(input.organizationSlug
-        ? { organizationSlug: input.organizationSlug }
-        : {}),
+      idempotencyKey: `checkout:${input.orgId}:${intent.intentId}`,
+      organizationSlug: organization.slug,
     });
 
-    await this.billing.attachCheckoutSession(input.organizationId, {
+    await this.billing.attachCheckoutSession(input.orgId, {
       intentId: intent.intentId,
       sessionId: session.id,
       url: session.url,

@@ -46,7 +46,6 @@ describe('Upload organization logo', () => {
       body,
       fileType,
       orgId: organizationMember.orgId,
-      orgSlug: organization.slug,
       size,
     });
 
@@ -78,7 +77,6 @@ describe('Upload organization logo', () => {
       body,
       fileType: 'image/png',
       orgId: organizationMember.orgId,
-      orgSlug: organization.slug,
       size: body.length,
     });
 
@@ -94,5 +92,24 @@ describe('Upload organization logo', () => {
     if (result.isRight()) {
       expect(result.value.logoUrl).toBe(organization.logo);
     }
+  });
+
+  it('rejects an unknown organization before uploading', async () => {
+    const organizations = new InMemoryOrganizationRepository();
+    const uploader = new FakeUploader();
+    const body = makePng(128, 128);
+
+    const result = await new UploadOrganizationLogoUseCase(
+      organizations,
+      uploader,
+    ).execute({
+      body,
+      fileType: 'image/png',
+      orgId: new UniqueEntityId('missing-organization'),
+      size: body.length,
+    });
+
+    expect(result.isLeft()).toBe(true);
+    expect(uploader.uploads).toHaveLength(0);
   });
 });

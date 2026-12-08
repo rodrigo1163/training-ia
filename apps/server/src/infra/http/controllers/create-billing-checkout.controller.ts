@@ -1,5 +1,6 @@
-import { BadRequestException, Body, ConflictException, Controller, Param, Post, UseGuards } from '@nestjs/common';
+import { BadRequestException, Body, ConflictException, Controller, NotFoundException, Post, UseGuards } from '@nestjs/common';
 import z from 'zod';
+import { ResourceNotFoundError } from '@/core/errors/errors/resource-not-found-error';
 import { CreateBillingCheckoutUseCase } from '@/domain/application/use-cases/create-billing-checkout';
 import { BillingSubscriptionAlreadyExistsError, BillingTrialAlreadyUsedError } from '@/domain/application/billing/errors';
 import { OrganizationGuard } from '../guards/organization.guard';
@@ -22,21 +23,21 @@ export class CreateBillingCheckoutController {
 
   @Post()
   async handle(
-    @Param('orgSlug') orgSlug: string,
     @Body(bodyPipe) body: Body,
     @OrganizationMemberContext() member: OrganizationMember,
   ) {
     const result = await this.createCheckout.execute({
-      organizationId: member.orgId.toString(),
+      orgId: member.orgId.toString(),
       plan: body.plan,
       interval: body.interval,
-      organizationSlug: orgSlug,
     });
 
     if (result.isLeft()) {
       const error = result.value;
 
       switch (error.constructor) {
+        case ResourceNotFoundError:
+          throw new NotFoundException(error.message);
         case BillingSubscriptionAlreadyExistsError:
           throw new ConflictException({
             code: 'billing_portal_required',

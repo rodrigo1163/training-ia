@@ -1,10 +1,11 @@
 import {
   BadRequestException,
   Controller,
-  Param,
+  NotFoundException,
   Post,
   UseGuards,
 } from '@nestjs/common';
+import { ResourceNotFoundError } from '@/core/errors/errors/resource-not-found-error';
 import { CreateBillingPortalUseCase } from '@/domain/application/use-cases/create-billing-portal';
 import { OrganizationGuard } from '../guards/organization.guard';
 import { OrganizationOwnerGuard } from '../guards/organization-owner.guard';
@@ -18,16 +19,18 @@ export class CreateBillingPortalController {
 
   @Post()
   async handle(
-    @Param('orgSlug') orgSlug: string,
     @OrganizationMemberContext() member: OrganizationMember,
   ) {
-    const result = await this.createPortal.execute(
-      member.orgId.toString(),
-      orgSlug,
-    );
+    const result = await this.createPortal.execute(member.orgId.toString());
 
     if (result.isLeft()) {
-      throw new BadRequestException(result.value.message);
+      const error = result.value;
+
+      if (error instanceof ResourceNotFoundError) {
+        throw new NotFoundException(error.message);
+      }
+
+      throw new BadRequestException(error.message);
     }
 
     const { url } = result.value;
