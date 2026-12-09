@@ -2458,14 +2458,14 @@ export type ListEnumChatMessageStatusFieldRefInput<$PrismaModel> = FieldRefInput
  * Reference to a field of type 'DocumentSourceType'
  */
 export type EnumDocumentSourceTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DocumentSourceType'>
-
+    
 
 
 /**
  * Reference to a field of type 'DocumentSourceType[]'
  */
 export type ListEnumDocumentSourceTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DocumentSourceType[]'>
-
+    
 
 
 /**
