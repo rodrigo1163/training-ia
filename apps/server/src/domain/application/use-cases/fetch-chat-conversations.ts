@@ -33,7 +33,7 @@ export class FetchChatConversationsUseCase {
   async execute({
     orgId,
     botSlug,
-    pagination,
+    pagination: { page, pageSize },
   }: FetchChatConversationsRequest): Promise<FetchChatConversationsResponse> {
     const bot = await this.bots.findBySlugAndOrgId(
       botSlug,
@@ -51,7 +51,7 @@ export class FetchChatConversationsUseCase {
     const conversations =
       await this.chats.findManyConversationSummariesByDeploymentId(
         deployment.id.toString(),
-        pagination,
+        { page, pageSize },
       );
 
     return right(conversations);

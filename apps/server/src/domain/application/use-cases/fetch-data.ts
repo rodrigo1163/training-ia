@@ -34,7 +34,7 @@ export class FetchDataUseCase {
   async execute({
     botSlug,
     orgId,
-    pagination,
+    pagination: { page, pageSize },
     search,
   }: FetchDataUseCaseRequest): Promise<FetchDataUseCaseResponse> {
     const bot = await this.bots.findBySlugAndOrgId(
@@ -47,7 +47,11 @@ export class FetchDataUseCase {
     }
 
     const [paginatedDocuments, totalSize] = await Promise.all([
-      this.documents.findManyByBotId(bot.id.toString(), pagination, search),
+      this.documents.findManyByBotId(
+        bot.id.toString(),
+        { page, pageSize },
+        search,
+      ),
       this.documents.getTotalSizeByBotId(bot.id.toString()),
     ]);
 
