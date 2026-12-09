@@ -1,5 +1,5 @@
 import { UniqueEntityId } from '@/core/entities/unique-entity-id';
-import { BotStyle, InvalidBotStyleError } from '../value-objects/bot-style';
+import { BotStyle, InvalidBotStyleError } from './value-objects/bot-style';
 import { Bot } from './bot';
 
 describe('Bot', () => {

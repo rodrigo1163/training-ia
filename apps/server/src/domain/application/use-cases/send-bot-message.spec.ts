@@ -11,7 +11,7 @@ import {
   KnowledgeRetriever,
   type KnowledgeChunk,
 } from '../ai/knowledge-retriever';
-import { KnowledgeChunk as KnowledgeChunkValueObject } from '../../enterprise/value-objects/knowledge-chunk';
+import { KnowledgeChunk as KnowledgeChunkValueObject } from '../../enterprise/entities/value-objects/knowledge-chunk';
 import { Bot } from '../../enterprise/entities/bot';
 import { BotDeployment } from '../../enterprise/entities/bot-deployment';
 import { ChatConversation } from '../../enterprise/entities/chat-conversation';

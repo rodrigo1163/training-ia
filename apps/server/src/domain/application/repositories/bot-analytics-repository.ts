@@ -1,4 +1,4 @@
-import type { BotAnalytics } from '../../enterprise/value-objects/bot-analytics';
+import type { BotAnalytics } from '../../enterprise/entities/value-objects/bot-analytics';
 
 export interface FindBotAnalyticsInput {
   botId: string;

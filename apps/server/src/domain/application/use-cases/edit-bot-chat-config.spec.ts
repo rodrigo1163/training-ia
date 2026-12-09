@@ -4,7 +4,7 @@ import { makeOrganizationMember } from '../../../../test/factories/make-organiza
 import { InMemoryBotRepository } from '../../../../test/repositories/in-memory-bot-repository';
 import type { OrganizationMember } from '../../enterprise/entities/organization-member';
 import { InvalidChatConfigError } from '../../enterprise/entities/chat-config';
-import { InvalidBotStyleError } from '../../enterprise/value-objects/bot-style';
+import { InvalidBotStyleError } from '../../enterprise/entities/value-objects/bot-style';
 import { EditBotChatConfigUseCase } from './edit-bot-chat-config';
 
 describe('Edit bot chat config', () => {

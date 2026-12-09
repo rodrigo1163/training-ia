@@ -3,7 +3,7 @@ import { Either, left, right } from '@/core/either';
 import type { UniqueEntityId } from '@/core/entities/unique-entity-id';
 import { ResourceNotFoundError } from '@/core/errors/errors/resource-not-found-error';
 import type { Bot } from '../../enterprise/entities/bot';
-import { BotStyle } from '../../enterprise/value-objects/bot-style';
+import { BotStyle } from '../../enterprise/entities/value-objects/bot-style';
 import { BotRepository } from '../repositories/bot-repository';
 import { Uploader } from '../storage/uploader';
 

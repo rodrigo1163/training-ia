@@ -47,8 +47,8 @@ apps/<app>/src/
 ├── domain/
 │   ├── enterprise/
 │   │   ├── entities/
-│   │   ├── events/
-│   │   └── value-objects/
+│   │   │   └── value-objects/
+│   │   └── events/
 │   └── application/
 │       ├── ai/
 │       ├── content/
@@ -69,6 +69,8 @@ apps/<app>/src/
     ├── http/                 # quando aplicável
     └── messaging/
 ```
+
+Nesta base, os value objects ficam dentro de `enterprise/entities/value-objects/`, seguindo a organização do bounded context. Não criar uma pasta de value objects no nível de `enterprise/`.
 
 Não usar uma pasta genérica `domain/application/services` para todos os contratos. Organize cada contrato diretamente por capacidade:
 
@@ -213,9 +215,9 @@ Setters não substituem validações que precisam proteger invariantes. A valida
 
 ### Value objects e projeções
 
-Use value objects para conceitos definidos pelos seus valores, sem identidade própria, como `Slug` e `BotStyle`. Um value object não precisa obrigatoriamente estender `ValueObject`: um tipo imutável com validação adequada também pode representar esse conceito. `BotStyle` usa o contrato compartilhado como formato de entrada e saída, valida seu estado e copia os dados para impedir mutação externa. `BotStyle.create` retorna a instância; o chamador usa `isValid()` e `error` antes de aplicá-la a uma entidade. `ChatConfig` ainda é uma configuração sem identidade armazenada em `enterprise/entities/`; é candidata a `enterprise/value-objects/`. Mover o arquivo, por si só, não a torna um value object: sua estrutura atual contém objetos e arrays mutáveis que podem contornar a validação da entidade. Ao promovê-la, preserve as invariantes com cópias defensivas ou estruturas imutáveis. A lista `allowedOrigins` de `BotDeployment` é outro candidato se precisar proteger sua normalização contra mutação externa.
+Use value objects para conceitos definidos pelos seus valores, sem identidade própria, como `Slug` e `BotStyle`. Um value object não precisa obrigatoriamente estender `ValueObject`: um tipo imutável com validação adequada também pode representar esse conceito. `BotStyle` usa o contrato compartilhado como formato de entrada e saída, valida seu estado e copia os dados para impedir mutação externa. `BotStyle.create` retorna a instância; o chamador usa `isValid()` e `error` antes de aplicá-la a uma entidade. `ChatConfig` ainda é uma configuração sem identidade armazenada em `enterprise/entities/`; é candidata a `enterprise/entities/value-objects/`. Mover o arquivo, por si só, não a torna um value object: sua estrutura atual contém objetos e arrays mutáveis que podem contornar a validação da entidade. Ao promovê-la, preserve as invariantes com cópias defensivas ou estruturas imutáveis. A lista `allowedOrigins` de `BotDeployment` é outro candidato se precisar proteger sua normalização contra mutação externa.
 
-Use objetos de leitura quando o retorno for uma composição para consulta e não uma entidade mutável do domínio. `DocumentDetails`, `BotAnalytics` e `KnowledgeChunk` cumprem principalmente esse papel, embora hoje estendam `ValueObject` e fiquem em `enterprise/value-objects/`. Essa herança não transforma automaticamente uma projeção de consulta em conceito de negócio. `ProcessingDocument` também é uma projeção e não deve ser promovida a entidade só por conter um ID.
+Use objetos de leitura quando o retorno for uma composição para consulta e não uma entidade mutável do domínio. `DocumentDetails`, `BotAnalytics` e `KnowledgeChunk` cumprem principalmente esse papel, embora hoje estendam `ValueObject` e fiquem em `enterprise/entities/value-objects/`. Essa herança não transforma automaticamente uma projeção de consulta em conceito de negócio. `ProcessingDocument` também é uma projeção e não deve ser promovida a entidade só por conter um ID.
 
 Use uma lista observável, como `WatchedList`, quando um agregado possuir uma coleção limitada de entidades e precisar detectar itens adicionados/removidos. Não introduzir listas observáveis para históricos potencialmente ilimitados, como mensagens de chat.
 

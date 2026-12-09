@@ -4,7 +4,7 @@ import type {
   FindRelevantKnowledgeChunksInput,
   KnowledgeRepository,
 } from '@/domain/application/repositories/knowledge-repository';
-import type { KnowledgeChunk } from '@/domain/enterprise/value-objects/knowledge-chunk';
+import type { KnowledgeChunk } from '@/domain/enterprise/entities/value-objects/knowledge-chunk';
 import { PrismaService } from '../prisma.service';
 import {
   PrismaKnowledgeChunkMapper,

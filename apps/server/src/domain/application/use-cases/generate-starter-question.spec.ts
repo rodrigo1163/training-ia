@@ -15,7 +15,7 @@ import { Bot } from '../../enterprise/entities/bot';
 import { BotDeployment } from '../../enterprise/entities/bot-deployment';
 import { ChatConversation } from '../../enterprise/entities/chat-conversation';
 import { ChatMessage } from '../../enterprise/entities/chat-message';
-import { KnowledgeChunk as KnowledgeChunkValueObject } from '../../enterprise/value-objects/knowledge-chunk';
+import { KnowledgeChunk as KnowledgeChunkValueObject } from '../../enterprise/entities/value-objects/knowledge-chunk';
 import {
   GeneratedStarterQuestion,
   normalizeStarterQuestion,

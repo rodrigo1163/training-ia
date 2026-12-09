@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { Either, left, right } from '@/core/either';
 import { ResourceNotFoundError } from '@/core/errors/errors/resource-not-found-error';
-import type { BotAnalytics } from '../../enterprise/value-objects/bot-analytics';
+import type { BotAnalytics } from '../../enterprise/entities/value-objects/bot-analytics';
 import { BotAnalyticsRepository } from '../repositories/bot-analytics-repository';
 import { BotRepository } from '../repositories/bot-repository';
 import { InvalidBotAnalyticsQueryError } from './errors/invalid-bot-analytics-query-error';

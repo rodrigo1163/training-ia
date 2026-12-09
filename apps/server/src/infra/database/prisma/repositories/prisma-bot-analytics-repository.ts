@@ -4,7 +4,7 @@ import type {
   BotAnalyticsRepository,
   FindBotAnalyticsInput,
 } from '@/domain/application/repositories/bot-analytics-repository';
-import { BotAnalytics } from '@/domain/enterprise/value-objects/bot-analytics';
+import { BotAnalytics } from '@/domain/enterprise/entities/value-objects/bot-analytics';
 import { PrismaService } from '@/infra/database/prisma/prisma.service';
 import { PrismaBotAnalyticsMapper } from '../mappers/prisma-bot-analytics-mapper';
 

@@ -1,4 +1,4 @@
-import { BotAnalytics } from '../../src/domain/enterprise/value-objects/bot-analytics';
+import { BotAnalytics } from '../../src/domain/enterprise/entities/value-objects/bot-analytics';
 import type {
   BotAnalyticsRepository,
   FindBotAnalyticsInput,

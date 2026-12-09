@@ -1,4 +1,4 @@
-import type { DocumentDetails } from '@/domain/enterprise/value-objects/document-details';
+import type { DocumentDetails } from '@/domain/enterprise/entities/value-objects/document-details';
 
 export class DocumentPresenter {
   private static getType(document: DocumentDetails) {

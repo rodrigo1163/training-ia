@@ -1,7 +1,7 @@
 import { Entity } from '@/core/entities/entity';
 import { UniqueEntityId } from '@/core/entities/unique-entity-id';
 import type { Optional } from '@/core/types/optional';
-import { Slug } from '../value-objects/slug';
+import { Slug } from './value-objects/slug';
 import type { BotStyle as BotStyleContract } from '@training-ia/contracts';
 import {
   createDefaultChatConfig,
@@ -10,7 +10,7 @@ import {
   type ChatConfig,
   type ChatConfigPatch,
 } from './chat-config';
-import { BotStyle, type InvalidBotStyleError } from '../value-objects/bot-style';
+import { BotStyle, type InvalidBotStyleError } from './value-objects/bot-style';
 
 export type BotChatConfigPatch = ChatConfigPatch & { style?: BotStyleContract };
 

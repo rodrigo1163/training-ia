@@ -8,7 +8,7 @@ import type {
 } from '@/core/repositories/pagination-params';
 import { DocumentRepository } from '../repositories/document-repository';
 import { BotRepository } from '../repositories/bot-repository';
-import type { DocumentDetails } from '../../enterprise/value-objects/document-details';
+import type { DocumentDetails } from '../../enterprise/entities/value-objects/document-details';
 
 interface FetchDataUseCaseRequest {
   botSlug: string;

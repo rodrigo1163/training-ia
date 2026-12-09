@@ -1,7 +1,7 @@
 import type {
   BotAnalytics,
   BotAnalyticsWeekday,
-} from '@/domain/enterprise/value-objects/bot-analytics';
+} from '@/domain/enterprise/entities/value-objects/bot-analytics';
 
 export class PrismaBotAnalyticsMapper {
   static questionHeatmap(rows: Array<{ weekday: number | bigint; hour: number | bigint; count: number | bigint }>): Pick<BotAnalytics, 'questionHeatmap'>['questionHeatmap'] {

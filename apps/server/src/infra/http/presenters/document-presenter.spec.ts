@@ -1,7 +1,7 @@
 import { DocumentPresenter } from './document-presenter';
 import { makeDocument } from '../../../../test/factories/make-document';
 import { UniqueEntityId } from '@/core/entities/unique-entity-id';
-import { DocumentDetails } from '@/domain/enterprise/value-objects/document-details';
+import { DocumentDetails } from '@/domain/enterprise/entities/value-objects/document-details';
 
 describe('DocumentPresenter', () => {
   it('should convert document data to the public HTTP contract', () => {

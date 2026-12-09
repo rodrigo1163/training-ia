@@ -6,7 +6,7 @@ import type {
 } from '@/core/repositories/pagination-params';
 import type { Document } from '../../src/domain/enterprise/entities/document';
 import type { DocumentContent } from '../../src/domain/enterprise/entities/document-content';
-import { DocumentDetails } from '../../src/domain/enterprise/value-objects/document-details';
+import { DocumentDetails } from '../../src/domain/enterprise/entities/value-objects/document-details';
 
 export class InMemoryDocumentRepository implements DocumentRepository {
   public items: Document[] = [];

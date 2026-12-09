@@ -1,13 +1,13 @@
 import { UniqueEntityId } from '@/core/entities/unique-entity-id';
 import { Bot } from '@/domain/enterprise/entities/bot';
-import { BotStyle } from '@/domain/enterprise/value-objects/bot-style';
+import { BotStyle } from '@/domain/enterprise/entities/value-objects/bot-style';
 import {
   CHAT_COLOR_FIELDS,
   type BotStyle as BotStyleContract,
   type ChatColorPalette,
 } from '@training-ia/contracts';
 import type { ChatConfig } from '@/domain/enterprise/entities/chat-config';
-import { Slug } from '@/domain/enterprise/value-objects/slug';
+import { Slug } from '@/domain/enterprise/entities/value-objects/slug';
 import type {
   Bot as PrismaBot,
   Prisma,

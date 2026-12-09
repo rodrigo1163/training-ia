@@ -1,5 +1,5 @@
 import { UniqueEntityId } from '@/core/entities/unique-entity-id';
-import { DocumentDetails } from '@/domain/enterprise/value-objects/document-details';
+import { DocumentDetails } from '@/domain/enterprise/entities/value-objects/document-details';
 import type {
   Document as PrismaDocument,
   DocumentContent as PrismaDocumentContent,

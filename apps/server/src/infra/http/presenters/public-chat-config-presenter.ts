@@ -1,5 +1,5 @@
 import type { ChatConfig } from '@/domain/enterprise/entities/chat-config';
-import type { BotStyle } from '@/domain/enterprise/value-objects/bot-style';
+import type { BotStyle } from '@/domain/enterprise/entities/value-objects/bot-style';
 
 export class PublicChatConfigPresenter {
   static toHTTP(

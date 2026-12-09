@@ -1,4 +1,4 @@
-import type { KnowledgeChunk } from '@/domain/enterprise/value-objects/knowledge-chunk';
+import type { KnowledgeChunk } from '@/domain/enterprise/entities/value-objects/knowledge-chunk';
 
 export interface FindRelevantKnowledgeChunksInput {
   botId: string;

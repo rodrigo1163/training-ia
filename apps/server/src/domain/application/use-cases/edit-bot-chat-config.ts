@@ -7,7 +7,7 @@ import type {
   ChatConfig,
 } from '../../enterprise/entities/chat-config';
 import { normalizeChatConfigPatch } from '../../enterprise/entities/chat-config';
-import { BotStyle, type InvalidBotStyleError } from '../../enterprise/value-objects/bot-style';
+import { BotStyle, type InvalidBotStyleError } from '../../enterprise/entities/value-objects/bot-style';
 import type { Bot, BotChatConfigPatch } from '../../enterprise/entities/bot';
 import { BotRepository } from '../repositories/bot-repository';
 import { validateChatGenerationConfig } from '../ai/chat-generation-config';

@@ -5,7 +5,7 @@ import type { UniqueEntityId } from '@/core/entities/unique-entity-id';
 import { ResourceNotFoundError } from '@/core/errors/errors/resource-not-found-error';
 import { BotRepository } from '../repositories/bot-repository';
 import { Uploader } from '../storage/uploader';
-import { BotStyle } from '../../enterprise/value-objects/bot-style';
+import { BotStyle } from '../../enterprise/entities/value-objects/bot-style';
 import {
   InvalidAvatarFileError,
   MAX_AVATAR_FILE_SIZE,

@@ -1,4 +1,4 @@
-import { KnowledgeChunk } from '@/domain/enterprise/value-objects/knowledge-chunk';
+import { KnowledgeChunk } from '@/domain/enterprise/entities/value-objects/knowledge-chunk';
 
 export interface PrismaKnowledgeChunkRow {
   documentId: string;

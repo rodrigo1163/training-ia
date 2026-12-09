@@ -1,6 +1,6 @@
 import { UniqueEntityId } from '@/core/entities/unique-entity-id';
 import { ResourceNotFoundError } from '@/core/errors/errors/resource-not-found-error';
-import { BotStyle } from '../../enterprise/value-objects/bot-style';
+import { BotStyle } from '../../enterprise/entities/value-objects/bot-style';
 import { makeBot } from '../../../../test/factories/make-bot';
 import { makeOrganizationMember } from '../../../../test/factories/make-organization-member';
 import { InMemoryBotRepository } from '../../../../test/repositories/in-memory-bot-repository';

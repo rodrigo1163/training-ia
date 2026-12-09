@@ -1,6 +1,6 @@
 import { UniqueEntityId } from '@/core/entities/unique-entity-id';
 import { ValueObject } from '@/core/entities/value-object';
-import type { DocumentSourceType, DocumentStatus } from '../entities/document';
+import type { DocumentSourceType, DocumentStatus } from '../document';
 
 export interface DocumentDetailsProps {
   documentId: UniqueEntityId;

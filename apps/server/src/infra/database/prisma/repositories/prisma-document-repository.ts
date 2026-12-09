@@ -7,7 +7,7 @@ import type {
 import { Prisma } from '../../../../../prisma/generated/prisma/client';
 import { DocumentRepository } from '../../../../domain/application/repositories/document-repository';
 import type { Document } from '../../../../domain/enterprise/entities/document';
-import type { DocumentDetails } from '../../../../domain/enterprise/value-objects/document-details';
+import type { DocumentDetails } from '../../../../domain/enterprise/entities/value-objects/document-details';
 import { PrismaService } from '../prisma.service';
 import { PrismaDocumentMapper } from '../mappers/prisma-document-mapper';
 import { PrismaDocumentDetailsMapper } from '../mappers/prisma-document-details-mapper';
