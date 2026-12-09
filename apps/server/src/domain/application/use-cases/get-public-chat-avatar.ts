@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { Either, left, right } from '@/core/either';
 import { ResourceNotFoundError } from '@/core/errors/errors/resource-not-found-error';
-import { isAvatarStorageKey } from '@/domain/enterprise/entities/chat-config';
+import { isAvatarStorageKey } from '@/domain/enterprise/entities/value-objects/chat-config';
 import { Uploader, type DownloadObjectResult } from '../storage/uploader';
 
 type Response = Either<ResourceNotFoundError, DownloadObjectResult>;

@@ -3,12 +3,15 @@ import {
   InvalidChatConfigError,
   MAX_CHAT_MESSAGE_LIMIT,
   validateChatConfig,
-  type ChatConfig,
+  ChatConfig,
+  type ChatConfigProps,
 } from './chat-config';
 
-function makeChatConfig(override: Partial<ChatConfig> = {}): ChatConfig {
+function makeChatConfig(
+  override: Partial<ChatConfigProps> = {},
+): ChatConfigProps {
   return {
-    ...createDefaultChatConfig(),
+    ...createDefaultChatConfig().toObject(),
     ...override,
   };
 }
@@ -30,7 +33,7 @@ describe('ChatConfig', () => {
   });
 
   it('keeps style fields nullable by default', () => {
-    expect(createDefaultChatConfig()).toMatchObject({
+    expect(createDefaultChatConfig().toObject()).toMatchObject({
       chatWidth: null,
       chatHeight: null,
       chatRadius: null,
@@ -154,5 +157,17 @@ describe('ChatConfig', () => {
     ).toMatchObject({
       message: 'floatingPosition deve ser uma posição válida.',
     });
+  });
+
+  it('keeps its state independent from input and output objects', () => {
+    const input = makeChatConfig({ starterQuestions: ['One'] });
+    const config = ChatConfig.create(input);
+
+    input.starterQuestions.push('Two');
+    const output = config.toObject();
+    output.starterQuestions.push('Three');
+
+    expect(config.starterQuestions).toEqual(['One']);
+    expect(config.equals(ChatConfig.create(config.toObject()))).toBe(true);
   });
 });

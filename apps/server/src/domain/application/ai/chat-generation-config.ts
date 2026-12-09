@@ -4,11 +4,11 @@ import {
 } from '@training-ia/contracts';
 import {
   InvalidChatConfigError,
-  type ChatConfig,
-} from '@/domain/enterprise/entities/chat-config';
+  type ChatConfigProps,
+} from '@/domain/enterprise/entities/value-objects/chat-config';
 
 export function validateChatGenerationConfig(
-  config: Pick<ChatConfig, 'model' | 'temperature' | 'maxTokens'>,
+  config: Pick<ChatConfigProps, 'model' | 'temperature' | 'maxTokens'>,
 ): InvalidChatConfigError | null {
   const model = config.model ?? DEFAULT_CHAT_MODEL_ID;
   const definition = getChatModelDefinition(model);

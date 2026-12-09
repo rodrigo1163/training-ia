@@ -1,4 +1,4 @@
-import type { ChatConfig } from '@/domain/enterprise/entities/chat-config';
+import type { ChatConfig } from '@/domain/enterprise/entities/value-objects/chat-config';
 import type { BotStyle } from '@/domain/enterprise/entities/value-objects/bot-style';
 
 export class PublicChatConfigPresenter {

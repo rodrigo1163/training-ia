@@ -4,9 +4,11 @@ import { ResourceNotFoundError } from '@/core/errors/errors/resource-not-found-e
 import type { UniqueEntityId } from '@/core/entities/unique-entity-id';
 import type {
   InvalidChatConfigError,
+} from '../../enterprise/entities/value-objects/chat-config';
+import {
   ChatConfig,
-} from '../../enterprise/entities/chat-config';
-import { normalizeChatConfigPatch } from '../../enterprise/entities/chat-config';
+  normalizeChatConfigPatch,
+} from '../../enterprise/entities/value-objects/chat-config';
 import { BotStyle, type InvalidBotStyleError } from '../../enterprise/entities/value-objects/bot-style';
 import type { Bot, BotChatConfigPatch } from '../../enterprise/entities/bot';
 import { BotRepository } from '../repositories/bot-repository';
@@ -41,10 +43,10 @@ export class EditBotChatConfigUseCase {
 
     const { style, ...chatConfigPatch } = patch;
     const normalizedPatch = normalizeChatConfigPatch(chatConfigPatch);
-    const nextChatConfig: ChatConfig = {
-      ...bot.chatConfig,
+    const nextChatConfig = ChatConfig.create({
+      ...bot.chatConfig.toObject(),
       ...normalizedPatch,
-    };
+    });
     const generationError = validateChatGenerationConfig(nextChatConfig);
 
     if (generationError) return left(generationError);

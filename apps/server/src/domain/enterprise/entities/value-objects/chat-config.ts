@@ -1,4 +1,6 @@
-export interface ChatConfig {
+import { ValueObject } from '@/core/entities/value-object';
+
+export interface ChatConfigProps {
   avatarUrl: string | null;
   avatarStorageKey: string | null;
   inputPlaceholder: string | null;
@@ -29,6 +31,140 @@ export interface ChatConfig {
   maxUserMessagesPerConversation: number | null;
 }
 
+export class ChatConfig extends ValueObject<ChatConfigProps> {
+  get avatarUrl() {
+    return this.props.avatarUrl;
+  }
+
+  get avatarStorageKey() {
+    return this.props.avatarStorageKey;
+  }
+
+  get inputPlaceholder() {
+    return this.props.inputPlaceholder;
+  }
+
+  get submitButtonText() {
+    return this.props.submitButtonText;
+  }
+
+  get showMessageTimestamps() {
+    return this.props.showMessageTimestamps;
+  }
+
+  get starterQuestions() {
+    return [...this.props.starterQuestions];
+  }
+
+  get generateStarterQuestionsAfterResponse() {
+    return this.props.generateStarterQuestionsAfterResponse;
+  }
+
+  get initialMessage() {
+    return this.props.initialMessage;
+  }
+
+  get headerStatusText() {
+    return this.props.headerStatusText;
+  }
+
+  get chatBackgroundColor() {
+    return this.props.chatBackgroundColor;
+  }
+
+  get headerFooterBackgroundColor() {
+    return this.props.headerFooterBackgroundColor;
+  }
+
+  get footerBackgroundColor() {
+    return this.props.footerBackgroundColor;
+  }
+
+  get inputBackgroundColor() {
+    return this.props.inputBackgroundColor;
+  }
+
+  get inputTextColor() {
+    return this.props.inputTextColor;
+  }
+
+  get starterQuestionsTextColor() {
+    return this.props.starterQuestionsTextColor;
+  }
+
+  get assistantMessageBackgroundColor() {
+    return this.props.assistantMessageBackgroundColor;
+  }
+
+  get userMessageBackgroundColor() {
+    return this.props.userMessageBackgroundColor;
+  }
+
+  get chatWidth() {
+    return this.props.chatWidth;
+  }
+
+  get chatHeight() {
+    return this.props.chatHeight;
+  }
+
+  get chatRadius() {
+    return this.props.chatRadius;
+  }
+
+  get messageRadius() {
+    return this.props.messageRadius;
+  }
+
+  get chatShadow() {
+    return this.props.chatShadow;
+  }
+
+  get floatingPosition() {
+    return this.props.floatingPosition;
+  }
+
+  get model() {
+    return this.props.model;
+  }
+
+  get temperature() {
+    return this.props.temperature;
+  }
+
+  get maxTokens() {
+    return this.props.maxTokens;
+  }
+
+  get maxMessagesPerDay() {
+    return this.props.maxMessagesPerDay;
+  }
+
+  get maxUserMessagesPerConversation() {
+    return this.props.maxUserMessagesPerConversation;
+  }
+
+  isValid(): boolean {
+    return validateChatConfig(this.props) === null;
+  }
+
+  get error(): InvalidChatConfigError | null {
+    return validateChatConfig(this.props);
+  }
+
+  toObject(): ChatConfigProps {
+    return copyChatConfig(this.props);
+  }
+
+  static create(props: ChatConfigProps): ChatConfig {
+    return new ChatConfig(copyChatConfig(props));
+  }
+
+  static createDefault(): ChatConfig {
+    return ChatConfig.create(defaultChatConfig());
+  }
+}
+
 export const chatShadows = ['none', 'sm', 'md', 'lg', '2xl'] as const;
 export type ChatShadow = (typeof chatShadows)[number];
 
@@ -42,7 +178,7 @@ export const CHAT_STYLE_LIMITS = {
   messageRadius: { min: 0, max: 24 },
 } as const;
 
-export type ChatConfigPatch = Partial<ChatConfig>;
+export type ChatConfigPatch = Partial<ChatConfigProps>;
 
 export const MAX_CHAT_MESSAGE_LIMIT = 1_000_000;
 
@@ -122,7 +258,7 @@ function validateNullableNumber(
 }
 
 export function validateChatConfig(
-  config: ChatConfig,
+  config: ChatConfigProps,
 ): InvalidChatConfigError | null {
   if (
     config.avatarStorageKey !== null &&
@@ -266,6 +402,10 @@ export function validateChatConfig(
 }
 
 export function createDefaultChatConfig(): ChatConfig {
+  return ChatConfig.create(defaultChatConfig());
+}
+
+function defaultChatConfig(): ChatConfigProps {
   return {
     avatarUrl: null,
     avatarStorageKey: null,
@@ -337,4 +477,11 @@ export function normalizeChatConfigPatch(
   }
 
   return normalized;
+}
+
+function copyChatConfig(config: ChatConfigProps): ChatConfigProps {
+  return {
+    ...config,
+    starterQuestions: [...config.starterQuestions],
+  };
 }

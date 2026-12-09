@@ -4,15 +4,27 @@ import type { Optional } from '@/core/types/optional';
 import { Slug } from './value-objects/slug';
 import type { BotStyle as BotStyleContract } from '@training-ia/contracts';
 import {
+  ChatConfig,
   createDefaultChatConfig,
   normalizeChatConfigPatch,
-  validateChatConfig,
-  type ChatConfig,
+  type ChatConfigProps,
   type ChatConfigPatch,
-} from './chat-config';
+} from './value-objects/chat-config';
 import { BotStyle, type InvalidBotStyleError } from './value-objects/bot-style';
 
 export type BotChatConfigPatch = ChatConfigPatch & { style?: BotStyleContract };
+
+type BotOptionalProps =
+  | 'description'
+  | 'personality'
+  | 'language'
+  | 'systemMessage'
+  | 'chatConfig'
+  | 'style'
+  | 'slug'
+  | 'documentCount'
+  | 'createdAt'
+  | 'updatedAt';
 
 export const botPersonalities = [
   'NEUTRAL',
@@ -42,6 +54,11 @@ export interface BotProps {
   createdAt: Date;
   updatedAt: Date;
 }
+
+export type BotCreateProps =
+  Optional<Omit<BotProps, 'chatConfig'>, Exclude<BotOptionalProps, 'chatConfig'>> & {
+    chatConfig?: ChatConfig | ChatConfigProps;
+  };
 
 export class Bot extends Entity<BotProps> {
   get orgId() {
@@ -122,12 +139,12 @@ export class Bot extends Entity<BotProps> {
   }
 
   updateChatConfig(patch: ChatConfigPatch) {
-    const nextChatConfig = {
-      ...this.props.chatConfig,
+    const nextChatConfig = ChatConfig.create({
+      ...this.props.chatConfig.toObject(),
       ...normalizeChatConfigPatch(patch),
-    };
+    });
 
-    const error = validateChatConfig(nextChatConfig);
+    const error = nextChatConfig.error;
     if (error) return error;
 
     this.props.chatConfig = nextChatConfig;
@@ -143,23 +160,16 @@ export class Bot extends Entity<BotProps> {
   }
 
   static create(
-    props: Optional<
-      BotProps,
-      | 'description'
-      | 'personality'
-      | 'language'
-      | 'systemMessage'
-      | 'chatConfig'
-      | 'style'
-      | 'slug'
-      | 'documentCount'
-      | 'createdAt'
-      | 'updatedAt'
-    >,
+    props: BotCreateProps,
     id?: UniqueEntityId,
   ) {
-    const chatConfig = props.chatConfig ?? createDefaultChatConfig();
-    const chatConfigError = validateChatConfig(chatConfig);
+    const chatConfig =
+      props.chatConfig instanceof ChatConfig
+        ? props.chatConfig
+        : ChatConfig.create(
+            props.chatConfig ?? createDefaultChatConfig().toObject(),
+          );
+    const chatConfigError = chatConfig.error;
     if (chatConfigError) throw chatConfigError;
     const style = props.style ?? BotStyle.createDefault();
     if (!style.isValid()) throw style.error;

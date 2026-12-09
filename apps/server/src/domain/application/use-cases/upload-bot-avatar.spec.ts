@@ -27,7 +27,7 @@ describe('Upload bot avatar', () => {
         orgId: organizationMember.orgId,
         name: 'Support Bot',
         chatConfig: {
-          ...makeBot().chatConfig,
+          ...makeBot().chatConfig.toObject(),
           avatarUrl: 'https://storage.example/old-avatar.webp',
           avatarStorageKey: 'chat-avatars/bot-1/old-avatar.webp',
         },

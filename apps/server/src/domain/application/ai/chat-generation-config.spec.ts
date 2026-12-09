@@ -3,7 +3,7 @@ import {
   DEFAULT_CHAT_MODEL_ID,
   STARTER_QUESTIONS_MODEL_ID,
 } from '@training-ia/contracts';
-import { createDefaultChatConfig } from '@/domain/enterprise/entities/chat-config';
+import { createDefaultChatConfig } from '@/domain/enterprise/entities/value-objects/chat-config';
 import { validateChatGenerationConfig } from './chat-generation-config';
 
 describe('chat model catalog', () => {
@@ -18,7 +18,7 @@ describe('chat model catalog', () => {
 
     expect(
       validateChatGenerationConfig({
-        ...config,
+        ...config.toObject(),
         model: 'anthropic/claude-sonnet-4.6',
         temperature: 0.7,
         maxTokens: 1_000,
@@ -37,7 +37,7 @@ describe('chat model catalog', () => {
 
     expect(
       validateChatGenerationConfig({
-        ...config,
+        ...config.toObject(),
         model: 'provider/unknown-model',
       }),
     ).toMatchObject({
@@ -50,7 +50,7 @@ describe('chat model catalog', () => {
 
     expect(
       validateChatGenerationConfig({
-        ...config,
+        ...config.toObject(),
         model: STARTER_QUESTIONS_MODEL_ID,
       }),
     ).toMatchObject({

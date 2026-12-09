@@ -6,7 +6,7 @@ import {
   type BotStyle as BotStyleContract,
   type ChatColorPalette,
 } from '@training-ia/contracts';
-import type { ChatConfig } from '@/domain/enterprise/entities/chat-config';
+import type { ChatConfig } from '@/domain/enterprise/entities/value-objects/chat-config';
 import { Slug } from '@/domain/enterprise/entities/value-objects/slug';
 import type {
   Bot as PrismaBot,

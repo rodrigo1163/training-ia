@@ -3,12 +3,15 @@ import { Injectable } from '@nestjs/common';
 import { UniqueEntityId } from '@/core/entities/unique-entity-id'
 import {
   Bot,
-  type BotProps,
+  type BotCreateProps,
 } from '../../src/domain/enterprise/entities/bot';
 import { PrismaBotMapper } from '../../src/infra/database/prisma/mappers/prisma-bot-mapper';
 import { PrismaService } from '../../src/infra/database/prisma/prisma.service';
 
-export function makeBot(override: Partial<BotProps> = {}, id?: UniqueEntityId) {
+export function makeBot(
+  override: Partial<BotCreateProps> = {},
+  id?: UniqueEntityId,
+) {
   const suffix = randomUUID();
 
   return Bot.create(
@@ -26,7 +29,7 @@ export class BotFactory {
   constructor(private readonly prisma: PrismaService) { }
 
   async makePrismaBot(
-    data: Partial<BotProps> = {},
+    data: Partial<BotCreateProps> = {},
     id?: UniqueEntityId,
   ): Promise<Bot> {
     const bot = makeBot(data, id);

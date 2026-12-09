@@ -11,7 +11,7 @@ import {
 } from '@nestjs/common';
 import z from 'zod';
 import type { OrganizationMember } from '@/domain/enterprise/entities/organization-member';
-import { MAX_CHAT_MESSAGE_LIMIT } from '@/domain/enterprise/entities/chat-config';
+import { MAX_CHAT_MESSAGE_LIMIT } from '@/domain/enterprise/entities/value-objects/chat-config';
 import type { BotChatConfigPatch } from '@/domain/enterprise/entities/bot';
 import {
   CHAT_COLOR_FIELDS,

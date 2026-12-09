@@ -3,7 +3,7 @@ import { makeBot } from '../../../../test/factories/make-bot';
 import { makeOrganizationMember } from '../../../../test/factories/make-organization-member';
 import { InMemoryBotRepository } from '../../../../test/repositories/in-memory-bot-repository';
 import type { OrganizationMember } from '../../enterprise/entities/organization-member';
-import { InvalidChatConfigError } from '../../enterprise/entities/chat-config';
+import { InvalidChatConfigError } from '../../enterprise/entities/value-objects/chat-config';
 import { InvalidBotStyleError } from '../../enterprise/entities/value-objects/bot-style';
 import { EditBotChatConfigUseCase } from './edit-bot-chat-config';
 
