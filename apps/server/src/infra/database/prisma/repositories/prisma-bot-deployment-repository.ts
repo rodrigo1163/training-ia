@@ -36,7 +36,7 @@ export class PrismaBotDeploymentRepository implements BotDeploymentRepository {
 
   async create(deployment: BotDeployment): Promise<void> {
     const data = PrismaBotDeploymentMapper.toPrisma(deployment);
-    const allowedOrigins = deployment.allowedOrigins.map((origin) =>
+    const allowedOrigins = deployment.allowedOrigins.getItems().map((origin) =>
       PrismaBotDeploymentMapper.toPrismaAllowedOrigin(deployment, origin),
     );
 
@@ -53,9 +53,12 @@ export class PrismaBotDeploymentRepository implements BotDeploymentRepository {
 
   async update(deployment: BotDeployment): Promise<void> {
     const deploymentId = deployment.id.toString();
-    const newAllowedOrigins = deployment.newAllowedOrigins.map((origin) =>
-      PrismaBotDeploymentMapper.toPrismaAllowedOrigin(deployment, origin),
-    );
+    const newAllowedOrigins = deployment.allowedOrigins
+      .getNewItems()
+      .map((origin) =>
+        PrismaBotDeploymentMapper.toPrismaAllowedOrigin(deployment, origin),
+      );
+    const removedAllowedOrigins = deployment.allowedOrigins.getRemovedItems();
 
     await this.prisma.$transaction(async (tx) => {
       await tx.botDeployment.update({
@@ -63,11 +66,11 @@ export class PrismaBotDeploymentRepository implements BotDeploymentRepository {
         data: PrismaBotDeploymentMapper.toPrismaUpdate(deployment),
       });
 
-      if (deployment.removedAllowedOrigins.length > 0) {
+      if (removedAllowedOrigins.length > 0) {
         await tx.botDeploymentAllowedOrigin.deleteMany({
           where: {
             deploymentId,
-            origin: { in: deployment.removedAllowedOrigins },
+            origin: { in: removedAllowedOrigins },
           },
         });
       }

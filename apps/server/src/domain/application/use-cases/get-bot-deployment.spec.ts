@@ -6,6 +6,7 @@ import { InMemoryBotDeploymentRepository } from '../../../../test/repositories/i
 import { InMemoryBotRepository } from '../../../../test/repositories/in-memory-bot-repository';
 import type { OrganizationMember } from '../../enterprise/entities/organization-member';
 import { BotDeployment } from '../../enterprise/entities/bot-deployment';
+import { AllowedOriginsList } from '../../enterprise/entities/value-objects/allowed-origins-list';
 import { GetBotDeploymentUseCase } from './get-bot-deployment';
 
 describe('Get bot deployment', () => {
@@ -28,7 +29,7 @@ describe('Get bot deployment', () => {
     await deployments.create(BotDeployment.create({
       botId: bot.id,
       publicKey: 'public-key',
-      allowedOrigins: ['https://app.example.com'],
+      allowedOrigins: AllowedOriginsList.create(['https://app.example.com']),
     }, new UniqueEntityId('deployment-1')));
 
     sut = new GetBotDeploymentUseCase(bots, deployments);

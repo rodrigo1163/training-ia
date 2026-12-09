@@ -6,6 +6,7 @@ import { InMemoryBotDeploymentRepository } from '../../../../test/repositories/i
 import { InMemoryBotRepository } from '../../../../test/repositories/in-memory-bot-repository';
 import type { OrganizationMember } from '../../enterprise/entities/organization-member';
 import { BotDeployment } from '../../enterprise/entities/bot-deployment';
+import { AllowedOriginsList } from '../../enterprise/entities/value-objects/allowed-origins-list';
 import { DeploymentAlreadyExistsError } from './errors/deployment-already-exists-error';
 import { PublishBotDeploymentUseCase } from './publish-bot-deployment';
 
@@ -42,7 +43,9 @@ describe('Publish bot deployment', () => {
     expect(result.isRight()).toBe(true);
     if (result.isLeft()) throw result.value;
     expect(result.value.deployment.botId).toEqual(new UniqueEntityId('bot-1'));
-    expect(result.value.deployment.allowedOrigins).toEqual(['https://app.example.com']);
+    expect(result.value.deployment.allowedOrigins.getItems()).toEqual([
+      'https://app.example.com',
+    ]);
     expect(result.value.deployment.publicKey).toMatch(/^dep_[A-Za-z0-9_-]+$/);
     expect(deployments.items).toHaveLength(1);
   });
@@ -55,7 +58,7 @@ describe('Publish bot deployment', () => {
 
     expect(result.isRight()).toBe(true);
     if (result.isLeft()) throw result.value;
-    expect(result.value.deployment.allowedOrigins).toEqual([]);
+    expect(result.value.deployment.allowedOrigins.getItems()).toEqual([]);
   });
 
   it('rejects an unknown bot', async () => {
@@ -76,7 +79,7 @@ describe('Publish bot deployment', () => {
     await deployments.create(BotDeployment.create({
       botId: bot.id,
       publicKey: 'public-key',
-      allowedOrigins: ['https://app.example.com'],
+      allowedOrigins: AllowedOriginsList.create(['https://app.example.com']),
     }));
 
     const result = await sut.execute({

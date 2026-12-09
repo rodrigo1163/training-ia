@@ -12,6 +12,7 @@ import {
   type KnowledgeChunk,
 } from '../ai/knowledge-retriever';
 import { KnowledgeChunk as KnowledgeChunkValueObject } from '../../enterprise/entities/value-objects/knowledge-chunk';
+import { AllowedOriginsList } from '../../enterprise/entities/value-objects/allowed-origins-list';
 import { Bot } from '../../enterprise/entities/bot';
 import { BotDeployment } from '../../enterprise/entities/bot-deployment';
 import { ChatConversation } from '../../enterprise/entities/chat-conversation';
@@ -65,7 +66,7 @@ function makeDeployment(status: 'ACTIVE' | 'INACTIVE' = 'ACTIVE') {
       botId,
       publicKey: 'public-key',
       status,
-      allowedOrigins: [origin],
+      allowedOrigins: AllowedOriginsList.create([origin]),
     },
     deploymentId,
   );
@@ -456,7 +457,7 @@ describe('Send bot message', () => {
       {
         botId,
         publicKey: 'public-key',
-        allowedOrigins: [],
+        allowedOrigins: AllowedOriginsList.create(),
       },
       deploymentId,
     );

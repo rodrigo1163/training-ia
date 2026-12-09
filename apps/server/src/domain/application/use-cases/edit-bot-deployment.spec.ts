@@ -6,6 +6,7 @@ import { InMemoryBotDeploymentRepository } from '../../../../test/repositories/i
 import { InMemoryBotRepository } from '../../../../test/repositories/in-memory-bot-repository';
 import type { OrganizationMember } from '../../enterprise/entities/organization-member';
 import { BotDeployment } from '../../enterprise/entities/bot-deployment';
+import { AllowedOriginsList } from '../../enterprise/entities/value-objects/allowed-origins-list';
 import { EditBotDeploymentUseCase } from './edit-bot-deployment';
 
 describe('Edit bot deployment', () => {
@@ -28,7 +29,7 @@ describe('Edit bot deployment', () => {
     await deployments.create(BotDeployment.create({
       botId: bot.id,
       publicKey: 'public-key',
-      allowedOrigins: ['https://old.example.com'],
+      allowedOrigins: AllowedOriginsList.create(['https://old.example.com']),
     }, new UniqueEntityId('deployment-1')));
 
     sut = new EditBotDeploymentUseCase(bots, deployments);
@@ -44,7 +45,9 @@ describe('Edit bot deployment', () => {
 
     expect(result.isRight()).toBe(true);
     if (result.isLeft()) throw result.value;
-    expect(result.value.deployment.allowedOrigins).toEqual(['https://app.example.com']);
+    expect(result.value.deployment.allowedOrigins.getItems()).toEqual([
+      'https://app.example.com',
+    ]);
     expect(result.value.deployment.status).toBe('INACTIVE');
     expect(deployments.items[0]?.updatedAt).toBeInstanceOf(Date);
   });
@@ -58,7 +61,7 @@ describe('Edit bot deployment', () => {
 
     expect(result.isRight()).toBe(true);
     if (result.isLeft()) throw result.value;
-    expect(result.value.deployment.allowedOrigins).toEqual([]);
+    expect(result.value.deployment.allowedOrigins.getItems()).toEqual([]);
   });
 
   it('rejects an unknown bot', async () => {

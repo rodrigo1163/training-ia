@@ -1,5 +1,6 @@
 import { UniqueEntityId } from '@/core/entities/unique-entity-id';
 import { BotDeployment } from '../../enterprise/entities/bot-deployment';
+import { AllowedOriginsList } from '../../enterprise/entities/value-objects/allowed-origins-list';
 import { makeBot } from '../../../../test/factories/make-bot';
 import { InMemoryBotDeploymentRepository } from '../../../../test/repositories/in-memory-bot-deployment-repository';
 import { InMemoryBotRepository } from '../../../../test/repositories/in-memory-bot-repository';
@@ -91,7 +92,7 @@ async function makeTestContext() {
     {
       botId: bot.id,
       publicKey: 'public-key',
-      allowedOrigins: ['https://app.example.com'],
+      allowedOrigins: AllowedOriginsList.create(['https://app.example.com']),
     },
     deploymentId,
   );

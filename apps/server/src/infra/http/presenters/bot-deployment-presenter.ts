@@ -6,7 +6,7 @@ export class BotDeploymentPresenter {
       id: deployment.id.toString(),
       publicKey: deployment.publicKey,
       status: deployment.status,
-      allowedOrigins: deployment.allowedOrigins,
+      allowedOrigins: deployment.allowedOrigins.getItems(),
       createdAt: deployment.createdAt,
       updatedAt: deployment.updatedAt,
     };

@@ -1,5 +1,6 @@
 import { UniqueEntityId } from '@/core/entities/unique-entity-id';
 import { BotDeployment } from '@/domain/enterprise/entities/bot-deployment';
+import { AllowedOriginsList } from '@/domain/enterprise/entities/value-objects/allowed-origins-list';
 import type { Prisma } from '../../../../../prisma/generated/prisma/client';
 
 type PrismaBotDeploymentWithAllowedOrigins = Prisma.BotDeploymentGetPayload<{
@@ -13,7 +14,9 @@ export class PrismaBotDeploymentMapper {
         botId: new UniqueEntityId(raw.botId),
         publicKey: raw.publicKey,
         status: raw.status,
-        allowedOrigins: raw.allowedOrigins.map(({ origin }) => origin),
+        allowedOrigins: AllowedOriginsList.create(
+          raw.allowedOrigins.map(({ origin }) => origin),
+        ),
         createdAt: raw.createdAt,
         updatedAt: raw.updatedAt,
       },
@@ -28,7 +31,7 @@ export class PrismaBotDeploymentMapper {
       publicKey: deployment.publicKey,
       status: deployment.status,
       createdAt: deployment.createdAt,
-      updatedAt: deployment.updatedAt ?? undefined,
+      updatedAt: deployment.updatedAt,
     };
   }
 
@@ -47,7 +50,7 @@ export class PrismaBotDeploymentMapper {
   ): Prisma.BotDeploymentUncheckedUpdateInput {
     return {
       status: deployment.status,
-      updatedAt: deployment.updatedAt ?? undefined,
+      updatedAt: deployment.updatedAt,
     };
   }
 }

@@ -6,6 +6,7 @@ import type {
   BotDeployment,
   BotDeploymentStatus,
 } from '../../enterprise/entities/bot-deployment';
+import { AllowedOriginsList } from '../../enterprise/entities/value-objects/allowed-origins-list';
 import { BotRepository } from '../repositories/bot-repository';
 import { BotDeploymentRepository } from '../repositories/bot-deployment-repository';
 
@@ -48,7 +49,13 @@ export class EditBotDeploymentUseCase {
     if (!deployment) return left(new ResourceNotFoundError());
 
     if (allowedOrigins !== undefined) {
-      deployment.allowedOrigins = allowedOrigins;
+      const allowedOriginsList = AllowedOriginsList.create(
+        deployment.allowedOrigins.getItems(),
+      );
+      const newAllowedOrigins = AllowedOriginsList.create(allowedOrigins);
+
+      allowedOriginsList.update(newAllowedOrigins.getItems());
+      deployment.allowedOrigins = allowedOriginsList;
     }
 
     if (status) {

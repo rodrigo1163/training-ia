@@ -5,22 +5,30 @@ import {
   BotDeployment,
   type BotDeploymentProps,
 } from '../../src/domain/enterprise/entities/bot-deployment';
+import { AllowedOriginsList } from '../../src/domain/enterprise/entities/value-objects/allowed-origins-list';
 import { PrismaBotDeploymentMapper } from '../../src/infra/database/prisma/mappers/prisma-bot-deployment-mapper';
 import { PrismaService } from '../../src/infra/database/prisma/prisma.service';
 
+type BotDeploymentFactoryProps = Omit<
+  Partial<BotDeploymentProps>,
+  'allowedOrigins'
+> & {
+  allowedOrigins?: string[];
+};
+
 export function makeBotDeployment(
-  override: Partial<BotDeploymentProps> = {},
+  override: BotDeploymentFactoryProps = {},
   id?: UniqueEntityId,
 ) {
+  const { allowedOrigins, ...rest } = override;
+
   return BotDeployment.create(
     {
       botId: new UniqueEntityId(),
       publicKey: `deployment-${randomUUID()}`,
       status: 'ACTIVE',
-      allowedOrigins: [],
-      createdAt: new Date(),
-      updatedAt: null,
-      ...override,
+      allowedOrigins: AllowedOriginsList.create(allowedOrigins),
+      ...rest,
     },
     id,
   );
@@ -31,12 +39,12 @@ export class BotDeploymentFactory {
   constructor(private readonly prisma: PrismaService) {}
 
   async makePrismaBotDeployment(
-    data: Partial<BotDeploymentProps> = {},
+    data: BotDeploymentFactoryProps = {},
     id?: UniqueEntityId,
   ): Promise<BotDeployment> {
     const deployment = makeBotDeployment(data, id);
     const prismaData = PrismaBotDeploymentMapper.toPrisma(deployment);
-    const allowedOrigins = deployment.allowedOrigins.map((origin) =>
+    const allowedOrigins = deployment.allowedOrigins.getItems().map((origin) =>
       PrismaBotDeploymentMapper.toPrismaAllowedOrigin(deployment, origin),
     );
 

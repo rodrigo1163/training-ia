@@ -16,6 +16,7 @@ import { BotDeployment } from '../../enterprise/entities/bot-deployment';
 import { ChatConversation } from '../../enterprise/entities/chat-conversation';
 import { ChatMessage } from '../../enterprise/entities/chat-message';
 import { KnowledgeChunk as KnowledgeChunkValueObject } from '../../enterprise/entities/value-objects/knowledge-chunk';
+import { AllowedOriginsList } from '../../enterprise/entities/value-objects/allowed-origins-list';
 import {
   GeneratedStarterQuestion,
   normalizeStarterQuestion,
@@ -87,7 +88,7 @@ class FakeDeploymentRepository implements BotDeploymentRepository {
     {
       botId,
       publicKey: 'public-key',
-      allowedOrigins: [origin],
+      allowedOrigins: AllowedOriginsList.create([origin]),
     },
     deploymentId,
   );
@@ -474,7 +475,7 @@ describe('Generate starter question', () => {
       {
         botId,
         publicKey: 'public-key',
-        allowedOrigins: [],
+        allowedOrigins: AllowedOriginsList.create(),
       },
       deploymentId,
     );

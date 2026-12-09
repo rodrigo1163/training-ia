@@ -4,6 +4,7 @@ import { Either, left, right } from '@/core/either';
 import { ResourceNotFoundError } from '@/core/errors/errors/resource-not-found-error';
 import type { UniqueEntityId } from '@/core/entities/unique-entity-id';
 import { BotDeployment } from '../../enterprise/entities/bot-deployment';
+import { AllowedOriginsList } from '../../enterprise/entities/value-objects/allowed-origins-list';
 import { BotRepository } from '../repositories/bot-repository';
 import { BotDeploymentRepository } from '../repositories/bot-deployment-repository';
 import { DeploymentAlreadyExistsError } from './errors/deployment-already-exists-error';
@@ -53,7 +54,7 @@ export class PublishBotDeploymentUseCase {
     const deployment = BotDeployment.create({
       botId: bot.id,
       publicKey: `dep_${randomBytes(24).toString('base64url')}`,
-      allowedOrigins: allowedOrigins ?? [],
+      allowedOrigins: AllowedOriginsList.create(allowedOrigins),
     });
 
     await this.deployments.create(deployment);
