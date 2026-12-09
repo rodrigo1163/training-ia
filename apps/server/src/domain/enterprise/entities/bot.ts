@@ -40,7 +40,7 @@ export interface BotProps {
   slug: Slug;
   documentCount: number;
   createdAt: Date;
-  updatedAt: Date | null;
+  updatedAt: Date;
 }
 
 export class Bot extends Entity<BotProps> {
@@ -176,7 +176,7 @@ export class Bot extends Entity<BotProps> {
         slug: props.slug ?? Slug.create(props.name),
         documentCount: props.documentCount ?? 0,
         createdAt: props.createdAt ?? new Date(),
-        updatedAt: props.updatedAt ?? null,
+        updatedAt: props.updatedAt ?? new Date(),
       },
       id,
     );

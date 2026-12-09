@@ -18,7 +18,7 @@ describe('Bot', () => {
     expect(bot.language).toBe('pt-BR');
     expect(bot.systemMessage).toBeNull();
     expect(bot.createdAt).toBeInstanceOf(Date);
-    expect(bot.updatedAt).toBeNull();
+    expect(bot.updatedAt).toEqual(bot.createdAt);
   });
 
   it('preserves a provided identity and state', () => {
@@ -72,7 +72,7 @@ describe('Bot', () => {
     expect(style.isValid()).toBe(false);
     expect(bot.updateStyle(style)).toBeInstanceOf(InvalidBotStyleError);
     expect(bot.style).toBe(previousStyle);
-    expect(bot.updatedAt).toBeNull();
+    expect(bot.updatedAt).toEqual(bot.createdAt);
   });
 
 });
