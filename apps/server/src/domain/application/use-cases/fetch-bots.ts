@@ -11,8 +11,10 @@ export class FetchBotsUseCase {
   constructor(private readonly bots: BotRepository) {}
 
   async execute({ orgId }: { orgId: UniqueEntityId }): Promise<Response> {
+    const bots = await this.bots.findManyByOrgId(orgId.toString());
+
     return right({
-      bots: await this.bots.findManyByOrgId(orgId.toString()),
+      bots,
     });
   }
 }

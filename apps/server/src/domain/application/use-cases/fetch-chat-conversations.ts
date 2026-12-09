@@ -48,11 +48,12 @@ export class FetchChatConversationsUseCase {
       return right({ items: [], totalItems: 0 });
     }
 
-    return right(
+    const conversations =
       await this.chats.findManyConversationSummariesByDeploymentId(
         deployment.id.toString(),
         pagination,
-      ),
-    );
+      );
+
+    return right(conversations);
   }
 }

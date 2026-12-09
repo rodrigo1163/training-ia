@@ -20,7 +20,9 @@ export class GetPublicOrganizationLogoUseCase {
     }
 
     try {
-      return right(await this.uploader.download({ key }));
+      const file = await this.uploader.download({ key });
+
+      return right(file);
     } catch {
       return left(new ResourceNotFoundError());
     }

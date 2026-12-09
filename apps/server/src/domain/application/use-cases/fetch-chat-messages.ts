@@ -55,11 +55,11 @@ export class FetchChatMessagesUseCase {
 
     if (!conversation) return left(new ResourceNotFoundError());
 
-    return right(
-      await this.chats.findManyMessagesByConversationId(
-        conversation.id.toString(),
-        pagination,
-      ),
+    const messages = await this.chats.findManyMessagesByConversationId(
+      conversation.id.toString(),
+      pagination,
     );
+
+    return right(messages);
   }
 }
