@@ -11,9 +11,8 @@ import { PrismaBotMapper } from '../mappers/prisma-bot-mapper';
 export class PrismaBotRepository implements BotRepository {
   constructor(private readonly prisma: PrismaService) {}
 
-  async create(bot: Bot): Promise<void> {
+  async create(bot: Bot, behavior = BotBehavior.createDefault()): Promise<void> {
     const style = BotStyle.createDefault();
-    const behavior = BotBehavior.createDefault();
 
     await this.prisma.$transaction(async (tx) => {
       await tx.bot.create({ data: PrismaBotMapper.toPrisma(bot) });

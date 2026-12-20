@@ -65,10 +65,13 @@ import { UploadBotFileUseCase } from '@/domain/application/use-cases/upload-bot-
 import { UploadBotAvatarController } from './controllers/upload-bot-avatar.controller';
 import { RemoveBotAvatarController } from './controllers/remove-bot-avatar.controller';
 import { GetPublicChatAvatarController } from './controllers/get-public-chat-avatar.controller';
-import { BotStyleController } from './controllers/bot-style.controller';
-import { BotBehaviorController } from './controllers/bot-behavior.controller';
-import { BotColorPaletteController } from './controllers/bot-color-palette.controller';
-import { BotSettingsController } from './controllers/bot-settings.controller';
+import { GetBotStyleController } from './controllers/get-bot-style.controller';
+import { EditBotStyleController } from './controllers/edit-bot-style.controller';
+import { GetBotBehaviorController } from './controllers/get-bot-behavior.controller';
+import { EditBotBehaviorController } from './controllers/edit-bot-behavior.controller';
+import { GetBotColorPaletteController } from './controllers/get-bot-color-palette.controller';
+import { EditBotColorPaletteController } from './controllers/edit-bot-color-palette.controller';
+import { EditBotSettingsController } from './controllers/edit-bot-settings.controller';
 import { UploadBotAvatarUseCase } from '@/domain/application/use-cases/upload-bot-avatar';
 import { RemoveBotAvatarUseCase } from '@/domain/application/use-cases/remove-bot-avatar';
 import { UploadUserAvatarUseCase } from '@/domain/application/use-cases/upload-user-avatar';
@@ -129,10 +132,13 @@ import { EditBotSettingsUseCase } from '@/domain/application/use-cases/edit-bot-
     GetPublicUserAvatarController,
     UploadOrganizationLogoController,
     GetPublicOrganizationLogoController,
-    BotStyleController,
-    BotBehaviorController,
-    BotColorPaletteController,
-    BotSettingsController,
+    GetBotStyleController,
+    EditBotStyleController,
+    GetBotBehaviorController,
+    EditBotBehaviorController,
+    GetBotColorPaletteController,
+    EditBotColorPaletteController,
+    EditBotSettingsController,
   ],
   providers: [
     UploadBotFileUseCase,

@@ -41,10 +41,13 @@ export class InMemoryBotRepository implements BotRepository {
     });
   }
 
-  async create(bot: Bot): Promise<void> {
+  async create(
+    bot: Bot,
+    behavior = BotBehavior.createDefault(),
+  ): Promise<void> {
     this.items.push(bot);
     this.styles.set(bot.id.toString(), BotStyle.createDefault());
-    this.behaviors.set(bot.id.toString(), BotBehavior.createDefault());
+    this.behaviors.set(bot.id.toString(), behavior);
   }
 
   async update(bot: Bot): Promise<void> {

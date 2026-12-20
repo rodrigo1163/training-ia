@@ -44,10 +44,8 @@ export class CreateBotUseCase {
       return left(new BotAlreadyExistsError());
     }
 
-    await this.bots.create(bot);
-
-    await this.bots.updateBehavior(
-      bot.id.toString(),
+    await this.bots.create(
+      bot,
       BotBehavior.create({
         personality: personality ?? 'NEUTRAL',
         language: language?.trim() || 'pt-BR',

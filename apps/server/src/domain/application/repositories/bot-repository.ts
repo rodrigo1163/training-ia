@@ -26,7 +26,7 @@ function createDefaultBotDetails(bot: Bot): BotDetails {
 }
 
 export abstract class BotRepository {
-  abstract create(bot: Bot): Promise<void>;
+  abstract create(bot: Bot, behavior?: BotBehavior): Promise<void>;
   abstract update(bot: Bot): Promise<void>;
   abstract findManyByOrgId(orgId: string): Promise<Bot[]>;
   abstract findById(id: string): Promise<Bot | null>;
@@ -49,8 +49,8 @@ export abstract class BotRepository {
     const bot = await this.findBySlugAndOrgId(slug, orgId);
     return bot ? createDefaultBotDetails(bot) : null;
   }
-  async updateStyle(_botId: string, _style: BotStyle): Promise<void> {}
-  async updateBehavior(_botId: string, _behavior: BotBehavior): Promise<void> {}
+  abstract updateStyle(botId: string, style: BotStyle): Promise<void>;
+  abstract updateBehavior(botId: string, behavior: BotBehavior): Promise<void>;
   abstract delete(bot: Bot): Promise<void>;
 
 }
