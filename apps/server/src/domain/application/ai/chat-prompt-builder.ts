@@ -1,9 +1,9 @@
-import type { Bot } from '@/domain/enterprise/entities/bot';
+import type { BotDetails } from '@/domain/enterprise/entities/value-objects/bot-details';
 import type { ChatMessage } from '@/domain/enterprise/entities/chat-message';
 import type { KnowledgeChunk } from './knowledge-retriever';
 import type { ChatPromptMessage } from './chat-model';
 
-const personalityInstructions: Record<Bot['personality'], string> = {
+const personalityInstructions: Record<BotDetails['personality'], string> = {
   NEUTRAL: 'Use a neutral and clear tone.',
   PROFESSIONAL: 'Use a professional and objective tone.',
   FRIENDLY: 'Use a friendly and welcoming tone.',
@@ -16,7 +16,7 @@ const personalityInstructions: Record<Bot['personality'], string> = {
 };
 
 export function buildChatPrompt(input: {
-  bot: Bot;
+  bot: BotDetails;
   history: ChatMessage[];
   knowledge: KnowledgeChunk[];
   currentQuestion: string;

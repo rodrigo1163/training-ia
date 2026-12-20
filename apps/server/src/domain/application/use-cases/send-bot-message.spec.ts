@@ -14,6 +14,9 @@ import {
 import { KnowledgeChunk as KnowledgeChunkValueObject } from '../../enterprise/entities/value-objects/knowledge-chunk';
 import { AllowedOriginsList } from '../../enterprise/entities/value-objects/allowed-origins-list';
 import { Bot } from '../../enterprise/entities/bot';
+import { BotDetails } from '../../enterprise/entities/value-objects/bot-details';
+import { BotBehavior } from '../../enterprise/entities/value-objects/bot-behavior';
+import { BotStyle } from '../../enterprise/entities/value-objects/bot-style';
 import { BotDeployment } from '../../enterprise/entities/bot-deployment';
 import { ChatConversation } from '../../enterprise/entities/chat-conversation';
 import { ChatMessage } from '../../enterprise/entities/chat-message';
@@ -50,14 +53,13 @@ const conversationId = new UniqueEntityId('conversation-1');
 const origin = 'https://example.com';
 
 function makeBot(documentCount = 0) {
-  return Bot.create(
-    {
+  return {
+    bot: Bot.create({
       orgId: new UniqueEntityId('organization-1'),
       name: 'Support bot',
-      documentCount,
-    },
-    botId,
-  );
+    }, botId),
+    documentCount,
+  };
 }
 
 function makeDeployment(status: 'ACTIVE' | 'INACTIVE' = 'ACTIVE') {
@@ -115,23 +117,112 @@ class FakeBotDeploymentRepository implements BotDeploymentRepository {
 }
 
 class FakeBotRepository implements BotRepository {
-  bot: Bot | null = null;
+  private fixture: ReturnType<typeof makeBot> | null = null;
+  details: BotDetails | null = null;
+
+  get bot(): Bot | null {
+    return this.fixture?.bot ?? null;
+  }
+
+  set bot(value: ReturnType<typeof makeBot> | Bot | null) {
+    if (value === null) {
+      this.fixture = null;
+    } else if (value instanceof Bot) {
+      this.fixture = { bot: value, documentCount: 0 };
+    } else {
+      this.fixture = value;
+    }
+    const bot = this.fixture?.bot;
+    if (!bot) {
+      this.details = null;
+      return;
+    }
+    this.details = BotDetails.create({
+      botId: bot.id,
+      orgId: bot.orgId,
+      name: bot.name,
+      description: bot.description,
+      avatarUrl: bot.avatarUrl,
+      avatarStorageKey: bot.avatarStorageKey,
+      maxMessagesPerDay: bot.maxMessagesPerDay,
+      maxUserMessagesPerConversation: bot.maxUserMessagesPerConversation,
+      behavior: BotBehavior.createDefault(),
+      style: BotStyle.createDefault(),
+      slug: bot.slug,
+      documentCount: this.fixture?.documentCount ?? 0,
+      createdAt: bot.createdAt,
+      updatedAt: bot.updatedAt,
+    });
+  }
+
+  setConfig(patch: {
+    initialMessage?: string;
+    model?: string;
+    temperature?: number;
+    maxTokens?: number;
+  }) {
+    if (!this.details) return null;
+    const style = BotStyle.create({
+      ...this.details.style.toContract(),
+      inputPlaceholder: this.details.style.inputPlaceholder,
+      submitButtonText: this.details.style.submitButtonText,
+      showMessageTimestamps: this.details.style.showMessageTimestamps,
+      starterQuestions: this.details.style.starterQuestions,
+      initialMessage: patch.initialMessage ?? this.details.style.initialMessage,
+      headerStatusText: this.details.style.headerStatusText,
+    });
+    const behavior = BotBehavior.create({
+      personality: this.details.behavior.personality,
+      language: this.details.behavior.language,
+      systemMessage: this.details.behavior.systemMessage,
+      generateStarterQuestionsAfterResponse: this.details.behavior.generateStarterQuestionsAfterResponse,
+      model: patch.model ?? this.details.behavior.model,
+      temperature: patch.temperature ?? this.details.behavior.temperature,
+      maxTokens: patch.maxTokens ?? this.details.behavior.maxTokens,
+    });
+    this.details = BotDetails.create({
+      botId: this.details.botId,
+      orgId: this.details.orgId,
+      name: this.details.name,
+      description: this.details.description,
+      avatarUrl: this.details.avatarUrl,
+      avatarStorageKey: this.details.avatarStorageKey,
+      maxMessagesPerDay: this.details.maxMessagesPerDay,
+      maxUserMessagesPerConversation: this.details.maxUserMessagesPerConversation,
+      behavior,
+      style,
+      slug: this.details.slug,
+      documentCount: this.details.documentCount,
+      createdAt: this.details.createdAt,
+      updatedAt: this.details.updatedAt,
+    });
+    return null;
+  }
 
   async create() {}
 
   async update() {}
 
-  async findManyByOrgId() {
+  async findManyByOrgId(_orgId: string): Promise<Bot[]> {
     return this.bot ? [this.bot] : [];
   }
 
-  async findById() {
+  async findById(_id: string): Promise<Bot | null> {
     return this.bot;
   }
 
-  async findBySlugAndOrgId() {
+  async findBySlugAndOrgId(_slug: string, _orgId: string): Promise<Bot | null> {
     return this.bot;
   }
+
+  async findDetailsByBotSlugAndOrgId() {
+    return this.details;
+  }
+
+  async findDetailsById() { return this.details; }
+  async findManyDetailsByOrgId() { return this.details ? [this.details] : []; }
+  async updateStyle() {}
+  async updateBehavior() {}
 
   async delete() {}
 }
@@ -620,8 +711,7 @@ describe('Send bot message', () => {
   });
 
   it('persists the initial assistant message and includes it in the first prompt', async () => {
-    const bot = bots.bot!;
-    const configError = bot.updateChatConfig({
+    const configError = bots.setConfig({
       initialMessage: 'Bem-vindo ao suporte!',
     });
     expect(configError).toBeNull();
@@ -796,8 +886,7 @@ describe('Send bot message', () => {
   });
 
   it('passes the bot generation configuration to the model factory', async () => {
-    const bot = bots.bot!;
-    const configError = bot.updateChatConfig({
+    const configError = bots.setConfig({
       model: 'anthropic/claude-haiku-5.5',
       temperature: 0.4,
       maxTokens: 800,
@@ -814,8 +903,7 @@ describe('Send bot message', () => {
   });
 
   it('falls back to the default model when the selected model is unavailable before streaming', async () => {
-    const bot = bots.bot!;
-    const configError = bot.updateChatConfig({
+    const configError = bots.setConfig({
       model: 'anthropic/claude-haiku-5.5',
     });
     expect(configError).toBeNull();
@@ -855,8 +943,7 @@ describe('Send bot message', () => {
   });
 
   it('does not fall back for a non-temporary model error', async () => {
-    const bot = bots.bot!;
-    const configError = bot.updateChatConfig({
+    const configError = bots.setConfig({
       model: 'anthropic/claude-haiku-5.5',
     });
     expect(configError).toBeNull();
@@ -878,8 +965,7 @@ describe('Send bot message', () => {
   });
 
   it('does not fall back after the selected model emitted a delta', async () => {
-    const bot = bots.bot!;
-    const configError = bot.updateChatConfig({
+    const configError = bots.setConfig({
       model: 'anthropic/claude-haiku-5.5',
     });
     expect(configError).toBeNull();

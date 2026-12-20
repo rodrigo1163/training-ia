@@ -99,54 +99,99 @@ enum BotPersonality {
 }
 
 model Bot {
-  id                                    String                        @id
-  organizationId                        String
-  name                                  String
-  description                           String?                       @db.Text
-  personality                           BotPersonality                @default(NEUTRAL)
-  language                              String                        @default("pt-BR")
-  systemMessage                         String?                       @db.Text
-  avatarUrl                             String?                       @db.Text
-  avatarStorageKey                      String?                       @db.Text
-  inputPlaceholder                      String?
-  submitButtonText                      String?
-  showMessageTimestamps                 Boolean                       @default(false)
-  starterQuestions                      String[]                      @default([])
-  generateStarterQuestionsAfterResponse Boolean                       @default(false)
-  initialMessage                        String?                       @db.Text
-  headerStatusText                      String?
-  style                                 Json                          @default("{}")
-  chatBackgroundColor                   String?
-  headerFooterBackgroundColor           String?
-  footerBackgroundColor                 String?
-  inputBackgroundColor                  String?
-  inputTextColor                        String?
-  starterQuestionsTextColor             String?
-  assistantMessageBackgroundColor       String?
-  userMessageBackgroundColor            String?
-  chatWidth                             Int?
-  chatHeight                            Int?
-  chatRadius                            Int?
-  messageRadius                         Int?
-  chatShadow                            String?
-  floatingPosition                      String?
-  model                                 String?
-  temperature                           Float?
-  maxTokens                             Int?
-  maxMessagesPerDay                     Int?
-  maxUserMessagesPerConversation        Int?
-  slug                                  String
-  createdAt                             DateTime                      @default(now())
-  updatedAt                             DateTime                      @updatedAt
-  organization                          Organization                  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
-  documents                             Document[]
-  deployment                            BotDeployment?
-  dailyChatUsage                        ChatDailyUsage[]
-  generatedStarterQuestions             BotGeneratedStarterQuestion[]
+  id                             String                         @id
+  organizationId                 String
+  name                           String
+  description                    String?                        @db.Text
+  avatarUrl                      String?                        @db.Text
+  avatarStorageKey               String?                        @db.Text
+  maxMessagesPerDay              Int?
+  maxUserMessagesPerConversation Int?
+  slug                           String
+  createdAt                      DateTime                       @default(now())
+  updatedAt                      DateTime                       @updatedAt
+  organization                   Organization                   @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  style                          BotStyle?
+  behavior                       BotBehavior?
+  documents                      Document[]
+  deployment                     BotDeployment?
+  dailyChatUsage                 ChatDailyUsage[]
+  generatedStarterQuestions      BotGeneratedStarterQuestion[]
 
   @@unique([organizationId, slug])
   @@index([organizationId])
   @@map("bot")
+}
+
+model BotStyle {
+  botId                 String   @id
+  inputPlaceholder      String?
+  submitButtonText      String?
+  showMessageTimestamps Boolean  @default(false)
+  starterQuestions      String[] @default([])
+  initialMessage        String?  @db.Text
+  headerStatusText      String?
+  launcherSize          Int?
+  launcherIcon          String?
+  chatBorderWidth       Int?
+  chatFontFamily        String?
+  chatMessageFontSize   String?
+  chatWidth             Int?
+  chatHeight            Int?
+  chatRadius            Int?
+  messageRadius         Int?
+  chatShadow            String?
+  floatingPosition      String?
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+  bot                   Bot      @relation(fields: [botId], references: [id], onDelete: Cascade)
+  palettes              BotColorPalette[]
+
+  @@map("bot_style")
+}
+
+model BotBehavior {
+  botId                                 String         @id
+  personality                           BotPersonality @default(NEUTRAL)
+  language                              String         @default("pt-BR")
+  systemMessage                         String?        @db.Text
+  generateStarterQuestionsAfterResponse Boolean        @default(false)
+  model                                 String?
+  temperature                           Float?
+  maxTokens                             Int?
+  createdAt                             DateTime       @default(now())
+  updatedAt                             DateTime       @updatedAt
+  bot                                   Bot            @relation(fields: [botId], references: [id], onDelete: Cascade)
+
+  @@map("bot_behavior")
+}
+
+enum BotTheme {
+  LIGHT
+  DARK
+}
+
+model BotColorPalette {
+  botId                           String
+  theme                           BotTheme
+  chatBackgroundColor             String?
+  headerFooterBackgroundColor     String?
+  footerBackgroundColor           String?
+  inputBackgroundColor            String?
+  inputTextColor                  String?
+  starterQuestionsTextColor       String?
+  assistantMessageBackgroundColor String?
+  assistantMessageTextColor       String?
+  userMessageBackgroundColor      String?
+  userMessageTextColor            String?
+  launcherBackgroundColor         String?
+  chatBorderColor                 String?
+  createdAt                       DateTime @default(now())
+  updatedAt                       DateTime @updatedAt
+  style                           BotStyle @relation(fields: [botId], references: [botId], onDelete: Cascade)
+
+  @@id([botId, theme])
+  @@map("bot_color_palette")
 }
 
 enum BotDeploymentStatus {

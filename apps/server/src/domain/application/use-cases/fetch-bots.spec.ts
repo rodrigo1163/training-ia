@@ -31,7 +31,6 @@ describe('Fetch bots', () => {
         {
           orgId: new UniqueEntityId('organization-1'),
           name: 'Alpha',
-          documentCount: 2,
         },
         new UniqueEntityId('1'),
       ),

@@ -4,7 +4,6 @@ import { Test } from '@nestjs/testing';
 import { AppModule } from '@/infra/app.module';
 import { DatabaseModule } from '@/infra/database/database.module';
 import { PrismaService } from '@/infra/database/prisma/prisma.service';
-import { createDefaultChatConfig } from '@/domain/enterprise/entities/value-objects/chat-config';
 import { ChatRepository } from '@/domain/application/repositories/chat-repository';
 import {
   ChatConversationMessageLimitReachedError,
@@ -67,11 +66,8 @@ describe('PrismaChatRepository (E2E)', () => {
     });
     const bot = await botFactory.makePrismaBot({
       orgId: organization.id,
-      chatConfig: {
-        ...createDefaultChatConfig().toObject(),
-        maxMessagesPerDay: input.dailyLimit,
-        maxUserMessagesPerConversation: input.conversationLimit,
-      },
+      maxMessagesPerDay: input.dailyLimit,
+      maxUserMessagesPerConversation: input.conversationLimit,
     });
     const deploymentKey = `chat-repository-${randomUUID()}`;
     const deploymentId = randomUUID();

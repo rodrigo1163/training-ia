@@ -8,6 +8,7 @@ import type {
 export type { BotStyle, ChatColorPalette, ChatLimitErrorCode, ChatTheme };
 
 export interface ChatConfig {
+  avatarUrl: string | null;
   inputPlaceholder: string | null;
   submitButtonText: string | null;
   showMessageTimestamps: boolean;

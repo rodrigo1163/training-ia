@@ -88,7 +88,6 @@ const defaultStyle: ResolvedBotStyle = {
     light: defaultLightColorPalette,
     dark: defaultDarkColorPalette,
   },
-  avatarUrl: null,
   launcherSize: 56,
   launcherIcon: "chat",
   chatBorderWidth: 0,
@@ -103,6 +102,7 @@ const defaultStyle: ResolvedBotStyle = {
 };
 
 export const defaultChatConfig: ResolvedChatConfig = {
+  avatarUrl: null,
   inputPlaceholder: "Digite sua mensagem...",
   submitButtonText: "Enviar",
   showMessageTimestamps: false,
@@ -136,7 +136,6 @@ function resolveStyle(style?: BotStyle | null): ResolvedBotStyle {
       light: resolveColorPalette("light", style),
       dark: resolveColorPalette("dark", style),
     },
-    avatarUrl: style?.avatarUrl ?? defaultStyle.avatarUrl,
     launcherSize: style?.launcherSize ?? defaultStyle.launcherSize,
     launcherIcon: style?.launcherIcon ?? defaultStyle.launcherIcon,
     chatBorderWidth: style?.chatBorderWidth ?? defaultStyle.chatBorderWidth,
@@ -157,6 +156,7 @@ export function resolveChatConfig(
   config?: Partial<ChatConfig> | null,
 ): ResolvedChatConfig {
   return {
+    avatarUrl: config?.avatarUrl ?? defaultChatConfig.avatarUrl,
     inputPlaceholder:
       config?.inputPlaceholder ?? defaultChatConfig.inputPlaceholder,
     submitButtonText:

@@ -28,7 +28,11 @@ describe('Create bot', () => {
     expect(bots.items[0].orgId.toString()).toBe('organization-1');
     expect(bots.items[0].name).toBe('Suporte agil');
     expect(bots.items[0].slug.value).toBe('suporte-agil');
-    expect(bots.items[0].documentCount).toBe(0);
+    const details = await bots.findDetailsByBotSlugAndOrgId(
+      'suporte-agil',
+      'organization-1',
+    );
+    expect(details?.documentCount).toBe(0);
   });
 
   it('creates a bot with its AI configuration', async () => {
@@ -43,9 +47,13 @@ describe('Create bot', () => {
 
     expect(result.isRight()).toBe(true);
     expect(bots.items[0]?.description).toBe('Ajuda clientes.');
-    expect(bots.items[0]?.personality).toBe('PROFESSIONAL');
-    expect(bots.items[0]?.language).toBe('pt-BR');
-    expect(bots.items[0]?.systemMessage).toBe('Responda de forma clara.');
+    const details = await bots.findDetailsByBotSlugAndOrgId(
+      'support-bot',
+      'organization-1',
+    );
+    expect(details?.personality).toBe('PROFESSIONAL');
+    expect(details?.language).toBe('pt-BR');
+    expect(details?.systemMessage).toBe('Responda de forma clara.');
   });
 
   it('rejects another name that normalizes to the same slug', async () => {

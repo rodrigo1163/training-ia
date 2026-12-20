@@ -2,63 +2,46 @@ import { Entity } from '@/core/entities/entity';
 import { UniqueEntityId } from '@/core/entities/unique-entity-id';
 import type { Optional } from '@/core/types/optional';
 import { Slug } from './value-objects/slug';
-import type { BotStyle as BotStyleContract } from '@training-ia/contracts';
-import {
-  ChatConfig,
-  createDefaultChatConfig,
-  normalizeChatConfigPatch,
-  type ChatConfigProps,
-  type ChatConfigPatch,
-} from './value-objects/chat-config';
-import { BotStyle, type InvalidBotStyleError } from './value-objects/bot-style';
 
-export type BotChatConfigPatch = ChatConfigPatch & { style?: BotStyleContract };
+export { botPersonalities } from './value-objects/bot-behavior';
+export type { BotPersonality } from './value-objects/bot-behavior';
 
-type BotOptionalProps =
-  | 'description'
-  | 'personality'
-  | 'language'
-  | 'systemMessage'
-  | 'chatConfig'
-  | 'style'
-  | 'slug'
-  | 'documentCount'
-  | 'createdAt'
-  | 'updatedAt';
+export const MAX_BOT_MESSAGE_LIMIT = 1_000_000;
 
-export const botPersonalities = [
-  'NEUTRAL',
-  'PROFESSIONAL',
-  'FRIENDLY',
-  'CONCISE',
-  'DETAILED',
-  'EMPATHETIC',
-  'PLAYFUL',
-  'TECHNICAL',
-  'EDUCATIONAL',
-] as const;
+export class InvalidBotSettingsError extends Error {
+  constructor(message: string) {
+    super(message);
+  }
+}
 
-export type BotPersonality = (typeof botPersonalities)[number];
+export function isAvatarStorageKey(value: string): boolean {
+  return /^chat-avatars\/[A-Za-z0-9_-]+\/[A-Za-z0-9_-]+\.(?:png|jpe?g|webp)$/.test(value);
+}
 
 export interface BotProps {
   orgId: UniqueEntityId;
   name: string;
   description: string | null;
-  personality: BotPersonality;
-  language: string;
-  systemMessage: string | null;
-  chatConfig: ChatConfig;
-  style: BotStyle;
+  avatarUrl: string | null;
+  avatarStorageKey: string | null;
+  maxMessagesPerDay: number | null;
+  maxUserMessagesPerConversation: number | null;
   slug: Slug;
-  documentCount: number;
   createdAt: Date;
   updatedAt: Date;
 }
 
-export type BotCreateProps =
-  Optional<Omit<BotProps, 'chatConfig'>, Exclude<BotOptionalProps, 'chatConfig'>> & {
-    chatConfig?: ChatConfig | ChatConfigProps;
-  };
+export type BotCreateProps = Optional<
+  BotProps,
+  | 'description'
+  | 'avatarUrl'
+  | 'avatarStorageKey'
+  | 'maxMessagesPerDay'
+  | 'maxUserMessagesPerConversation'
+  | 'slug'
+  | 'createdAt'
+  | 'updatedAt'
+>;
 
 export class Bot extends Entity<BotProps> {
   get orgId() {
@@ -73,32 +56,24 @@ export class Bot extends Entity<BotProps> {
     return this.props.description;
   }
 
-  get personality() {
-    return this.props.personality;
+  get avatarUrl() {
+    return this.props.avatarUrl;
   }
 
-  get language() {
-    return this.props.language;
+  get avatarStorageKey() {
+    return this.props.avatarStorageKey;
   }
 
-  get systemMessage() {
-    return this.props.systemMessage;
+  get maxMessagesPerDay() {
+    return this.props.maxMessagesPerDay;
   }
 
-  get chatConfig() {
-    return this.props.chatConfig;
-  }
-
-  get style() {
-    return this.props.style;
+  get maxUserMessagesPerConversation() {
+    return this.props.maxUserMessagesPerConversation;
   }
 
   get slug() {
     return this.props.slug;
-  }
-
-  get documentCount() {
-    return this.props.documentCount;
   }
 
   get createdAt() {
@@ -123,38 +98,38 @@ export class Bot extends Entity<BotProps> {
     this.touch();
   }
 
-  set personality(personality: BotPersonality) {
-    this.props.personality = personality;
+  updateAvatar(avatarUrl: string | null, avatarStorageKey: string | null) {
+    this.props.avatarUrl = avatarUrl;
+    this.props.avatarStorageKey = avatarStorageKey;
     this.touch();
   }
 
-  set language(language: string) {
-    this.props.language = language;
-    this.touch();
-  }
+  updateLimits(input: {
+    maxMessagesPerDay?: number | null;
+    maxUserMessagesPerConversation?: number | null;
+  }): InvalidBotSettingsError | null {
+    for (const [field, value] of [
+      ['maxMessagesPerDay', input.maxMessagesPerDay],
+      ['maxUserMessagesPerConversation', input.maxUserMessagesPerConversation],
+    ] as const) {
+      if (
+        value !== undefined &&
+        value !== null &&
+        (!Number.isInteger(value) || value < 1 || value > MAX_BOT_MESSAGE_LIMIT)
+      ) {
+        return new InvalidBotSettingsError(
+          `${field} deve ser um número inteiro entre 1 e ${MAX_BOT_MESSAGE_LIMIT}.`,
+        );
+      }
+    }
 
-  set systemMessage(systemMessage: string | null) {
-    this.props.systemMessage = systemMessage;
-    this.touch();
-  }
-
-  updateChatConfig(patch: ChatConfigPatch) {
-    const nextChatConfig = ChatConfig.create({
-      ...this.props.chatConfig.toObject(),
-      ...normalizeChatConfigPatch(patch),
-    });
-
-    const error = nextChatConfig.error;
-    if (error) return error;
-
-    this.props.chatConfig = nextChatConfig;
-    this.touch();
-    return null;
-  }
-
-  updateStyle(style: BotStyle): InvalidBotStyleError | null {
-    if (!style.isValid()) return style.error;
-    this.props.style = style;
+    if (input.maxMessagesPerDay !== undefined) {
+      this.props.maxMessagesPerDay = input.maxMessagesPerDay;
+    }
+    if (input.maxUserMessagesPerConversation !== undefined) {
+      this.props.maxUserMessagesPerConversation =
+        input.maxUserMessagesPerConversation;
+    }
     this.touch();
     return null;
   }
@@ -163,28 +138,16 @@ export class Bot extends Entity<BotProps> {
     props: BotCreateProps,
     id?: UniqueEntityId,
   ) {
-    const chatConfig =
-      props.chatConfig instanceof ChatConfig
-        ? props.chatConfig
-        : ChatConfig.create(
-            props.chatConfig ?? createDefaultChatConfig().toObject(),
-          );
-    const chatConfigError = chatConfig.error;
-    if (chatConfigError) throw chatConfigError;
-    const style = props.style ?? BotStyle.createDefault();
-    if (!style.isValid()) throw style.error;
-
     return new Bot(
       {
         ...props,
         description: props.description ?? null,
-        personality: props.personality ?? 'NEUTRAL',
-        language: props.language ?? 'pt-BR',
-        systemMessage: props.systemMessage ?? null,
-        chatConfig,
-        style,
+        avatarUrl: props.avatarUrl ?? null,
+        avatarStorageKey: props.avatarStorageKey ?? null,
+        maxMessagesPerDay: props.maxMessagesPerDay ?? null,
+        maxUserMessagesPerConversation:
+          props.maxUserMessagesPerConversation ?? null,
         slug: props.slug ?? Slug.create(props.name),
-        documentCount: props.documentCount ?? 0,
         createdAt: props.createdAt ?? new Date(),
         updatedAt: props.updatedAt ?? new Date(),
       },

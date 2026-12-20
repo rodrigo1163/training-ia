@@ -5,7 +5,6 @@ import type { UniqueEntityId } from '@/core/entities/unique-entity-id';
 import { ResourceNotFoundError } from '@/core/errors/errors/resource-not-found-error';
 import { BotRepository } from '../repositories/bot-repository';
 import { Uploader } from '../storage/uploader';
-import { BotStyle } from '../../enterprise/entities/value-objects/bot-style';
 import {
   InvalidAvatarFileError,
   MAX_AVATAR_FILE_SIZE,
@@ -73,26 +72,8 @@ export class UploadBotAvatarUseCase {
       body,
     });
 
-    const previousStorageKey = bot.chatConfig.avatarStorageKey;
-    const configError = bot.updateChatConfig({
-      avatarUrl: this.uploader.publicUrl({ key: storageKey }),
-      avatarStorageKey: storageKey,
-    });
-
-    if (configError) {
-      await this.uploader.deleteObject({ key: storageKey });
-      return left(configError);
-    }
-
-    const nextStyle = BotStyle.create({
-      ...bot.style.toContract(),
-      avatarUrl: this.uploader.publicUrl({ key: storageKey }),
-    });
-    if (!nextStyle.isValid()) {
-      await this.uploader.deleteObject({ key: storageKey });
-      throw nextStyle.error;
-    }
-    bot.updateStyle(nextStyle);
+    const previousStorageKey = bot.avatarStorageKey;
+    bot.updateAvatar(this.uploader.publicUrl({ key: storageKey }), storageKey);
 
     await this.bots.update(bot);
 

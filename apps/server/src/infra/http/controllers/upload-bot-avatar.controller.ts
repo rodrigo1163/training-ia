@@ -71,6 +71,6 @@ export class UploadBotAvatarController {
       }
     }
 
-    return { avatarUrl: result.value.bot.style.avatarUrl };
+    return { avatarUrl: result.value.bot.avatarUrl };
   }
 }

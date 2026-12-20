@@ -12,6 +12,9 @@ import {
   type KnowledgeChunk,
 } from '../ai/knowledge-retriever';
 import { Bot } from '../../enterprise/entities/bot';
+import { BotDetails } from '../../enterprise/entities/value-objects/bot-details';
+import { BotBehavior } from '../../enterprise/entities/value-objects/bot-behavior';
+import { BotStyle } from '../../enterprise/entities/value-objects/bot-style';
 import { BotDeployment } from '../../enterprise/entities/bot-deployment';
 import { ChatConversation } from '../../enterprise/entities/chat-conversation';
 import { ChatMessage } from '../../enterprise/entities/chat-message';
@@ -52,19 +55,47 @@ const currentMessageId = new UniqueEntityId('message-1');
 const origin = 'https://example.com';
 
 function makeBot(documentCount = 1) {
-  const bot = Bot.create(
-    {
-      orgId: new UniqueEntityId('organization-1'),
-      name: 'Support bot',
-      documentCount,
-    },
-    botId,
-  );
-  bot.updateChatConfig({
+  return { bot: Bot.create({
+    orgId: new UniqueEntityId('organization-1'),
+    name: 'Support bot',
+  }, botId), documentCount };
+}
+
+function makeDetails(input: ReturnType<typeof makeBot>) {
+  const style = BotStyle.create({
+    ...BotStyle.createDefault().toContract(),
+    inputPlaceholder: null,
+    submitButtonText: null,
+    showMessageTimestamps: false,
     starterQuestions: ['Como funciona?', 'O que posso fazer?'],
-    generateStarterQuestionsAfterResponse: true,
+    initialMessage: null,
+    headerStatusText: null,
   });
-  return bot;
+  const behavior = BotBehavior.create({
+    personality: 'NEUTRAL',
+    language: 'pt-BR',
+    systemMessage: null,
+    generateStarterQuestionsAfterResponse: true,
+    model: null,
+    temperature: null,
+    maxTokens: null,
+  });
+  return BotDetails.create({
+    botId: input.bot.id,
+    orgId: input.bot.orgId,
+    name: input.bot.name,
+    description: input.bot.description,
+    avatarUrl: input.bot.avatarUrl,
+    avatarStorageKey: input.bot.avatarStorageKey,
+    maxMessagesPerDay: input.bot.maxMessagesPerDay,
+    maxUserMessagesPerConversation: input.bot.maxUserMessagesPerConversation,
+    behavior,
+    style,
+    slug: input.bot.slug,
+    documentCount: input.documentCount,
+    createdAt: input.bot.createdAt,
+    updatedAt: input.bot.updatedAt,
+  });
 }
 
 function makeMessage(input: {
@@ -104,7 +135,9 @@ class FakeDeploymentRepository implements BotDeploymentRepository {
 }
 
 class FakeBotRepository implements BotRepository {
-  bot: Bot | null = makeBot();
+  private readonly fixture = makeBot();
+  bot: Bot | null = this.fixture.bot;
+  details: BotDetails | null = makeDetails(this.fixture);
 
   async create() {}
   async update() {}
@@ -117,6 +150,13 @@ class FakeBotRepository implements BotRepository {
   async findBySlugAndOrgId() {
     return this.bot;
   }
+  async findDetailsByBotSlugAndOrgId() {
+    return this.details;
+  }
+  async findDetailsById() { return this.details; }
+  async findManyDetailsByOrgId() { return this.details ? [this.details] : []; }
+  async updateStyle() {}
+  async updateBehavior() {}
   async delete() {}
 }
 

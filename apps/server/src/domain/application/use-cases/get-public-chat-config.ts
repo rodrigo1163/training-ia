@@ -3,14 +3,14 @@ import { Either, left, right } from '@/core/either';
 import { BotRepository } from '../repositories/bot-repository';
 import { BotDeploymentRepository } from '../repositories/bot-deployment-repository';
 import { PublicChatNotFoundError } from './errors/public-chat-errors';
-import type { Bot } from '../../enterprise/entities/bot';
+import type { BotDetails } from '../../enterprise/entities/value-objects/bot-details';
 import { ChatRepository } from '../repositories/chat-repository';
 import { GeneratedStarterQuestionRepository } from '../repositories/generated-starter-question-repository';
 import { selectStarterQuestions } from './select-starter-questions';
 
 type GetPublicChatConfigUseCaseResponse = Either<
   PublicChatNotFoundError,
-  { bot: Bot; starterQuestions: string[] }
+  { bot: BotDetails; starterQuestions: string[] }
 >;
 
 @Injectable()
@@ -35,7 +35,7 @@ export class GetPublicChatConfigUseCase {
       return left(new PublicChatNotFoundError());
     }
 
-    const bot = await this.bots.findById(deployment.botId.toString());
+    const bot = await this.bots.findDetailsById(deployment.botId.toString());
 
     if (!bot) return left(new PublicChatNotFoundError());
 
@@ -57,7 +57,7 @@ export class GetPublicChatConfigUseCase {
     return right({
       bot,
       starterQuestions: selectStarterQuestions({
-        configuredQuestions: bot.chatConfig.starterQuestions,
+        configuredQuestions: bot.style.starterQuestions,
         generatedQuestions,
       }),
     });

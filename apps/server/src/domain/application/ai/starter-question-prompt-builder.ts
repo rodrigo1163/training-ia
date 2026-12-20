@@ -1,10 +1,10 @@
-import type { Bot } from '@/domain/enterprise/entities/bot';
+import type { BotDetails } from '@/domain/enterprise/entities/value-objects/bot-details';
 import type { ChatMessage } from '@/domain/enterprise/entities/chat-message';
 import type { ChatPromptMessage } from './chat-model';
 import type { KnowledgeChunk } from './knowledge-retriever';
 
 export function buildStarterQuestionPrompt(input: {
-  bot: Bot;
+  bot: BotDetails;
   clickedQuestion: string;
   history: ChatMessage[];
   knowledge: KnowledgeChunk[];

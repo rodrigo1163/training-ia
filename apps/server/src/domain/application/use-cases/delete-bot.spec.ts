@@ -44,7 +44,6 @@ describe('Delete bot', () => {
         {
           orgId: new UniqueEntityId('organization-1'),
           name: 'Bot',
-          documentCount: 1,
         },
         new UniqueEntityId('1'),
       ),

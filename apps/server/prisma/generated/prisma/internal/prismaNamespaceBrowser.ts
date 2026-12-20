@@ -57,6 +57,9 @@ export const ModelName = {
   Verification: 'Verification',
   Organization: 'Organization',
   Bot: 'Bot',
+  BotStyle: 'BotStyle',
+  BotBehavior: 'BotBehavior',
+  BotColorPalette: 'BotColorPalette',
   BotDeployment: 'BotDeployment',
   BotDeploymentAllowedOrigin: 'BotDeploymentAllowedOrigin',
   ChatConversation: 'ChatConversation',
@@ -165,36 +168,8 @@ export const BotScalarFieldEnum = {
   organizationId: 'organizationId',
   name: 'name',
   description: 'description',
-  personality: 'personality',
-  language: 'language',
-  systemMessage: 'systemMessage',
   avatarUrl: 'avatarUrl',
   avatarStorageKey: 'avatarStorageKey',
-  inputPlaceholder: 'inputPlaceholder',
-  submitButtonText: 'submitButtonText',
-  showMessageTimestamps: 'showMessageTimestamps',
-  starterQuestions: 'starterQuestions',
-  generateStarterQuestionsAfterResponse: 'generateStarterQuestionsAfterResponse',
-  initialMessage: 'initialMessage',
-  headerStatusText: 'headerStatusText',
-  style: 'style',
-  chatBackgroundColor: 'chatBackgroundColor',
-  headerFooterBackgroundColor: 'headerFooterBackgroundColor',
-  footerBackgroundColor: 'footerBackgroundColor',
-  inputBackgroundColor: 'inputBackgroundColor',
-  inputTextColor: 'inputTextColor',
-  starterQuestionsTextColor: 'starterQuestionsTextColor',
-  assistantMessageBackgroundColor: 'assistantMessageBackgroundColor',
-  userMessageBackgroundColor: 'userMessageBackgroundColor',
-  chatWidth: 'chatWidth',
-  chatHeight: 'chatHeight',
-  chatRadius: 'chatRadius',
-  messageRadius: 'messageRadius',
-  chatShadow: 'chatShadow',
-  floatingPosition: 'floatingPosition',
-  model: 'model',
-  temperature: 'temperature',
-  maxTokens: 'maxTokens',
   maxMessagesPerDay: 'maxMessagesPerDay',
   maxUserMessagesPerConversation: 'maxUserMessagesPerConversation',
   slug: 'slug',
@@ -203,6 +178,70 @@ export const BotScalarFieldEnum = {
 } as const
 
 export type BotScalarFieldEnum = (typeof BotScalarFieldEnum)[keyof typeof BotScalarFieldEnum]
+
+
+export const BotStyleScalarFieldEnum = {
+  botId: 'botId',
+  inputPlaceholder: 'inputPlaceholder',
+  submitButtonText: 'submitButtonText',
+  showMessageTimestamps: 'showMessageTimestamps',
+  starterQuestions: 'starterQuestions',
+  initialMessage: 'initialMessage',
+  headerStatusText: 'headerStatusText',
+  launcherSize: 'launcherSize',
+  launcherIcon: 'launcherIcon',
+  chatBorderWidth: 'chatBorderWidth',
+  chatFontFamily: 'chatFontFamily',
+  chatMessageFontSize: 'chatMessageFontSize',
+  chatWidth: 'chatWidth',
+  chatHeight: 'chatHeight',
+  chatRadius: 'chatRadius',
+  messageRadius: 'messageRadius',
+  chatShadow: 'chatShadow',
+  floatingPosition: 'floatingPosition',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type BotStyleScalarFieldEnum = (typeof BotStyleScalarFieldEnum)[keyof typeof BotStyleScalarFieldEnum]
+
+
+export const BotBehaviorScalarFieldEnum = {
+  botId: 'botId',
+  personality: 'personality',
+  language: 'language',
+  systemMessage: 'systemMessage',
+  generateStarterQuestionsAfterResponse: 'generateStarterQuestionsAfterResponse',
+  model: 'model',
+  temperature: 'temperature',
+  maxTokens: 'maxTokens',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type BotBehaviorScalarFieldEnum = (typeof BotBehaviorScalarFieldEnum)[keyof typeof BotBehaviorScalarFieldEnum]
+
+
+export const BotColorPaletteScalarFieldEnum = {
+  botId: 'botId',
+  theme: 'theme',
+  chatBackgroundColor: 'chatBackgroundColor',
+  headerFooterBackgroundColor: 'headerFooterBackgroundColor',
+  footerBackgroundColor: 'footerBackgroundColor',
+  inputBackgroundColor: 'inputBackgroundColor',
+  inputTextColor: 'inputTextColor',
+  starterQuestionsTextColor: 'starterQuestionsTextColor',
+  assistantMessageBackgroundColor: 'assistantMessageBackgroundColor',
+  assistantMessageTextColor: 'assistantMessageTextColor',
+  userMessageBackgroundColor: 'userMessageBackgroundColor',
+  userMessageTextColor: 'userMessageTextColor',
+  launcherBackgroundColor: 'launcherBackgroundColor',
+  chatBorderColor: 'chatBorderColor',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type BotColorPaletteScalarFieldEnum = (typeof BotColorPaletteScalarFieldEnum)[keyof typeof BotColorPaletteScalarFieldEnum]
 
 
 export const BotDeploymentScalarFieldEnum = {
@@ -393,13 +432,6 @@ export const SortOrder = {
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
-
-
-export const JsonNullValueInput = {
-  JsonNull: JsonNull
-} as const
-
-export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
 export const NullableJsonNullValueInput = {

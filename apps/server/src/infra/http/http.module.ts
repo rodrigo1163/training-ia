@@ -15,7 +15,6 @@ import { DeleteDataController } from './controllers/delete-data.controller';
 import { DeleteManyDataController } from './controllers/delete-many-data.controller';
 import { DocumentStatusEventsController } from './controllers/document-status-events.controller';
 import { EditBotController } from './controllers/edit-bot.controller';
-import { EditBotChatConfigController } from './controllers/edit-bot-chat-config.controller';
 import { EditBotDeploymentController } from './controllers/edit-bot-deployment.controller';
 import { EditDocumentTextController } from './controllers/edit-document-text.controller';
 import { FetchBotsController } from './controllers/fetch-bots.controller';
@@ -41,7 +40,6 @@ import { DeleteBotUseCase } from '@/domain/application/use-cases/delete-bot';
 import { DeleteDataUseCase } from '@/domain/application/use-cases/delete-data';
 import { DeleteManyDataUseCase } from '@/domain/application/use-cases/delete-many-data';
 import { EditBotUseCase } from '@/domain/application/use-cases/edit-bot';
-import { EditBotChatConfigUseCase } from '@/domain/application/use-cases/edit-bot-chat-config';
 import { EditBotDeploymentUseCase } from '@/domain/application/use-cases/edit-bot-deployment';
 import { EditDocumentTextUseCase } from '@/domain/application/use-cases/edit-document-text';
 import { FetchBotsUseCase } from '@/domain/application/use-cases/fetch-bots';
@@ -67,6 +65,10 @@ import { UploadBotFileUseCase } from '@/domain/application/use-cases/upload-bot-
 import { UploadBotAvatarController } from './controllers/upload-bot-avatar.controller';
 import { RemoveBotAvatarController } from './controllers/remove-bot-avatar.controller';
 import { GetPublicChatAvatarController } from './controllers/get-public-chat-avatar.controller';
+import { BotStyleController } from './controllers/bot-style.controller';
+import { BotBehaviorController } from './controllers/bot-behavior.controller';
+import { BotColorPaletteController } from './controllers/bot-color-palette.controller';
+import { BotSettingsController } from './controllers/bot-settings.controller';
 import { UploadBotAvatarUseCase } from '@/domain/application/use-cases/upload-bot-avatar';
 import { RemoveBotAvatarUseCase } from '@/domain/application/use-cases/remove-bot-avatar';
 import { UploadUserAvatarUseCase } from '@/domain/application/use-cases/upload-user-avatar';
@@ -75,6 +77,13 @@ import { EnvModule } from '@/infra/env/env.module';
 import { GetPublicUserAvatarUseCase } from '@/domain/application/use-cases/get-public-user-avatar';
 import { GetPublicOrganizationLogoUseCase } from '@/domain/application/use-cases/get-public-organization-logo';
 import { GetPublicChatAvatarUseCase } from '@/domain/application/use-cases/get-public-chat-avatar';
+import { GetBotStyleUseCase } from '@/domain/application/use-cases/get-bot-style';
+import { EditBotStyleUseCase } from '@/domain/application/use-cases/edit-bot-style';
+import { GetBotBehaviorUseCase } from '@/domain/application/use-cases/get-bot-behavior';
+import { EditBotBehaviorUseCase } from '@/domain/application/use-cases/edit-bot-behavior';
+import { GetBotColorPaletteUseCase } from '@/domain/application/use-cases/get-bot-color-palette';
+import { EditBotColorPaletteUseCase } from '@/domain/application/use-cases/edit-bot-color-palette';
+import { EditBotSettingsUseCase } from '@/domain/application/use-cases/edit-bot-settings';
 
 @Module({
   imports: [
@@ -100,7 +109,6 @@ import { GetPublicChatAvatarUseCase } from '@/domain/application/use-cases/get-p
     GetBotController,
     DeleteBotController,
     EditBotController,
-    EditBotChatConfigController,
     GetBotDeploymentController,
     PublishBotDeploymentController,
     EditBotDeploymentController,
@@ -121,6 +129,10 @@ import { GetPublicChatAvatarUseCase } from '@/domain/application/use-cases/get-p
     GetPublicUserAvatarController,
     UploadOrganizationLogoController,
     GetPublicOrganizationLogoController,
+    BotStyleController,
+    BotBehaviorController,
+    BotColorPaletteController,
+    BotSettingsController,
   ],
   providers: [
     UploadBotFileUseCase,
@@ -140,7 +152,6 @@ import { GetPublicChatAvatarUseCase } from '@/domain/application/use-cases/get-p
     GetBotUseCase,
     DeleteBotUseCase,
     EditBotUseCase,
-    EditBotChatConfigUseCase,
     GetBotDeploymentUseCase,
     PublishBotDeploymentUseCase,
     EditBotDeploymentUseCase,
@@ -158,6 +169,13 @@ import { GetPublicChatAvatarUseCase } from '@/domain/application/use-cases/get-p
     GetPublicUserAvatarUseCase,
     GetPublicOrganizationLogoUseCase,
     GetPublicChatAvatarUseCase,
+    GetBotStyleUseCase,
+    EditBotStyleUseCase,
+    GetBotBehaviorUseCase,
+    EditBotBehaviorUseCase,
+    GetBotColorPaletteUseCase,
+    EditBotColorPaletteUseCase,
+    EditBotSettingsUseCase,
   ],
 })
 export class HttpModule {}

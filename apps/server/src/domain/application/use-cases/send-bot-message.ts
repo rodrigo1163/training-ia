@@ -5,7 +5,7 @@ import {
   type ChatModelId,
 } from '@training-ia/contracts';
 import { Either, left, right } from '@/core/either';
-import type { Bot } from '../../enterprise/entities/bot';
+import type { BotDetails } from '../../enterprise/entities/value-objects/bot-details';
 import type {
   ChatMessage,
   ChatPageContext,
@@ -83,7 +83,7 @@ type SendBotMessageUseCaseResponse = Either<
 const DEFAULT_INITIAL_MESSAGE = 'Olá! 👋 Como posso ajudar você hoje?';
 
 interface StreamResponseRequest {
-  bot: Bot;
+  bot: BotDetails;
   query: string;
   isNewConversation: boolean;
   initialAssistantMessage: ChatMessage | null;
@@ -162,7 +162,7 @@ export class SendBotMessageUseCase {
       return left(new DuplicateChatMessageError());
     }
 
-    const bot = await this.bots.findById(deployment.botId.toString());
+    const bot = await this.bots.findDetailsById(deployment.botId.toString());
     if (!bot) {
       return left(new PublicChatNotFoundError());
     }
@@ -179,10 +179,9 @@ export class SendBotMessageUseCase {
         content,
         context,
         initialMessage:
-          bot.chatConfig.initialMessage ?? DEFAULT_INITIAL_MESSAGE,
-        maxMessagesPerDay: bot.chatConfig.maxMessagesPerDay,
-        maxUserMessagesPerConversation:
-          bot.chatConfig.maxUserMessagesPerConversation,
+          bot.style.initialMessage ?? DEFAULT_INITIAL_MESSAGE,
+        maxMessagesPerDay: bot.maxMessagesPerDay,
+        maxUserMessagesPerConversation: bot.maxUserMessagesPerConversation,
       });
     } catch (error) {
       if (error instanceof DuplicateChatMessageError) {
@@ -222,7 +221,7 @@ export class SendBotMessageUseCase {
       botId: bot.id.toString(),
       conversationId: createdConversationId,
       displayedQuestions: displayedStarterQuestions ?? [],
-      configuredQuestions: bot.chatConfig.starterQuestions,
+      configuredQuestions: bot.style.starterQuestions,
     });
     const events = this.streamResponse({
       bot,
@@ -342,7 +341,11 @@ export class SendBotMessageUseCase {
 
       await this.chats.markAssistantStreaming(assistantMessageId);
 
-      const generationConfig = this.createGenerationConfig(bot.chatConfig);
+      const generationConfig = this.createGenerationConfig({
+        model: bot.behavior.model,
+        temperature: bot.behavior.temperature,
+        maxTokens: bot.behavior.maxTokens,
+      });
       const selectedModel = this.chatModelFactory.create(generationConfig);
       let actualModel = selectedModel;
       let content = '';

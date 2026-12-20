@@ -88,7 +88,7 @@ export class GenerateStarterQuestionUseCase {
       return left(new OriginNotAllowedError());
     }
 
-    const bot = await this.bots.findById(deployment.botId.toString());
+    const bot = await this.bots.findDetailsById(deployment.botId.toString());
     if (!bot) {
       return left(new PublicChatNotFoundError());
     }
@@ -98,7 +98,7 @@ export class GenerateStarterQuestionUseCase {
     }
 
     const clickedQuestion = normalizeStarterQuestion(clickedQuestionText);
-    const configuredQuestion = bot.chatConfig.starterQuestions[slot];
+    const configuredQuestion = bot.style.starterQuestions[slot];
     const generatedQuestions = await this.generatedQuestions.findByBotId(
       bot.id.toString(),
     );
@@ -161,7 +161,7 @@ export class GenerateStarterQuestionUseCase {
       return right({ question: existing.originalText });
     }
 
-    if (!bot.chatConfig.generateStarterQuestionsAfterResponse) {
+    if (!bot.behavior.generateStarterQuestionsAfterResponse) {
       return right({ question: null });
     }
 
@@ -184,7 +184,7 @@ export class GenerateStarterQuestionUseCase {
     }
 
     const usedQuestions = [
-      ...bot.chatConfig.starterQuestions,
+      ...bot.style.starterQuestions,
       ...history
         .filter((message) => message.role === 'USER')
         .map((message) => message.content),

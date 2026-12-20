@@ -91,7 +91,8 @@ export function useUploadBotAvatarMutation(orgSlug: string, botSlug: string) {
           bot
             ? {
                 ...bot,
-                style: { ...bot.style, avatarUrl },
+                avatarUrl,
+                chatConfig: { ...bot.chatConfig, avatarUrl },
               }
             : bot,
       );
@@ -105,10 +106,7 @@ export function useRemoveBotAvatarMutation(orgSlug: string, botSlug: string) {
   return useMutation({
     mutationFn: () => removeAvatar(orgSlug, botSlug),
     onSuccess: () => {
-      queryClient.removeQueries({
-        exact: true,
-        queryKey: botQueryKey(orgSlug, botSlug),
-      });
+      queryClient.invalidateQueries({ queryKey: botQueryKey(orgSlug, botSlug) });
     },
   });
 }

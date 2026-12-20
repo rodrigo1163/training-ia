@@ -3,7 +3,6 @@ import {
   DEFAULT_CHAT_MODEL_ID,
   STARTER_QUESTIONS_MODEL_ID,
 } from '@training-ia/contracts';
-import { createDefaultChatConfig } from '@/domain/enterprise/entities/value-objects/chat-config';
 import { validateChatGenerationConfig } from './chat-generation-config';
 
 describe('chat model catalog', () => {
@@ -14,11 +13,8 @@ describe('chat model catalog', () => {
   });
 
   it('validates a model configuration against the catalog', () => {
-    const config = createDefaultChatConfig();
-
     expect(
       validateChatGenerationConfig({
-        ...config.toObject(),
         model: 'anthropic/claude-sonnet-4.6',
         temperature: 0.7,
         maxTokens: 1_000,
@@ -27,18 +23,17 @@ describe('chat model catalog', () => {
   });
 
   it('accepts null model as the catalog default', () => {
-    const config = createDefaultChatConfig();
-
-    expect(validateChatGenerationConfig(config)).toBeNull();
+    expect(
+      validateChatGenerationConfig({ model: null, temperature: null, maxTokens: null }),
+    ).toBeNull();
   });
 
   it('rejects models outside the catalog', () => {
-    const config = createDefaultChatConfig();
-
     expect(
       validateChatGenerationConfig({
-        ...config.toObject(),
         model: 'provider/unknown-model',
+        temperature: null,
+        maxTokens: null,
       }),
     ).toMatchObject({
       message: 'model deve ser um dos modelos de chat permitidos.',
@@ -46,12 +41,11 @@ describe('chat model catalog', () => {
   });
 
   it('rejects the suggestions model as a primary chat model', () => {
-    const config = createDefaultChatConfig();
-
     expect(
       validateChatGenerationConfig({
-        ...config.toObject(),
         model: STARTER_QUESTIONS_MODEL_ID,
+        temperature: null,
+        maxTokens: null,
       }),
     ).toMatchObject({
       message: 'model deve ser um dos modelos de chat permitidos.',

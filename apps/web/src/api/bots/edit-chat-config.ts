@@ -1,26 +1,26 @@
-import { env } from "@/env";
-
 import type { ChatConfigPatch } from "./types";
+import { editBotStyle } from './edit-bot-style';
+import { editBotBehavior } from './edit-bot-behavior';
+import { editBotSettings } from './edit-bot-settings';
 
 export async function editChatConfig(
   orgSlug: string,
   botSlug: string,
   patch: ChatConfigPatch,
 ): Promise<void> {
-  const response = await fetch(
-    `${env.VITE_API_URL}/organization/${encodeURIComponent(orgSlug)}/bots/${encodeURIComponent(botSlug)}/chat-config`,
-    {
-      body: JSON.stringify(patch),
-      credentials: "include",
-      headers: { "Content-Type": "application/json" },
-      method: "PATCH",
-    },
-  );
-
-  if (!response.ok) {
-    const payload = (await response.json().catch(() => null)) as {
-      message?: string;
-    } | null;
-    throw new Error(payload?.message ?? "Não foi possível salvar as configurações do chat.");
-  }
+  const { style, inputPlaceholder, submitButtonText, showMessageTimestamps, starterQuestions, initialMessage, headerStatusText, generateStarterQuestionsAfterResponse, model, temperature, maxTokens, maxMessagesPerDay, maxUserMessagesPerConversation } = patch;
+  const stylePatch = {
+    ...(style ? { ...style } : {}),
+    ...(inputPlaceholder !== undefined ? { inputPlaceholder } : {}),
+    ...(submitButtonText !== undefined ? { submitButtonText } : {}),
+    ...(showMessageTimestamps !== undefined ? { showMessageTimestamps } : {}),
+    ...(starterQuestions !== undefined ? { starterQuestions } : {}),
+    ...(initialMessage !== undefined ? { initialMessage } : {}),
+    ...(headerStatusText !== undefined ? { headerStatusText } : {}),
+  };
+  if (Object.keys(stylePatch).length > 0) await editBotStyle(orgSlug, botSlug, stylePatch);
+  const behaviorPatch = { ...(generateStarterQuestionsAfterResponse !== undefined ? { generateStarterQuestionsAfterResponse } : {}), ...(model !== undefined ? { model } : {}), ...(temperature !== undefined ? { temperature } : {}), ...(maxTokens !== undefined ? { maxTokens } : {}) };
+  if (Object.keys(behaviorPatch).length > 0) await editBotBehavior(orgSlug, botSlug, behaviorPatch);
+  const settingsPatch = { ...(maxMessagesPerDay !== undefined ? { maxMessagesPerDay } : {}), ...(maxUserMessagesPerConversation !== undefined ? { maxUserMessagesPerConversation } : {}) };
+  if (Object.keys(settingsPatch).length > 0) await editBotSettings(orgSlug, botSlug, settingsPatch);
 }

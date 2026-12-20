@@ -194,8 +194,8 @@ export function ChatWidget(props: ChatWidgetProps) {
             >
               <ChatAvatar
                 className="size-full rounded-full object-cover"
-                key={style.avatarUrl ?? "fallback"}
-                url={style.avatarUrl}
+                key={config.avatarUrl ?? "fallback"}
+                url={config.avatarUrl}
               />
             </div>
             <div className="flex flex-1 flex-col gap-1">
@@ -265,8 +265,8 @@ export function ChatWidget(props: ChatWidgetProps) {
                           <div className="grid size-6 shrink-0 place-items-center overflow-hidden rounded-full bg-black/10 text-sm">
                             <ChatAvatar
                               className="size-full object-cover"
-                              key={style.avatarUrl ?? "fallback"}
-                              url={style.avatarUrl}
+                              key={config.avatarUrl ?? "fallback"}
+                              url={config.avatarUrl}
                             />
                           </div>
                         )}

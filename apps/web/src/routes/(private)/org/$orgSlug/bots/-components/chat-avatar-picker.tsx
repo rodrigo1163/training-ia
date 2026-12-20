@@ -82,7 +82,7 @@ export function ChatAvatarPicker({ bot }: { bot: Bot }) {
       </p>
       <div className="flex flex-wrap items-center gap-3">
         <Avatar className="size-16 border">
-          <AvatarImage alt="" src={bot.style.avatarUrl ?? undefined} />
+          <AvatarImage alt="" src={bot.avatarUrl ?? undefined} />
           <AvatarFallback className="bg-primary/10 text-xl">
             <BotIcon aria-hidden="true" />
           </AvatarFallback>
@@ -104,12 +104,12 @@ export function ChatAvatarPicker({ bot }: { bot: Bot }) {
             <UploadIcon aria-hidden="true" />
             {isPending
               ? "Enviando..."
-              : bot.style.avatarUrl
+              : bot.avatarUrl
                 ? "Substituir avatar"
                 : "Enviar avatar"}
             {isPending && <ButtonSpinner />}
           </Button>
-          {bot.style.avatarUrl && (
+          {bot.avatarUrl && (
             <Button
               disabled={isPending}
               onClick={handleRemove}

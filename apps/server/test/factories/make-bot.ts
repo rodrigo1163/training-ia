@@ -5,6 +5,9 @@ import {
   Bot,
   type BotCreateProps,
 } from '../../src/domain/enterprise/entities/bot';
+import { BotBehavior } from '../../src/domain/enterprise/entities/value-objects/bot-behavior';
+import { BotStyle, type BotStyleProps } from '../../src/domain/enterprise/entities/value-objects/bot-style';
+import type { BotBehaviorProps } from '../../src/domain/enterprise/entities/value-objects/bot-behavior';
 import { PrismaBotMapper } from '../../src/infra/database/prisma/mappers/prisma-bot-mapper';
 import { PrismaService } from '../../src/infra/database/prisma/prisma.service';
 
@@ -24,18 +27,41 @@ export function makeBot(
   );
 }
 
+type BotFactoryData = Partial<BotCreateProps> & {
+  style?: Partial<BotStyleProps>;
+  behavior?: Partial<BotBehaviorProps>;
+};
+
 @Injectable()
 export class BotFactory {
   constructor(private readonly prisma: PrismaService) { }
 
   async makePrismaBot(
-    data: Partial<BotCreateProps> = {},
+    data: BotFactoryData = {},
     id?: UniqueEntityId,
   ): Promise<Bot> {
-    const bot = makeBot(data, id);
+    const { style: styleData, behavior: behaviorData, ...botData } = data;
+    const bot = makeBot(botData, id);
+    const defaultStyle = BotStyle.createDefault();
+    const style = BotStyle.create({ ...defaultStyle.toContract(), ...styleData });
+    const defaultBehavior = BotBehavior.createDefault();
+    const behavior = BotBehavior.create({
+      personality: behaviorData?.personality ?? defaultBehavior.personality,
+      language: behaviorData?.language ?? defaultBehavior.language,
+      systemMessage: behaviorData?.systemMessage ?? defaultBehavior.systemMessage,
+      generateStarterQuestionsAfterResponse:
+        behaviorData?.generateStarterQuestionsAfterResponse ??
+        defaultBehavior.generateStarterQuestionsAfterResponse,
+      model: behaviorData?.model ?? defaultBehavior.model,
+      temperature: behaviorData?.temperature ?? defaultBehavior.temperature,
+      maxTokens: behaviorData?.maxTokens ?? defaultBehavior.maxTokens,
+    });
 
-    await this.prisma.bot.create({
-      data: PrismaBotMapper.toPrisma(bot),
+    await this.prisma.$transaction(async (tx) => {
+      await tx.bot.create({ data: PrismaBotMapper.toPrisma(bot) });
+      await tx.botStyle.create({ data: PrismaBotMapper.styleToPrisma(bot.id.toString(), style) });
+      await tx.botBehavior.create({ data: PrismaBotMapper.behaviorToPrisma(bot.id.toString(), behavior) });
+      await tx.botColorPalette.createMany({ data: PrismaBotMapper.palettesToPrisma(bot.id.toString(), style) });
     });
 
     return bot;

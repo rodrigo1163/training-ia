@@ -48,9 +48,13 @@ describe('Edit bot', () => {
     expect(result.value.bot.createdAt).toEqual(originalBot?.createdAt);
     expect(bots.items[0]?.name).toBe('Support Bot Updated');
     expect(bots.items[0]?.description).toBe('Ajuda clientes.');
-    expect(bots.items[0]?.personality).toBe('FRIENDLY');
-    expect(bots.items[0]?.language).toBe('pt-BR');
-    expect(bots.items[0]?.systemMessage).toBe('Responda com clareza.');
+    const details = await bots.findDetailsByBotSlugAndOrgId(
+      'support-bot',
+      'organization-1',
+    );
+    expect(details?.personality).toBe('FRIENDLY');
+    expect(details?.language).toBe('pt-BR');
+    expect(details?.systemMessage).toBe('Responda com clareza.');
     expect(bots.items[0]?.updatedAt).toBeInstanceOf(Date);
   });
 

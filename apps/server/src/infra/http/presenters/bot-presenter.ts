@@ -1,30 +1,32 @@
-import type { Bot } from '@/domain/enterprise/entities/bot';
+import type { BotDetails } from '@/domain/enterprise/entities/value-objects/bot-details';
 import { PublicChatConfigPresenter } from './public-chat-config-presenter';
+import { BotStylePresenter } from './bot-style-presenter';
+import { BotBehaviorPresenter } from './bot-behavior-presenter';
 
 export class BotPresenter {
-  static toHTTP(bot: Bot) {
-    const { style, ...chatConfig } = PublicChatConfigPresenter.toHTTP(
-      bot.chatConfig,
-      bot.style,
-    );
+  static toHTTP(bot: BotDetails) {
+    const { style: _style, ...chatConfig } = PublicChatConfigPresenter.toHTTP(bot);
 
     return {
-      id: bot.id.toString(),
+      id: bot.botId.toString(),
       name: bot.name,
       description: bot.description,
       personality: bot.personality,
       language: bot.language,
       systemMessage: bot.systemMessage,
+      avatarUrl: bot.avatarUrl,
+      maxMessagesPerDay: bot.maxMessagesPerDay,
+      maxUserMessagesPerConversation: bot.maxUserMessagesPerConversation,
+      behavior: BotBehaviorPresenter.toHTTP(bot.behavior),
       chatConfig: {
         ...chatConfig,
-        model: bot.chatConfig.model,
-        temperature: bot.chatConfig.temperature,
-        maxTokens: bot.chatConfig.maxTokens,
-        maxMessagesPerDay: bot.chatConfig.maxMessagesPerDay,
-        maxUserMessagesPerConversation:
-          bot.chatConfig.maxUserMessagesPerConversation,
+        model: bot.behavior.model,
+        temperature: bot.behavior.temperature,
+        maxTokens: bot.behavior.maxTokens,
+        maxMessagesPerDay: bot.maxMessagesPerDay,
+        maxUserMessagesPerConversation: bot.maxUserMessagesPerConversation,
       },
-      style,
+      style: BotStylePresenter.toHTTP(bot.style),
       slug: bot.slug.value,
       documentCount: bot.documentCount,
       createdAt: bot.createdAt.toISOString(),

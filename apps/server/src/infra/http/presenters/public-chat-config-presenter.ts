@@ -1,23 +1,22 @@
-import type { ChatConfig } from '@/domain/enterprise/entities/value-objects/chat-config';
-import type { BotStyle } from '@/domain/enterprise/entities/value-objects/bot-style';
+import type { BotDetails } from '@/domain/enterprise/entities/value-objects/bot-details';
 
 export class PublicChatConfigPresenter {
   static toHTTP(
-    config: ChatConfig,
-    style: BotStyle,
-    starterQuestions = config.starterQuestions,
+    bot: BotDetails,
+    starterQuestions = bot.style.starterQuestions,
   ) {
     return {
-      inputPlaceholder: config.inputPlaceholder,
-      submitButtonText: config.submitButtonText,
-      showMessageTimestamps: config.showMessageTimestamps,
+      avatarUrl: bot.avatarUrl,
+      inputPlaceholder: bot.style.inputPlaceholder,
+      submitButtonText: bot.style.submitButtonText,
+      showMessageTimestamps: bot.style.showMessageTimestamps,
       starterQuestions,
       generateStarterQuestionsAfterResponse:
-        config.generateStarterQuestionsAfterResponse,
-      initialMessage: config.initialMessage,
+        bot.behavior.generateStarterQuestionsAfterResponse,
+      initialMessage: bot.style.initialMessage,
       assistantName: null,
-      headerStatusText: config.headerStatusText,
-      style: style.toContract(),
+      headerStatusText: bot.style.headerStatusText,
+      style: bot.style.toContract(),
     };
   }
 }

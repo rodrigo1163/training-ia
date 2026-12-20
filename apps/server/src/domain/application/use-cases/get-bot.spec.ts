@@ -56,7 +56,7 @@ describe('Get bot', () => {
 
     expect(result.isRight()).toBe(true);
     if (result.isLeft()) throw result.value;
-    expect(result.value.bot).toBe(bot);
+    expect(result.value.bot.botId).toEqual(bot.id);
   });
 
 });

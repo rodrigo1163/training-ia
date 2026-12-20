@@ -1,6 +1,5 @@
 import { UniqueEntityId } from '@/core/entities/unique-entity-id';
 import { ResourceNotFoundError } from '@/core/errors/errors/resource-not-found-error';
-import { BotStyle } from '../../enterprise/entities/value-objects/bot-style';
 import { makeBot } from '../../../../test/factories/make-bot';
 import { makeOrganizationMember } from '../../../../test/factories/make-organization-member';
 import { InMemoryBotRepository } from '../../../../test/repositories/in-memory-bot-repository';
@@ -15,16 +14,7 @@ describe('RemoveBotAvatarUseCase', () => {
     });
     const bot = makeBot({ orgId: organizationMember.orgId });
     const previousKey = 'chat-avatars/org-1/avatar.webp';
-    bot.updateChatConfig({
-      avatarUrl: 'https://storage.example/avatar.webp',
-      avatarStorageKey: previousKey,
-    });
-    const nextStyle = BotStyle.create({
-      ...bot.style.toContract(),
-      avatarUrl: 'https://storage.example/avatar.webp',
-    });
-    if (!nextStyle.isValid()) throw nextStyle.error;
-    bot.updateStyle(nextStyle);
+    bot.updateAvatar('https://storage.example/avatar.webp', previousKey);
     await bots.create(bot);
     const uploader = new FakeUploader();
 
@@ -35,9 +25,8 @@ describe('RemoveBotAvatarUseCase', () => {
 
     expect(result.isRight()).toBe(true);
     if (result.isLeft()) throw result.value;
-    expect(result.value.bot.chatConfig.avatarUrl).toBeNull();
-    expect(result.value.bot.chatConfig.avatarStorageKey).toBeNull();
-    expect(result.value.bot.style.avatarUrl).toBeNull();
+    expect(result.value.bot.avatarUrl).toBeNull();
+    expect(result.value.bot.avatarStorageKey).toBeNull();
     expect(uploader.deletedKeys).toEqual([previousKey]);
     expect(await bots.findBySlugAndOrgId(bot.slug.value, 'org-1')).toBe(bot);
   });

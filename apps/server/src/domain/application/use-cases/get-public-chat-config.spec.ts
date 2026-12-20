@@ -10,6 +10,8 @@ import { GeneratedStarterQuestion } from '../../enterprise/entities/generated-st
 import type { ChatRepository } from '../repositories/chat-repository';
 import { GeneratedStarterQuestionRepository } from '../repositories/generated-starter-question-repository';
 import { PublicChatNotFoundError } from './errors/public-chat-errors';
+import { BotStyle } from '../../enterprise/entities/value-objects/bot-style';
+import { BotBehavior } from '../../enterprise/entities/value-objects/bot-behavior';
 
 const deploymentId = new UniqueEntityId('deployment-1');
 const botId = new UniqueEntityId('bot-1');
@@ -122,11 +124,25 @@ function makeUseCase(context: Awaited<ReturnType<typeof makeTestContext>>) {
 describe('Get public chat config', () => {
   it('returns the config without a conversation id', async () => {
     const context = await makeTestContext();
-    const chatConfigError = context.bot.updateChatConfig({
+    const details = (await context.bots.findDetailsById(botId.toString()))!;
+    await context.bots.updateStyle(botId.toString(), BotStyle.create({
+      ...details.style.toContract(),
+      inputPlaceholder: details.style.inputPlaceholder,
+      submitButtonText: details.style.submitButtonText,
+      showMessageTimestamps: details.style.showMessageTimestamps,
+      starterQuestions: details.style.starterQuestions,
       initialMessage: 'Welcome!',
+      headerStatusText: details.style.headerStatusText,
+    }));
+    await context.bots.updateBehavior(botId.toString(), BotBehavior.create({
+      personality: details.behavior.personality,
+      language: details.behavior.language,
+      systemMessage: details.behavior.systemMessage,
+      generateStarterQuestionsAfterResponse: details.behavior.generateStarterQuestionsAfterResponse,
       model: 'private-model',
-    });
-    expect(chatConfigError).toBeNull();
+      temperature: details.behavior.temperature,
+      maxTokens: details.behavior.maxTokens,
+    }));
 
     const result = await makeUseCase(context).execute({
       deploymentKey: 'public-key',
@@ -134,8 +150,8 @@ describe('Get public chat config', () => {
 
     expect(result.isRight()).toBe(true);
     if (result.isLeft()) throw result.value;
-    expect(result.value.bot.chatConfig.initialMessage).toBe('Welcome!');
-    expect(result.value.bot.chatConfig.model).toBe('private-model');
+    expect(result.value.bot.style.initialMessage).toBe('Welcome!');
+    expect(result.value.bot.behavior.model).toBe('private-model');
     expect(context.chats.findConversationCalls).toEqual([]);
     expect(context.generatedQuestions.findByBotIdForConversationCalls).toEqual([
       { botId: botId.toString(), conversationId: undefined },
@@ -235,10 +251,16 @@ describe('Get public chat config', () => {
 
   it('prioritizes configured questions and fills the remaining slots from the catalog', async () => {
     const context = await makeTestContext();
-    const chatConfigError = context.bot.updateChatConfig({
+    const details = (await context.bots.findDetailsById(botId.toString()))!;
+    await context.bots.updateStyle(botId.toString(), BotStyle.create({
+      ...details.style.toContract(),
+      inputPlaceholder: details.style.inputPlaceholder,
+      submitButtonText: details.style.submitButtonText,
+      showMessageTimestamps: details.style.showMessageTimestamps,
       starterQuestions: ['Manual?'],
-    });
-    expect(chatConfigError).toBeNull();
+      initialMessage: details.style.initialMessage,
+      headerStatusText: details.style.headerStatusText,
+    }));
     context.generatedQuestions.questions = [
       GeneratedStarterQuestion.create({
         botId: context.bot.id,

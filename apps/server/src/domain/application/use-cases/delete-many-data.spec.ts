@@ -30,7 +30,6 @@ describe('Delete many data', () => {
         {
           orgId: new UniqueEntityId('organization-1'),
           name: 'Bot',
-          documentCount: 2,
         },
         new UniqueEntityId('bot-1'),
       ),

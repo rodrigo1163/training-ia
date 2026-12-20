@@ -29,6 +29,10 @@ export type Bot = {
   personality: BotPersonality;
   language: string;
   systemMessage: string | null;
+  avatarUrl: string | null;
+  maxMessagesPerDay: number | null;
+  maxUserMessagesPerConversation: number | null;
+  behavior?: BotBehavior;
   chatConfig: ChatConfig;
   style: BotStyle;
   slug: string;
@@ -37,6 +41,7 @@ export type Bot = {
 };
 
 export type ChatConfig = {
+  avatarUrl: string | null;
   inputPlaceholder: string | null;
   submitButtonText: string | null;
   showMessageTimestamps: boolean;
@@ -62,6 +67,28 @@ export type ChatWidgetConfig = Omit<
 > & { style: BotStyle };
 
 export type ChatConfigPatch = Partial<ChatConfig> & { style?: BotStyle };
+export type BotStyleUpdate = Partial<BotStyle> & {
+  inputPlaceholder?: string | null;
+  submitButtonText?: string | null;
+  showMessageTimestamps?: boolean;
+  starterQuestions?: string[];
+  initialMessage?: string | null;
+  headerStatusText?: string | null;
+};
+export type BotBehavior = {
+  personality: BotPersonality;
+  language: string;
+  systemMessage: string | null;
+  generateStarterQuestionsAfterResponse: boolean;
+  model: ChatModelId | null;
+  temperature: number | null;
+  maxTokens: number | null;
+};
+export type BotBehaviorUpdate = Partial<BotBehavior>;
+export type BotSettingsUpdate = {
+  maxMessagesPerDay?: number | null;
+  maxUserMessagesPerConversation?: number | null;
+};
 export type ChatConfigResponse = { bot?: Bot };
 
 export type EditBotInput = {

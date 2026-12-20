@@ -1,25 +1,42 @@
 import { UniqueEntityId } from '@/core/entities/unique-entity-id';
 import { makeBot } from '../../../../test/factories/make-bot';
+import { BotDetails } from '@/domain/enterprise/entities/value-objects/bot-details';
+import { BotBehavior } from '@/domain/enterprise/entities/value-objects/bot-behavior';
+import { BotStyle } from '@/domain/enterprise/entities/value-objects/bot-style';
 import { BotPresenter } from './bot-presenter';
 
 describe('Bot presenter', () => {
   it('serializes the public bot contract with style separated from chat config', () => {
-    const response = BotPresenter.toHTTP(
-      makeBot(
-        {
-          orgId: new UniqueEntityId('organization-1'),
-          name: 'Support Bot',
-          documentCount: 3,
-          createdAt: new Date('2026-10-11T12:00:00.000Z'),
-        },
-        new UniqueEntityId('bot-1'),
-      ),
+    const bot = makeBot(
+      {
+        orgId: new UniqueEntityId('organization-1'),
+        name: 'Support Bot',
+        createdAt: new Date('2026-10-11T12:00:00.000Z'),
+      },
+      new UniqueEntityId('bot-1'),
     );
+    const response = BotPresenter.toHTTP(BotDetails.create({
+      botId: bot.id,
+      orgId: bot.orgId,
+      name: bot.name,
+      description: bot.description,
+      avatarUrl: bot.avatarUrl,
+      avatarStorageKey: bot.avatarStorageKey,
+      maxMessagesPerDay: bot.maxMessagesPerDay,
+      maxUserMessagesPerConversation: bot.maxUserMessagesPerConversation,
+      behavior: BotBehavior.createDefault(),
+      style: BotStyle.createDefault(),
+      slug: bot.slug,
+      documentCount: 3,
+      createdAt: bot.createdAt,
+      updatedAt: bot.updatedAt,
+    }));
 
     expect(response).toMatchObject({
       id: 'bot-1',
       name: 'Support Bot',
       chatConfig: {
+        avatarUrl: null,
         inputPlaceholder: null,
         submitButtonText: null,
         showMessageTimestamps: false,
@@ -35,7 +52,6 @@ describe('Bot presenter', () => {
         maxUserMessagesPerConversation: null,
       },
       style: {
-        avatarUrl: null,
         launcherSize: null,
         launcherIcon: null,
         chatBorderWidth: null,

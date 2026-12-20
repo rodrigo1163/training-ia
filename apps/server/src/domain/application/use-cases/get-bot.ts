@@ -1,11 +1,11 @@
 import { Injectable } from '@nestjs/common';
 import { Either, left, right } from '@/core/either';
 import { ResourceNotFoundError } from '@/core/errors/errors/resource-not-found-error';
+import type { BotDetails } from '../../enterprise/entities/value-objects/bot-details';
 import type { UniqueEntityId } from '@/core/entities/unique-entity-id';
 import { BotRepository } from '../repositories/bot-repository';
-import type { Bot } from '../../enterprise/entities/bot';
 
-type Response = Either<ResourceNotFoundError, { bot: Bot }>;
+type Response = Either<ResourceNotFoundError, { bot: BotDetails }>;
 
 @Injectable()
 export class GetBotUseCase {
@@ -18,7 +18,7 @@ export class GetBotUseCase {
     orgId: UniqueEntityId;
     botSlug: string;
   }): Promise<Response> {
-    const bot = await this.bots.findBySlugAndOrgId(botSlug, orgId.toString());
+    const bot = await this.bots.findDetailsByBotSlugAndOrgId(botSlug, orgId.toString());
     if (!bot) {
       return left(new ResourceNotFoundError());
     }

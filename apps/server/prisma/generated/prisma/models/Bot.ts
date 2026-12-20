@@ -27,23 +27,11 @@ export type AggregateBot = {
 }
 
 export type BotAvgAggregateOutputType = {
-  chatWidth: number | null
-  chatHeight: number | null
-  chatRadius: number | null
-  messageRadius: number | null
-  temperature: number | null
-  maxTokens: number | null
   maxMessagesPerDay: number | null
   maxUserMessagesPerConversation: number | null
 }
 
 export type BotSumAggregateOutputType = {
-  chatWidth: number | null
-  chatHeight: number | null
-  chatRadius: number | null
-  messageRadius: number | null
-  temperature: number | null
-  maxTokens: number | null
   maxMessagesPerDay: number | null
   maxUserMessagesPerConversation: number | null
 }
@@ -53,34 +41,8 @@ export type BotMinAggregateOutputType = {
   organizationId: string | null
   name: string | null
   description: string | null
-  personality: $Enums.BotPersonality | null
-  language: string | null
-  systemMessage: string | null
   avatarUrl: string | null
   avatarStorageKey: string | null
-  inputPlaceholder: string | null
-  submitButtonText: string | null
-  showMessageTimestamps: boolean | null
-  generateStarterQuestionsAfterResponse: boolean | null
-  initialMessage: string | null
-  headerStatusText: string | null
-  chatBackgroundColor: string | null
-  headerFooterBackgroundColor: string | null
-  footerBackgroundColor: string | null
-  inputBackgroundColor: string | null
-  inputTextColor: string | null
-  starterQuestionsTextColor: string | null
-  assistantMessageBackgroundColor: string | null
-  userMessageBackgroundColor: string | null
-  chatWidth: number | null
-  chatHeight: number | null
-  chatRadius: number | null
-  messageRadius: number | null
-  chatShadow: string | null
-  floatingPosition: string | null
-  model: string | null
-  temperature: number | null
-  maxTokens: number | null
   maxMessagesPerDay: number | null
   maxUserMessagesPerConversation: number | null
   slug: string | null
@@ -93,34 +55,8 @@ export type BotMaxAggregateOutputType = {
   organizationId: string | null
   name: string | null
   description: string | null
-  personality: $Enums.BotPersonality | null
-  language: string | null
-  systemMessage: string | null
   avatarUrl: string | null
   avatarStorageKey: string | null
-  inputPlaceholder: string | null
-  submitButtonText: string | null
-  showMessageTimestamps: boolean | null
-  generateStarterQuestionsAfterResponse: boolean | null
-  initialMessage: string | null
-  headerStatusText: string | null
-  chatBackgroundColor: string | null
-  headerFooterBackgroundColor: string | null
-  footerBackgroundColor: string | null
-  inputBackgroundColor: string | null
-  inputTextColor: string | null
-  starterQuestionsTextColor: string | null
-  assistantMessageBackgroundColor: string | null
-  userMessageBackgroundColor: string | null
-  chatWidth: number | null
-  chatHeight: number | null
-  chatRadius: number | null
-  messageRadius: number | null
-  chatShadow: string | null
-  floatingPosition: string | null
-  model: string | null
-  temperature: number | null
-  maxTokens: number | null
   maxMessagesPerDay: number | null
   maxUserMessagesPerConversation: number | null
   slug: string | null
@@ -133,36 +69,8 @@ export type BotCountAggregateOutputType = {
   organizationId: number
   name: number
   description: number
-  personality: number
-  language: number
-  systemMessage: number
   avatarUrl: number
   avatarStorageKey: number
-  inputPlaceholder: number
-  submitButtonText: number
-  showMessageTimestamps: number
-  starterQuestions: number
-  generateStarterQuestionsAfterResponse: number
-  initialMessage: number
-  headerStatusText: number
-  style: number
-  chatBackgroundColor: number
-  headerFooterBackgroundColor: number
-  footerBackgroundColor: number
-  inputBackgroundColor: number
-  inputTextColor: number
-  starterQuestionsTextColor: number
-  assistantMessageBackgroundColor: number
-  userMessageBackgroundColor: number
-  chatWidth: number
-  chatHeight: number
-  chatRadius: number
-  messageRadius: number
-  chatShadow: number
-  floatingPosition: number
-  model: number
-  temperature: number
-  maxTokens: number
   maxMessagesPerDay: number
   maxUserMessagesPerConversation: number
   slug: number
@@ -173,23 +81,11 @@ export type BotCountAggregateOutputType = {
 
 
 export type BotAvgAggregateInputType = {
-  chatWidth?: true
-  chatHeight?: true
-  chatRadius?: true
-  messageRadius?: true
-  temperature?: true
-  maxTokens?: true
   maxMessagesPerDay?: true
   maxUserMessagesPerConversation?: true
 }
 
 export type BotSumAggregateInputType = {
-  chatWidth?: true
-  chatHeight?: true
-  chatRadius?: true
-  messageRadius?: true
-  temperature?: true
-  maxTokens?: true
   maxMessagesPerDay?: true
   maxUserMessagesPerConversation?: true
 }
@@ -199,34 +95,8 @@ export type BotMinAggregateInputType = {
   organizationId?: true
   name?: true
   description?: true
-  personality?: true
-  language?: true
-  systemMessage?: true
   avatarUrl?: true
   avatarStorageKey?: true
-  inputPlaceholder?: true
-  submitButtonText?: true
-  showMessageTimestamps?: true
-  generateStarterQuestionsAfterResponse?: true
-  initialMessage?: true
-  headerStatusText?: true
-  chatBackgroundColor?: true
-  headerFooterBackgroundColor?: true
-  footerBackgroundColor?: true
-  inputBackgroundColor?: true
-  inputTextColor?: true
-  starterQuestionsTextColor?: true
-  assistantMessageBackgroundColor?: true
-  userMessageBackgroundColor?: true
-  chatWidth?: true
-  chatHeight?: true
-  chatRadius?: true
-  messageRadius?: true
-  chatShadow?: true
-  floatingPosition?: true
-  model?: true
-  temperature?: true
-  maxTokens?: true
   maxMessagesPerDay?: true
   maxUserMessagesPerConversation?: true
   slug?: true
@@ -239,34 +109,8 @@ export type BotMaxAggregateInputType = {
   organizationId?: true
   name?: true
   description?: true
-  personality?: true
-  language?: true
-  systemMessage?: true
   avatarUrl?: true
   avatarStorageKey?: true
-  inputPlaceholder?: true
-  submitButtonText?: true
-  showMessageTimestamps?: true
-  generateStarterQuestionsAfterResponse?: true
-  initialMessage?: true
-  headerStatusText?: true
-  chatBackgroundColor?: true
-  headerFooterBackgroundColor?: true
-  footerBackgroundColor?: true
-  inputBackgroundColor?: true
-  inputTextColor?: true
-  starterQuestionsTextColor?: true
-  assistantMessageBackgroundColor?: true
-  userMessageBackgroundColor?: true
-  chatWidth?: true
-  chatHeight?: true
-  chatRadius?: true
-  messageRadius?: true
-  chatShadow?: true
-  floatingPosition?: true
-  model?: true
-  temperature?: true
-  maxTokens?: true
   maxMessagesPerDay?: true
   maxUserMessagesPerConversation?: true
   slug?: true
@@ -279,36 +123,8 @@ export type BotCountAggregateInputType = {
   organizationId?: true
   name?: true
   description?: true
-  personality?: true
-  language?: true
-  systemMessage?: true
   avatarUrl?: true
   avatarStorageKey?: true
-  inputPlaceholder?: true
-  submitButtonText?: true
-  showMessageTimestamps?: true
-  starterQuestions?: true
-  generateStarterQuestionsAfterResponse?: true
-  initialMessage?: true
-  headerStatusText?: true
-  style?: true
-  chatBackgroundColor?: true
-  headerFooterBackgroundColor?: true
-  footerBackgroundColor?: true
-  inputBackgroundColor?: true
-  inputTextColor?: true
-  starterQuestionsTextColor?: true
-  assistantMessageBackgroundColor?: true
-  userMessageBackgroundColor?: true
-  chatWidth?: true
-  chatHeight?: true
-  chatRadius?: true
-  messageRadius?: true
-  chatShadow?: true
-  floatingPosition?: true
-  model?: true
-  temperature?: true
-  maxTokens?: true
   maxMessagesPerDay?: true
   maxUserMessagesPerConversation?: true
   slug?: true
@@ -408,36 +224,8 @@ export type BotGroupByOutputType = {
   organizationId: string
   name: string
   description: string | null
-  personality: $Enums.BotPersonality
-  language: string
-  systemMessage: string | null
   avatarUrl: string | null
   avatarStorageKey: string | null
-  inputPlaceholder: string | null
-  submitButtonText: string | null
-  showMessageTimestamps: boolean
-  starterQuestions: string[]
-  generateStarterQuestionsAfterResponse: boolean
-  initialMessage: string | null
-  headerStatusText: string | null
-  style: runtime.JsonValue
-  chatBackgroundColor: string | null
-  headerFooterBackgroundColor: string | null
-  footerBackgroundColor: string | null
-  inputBackgroundColor: string | null
-  inputTextColor: string | null
-  starterQuestionsTextColor: string | null
-  assistantMessageBackgroundColor: string | null
-  userMessageBackgroundColor: string | null
-  chatWidth: number | null
-  chatHeight: number | null
-  chatRadius: number | null
-  messageRadius: number | null
-  chatShadow: string | null
-  floatingPosition: string | null
-  model: string | null
-  temperature: number | null
-  maxTokens: number | null
   maxMessagesPerDay: number | null
   maxUserMessagesPerConversation: number | null
   slug: string
@@ -473,42 +261,16 @@ export type BotWhereInput = {
   organizationId?: Prisma.StringFilter<"Bot"> | string
   name?: Prisma.StringFilter<"Bot"> | string
   description?: Prisma.StringNullableFilter<"Bot"> | string | null
-  personality?: Prisma.EnumBotPersonalityFilter<"Bot"> | $Enums.BotPersonality
-  language?: Prisma.StringFilter<"Bot"> | string
-  systemMessage?: Prisma.StringNullableFilter<"Bot"> | string | null
   avatarUrl?: Prisma.StringNullableFilter<"Bot"> | string | null
   avatarStorageKey?: Prisma.StringNullableFilter<"Bot"> | string | null
-  inputPlaceholder?: Prisma.StringNullableFilter<"Bot"> | string | null
-  submitButtonText?: Prisma.StringNullableFilter<"Bot"> | string | null
-  showMessageTimestamps?: Prisma.BoolFilter<"Bot"> | boolean
-  starterQuestions?: Prisma.StringNullableListFilter<"Bot">
-  generateStarterQuestionsAfterResponse?: Prisma.BoolFilter<"Bot"> | boolean
-  initialMessage?: Prisma.StringNullableFilter<"Bot"> | string | null
-  headerStatusText?: Prisma.StringNullableFilter<"Bot"> | string | null
-  style?: Prisma.JsonFilter<"Bot">
-  chatBackgroundColor?: Prisma.StringNullableFilter<"Bot"> | string | null
-  headerFooterBackgroundColor?: Prisma.StringNullableFilter<"Bot"> | string | null
-  footerBackgroundColor?: Prisma.StringNullableFilter<"Bot"> | string | null
-  inputBackgroundColor?: Prisma.StringNullableFilter<"Bot"> | string | null
-  inputTextColor?: Prisma.StringNullableFilter<"Bot"> | string | null
-  starterQuestionsTextColor?: Prisma.StringNullableFilter<"Bot"> | string | null
-  assistantMessageBackgroundColor?: Prisma.StringNullableFilter<"Bot"> | string | null
-  userMessageBackgroundColor?: Prisma.StringNullableFilter<"Bot"> | string | null
-  chatWidth?: Prisma.IntNullableFilter<"Bot"> | number | null
-  chatHeight?: Prisma.IntNullableFilter<"Bot"> | number | null
-  chatRadius?: Prisma.IntNullableFilter<"Bot"> | number | null
-  messageRadius?: Prisma.IntNullableFilter<"Bot"> | number | null
-  chatShadow?: Prisma.StringNullableFilter<"Bot"> | string | null
-  floatingPosition?: Prisma.StringNullableFilter<"Bot"> | string | null
-  model?: Prisma.StringNullableFilter<"Bot"> | string | null
-  temperature?: Prisma.FloatNullableFilter<"Bot"> | number | null
-  maxTokens?: Prisma.IntNullableFilter<"Bot"> | number | null
   maxMessagesPerDay?: Prisma.IntNullableFilter<"Bot"> | number | null
   maxUserMessagesPerConversation?: Prisma.IntNullableFilter<"Bot"> | number | null
   slug?: Prisma.StringFilter<"Bot"> | string
   createdAt?: Prisma.DateTimeFilter<"Bot"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Bot"> | Date | string
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
+  style?: Prisma.XOR<Prisma.BotStyleNullableScalarRelationFilter, Prisma.BotStyleWhereInput> | null
+  behavior?: Prisma.XOR<Prisma.BotBehaviorNullableScalarRelationFilter, Prisma.BotBehaviorWhereInput> | null
   documents?: Prisma.DocumentListRelationFilter
   deployment?: Prisma.XOR<Prisma.BotDeploymentNullableScalarRelationFilter, Prisma.BotDeploymentWhereInput> | null
   dailyChatUsage?: Prisma.ChatDailyUsageListRelationFilter
@@ -520,42 +282,16 @@ export type BotOrderByWithRelationInput = {
   organizationId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
-  personality?: Prisma.SortOrder
-  language?: Prisma.SortOrder
-  systemMessage?: Prisma.SortOrderInput | Prisma.SortOrder
   avatarUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   avatarStorageKey?: Prisma.SortOrderInput | Prisma.SortOrder
-  inputPlaceholder?: Prisma.SortOrderInput | Prisma.SortOrder
-  submitButtonText?: Prisma.SortOrderInput | Prisma.SortOrder
-  showMessageTimestamps?: Prisma.SortOrder
-  starterQuestions?: Prisma.SortOrder
-  generateStarterQuestionsAfterResponse?: Prisma.SortOrder
-  initialMessage?: Prisma.SortOrderInput | Prisma.SortOrder
-  headerStatusText?: Prisma.SortOrderInput | Prisma.SortOrder
-  style?: Prisma.SortOrder
-  chatBackgroundColor?: Prisma.SortOrderInput | Prisma.SortOrder
-  headerFooterBackgroundColor?: Prisma.SortOrderInput | Prisma.SortOrder
-  footerBackgroundColor?: Prisma.SortOrderInput | Prisma.SortOrder
-  inputBackgroundColor?: Prisma.SortOrderInput | Prisma.SortOrder
-  inputTextColor?: Prisma.SortOrderInput | Prisma.SortOrder
-  starterQuestionsTextColor?: Prisma.SortOrderInput | Prisma.SortOrder
-  assistantMessageBackgroundColor?: Prisma.SortOrderInput | Prisma.SortOrder
-  userMessageBackgroundColor?: Prisma.SortOrderInput | Prisma.SortOrder
-  chatWidth?: Prisma.SortOrderInput | Prisma.SortOrder
-  chatHeight?: Prisma.SortOrderInput | Prisma.SortOrder
-  chatRadius?: Prisma.SortOrderInput | Prisma.SortOrder
-  messageRadius?: Prisma.SortOrderInput | Prisma.SortOrder
-  chatShadow?: Prisma.SortOrderInput | Prisma.SortOrder
-  floatingPosition?: Prisma.SortOrderInput | Prisma.SortOrder
-  model?: Prisma.SortOrderInput | Prisma.SortOrder
-  temperature?: Prisma.SortOrderInput | Prisma.SortOrder
-  maxTokens?: Prisma.SortOrderInput | Prisma.SortOrder
   maxMessagesPerDay?: Prisma.SortOrderInput | Prisma.SortOrder
   maxUserMessagesPerConversation?: Prisma.SortOrderInput | Prisma.SortOrder
   slug?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   organization?: Prisma.OrganizationOrderByWithRelationInput
+  style?: Prisma.BotStyleOrderByWithRelationInput
+  behavior?: Prisma.BotBehaviorOrderByWithRelationInput
   documents?: Prisma.DocumentOrderByRelationAggregateInput
   deployment?: Prisma.BotDeploymentOrderByWithRelationInput
   dailyChatUsage?: Prisma.ChatDailyUsageOrderByRelationAggregateInput
@@ -571,42 +307,16 @@ export type BotWhereUniqueInput = Prisma.AtLeast<{
   organizationId?: Prisma.StringFilter<"Bot"> | string
   name?: Prisma.StringFilter<"Bot"> | string
   description?: Prisma.StringNullableFilter<"Bot"> | string | null
-  personality?: Prisma.EnumBotPersonalityFilter<"Bot"> | $Enums.BotPersonality
-  language?: Prisma.StringFilter<"Bot"> | string
-  systemMessage?: Prisma.StringNullableFilter<"Bot"> | string | null
   avatarUrl?: Prisma.StringNullableFilter<"Bot"> | string | null
   avatarStorageKey?: Prisma.StringNullableFilter<"Bot"> | string | null
-  inputPlaceholder?: Prisma.StringNullableFilter<"Bot"> | string | null
-  submitButtonText?: Prisma.StringNullableFilter<"Bot"> | string | null
-  showMessageTimestamps?: Prisma.BoolFilter<"Bot"> | boolean
-  starterQuestions?: Prisma.StringNullableListFilter<"Bot">
-  generateStarterQuestionsAfterResponse?: Prisma.BoolFilter<"Bot"> | boolean
-  initialMessage?: Prisma.StringNullableFilter<"Bot"> | string | null
-  headerStatusText?: Prisma.StringNullableFilter<"Bot"> | string | null
-  style?: Prisma.JsonFilter<"Bot">
-  chatBackgroundColor?: Prisma.StringNullableFilter<"Bot"> | string | null
-  headerFooterBackgroundColor?: Prisma.StringNullableFilter<"Bot"> | string | null
-  footerBackgroundColor?: Prisma.StringNullableFilter<"Bot"> | string | null
-  inputBackgroundColor?: Prisma.StringNullableFilter<"Bot"> | string | null
-  inputTextColor?: Prisma.StringNullableFilter<"Bot"> | string | null
-  starterQuestionsTextColor?: Prisma.StringNullableFilter<"Bot"> | string | null
-  assistantMessageBackgroundColor?: Prisma.StringNullableFilter<"Bot"> | string | null
-  userMessageBackgroundColor?: Prisma.StringNullableFilter<"Bot"> | string | null
-  chatWidth?: Prisma.IntNullableFilter<"Bot"> | number | null
-  chatHeight?: Prisma.IntNullableFilter<"Bot"> | number | null
-  chatRadius?: Prisma.IntNullableFilter<"Bot"> | number | null
-  messageRadius?: Prisma.IntNullableFilter<"Bot"> | number | null
-  chatShadow?: Prisma.StringNullableFilter<"Bot"> | string | null
-  floatingPosition?: Prisma.StringNullableFilter<"Bot"> | string | null
-  model?: Prisma.StringNullableFilter<"Bot"> | string | null
-  temperature?: Prisma.FloatNullableFilter<"Bot"> | number | null
-  maxTokens?: Prisma.IntNullableFilter<"Bot"> | number | null
   maxMessagesPerDay?: Prisma.IntNullableFilter<"Bot"> | number | null
   maxUserMessagesPerConversation?: Prisma.IntNullableFilter<"Bot"> | number | null
   slug?: Prisma.StringFilter<"Bot"> | string
   createdAt?: Prisma.DateTimeFilter<"Bot"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Bot"> | Date | string
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
+  style?: Prisma.XOR<Prisma.BotStyleNullableScalarRelationFilter, Prisma.BotStyleWhereInput> | null
+  behavior?: Prisma.XOR<Prisma.BotBehaviorNullableScalarRelationFilter, Prisma.BotBehaviorWhereInput> | null
   documents?: Prisma.DocumentListRelationFilter
   deployment?: Prisma.XOR<Prisma.BotDeploymentNullableScalarRelationFilter, Prisma.BotDeploymentWhereInput> | null
   dailyChatUsage?: Prisma.ChatDailyUsageListRelationFilter
@@ -618,36 +328,8 @@ export type BotOrderByWithAggregationInput = {
   organizationId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
-  personality?: Prisma.SortOrder
-  language?: Prisma.SortOrder
-  systemMessage?: Prisma.SortOrderInput | Prisma.SortOrder
   avatarUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   avatarStorageKey?: Prisma.SortOrderInput | Prisma.SortOrder
-  inputPlaceholder?: Prisma.SortOrderInput | Prisma.SortOrder
-  submitButtonText?: Prisma.SortOrderInput | Prisma.SortOrder
-  showMessageTimestamps?: Prisma.SortOrder
-  starterQuestions?: Prisma.SortOrder
-  generateStarterQuestionsAfterResponse?: Prisma.SortOrder
-  initialMessage?: Prisma.SortOrderInput | Prisma.SortOrder
-  headerStatusText?: Prisma.SortOrderInput | Prisma.SortOrder
-  style?: Prisma.SortOrder
-  chatBackgroundColor?: Prisma.SortOrderInput | Prisma.SortOrder
-  headerFooterBackgroundColor?: Prisma.SortOrderInput | Prisma.SortOrder
-  footerBackgroundColor?: Prisma.SortOrderInput | Prisma.SortOrder
-  inputBackgroundColor?: Prisma.SortOrderInput | Prisma.SortOrder
-  inputTextColor?: Prisma.SortOrderInput | Prisma.SortOrder
-  starterQuestionsTextColor?: Prisma.SortOrderInput | Prisma.SortOrder
-  assistantMessageBackgroundColor?: Prisma.SortOrderInput | Prisma.SortOrder
-  userMessageBackgroundColor?: Prisma.SortOrderInput | Prisma.SortOrder
-  chatWidth?: Prisma.SortOrderInput | Prisma.SortOrder
-  chatHeight?: Prisma.SortOrderInput | Prisma.SortOrder
-  chatRadius?: Prisma.SortOrderInput | Prisma.SortOrder
-  messageRadius?: Prisma.SortOrderInput | Prisma.SortOrder
-  chatShadow?: Prisma.SortOrderInput | Prisma.SortOrder
-  floatingPosition?: Prisma.SortOrderInput | Prisma.SortOrder
-  model?: Prisma.SortOrderInput | Prisma.SortOrder
-  temperature?: Prisma.SortOrderInput | Prisma.SortOrder
-  maxTokens?: Prisma.SortOrderInput | Prisma.SortOrder
   maxMessagesPerDay?: Prisma.SortOrderInput | Prisma.SortOrder
   maxUserMessagesPerConversation?: Prisma.SortOrderInput | Prisma.SortOrder
   slug?: Prisma.SortOrder
@@ -668,36 +350,8 @@ export type BotScalarWhereWithAggregatesInput = {
   organizationId?: Prisma.StringWithAggregatesFilter<"Bot"> | string
   name?: Prisma.StringWithAggregatesFilter<"Bot"> | string
   description?: Prisma.StringNullableWithAggregatesFilter<"Bot"> | string | null
-  personality?: Prisma.EnumBotPersonalityWithAggregatesFilter<"Bot"> | $Enums.BotPersonality
-  language?: Prisma.StringWithAggregatesFilter<"Bot"> | string
-  systemMessage?: Prisma.StringNullableWithAggregatesFilter<"Bot"> | string | null
   avatarUrl?: Prisma.StringNullableWithAggregatesFilter<"Bot"> | string | null
   avatarStorageKey?: Prisma.StringNullableWithAggregatesFilter<"Bot"> | string | null
-  inputPlaceholder?: Prisma.StringNullableWithAggregatesFilter<"Bot"> | string | null
-  submitButtonText?: Prisma.StringNullableWithAggregatesFilter<"Bot"> | string | null
-  showMessageTimestamps?: Prisma.BoolWithAggregatesFilter<"Bot"> | boolean
-  starterQuestions?: Prisma.StringNullableListFilter<"Bot">
-  generateStarterQuestionsAfterResponse?: Prisma.BoolWithAggregatesFilter<"Bot"> | boolean
-  initialMessage?: Prisma.StringNullableWithAggregatesFilter<"Bot"> | string | null
-  headerStatusText?: Prisma.StringNullableWithAggregatesFilter<"Bot"> | string | null
-  style?: Prisma.JsonWithAggregatesFilter<"Bot">
-  chatBackgroundColor?: Prisma.StringNullableWithAggregatesFilter<"Bot"> | string | null
-  headerFooterBackgroundColor?: Prisma.StringNullableWithAggregatesFilter<"Bot"> | string | null
-  footerBackgroundColor?: Prisma.StringNullableWithAggregatesFilter<"Bot"> | string | null
-  inputBackgroundColor?: Prisma.StringNullableWithAggregatesFilter<"Bot"> | string | null
-  inputTextColor?: Prisma.StringNullableWithAggregatesFilter<"Bot"> | string | null
-  starterQuestionsTextColor?: Prisma.StringNullableWithAggregatesFilter<"Bot"> | string | null
-  assistantMessageBackgroundColor?: Prisma.StringNullableWithAggregatesFilter<"Bot"> | string | null
-  userMessageBackgroundColor?: Prisma.StringNullableWithAggregatesFilter<"Bot"> | string | null
-  chatWidth?: Prisma.IntNullableWithAggregatesFilter<"Bot"> | number | null
-  chatHeight?: Prisma.IntNullableWithAggregatesFilter<"Bot"> | number | null
-  chatRadius?: Prisma.IntNullableWithAggregatesFilter<"Bot"> | number | null
-  messageRadius?: Prisma.IntNullableWithAggregatesFilter<"Bot"> | number | null
-  chatShadow?: Prisma.StringNullableWithAggregatesFilter<"Bot"> | string | null
-  floatingPosition?: Prisma.StringNullableWithAggregatesFilter<"Bot"> | string | null
-  model?: Prisma.StringNullableWithAggregatesFilter<"Bot"> | string | null
-  temperature?: Prisma.FloatNullableWithAggregatesFilter<"Bot"> | number | null
-  maxTokens?: Prisma.IntNullableWithAggregatesFilter<"Bot"> | number | null
   maxMessagesPerDay?: Prisma.IntNullableWithAggregatesFilter<"Bot"> | number | null
   maxUserMessagesPerConversation?: Prisma.IntNullableWithAggregatesFilter<"Bot"> | number | null
   slug?: Prisma.StringWithAggregatesFilter<"Bot"> | string
@@ -709,42 +363,16 @@ export type BotCreateInput = {
   id: string
   name: string
   description?: string | null
-  personality?: $Enums.BotPersonality
-  language?: string
-  systemMessage?: string | null
   avatarUrl?: string | null
   avatarStorageKey?: string | null
-  inputPlaceholder?: string | null
-  submitButtonText?: string | null
-  showMessageTimestamps?: boolean
-  starterQuestions?: Prisma.BotCreatestarterQuestionsInput | string[]
-  generateStarterQuestionsAfterResponse?: boolean
-  initialMessage?: string | null
-  headerStatusText?: string | null
-  style?: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  chatBackgroundColor?: string | null
-  headerFooterBackgroundColor?: string | null
-  footerBackgroundColor?: string | null
-  inputBackgroundColor?: string | null
-  inputTextColor?: string | null
-  starterQuestionsTextColor?: string | null
-  assistantMessageBackgroundColor?: string | null
-  userMessageBackgroundColor?: string | null
-  chatWidth?: number | null
-  chatHeight?: number | null
-  chatRadius?: number | null
-  messageRadius?: number | null
-  chatShadow?: string | null
-  floatingPosition?: string | null
-  model?: string | null
-  temperature?: number | null
-  maxTokens?: number | null
   maxMessagesPerDay?: number | null
   maxUserMessagesPerConversation?: number | null
   slug: string
   createdAt?: Date | string
   updatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutBotsInput
+  style?: Prisma.BotStyleCreateNestedOneWithoutBotInput
+  behavior?: Prisma.BotBehaviorCreateNestedOneWithoutBotInput
   documents?: Prisma.DocumentCreateNestedManyWithoutBotInput
   deployment?: Prisma.BotDeploymentCreateNestedOneWithoutBotInput
   dailyChatUsage?: Prisma.ChatDailyUsageCreateNestedManyWithoutBotInput
@@ -756,41 +384,15 @@ export type BotUncheckedCreateInput = {
   organizationId: string
   name: string
   description?: string | null
-  personality?: $Enums.BotPersonality
-  language?: string
-  systemMessage?: string | null
   avatarUrl?: string | null
   avatarStorageKey?: string | null
-  inputPlaceholder?: string | null
-  submitButtonText?: string | null
-  showMessageTimestamps?: boolean
-  starterQuestions?: Prisma.BotCreatestarterQuestionsInput | string[]
-  generateStarterQuestionsAfterResponse?: boolean
-  initialMessage?: string | null
-  headerStatusText?: string | null
-  style?: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  chatBackgroundColor?: string | null
-  headerFooterBackgroundColor?: string | null
-  footerBackgroundColor?: string | null
-  inputBackgroundColor?: string | null
-  inputTextColor?: string | null
-  starterQuestionsTextColor?: string | null
-  assistantMessageBackgroundColor?: string | null
-  userMessageBackgroundColor?: string | null
-  chatWidth?: number | null
-  chatHeight?: number | null
-  chatRadius?: number | null
-  messageRadius?: number | null
-  chatShadow?: string | null
-  floatingPosition?: string | null
-  model?: string | null
-  temperature?: number | null
-  maxTokens?: number | null
   maxMessagesPerDay?: number | null
   maxUserMessagesPerConversation?: number | null
   slug: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  style?: Prisma.BotStyleUncheckedCreateNestedOneWithoutBotInput
+  behavior?: Prisma.BotBehaviorUncheckedCreateNestedOneWithoutBotInput
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutBotInput
   deployment?: Prisma.BotDeploymentUncheckedCreateNestedOneWithoutBotInput
   dailyChatUsage?: Prisma.ChatDailyUsageUncheckedCreateNestedManyWithoutBotInput
@@ -801,42 +403,16 @@ export type BotUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  personality?: Prisma.EnumBotPersonalityFieldUpdateOperationsInput | $Enums.BotPersonality
-  language?: Prisma.StringFieldUpdateOperationsInput | string
-  systemMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarStorageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  inputPlaceholder?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  submitButtonText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  showMessageTimestamps?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  starterQuestions?: Prisma.BotUpdatestarterQuestionsInput | string[]
-  generateStarterQuestionsAfterResponse?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  initialMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  headerStatusText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  style?: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  chatBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  headerFooterBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  footerBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  inputBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  inputTextColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  starterQuestionsTextColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  assistantMessageBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  userMessageBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  chatWidth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  chatHeight?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  chatRadius?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  messageRadius?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  chatShadow?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  floatingPosition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  temperature?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  maxTokens?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   maxMessagesPerDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   maxUserMessagesPerConversation?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutBotsNestedInput
+  style?: Prisma.BotStyleUpdateOneWithoutBotNestedInput
+  behavior?: Prisma.BotBehaviorUpdateOneWithoutBotNestedInput
   documents?: Prisma.DocumentUpdateManyWithoutBotNestedInput
   deployment?: Prisma.BotDeploymentUpdateOneWithoutBotNestedInput
   dailyChatUsage?: Prisma.ChatDailyUsageUpdateManyWithoutBotNestedInput
@@ -848,41 +424,15 @@ export type BotUncheckedUpdateInput = {
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  personality?: Prisma.EnumBotPersonalityFieldUpdateOperationsInput | $Enums.BotPersonality
-  language?: Prisma.StringFieldUpdateOperationsInput | string
-  systemMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarStorageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  inputPlaceholder?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  submitButtonText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  showMessageTimestamps?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  starterQuestions?: Prisma.BotUpdatestarterQuestionsInput | string[]
-  generateStarterQuestionsAfterResponse?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  initialMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  headerStatusText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  style?: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  chatBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  headerFooterBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  footerBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  inputBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  inputTextColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  starterQuestionsTextColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  assistantMessageBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  userMessageBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  chatWidth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  chatHeight?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  chatRadius?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  messageRadius?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  chatShadow?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  floatingPosition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  temperature?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  maxTokens?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   maxMessagesPerDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   maxUserMessagesPerConversation?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  style?: Prisma.BotStyleUncheckedUpdateOneWithoutBotNestedInput
+  behavior?: Prisma.BotBehaviorUncheckedUpdateOneWithoutBotNestedInput
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutBotNestedInput
   deployment?: Prisma.BotDeploymentUncheckedUpdateOneWithoutBotNestedInput
   dailyChatUsage?: Prisma.ChatDailyUsageUncheckedUpdateManyWithoutBotNestedInput
@@ -894,36 +444,8 @@ export type BotCreateManyInput = {
   organizationId: string
   name: string
   description?: string | null
-  personality?: $Enums.BotPersonality
-  language?: string
-  systemMessage?: string | null
   avatarUrl?: string | null
   avatarStorageKey?: string | null
-  inputPlaceholder?: string | null
-  submitButtonText?: string | null
-  showMessageTimestamps?: boolean
-  starterQuestions?: Prisma.BotCreatestarterQuestionsInput | string[]
-  generateStarterQuestionsAfterResponse?: boolean
-  initialMessage?: string | null
-  headerStatusText?: string | null
-  style?: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  chatBackgroundColor?: string | null
-  headerFooterBackgroundColor?: string | null
-  footerBackgroundColor?: string | null
-  inputBackgroundColor?: string | null
-  inputTextColor?: string | null
-  starterQuestionsTextColor?: string | null
-  assistantMessageBackgroundColor?: string | null
-  userMessageBackgroundColor?: string | null
-  chatWidth?: number | null
-  chatHeight?: number | null
-  chatRadius?: number | null
-  messageRadius?: number | null
-  chatShadow?: string | null
-  floatingPosition?: string | null
-  model?: string | null
-  temperature?: number | null
-  maxTokens?: number | null
   maxMessagesPerDay?: number | null
   maxUserMessagesPerConversation?: number | null
   slug: string
@@ -935,36 +457,8 @@ export type BotUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  personality?: Prisma.EnumBotPersonalityFieldUpdateOperationsInput | $Enums.BotPersonality
-  language?: Prisma.StringFieldUpdateOperationsInput | string
-  systemMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarStorageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  inputPlaceholder?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  submitButtonText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  showMessageTimestamps?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  starterQuestions?: Prisma.BotUpdatestarterQuestionsInput | string[]
-  generateStarterQuestionsAfterResponse?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  initialMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  headerStatusText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  style?: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  chatBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  headerFooterBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  footerBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  inputBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  inputTextColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  starterQuestionsTextColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  assistantMessageBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  userMessageBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  chatWidth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  chatHeight?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  chatRadius?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  messageRadius?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  chatShadow?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  floatingPosition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  temperature?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  maxTokens?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   maxMessagesPerDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   maxUserMessagesPerConversation?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   slug?: Prisma.StringFieldUpdateOperationsInput | string
@@ -977,36 +471,8 @@ export type BotUncheckedUpdateManyInput = {
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  personality?: Prisma.EnumBotPersonalityFieldUpdateOperationsInput | $Enums.BotPersonality
-  language?: Prisma.StringFieldUpdateOperationsInput | string
-  systemMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarStorageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  inputPlaceholder?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  submitButtonText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  showMessageTimestamps?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  starterQuestions?: Prisma.BotUpdatestarterQuestionsInput | string[]
-  generateStarterQuestionsAfterResponse?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  initialMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  headerStatusText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  style?: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  chatBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  headerFooterBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  footerBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  inputBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  inputTextColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  starterQuestionsTextColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  assistantMessageBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  userMessageBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  chatWidth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  chatHeight?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  chatRadius?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  messageRadius?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  chatShadow?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  floatingPosition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  temperature?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  maxTokens?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   maxMessagesPerDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   maxUserMessagesPerConversation?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   slug?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1024,14 +490,6 @@ export type BotOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
-export type StringNullableListFilter<$PrismaModel = never> = {
-  equals?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel> | null
-  has?: string | Prisma.StringFieldRefInput<$PrismaModel> | null
-  hasEvery?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
-  hasSome?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
-  isEmpty?: boolean
-}
-
 export type BotOrganizationIdSlugCompoundUniqueInput = {
   organizationId: string
   slug: string
@@ -1042,36 +500,8 @@ export type BotCountOrderByAggregateInput = {
   organizationId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrder
-  personality?: Prisma.SortOrder
-  language?: Prisma.SortOrder
-  systemMessage?: Prisma.SortOrder
   avatarUrl?: Prisma.SortOrder
   avatarStorageKey?: Prisma.SortOrder
-  inputPlaceholder?: Prisma.SortOrder
-  submitButtonText?: Prisma.SortOrder
-  showMessageTimestamps?: Prisma.SortOrder
-  starterQuestions?: Prisma.SortOrder
-  generateStarterQuestionsAfterResponse?: Prisma.SortOrder
-  initialMessage?: Prisma.SortOrder
-  headerStatusText?: Prisma.SortOrder
-  style?: Prisma.SortOrder
-  chatBackgroundColor?: Prisma.SortOrder
-  headerFooterBackgroundColor?: Prisma.SortOrder
-  footerBackgroundColor?: Prisma.SortOrder
-  inputBackgroundColor?: Prisma.SortOrder
-  inputTextColor?: Prisma.SortOrder
-  starterQuestionsTextColor?: Prisma.SortOrder
-  assistantMessageBackgroundColor?: Prisma.SortOrder
-  userMessageBackgroundColor?: Prisma.SortOrder
-  chatWidth?: Prisma.SortOrder
-  chatHeight?: Prisma.SortOrder
-  chatRadius?: Prisma.SortOrder
-  messageRadius?: Prisma.SortOrder
-  chatShadow?: Prisma.SortOrder
-  floatingPosition?: Prisma.SortOrder
-  model?: Prisma.SortOrder
-  temperature?: Prisma.SortOrder
-  maxTokens?: Prisma.SortOrder
   maxMessagesPerDay?: Prisma.SortOrder
   maxUserMessagesPerConversation?: Prisma.SortOrder
   slug?: Prisma.SortOrder
@@ -1080,12 +510,6 @@ export type BotCountOrderByAggregateInput = {
 }
 
 export type BotAvgOrderByAggregateInput = {
-  chatWidth?: Prisma.SortOrder
-  chatHeight?: Prisma.SortOrder
-  chatRadius?: Prisma.SortOrder
-  messageRadius?: Prisma.SortOrder
-  temperature?: Prisma.SortOrder
-  maxTokens?: Prisma.SortOrder
   maxMessagesPerDay?: Prisma.SortOrder
   maxUserMessagesPerConversation?: Prisma.SortOrder
 }
@@ -1095,34 +519,8 @@ export type BotMaxOrderByAggregateInput = {
   organizationId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrder
-  personality?: Prisma.SortOrder
-  language?: Prisma.SortOrder
-  systemMessage?: Prisma.SortOrder
   avatarUrl?: Prisma.SortOrder
   avatarStorageKey?: Prisma.SortOrder
-  inputPlaceholder?: Prisma.SortOrder
-  submitButtonText?: Prisma.SortOrder
-  showMessageTimestamps?: Prisma.SortOrder
-  generateStarterQuestionsAfterResponse?: Prisma.SortOrder
-  initialMessage?: Prisma.SortOrder
-  headerStatusText?: Prisma.SortOrder
-  chatBackgroundColor?: Prisma.SortOrder
-  headerFooterBackgroundColor?: Prisma.SortOrder
-  footerBackgroundColor?: Prisma.SortOrder
-  inputBackgroundColor?: Prisma.SortOrder
-  inputTextColor?: Prisma.SortOrder
-  starterQuestionsTextColor?: Prisma.SortOrder
-  assistantMessageBackgroundColor?: Prisma.SortOrder
-  userMessageBackgroundColor?: Prisma.SortOrder
-  chatWidth?: Prisma.SortOrder
-  chatHeight?: Prisma.SortOrder
-  chatRadius?: Prisma.SortOrder
-  messageRadius?: Prisma.SortOrder
-  chatShadow?: Prisma.SortOrder
-  floatingPosition?: Prisma.SortOrder
-  model?: Prisma.SortOrder
-  temperature?: Prisma.SortOrder
-  maxTokens?: Prisma.SortOrder
   maxMessagesPerDay?: Prisma.SortOrder
   maxUserMessagesPerConversation?: Prisma.SortOrder
   slug?: Prisma.SortOrder
@@ -1135,34 +533,8 @@ export type BotMinOrderByAggregateInput = {
   organizationId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrder
-  personality?: Prisma.SortOrder
-  language?: Prisma.SortOrder
-  systemMessage?: Prisma.SortOrder
   avatarUrl?: Prisma.SortOrder
   avatarStorageKey?: Prisma.SortOrder
-  inputPlaceholder?: Prisma.SortOrder
-  submitButtonText?: Prisma.SortOrder
-  showMessageTimestamps?: Prisma.SortOrder
-  generateStarterQuestionsAfterResponse?: Prisma.SortOrder
-  initialMessage?: Prisma.SortOrder
-  headerStatusText?: Prisma.SortOrder
-  chatBackgroundColor?: Prisma.SortOrder
-  headerFooterBackgroundColor?: Prisma.SortOrder
-  footerBackgroundColor?: Prisma.SortOrder
-  inputBackgroundColor?: Prisma.SortOrder
-  inputTextColor?: Prisma.SortOrder
-  starterQuestionsTextColor?: Prisma.SortOrder
-  assistantMessageBackgroundColor?: Prisma.SortOrder
-  userMessageBackgroundColor?: Prisma.SortOrder
-  chatWidth?: Prisma.SortOrder
-  chatHeight?: Prisma.SortOrder
-  chatRadius?: Prisma.SortOrder
-  messageRadius?: Prisma.SortOrder
-  chatShadow?: Prisma.SortOrder
-  floatingPosition?: Prisma.SortOrder
-  model?: Prisma.SortOrder
-  temperature?: Prisma.SortOrder
-  maxTokens?: Prisma.SortOrder
   maxMessagesPerDay?: Prisma.SortOrder
   maxUserMessagesPerConversation?: Prisma.SortOrder
   slug?: Prisma.SortOrder
@@ -1171,12 +543,6 @@ export type BotMinOrderByAggregateInput = {
 }
 
 export type BotSumOrderByAggregateInput = {
-  chatWidth?: Prisma.SortOrder
-  chatHeight?: Prisma.SortOrder
-  chatRadius?: Prisma.SortOrder
-  messageRadius?: Prisma.SortOrder
-  temperature?: Prisma.SortOrder
-  maxTokens?: Prisma.SortOrder
   maxMessagesPerDay?: Prisma.SortOrder
   maxUserMessagesPerConversation?: Prisma.SortOrder
 }
@@ -1228,19 +594,6 @@ export type BotUncheckedUpdateManyWithoutOrganizationNestedInput = {
   deleteMany?: Prisma.BotScalarWhereInput | Prisma.BotScalarWhereInput[]
 }
 
-export type BotCreatestarterQuestionsInput = {
-  set: string[]
-}
-
-export type EnumBotPersonalityFieldUpdateOperationsInput = {
-  set?: $Enums.BotPersonality
-}
-
-export type BotUpdatestarterQuestionsInput = {
-  set?: string[]
-  push?: string | string[]
-}
-
 export type NullableIntFieldUpdateOperationsInput = {
   set?: number | null
   increment?: number
@@ -1249,12 +602,32 @@ export type NullableIntFieldUpdateOperationsInput = {
   divide?: number
 }
 
-export type NullableFloatFieldUpdateOperationsInput = {
-  set?: number | null
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
+export type BotCreateNestedOneWithoutStyleInput = {
+  create?: Prisma.XOR<Prisma.BotCreateWithoutStyleInput, Prisma.BotUncheckedCreateWithoutStyleInput>
+  connectOrCreate?: Prisma.BotCreateOrConnectWithoutStyleInput
+  connect?: Prisma.BotWhereUniqueInput
+}
+
+export type BotUpdateOneRequiredWithoutStyleNestedInput = {
+  create?: Prisma.XOR<Prisma.BotCreateWithoutStyleInput, Prisma.BotUncheckedCreateWithoutStyleInput>
+  connectOrCreate?: Prisma.BotCreateOrConnectWithoutStyleInput
+  upsert?: Prisma.BotUpsertWithoutStyleInput
+  connect?: Prisma.BotWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BotUpdateToOneWithWhereWithoutStyleInput, Prisma.BotUpdateWithoutStyleInput>, Prisma.BotUncheckedUpdateWithoutStyleInput>
+}
+
+export type BotCreateNestedOneWithoutBehaviorInput = {
+  create?: Prisma.XOR<Prisma.BotCreateWithoutBehaviorInput, Prisma.BotUncheckedCreateWithoutBehaviorInput>
+  connectOrCreate?: Prisma.BotCreateOrConnectWithoutBehaviorInput
+  connect?: Prisma.BotWhereUniqueInput
+}
+
+export type BotUpdateOneRequiredWithoutBehaviorNestedInput = {
+  create?: Prisma.XOR<Prisma.BotCreateWithoutBehaviorInput, Prisma.BotUncheckedCreateWithoutBehaviorInput>
+  connectOrCreate?: Prisma.BotCreateOrConnectWithoutBehaviorInput
+  upsert?: Prisma.BotUpsertWithoutBehaviorInput
+  connect?: Prisma.BotWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BotUpdateToOneWithWhereWithoutBehaviorInput, Prisma.BotUpdateWithoutBehaviorInput>, Prisma.BotUncheckedUpdateWithoutBehaviorInput>
 }
 
 export type BotCreateNestedOneWithoutDeploymentInput = {
@@ -1317,41 +690,15 @@ export type BotCreateWithoutOrganizationInput = {
   id: string
   name: string
   description?: string | null
-  personality?: $Enums.BotPersonality
-  language?: string
-  systemMessage?: string | null
   avatarUrl?: string | null
   avatarStorageKey?: string | null
-  inputPlaceholder?: string | null
-  submitButtonText?: string | null
-  showMessageTimestamps?: boolean
-  starterQuestions?: Prisma.BotCreatestarterQuestionsInput | string[]
-  generateStarterQuestionsAfterResponse?: boolean
-  initialMessage?: string | null
-  headerStatusText?: string | null
-  style?: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  chatBackgroundColor?: string | null
-  headerFooterBackgroundColor?: string | null
-  footerBackgroundColor?: string | null
-  inputBackgroundColor?: string | null
-  inputTextColor?: string | null
-  starterQuestionsTextColor?: string | null
-  assistantMessageBackgroundColor?: string | null
-  userMessageBackgroundColor?: string | null
-  chatWidth?: number | null
-  chatHeight?: number | null
-  chatRadius?: number | null
-  messageRadius?: number | null
-  chatShadow?: string | null
-  floatingPosition?: string | null
-  model?: string | null
-  temperature?: number | null
-  maxTokens?: number | null
   maxMessagesPerDay?: number | null
   maxUserMessagesPerConversation?: number | null
   slug: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  style?: Prisma.BotStyleCreateNestedOneWithoutBotInput
+  behavior?: Prisma.BotBehaviorCreateNestedOneWithoutBotInput
   documents?: Prisma.DocumentCreateNestedManyWithoutBotInput
   deployment?: Prisma.BotDeploymentCreateNestedOneWithoutBotInput
   dailyChatUsage?: Prisma.ChatDailyUsageCreateNestedManyWithoutBotInput
@@ -1362,41 +709,15 @@ export type BotUncheckedCreateWithoutOrganizationInput = {
   id: string
   name: string
   description?: string | null
-  personality?: $Enums.BotPersonality
-  language?: string
-  systemMessage?: string | null
   avatarUrl?: string | null
   avatarStorageKey?: string | null
-  inputPlaceholder?: string | null
-  submitButtonText?: string | null
-  showMessageTimestamps?: boolean
-  starterQuestions?: Prisma.BotCreatestarterQuestionsInput | string[]
-  generateStarterQuestionsAfterResponse?: boolean
-  initialMessage?: string | null
-  headerStatusText?: string | null
-  style?: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  chatBackgroundColor?: string | null
-  headerFooterBackgroundColor?: string | null
-  footerBackgroundColor?: string | null
-  inputBackgroundColor?: string | null
-  inputTextColor?: string | null
-  starterQuestionsTextColor?: string | null
-  assistantMessageBackgroundColor?: string | null
-  userMessageBackgroundColor?: string | null
-  chatWidth?: number | null
-  chatHeight?: number | null
-  chatRadius?: number | null
-  messageRadius?: number | null
-  chatShadow?: string | null
-  floatingPosition?: string | null
-  model?: string | null
-  temperature?: number | null
-  maxTokens?: number | null
   maxMessagesPerDay?: number | null
   maxUserMessagesPerConversation?: number | null
   slug: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  style?: Prisma.BotStyleUncheckedCreateNestedOneWithoutBotInput
+  behavior?: Prisma.BotBehaviorUncheckedCreateNestedOneWithoutBotInput
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutBotInput
   deployment?: Prisma.BotDeploymentUncheckedCreateNestedOneWithoutBotInput
   dailyChatUsage?: Prisma.ChatDailyUsageUncheckedCreateNestedManyWithoutBotInput
@@ -1437,36 +758,8 @@ export type BotScalarWhereInput = {
   organizationId?: Prisma.StringFilter<"Bot"> | string
   name?: Prisma.StringFilter<"Bot"> | string
   description?: Prisma.StringNullableFilter<"Bot"> | string | null
-  personality?: Prisma.EnumBotPersonalityFilter<"Bot"> | $Enums.BotPersonality
-  language?: Prisma.StringFilter<"Bot"> | string
-  systemMessage?: Prisma.StringNullableFilter<"Bot"> | string | null
   avatarUrl?: Prisma.StringNullableFilter<"Bot"> | string | null
   avatarStorageKey?: Prisma.StringNullableFilter<"Bot"> | string | null
-  inputPlaceholder?: Prisma.StringNullableFilter<"Bot"> | string | null
-  submitButtonText?: Prisma.StringNullableFilter<"Bot"> | string | null
-  showMessageTimestamps?: Prisma.BoolFilter<"Bot"> | boolean
-  starterQuestions?: Prisma.StringNullableListFilter<"Bot">
-  generateStarterQuestionsAfterResponse?: Prisma.BoolFilter<"Bot"> | boolean
-  initialMessage?: Prisma.StringNullableFilter<"Bot"> | string | null
-  headerStatusText?: Prisma.StringNullableFilter<"Bot"> | string | null
-  style?: Prisma.JsonFilter<"Bot">
-  chatBackgroundColor?: Prisma.StringNullableFilter<"Bot"> | string | null
-  headerFooterBackgroundColor?: Prisma.StringNullableFilter<"Bot"> | string | null
-  footerBackgroundColor?: Prisma.StringNullableFilter<"Bot"> | string | null
-  inputBackgroundColor?: Prisma.StringNullableFilter<"Bot"> | string | null
-  inputTextColor?: Prisma.StringNullableFilter<"Bot"> | string | null
-  starterQuestionsTextColor?: Prisma.StringNullableFilter<"Bot"> | string | null
-  assistantMessageBackgroundColor?: Prisma.StringNullableFilter<"Bot"> | string | null
-  userMessageBackgroundColor?: Prisma.StringNullableFilter<"Bot"> | string | null
-  chatWidth?: Prisma.IntNullableFilter<"Bot"> | number | null
-  chatHeight?: Prisma.IntNullableFilter<"Bot"> | number | null
-  chatRadius?: Prisma.IntNullableFilter<"Bot"> | number | null
-  messageRadius?: Prisma.IntNullableFilter<"Bot"> | number | null
-  chatShadow?: Prisma.StringNullableFilter<"Bot"> | string | null
-  floatingPosition?: Prisma.StringNullableFilter<"Bot"> | string | null
-  model?: Prisma.StringNullableFilter<"Bot"> | string | null
-  temperature?: Prisma.FloatNullableFilter<"Bot"> | number | null
-  maxTokens?: Prisma.IntNullableFilter<"Bot"> | number | null
   maxMessagesPerDay?: Prisma.IntNullableFilter<"Bot"> | number | null
   maxUserMessagesPerConversation?: Prisma.IntNullableFilter<"Bot"> | number | null
   slug?: Prisma.StringFilter<"Bot"> | string
@@ -1474,46 +767,204 @@ export type BotScalarWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"Bot"> | Date | string
 }
 
-export type BotCreateWithoutDeploymentInput = {
+export type BotCreateWithoutStyleInput = {
   id: string
   name: string
   description?: string | null
-  personality?: $Enums.BotPersonality
-  language?: string
-  systemMessage?: string | null
   avatarUrl?: string | null
   avatarStorageKey?: string | null
-  inputPlaceholder?: string | null
-  submitButtonText?: string | null
-  showMessageTimestamps?: boolean
-  starterQuestions?: Prisma.BotCreatestarterQuestionsInput | string[]
-  generateStarterQuestionsAfterResponse?: boolean
-  initialMessage?: string | null
-  headerStatusText?: string | null
-  style?: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  chatBackgroundColor?: string | null
-  headerFooterBackgroundColor?: string | null
-  footerBackgroundColor?: string | null
-  inputBackgroundColor?: string | null
-  inputTextColor?: string | null
-  starterQuestionsTextColor?: string | null
-  assistantMessageBackgroundColor?: string | null
-  userMessageBackgroundColor?: string | null
-  chatWidth?: number | null
-  chatHeight?: number | null
-  chatRadius?: number | null
-  messageRadius?: number | null
-  chatShadow?: string | null
-  floatingPosition?: string | null
-  model?: string | null
-  temperature?: number | null
-  maxTokens?: number | null
   maxMessagesPerDay?: number | null
   maxUserMessagesPerConversation?: number | null
   slug: string
   createdAt?: Date | string
   updatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutBotsInput
+  behavior?: Prisma.BotBehaviorCreateNestedOneWithoutBotInput
+  documents?: Prisma.DocumentCreateNestedManyWithoutBotInput
+  deployment?: Prisma.BotDeploymentCreateNestedOneWithoutBotInput
+  dailyChatUsage?: Prisma.ChatDailyUsageCreateNestedManyWithoutBotInput
+  generatedStarterQuestions?: Prisma.BotGeneratedStarterQuestionCreateNestedManyWithoutBotInput
+}
+
+export type BotUncheckedCreateWithoutStyleInput = {
+  id: string
+  organizationId: string
+  name: string
+  description?: string | null
+  avatarUrl?: string | null
+  avatarStorageKey?: string | null
+  maxMessagesPerDay?: number | null
+  maxUserMessagesPerConversation?: number | null
+  slug: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  behavior?: Prisma.BotBehaviorUncheckedCreateNestedOneWithoutBotInput
+  documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutBotInput
+  deployment?: Prisma.BotDeploymentUncheckedCreateNestedOneWithoutBotInput
+  dailyChatUsage?: Prisma.ChatDailyUsageUncheckedCreateNestedManyWithoutBotInput
+  generatedStarterQuestions?: Prisma.BotGeneratedStarterQuestionUncheckedCreateNestedManyWithoutBotInput
+}
+
+export type BotCreateOrConnectWithoutStyleInput = {
+  where: Prisma.BotWhereUniqueInput
+  create: Prisma.XOR<Prisma.BotCreateWithoutStyleInput, Prisma.BotUncheckedCreateWithoutStyleInput>
+}
+
+export type BotUpsertWithoutStyleInput = {
+  update: Prisma.XOR<Prisma.BotUpdateWithoutStyleInput, Prisma.BotUncheckedUpdateWithoutStyleInput>
+  create: Prisma.XOR<Prisma.BotCreateWithoutStyleInput, Prisma.BotUncheckedCreateWithoutStyleInput>
+  where?: Prisma.BotWhereInput
+}
+
+export type BotUpdateToOneWithWhereWithoutStyleInput = {
+  where?: Prisma.BotWhereInput
+  data: Prisma.XOR<Prisma.BotUpdateWithoutStyleInput, Prisma.BotUncheckedUpdateWithoutStyleInput>
+}
+
+export type BotUpdateWithoutStyleInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarStorageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  maxMessagesPerDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  maxUserMessagesPerConversation?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutBotsNestedInput
+  behavior?: Prisma.BotBehaviorUpdateOneWithoutBotNestedInput
+  documents?: Prisma.DocumentUpdateManyWithoutBotNestedInput
+  deployment?: Prisma.BotDeploymentUpdateOneWithoutBotNestedInput
+  dailyChatUsage?: Prisma.ChatDailyUsageUpdateManyWithoutBotNestedInput
+  generatedStarterQuestions?: Prisma.BotGeneratedStarterQuestionUpdateManyWithoutBotNestedInput
+}
+
+export type BotUncheckedUpdateWithoutStyleInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarStorageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  maxMessagesPerDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  maxUserMessagesPerConversation?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  behavior?: Prisma.BotBehaviorUncheckedUpdateOneWithoutBotNestedInput
+  documents?: Prisma.DocumentUncheckedUpdateManyWithoutBotNestedInput
+  deployment?: Prisma.BotDeploymentUncheckedUpdateOneWithoutBotNestedInput
+  dailyChatUsage?: Prisma.ChatDailyUsageUncheckedUpdateManyWithoutBotNestedInput
+  generatedStarterQuestions?: Prisma.BotGeneratedStarterQuestionUncheckedUpdateManyWithoutBotNestedInput
+}
+
+export type BotCreateWithoutBehaviorInput = {
+  id: string
+  name: string
+  description?: string | null
+  avatarUrl?: string | null
+  avatarStorageKey?: string | null
+  maxMessagesPerDay?: number | null
+  maxUserMessagesPerConversation?: number | null
+  slug: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  organization: Prisma.OrganizationCreateNestedOneWithoutBotsInput
+  style?: Prisma.BotStyleCreateNestedOneWithoutBotInput
+  documents?: Prisma.DocumentCreateNestedManyWithoutBotInput
+  deployment?: Prisma.BotDeploymentCreateNestedOneWithoutBotInput
+  dailyChatUsage?: Prisma.ChatDailyUsageCreateNestedManyWithoutBotInput
+  generatedStarterQuestions?: Prisma.BotGeneratedStarterQuestionCreateNestedManyWithoutBotInput
+}
+
+export type BotUncheckedCreateWithoutBehaviorInput = {
+  id: string
+  organizationId: string
+  name: string
+  description?: string | null
+  avatarUrl?: string | null
+  avatarStorageKey?: string | null
+  maxMessagesPerDay?: number | null
+  maxUserMessagesPerConversation?: number | null
+  slug: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  style?: Prisma.BotStyleUncheckedCreateNestedOneWithoutBotInput
+  documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutBotInput
+  deployment?: Prisma.BotDeploymentUncheckedCreateNestedOneWithoutBotInput
+  dailyChatUsage?: Prisma.ChatDailyUsageUncheckedCreateNestedManyWithoutBotInput
+  generatedStarterQuestions?: Prisma.BotGeneratedStarterQuestionUncheckedCreateNestedManyWithoutBotInput
+}
+
+export type BotCreateOrConnectWithoutBehaviorInput = {
+  where: Prisma.BotWhereUniqueInput
+  create: Prisma.XOR<Prisma.BotCreateWithoutBehaviorInput, Prisma.BotUncheckedCreateWithoutBehaviorInput>
+}
+
+export type BotUpsertWithoutBehaviorInput = {
+  update: Prisma.XOR<Prisma.BotUpdateWithoutBehaviorInput, Prisma.BotUncheckedUpdateWithoutBehaviorInput>
+  create: Prisma.XOR<Prisma.BotCreateWithoutBehaviorInput, Prisma.BotUncheckedCreateWithoutBehaviorInput>
+  where?: Prisma.BotWhereInput
+}
+
+export type BotUpdateToOneWithWhereWithoutBehaviorInput = {
+  where?: Prisma.BotWhereInput
+  data: Prisma.XOR<Prisma.BotUpdateWithoutBehaviorInput, Prisma.BotUncheckedUpdateWithoutBehaviorInput>
+}
+
+export type BotUpdateWithoutBehaviorInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarStorageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  maxMessagesPerDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  maxUserMessagesPerConversation?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutBotsNestedInput
+  style?: Prisma.BotStyleUpdateOneWithoutBotNestedInput
+  documents?: Prisma.DocumentUpdateManyWithoutBotNestedInput
+  deployment?: Prisma.BotDeploymentUpdateOneWithoutBotNestedInput
+  dailyChatUsage?: Prisma.ChatDailyUsageUpdateManyWithoutBotNestedInput
+  generatedStarterQuestions?: Prisma.BotGeneratedStarterQuestionUpdateManyWithoutBotNestedInput
+}
+
+export type BotUncheckedUpdateWithoutBehaviorInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarStorageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  maxMessagesPerDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  maxUserMessagesPerConversation?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  style?: Prisma.BotStyleUncheckedUpdateOneWithoutBotNestedInput
+  documents?: Prisma.DocumentUncheckedUpdateManyWithoutBotNestedInput
+  deployment?: Prisma.BotDeploymentUncheckedUpdateOneWithoutBotNestedInput
+  dailyChatUsage?: Prisma.ChatDailyUsageUncheckedUpdateManyWithoutBotNestedInput
+  generatedStarterQuestions?: Prisma.BotGeneratedStarterQuestionUncheckedUpdateManyWithoutBotNestedInput
+}
+
+export type BotCreateWithoutDeploymentInput = {
+  id: string
+  name: string
+  description?: string | null
+  avatarUrl?: string | null
+  avatarStorageKey?: string | null
+  maxMessagesPerDay?: number | null
+  maxUserMessagesPerConversation?: number | null
+  slug: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  organization: Prisma.OrganizationCreateNestedOneWithoutBotsInput
+  style?: Prisma.BotStyleCreateNestedOneWithoutBotInput
+  behavior?: Prisma.BotBehaviorCreateNestedOneWithoutBotInput
   documents?: Prisma.DocumentCreateNestedManyWithoutBotInput
   dailyChatUsage?: Prisma.ChatDailyUsageCreateNestedManyWithoutBotInput
   generatedStarterQuestions?: Prisma.BotGeneratedStarterQuestionCreateNestedManyWithoutBotInput
@@ -1524,41 +975,15 @@ export type BotUncheckedCreateWithoutDeploymentInput = {
   organizationId: string
   name: string
   description?: string | null
-  personality?: $Enums.BotPersonality
-  language?: string
-  systemMessage?: string | null
   avatarUrl?: string | null
   avatarStorageKey?: string | null
-  inputPlaceholder?: string | null
-  submitButtonText?: string | null
-  showMessageTimestamps?: boolean
-  starterQuestions?: Prisma.BotCreatestarterQuestionsInput | string[]
-  generateStarterQuestionsAfterResponse?: boolean
-  initialMessage?: string | null
-  headerStatusText?: string | null
-  style?: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  chatBackgroundColor?: string | null
-  headerFooterBackgroundColor?: string | null
-  footerBackgroundColor?: string | null
-  inputBackgroundColor?: string | null
-  inputTextColor?: string | null
-  starterQuestionsTextColor?: string | null
-  assistantMessageBackgroundColor?: string | null
-  userMessageBackgroundColor?: string | null
-  chatWidth?: number | null
-  chatHeight?: number | null
-  chatRadius?: number | null
-  messageRadius?: number | null
-  chatShadow?: string | null
-  floatingPosition?: string | null
-  model?: string | null
-  temperature?: number | null
-  maxTokens?: number | null
   maxMessagesPerDay?: number | null
   maxUserMessagesPerConversation?: number | null
   slug: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  style?: Prisma.BotStyleUncheckedCreateNestedOneWithoutBotInput
+  behavior?: Prisma.BotBehaviorUncheckedCreateNestedOneWithoutBotInput
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutBotInput
   dailyChatUsage?: Prisma.ChatDailyUsageUncheckedCreateNestedManyWithoutBotInput
   generatedStarterQuestions?: Prisma.BotGeneratedStarterQuestionUncheckedCreateNestedManyWithoutBotInput
@@ -1584,42 +1009,16 @@ export type BotUpdateWithoutDeploymentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  personality?: Prisma.EnumBotPersonalityFieldUpdateOperationsInput | $Enums.BotPersonality
-  language?: Prisma.StringFieldUpdateOperationsInput | string
-  systemMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarStorageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  inputPlaceholder?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  submitButtonText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  showMessageTimestamps?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  starterQuestions?: Prisma.BotUpdatestarterQuestionsInput | string[]
-  generateStarterQuestionsAfterResponse?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  initialMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  headerStatusText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  style?: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  chatBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  headerFooterBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  footerBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  inputBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  inputTextColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  starterQuestionsTextColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  assistantMessageBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  userMessageBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  chatWidth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  chatHeight?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  chatRadius?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  messageRadius?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  chatShadow?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  floatingPosition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  temperature?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  maxTokens?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   maxMessagesPerDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   maxUserMessagesPerConversation?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutBotsNestedInput
+  style?: Prisma.BotStyleUpdateOneWithoutBotNestedInput
+  behavior?: Prisma.BotBehaviorUpdateOneWithoutBotNestedInput
   documents?: Prisma.DocumentUpdateManyWithoutBotNestedInput
   dailyChatUsage?: Prisma.ChatDailyUsageUpdateManyWithoutBotNestedInput
   generatedStarterQuestions?: Prisma.BotGeneratedStarterQuestionUpdateManyWithoutBotNestedInput
@@ -1630,41 +1029,15 @@ export type BotUncheckedUpdateWithoutDeploymentInput = {
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  personality?: Prisma.EnumBotPersonalityFieldUpdateOperationsInput | $Enums.BotPersonality
-  language?: Prisma.StringFieldUpdateOperationsInput | string
-  systemMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarStorageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  inputPlaceholder?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  submitButtonText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  showMessageTimestamps?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  starterQuestions?: Prisma.BotUpdatestarterQuestionsInput | string[]
-  generateStarterQuestionsAfterResponse?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  initialMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  headerStatusText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  style?: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  chatBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  headerFooterBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  footerBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  inputBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  inputTextColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  starterQuestionsTextColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  assistantMessageBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  userMessageBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  chatWidth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  chatHeight?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  chatRadius?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  messageRadius?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  chatShadow?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  floatingPosition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  temperature?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  maxTokens?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   maxMessagesPerDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   maxUserMessagesPerConversation?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  style?: Prisma.BotStyleUncheckedUpdateOneWithoutBotNestedInput
+  behavior?: Prisma.BotBehaviorUncheckedUpdateOneWithoutBotNestedInput
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutBotNestedInput
   dailyChatUsage?: Prisma.ChatDailyUsageUncheckedUpdateManyWithoutBotNestedInput
   generatedStarterQuestions?: Prisma.BotGeneratedStarterQuestionUncheckedUpdateManyWithoutBotNestedInput
@@ -1674,42 +1047,16 @@ export type BotCreateWithoutDailyChatUsageInput = {
   id: string
   name: string
   description?: string | null
-  personality?: $Enums.BotPersonality
-  language?: string
-  systemMessage?: string | null
   avatarUrl?: string | null
   avatarStorageKey?: string | null
-  inputPlaceholder?: string | null
-  submitButtonText?: string | null
-  showMessageTimestamps?: boolean
-  starterQuestions?: Prisma.BotCreatestarterQuestionsInput | string[]
-  generateStarterQuestionsAfterResponse?: boolean
-  initialMessage?: string | null
-  headerStatusText?: string | null
-  style?: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  chatBackgroundColor?: string | null
-  headerFooterBackgroundColor?: string | null
-  footerBackgroundColor?: string | null
-  inputBackgroundColor?: string | null
-  inputTextColor?: string | null
-  starterQuestionsTextColor?: string | null
-  assistantMessageBackgroundColor?: string | null
-  userMessageBackgroundColor?: string | null
-  chatWidth?: number | null
-  chatHeight?: number | null
-  chatRadius?: number | null
-  messageRadius?: number | null
-  chatShadow?: string | null
-  floatingPosition?: string | null
-  model?: string | null
-  temperature?: number | null
-  maxTokens?: number | null
   maxMessagesPerDay?: number | null
   maxUserMessagesPerConversation?: number | null
   slug: string
   createdAt?: Date | string
   updatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutBotsInput
+  style?: Prisma.BotStyleCreateNestedOneWithoutBotInput
+  behavior?: Prisma.BotBehaviorCreateNestedOneWithoutBotInput
   documents?: Prisma.DocumentCreateNestedManyWithoutBotInput
   deployment?: Prisma.BotDeploymentCreateNestedOneWithoutBotInput
   generatedStarterQuestions?: Prisma.BotGeneratedStarterQuestionCreateNestedManyWithoutBotInput
@@ -1720,41 +1067,15 @@ export type BotUncheckedCreateWithoutDailyChatUsageInput = {
   organizationId: string
   name: string
   description?: string | null
-  personality?: $Enums.BotPersonality
-  language?: string
-  systemMessage?: string | null
   avatarUrl?: string | null
   avatarStorageKey?: string | null
-  inputPlaceholder?: string | null
-  submitButtonText?: string | null
-  showMessageTimestamps?: boolean
-  starterQuestions?: Prisma.BotCreatestarterQuestionsInput | string[]
-  generateStarterQuestionsAfterResponse?: boolean
-  initialMessage?: string | null
-  headerStatusText?: string | null
-  style?: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  chatBackgroundColor?: string | null
-  headerFooterBackgroundColor?: string | null
-  footerBackgroundColor?: string | null
-  inputBackgroundColor?: string | null
-  inputTextColor?: string | null
-  starterQuestionsTextColor?: string | null
-  assistantMessageBackgroundColor?: string | null
-  userMessageBackgroundColor?: string | null
-  chatWidth?: number | null
-  chatHeight?: number | null
-  chatRadius?: number | null
-  messageRadius?: number | null
-  chatShadow?: string | null
-  floatingPosition?: string | null
-  model?: string | null
-  temperature?: number | null
-  maxTokens?: number | null
   maxMessagesPerDay?: number | null
   maxUserMessagesPerConversation?: number | null
   slug: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  style?: Prisma.BotStyleUncheckedCreateNestedOneWithoutBotInput
+  behavior?: Prisma.BotBehaviorUncheckedCreateNestedOneWithoutBotInput
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutBotInput
   deployment?: Prisma.BotDeploymentUncheckedCreateNestedOneWithoutBotInput
   generatedStarterQuestions?: Prisma.BotGeneratedStarterQuestionUncheckedCreateNestedManyWithoutBotInput
@@ -1780,42 +1101,16 @@ export type BotUpdateWithoutDailyChatUsageInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  personality?: Prisma.EnumBotPersonalityFieldUpdateOperationsInput | $Enums.BotPersonality
-  language?: Prisma.StringFieldUpdateOperationsInput | string
-  systemMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarStorageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  inputPlaceholder?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  submitButtonText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  showMessageTimestamps?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  starterQuestions?: Prisma.BotUpdatestarterQuestionsInput | string[]
-  generateStarterQuestionsAfterResponse?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  initialMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  headerStatusText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  style?: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  chatBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  headerFooterBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  footerBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  inputBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  inputTextColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  starterQuestionsTextColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  assistantMessageBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  userMessageBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  chatWidth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  chatHeight?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  chatRadius?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  messageRadius?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  chatShadow?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  floatingPosition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  temperature?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  maxTokens?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   maxMessagesPerDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   maxUserMessagesPerConversation?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutBotsNestedInput
+  style?: Prisma.BotStyleUpdateOneWithoutBotNestedInput
+  behavior?: Prisma.BotBehaviorUpdateOneWithoutBotNestedInput
   documents?: Prisma.DocumentUpdateManyWithoutBotNestedInput
   deployment?: Prisma.BotDeploymentUpdateOneWithoutBotNestedInput
   generatedStarterQuestions?: Prisma.BotGeneratedStarterQuestionUpdateManyWithoutBotNestedInput
@@ -1826,41 +1121,15 @@ export type BotUncheckedUpdateWithoutDailyChatUsageInput = {
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  personality?: Prisma.EnumBotPersonalityFieldUpdateOperationsInput | $Enums.BotPersonality
-  language?: Prisma.StringFieldUpdateOperationsInput | string
-  systemMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarStorageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  inputPlaceholder?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  submitButtonText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  showMessageTimestamps?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  starterQuestions?: Prisma.BotUpdatestarterQuestionsInput | string[]
-  generateStarterQuestionsAfterResponse?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  initialMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  headerStatusText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  style?: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  chatBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  headerFooterBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  footerBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  inputBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  inputTextColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  starterQuestionsTextColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  assistantMessageBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  userMessageBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  chatWidth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  chatHeight?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  chatRadius?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  messageRadius?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  chatShadow?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  floatingPosition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  temperature?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  maxTokens?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   maxMessagesPerDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   maxUserMessagesPerConversation?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  style?: Prisma.BotStyleUncheckedUpdateOneWithoutBotNestedInput
+  behavior?: Prisma.BotBehaviorUncheckedUpdateOneWithoutBotNestedInput
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutBotNestedInput
   deployment?: Prisma.BotDeploymentUncheckedUpdateOneWithoutBotNestedInput
   generatedStarterQuestions?: Prisma.BotGeneratedStarterQuestionUncheckedUpdateManyWithoutBotNestedInput
@@ -1870,42 +1139,16 @@ export type BotCreateWithoutGeneratedStarterQuestionsInput = {
   id: string
   name: string
   description?: string | null
-  personality?: $Enums.BotPersonality
-  language?: string
-  systemMessage?: string | null
   avatarUrl?: string | null
   avatarStorageKey?: string | null
-  inputPlaceholder?: string | null
-  submitButtonText?: string | null
-  showMessageTimestamps?: boolean
-  starterQuestions?: Prisma.BotCreatestarterQuestionsInput | string[]
-  generateStarterQuestionsAfterResponse?: boolean
-  initialMessage?: string | null
-  headerStatusText?: string | null
-  style?: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  chatBackgroundColor?: string | null
-  headerFooterBackgroundColor?: string | null
-  footerBackgroundColor?: string | null
-  inputBackgroundColor?: string | null
-  inputTextColor?: string | null
-  starterQuestionsTextColor?: string | null
-  assistantMessageBackgroundColor?: string | null
-  userMessageBackgroundColor?: string | null
-  chatWidth?: number | null
-  chatHeight?: number | null
-  chatRadius?: number | null
-  messageRadius?: number | null
-  chatShadow?: string | null
-  floatingPosition?: string | null
-  model?: string | null
-  temperature?: number | null
-  maxTokens?: number | null
   maxMessagesPerDay?: number | null
   maxUserMessagesPerConversation?: number | null
   slug: string
   createdAt?: Date | string
   updatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutBotsInput
+  style?: Prisma.BotStyleCreateNestedOneWithoutBotInput
+  behavior?: Prisma.BotBehaviorCreateNestedOneWithoutBotInput
   documents?: Prisma.DocumentCreateNestedManyWithoutBotInput
   deployment?: Prisma.BotDeploymentCreateNestedOneWithoutBotInput
   dailyChatUsage?: Prisma.ChatDailyUsageCreateNestedManyWithoutBotInput
@@ -1916,41 +1159,15 @@ export type BotUncheckedCreateWithoutGeneratedStarterQuestionsInput = {
   organizationId: string
   name: string
   description?: string | null
-  personality?: $Enums.BotPersonality
-  language?: string
-  systemMessage?: string | null
   avatarUrl?: string | null
   avatarStorageKey?: string | null
-  inputPlaceholder?: string | null
-  submitButtonText?: string | null
-  showMessageTimestamps?: boolean
-  starterQuestions?: Prisma.BotCreatestarterQuestionsInput | string[]
-  generateStarterQuestionsAfterResponse?: boolean
-  initialMessage?: string | null
-  headerStatusText?: string | null
-  style?: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  chatBackgroundColor?: string | null
-  headerFooterBackgroundColor?: string | null
-  footerBackgroundColor?: string | null
-  inputBackgroundColor?: string | null
-  inputTextColor?: string | null
-  starterQuestionsTextColor?: string | null
-  assistantMessageBackgroundColor?: string | null
-  userMessageBackgroundColor?: string | null
-  chatWidth?: number | null
-  chatHeight?: number | null
-  chatRadius?: number | null
-  messageRadius?: number | null
-  chatShadow?: string | null
-  floatingPosition?: string | null
-  model?: string | null
-  temperature?: number | null
-  maxTokens?: number | null
   maxMessagesPerDay?: number | null
   maxUserMessagesPerConversation?: number | null
   slug: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  style?: Prisma.BotStyleUncheckedCreateNestedOneWithoutBotInput
+  behavior?: Prisma.BotBehaviorUncheckedCreateNestedOneWithoutBotInput
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutBotInput
   deployment?: Prisma.BotDeploymentUncheckedCreateNestedOneWithoutBotInput
   dailyChatUsage?: Prisma.ChatDailyUsageUncheckedCreateNestedManyWithoutBotInput
@@ -1976,42 +1193,16 @@ export type BotUpdateWithoutGeneratedStarterQuestionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  personality?: Prisma.EnumBotPersonalityFieldUpdateOperationsInput | $Enums.BotPersonality
-  language?: Prisma.StringFieldUpdateOperationsInput | string
-  systemMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarStorageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  inputPlaceholder?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  submitButtonText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  showMessageTimestamps?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  starterQuestions?: Prisma.BotUpdatestarterQuestionsInput | string[]
-  generateStarterQuestionsAfterResponse?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  initialMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  headerStatusText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  style?: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  chatBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  headerFooterBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  footerBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  inputBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  inputTextColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  starterQuestionsTextColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  assistantMessageBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  userMessageBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  chatWidth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  chatHeight?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  chatRadius?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  messageRadius?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  chatShadow?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  floatingPosition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  temperature?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  maxTokens?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   maxMessagesPerDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   maxUserMessagesPerConversation?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutBotsNestedInput
+  style?: Prisma.BotStyleUpdateOneWithoutBotNestedInput
+  behavior?: Prisma.BotBehaviorUpdateOneWithoutBotNestedInput
   documents?: Prisma.DocumentUpdateManyWithoutBotNestedInput
   deployment?: Prisma.BotDeploymentUpdateOneWithoutBotNestedInput
   dailyChatUsage?: Prisma.ChatDailyUsageUpdateManyWithoutBotNestedInput
@@ -2022,41 +1213,15 @@ export type BotUncheckedUpdateWithoutGeneratedStarterQuestionsInput = {
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  personality?: Prisma.EnumBotPersonalityFieldUpdateOperationsInput | $Enums.BotPersonality
-  language?: Prisma.StringFieldUpdateOperationsInput | string
-  systemMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarStorageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  inputPlaceholder?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  submitButtonText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  showMessageTimestamps?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  starterQuestions?: Prisma.BotUpdatestarterQuestionsInput | string[]
-  generateStarterQuestionsAfterResponse?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  initialMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  headerStatusText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  style?: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  chatBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  headerFooterBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  footerBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  inputBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  inputTextColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  starterQuestionsTextColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  assistantMessageBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  userMessageBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  chatWidth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  chatHeight?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  chatRadius?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  messageRadius?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  chatShadow?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  floatingPosition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  temperature?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  maxTokens?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   maxMessagesPerDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   maxUserMessagesPerConversation?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  style?: Prisma.BotStyleUncheckedUpdateOneWithoutBotNestedInput
+  behavior?: Prisma.BotBehaviorUncheckedUpdateOneWithoutBotNestedInput
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutBotNestedInput
   deployment?: Prisma.BotDeploymentUncheckedUpdateOneWithoutBotNestedInput
   dailyChatUsage?: Prisma.ChatDailyUsageUncheckedUpdateManyWithoutBotNestedInput
@@ -2066,42 +1231,16 @@ export type BotCreateWithoutDocumentsInput = {
   id: string
   name: string
   description?: string | null
-  personality?: $Enums.BotPersonality
-  language?: string
-  systemMessage?: string | null
   avatarUrl?: string | null
   avatarStorageKey?: string | null
-  inputPlaceholder?: string | null
-  submitButtonText?: string | null
-  showMessageTimestamps?: boolean
-  starterQuestions?: Prisma.BotCreatestarterQuestionsInput | string[]
-  generateStarterQuestionsAfterResponse?: boolean
-  initialMessage?: string | null
-  headerStatusText?: string | null
-  style?: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  chatBackgroundColor?: string | null
-  headerFooterBackgroundColor?: string | null
-  footerBackgroundColor?: string | null
-  inputBackgroundColor?: string | null
-  inputTextColor?: string | null
-  starterQuestionsTextColor?: string | null
-  assistantMessageBackgroundColor?: string | null
-  userMessageBackgroundColor?: string | null
-  chatWidth?: number | null
-  chatHeight?: number | null
-  chatRadius?: number | null
-  messageRadius?: number | null
-  chatShadow?: string | null
-  floatingPosition?: string | null
-  model?: string | null
-  temperature?: number | null
-  maxTokens?: number | null
   maxMessagesPerDay?: number | null
   maxUserMessagesPerConversation?: number | null
   slug: string
   createdAt?: Date | string
   updatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutBotsInput
+  style?: Prisma.BotStyleCreateNestedOneWithoutBotInput
+  behavior?: Prisma.BotBehaviorCreateNestedOneWithoutBotInput
   deployment?: Prisma.BotDeploymentCreateNestedOneWithoutBotInput
   dailyChatUsage?: Prisma.ChatDailyUsageCreateNestedManyWithoutBotInput
   generatedStarterQuestions?: Prisma.BotGeneratedStarterQuestionCreateNestedManyWithoutBotInput
@@ -2112,41 +1251,15 @@ export type BotUncheckedCreateWithoutDocumentsInput = {
   organizationId: string
   name: string
   description?: string | null
-  personality?: $Enums.BotPersonality
-  language?: string
-  systemMessage?: string | null
   avatarUrl?: string | null
   avatarStorageKey?: string | null
-  inputPlaceholder?: string | null
-  submitButtonText?: string | null
-  showMessageTimestamps?: boolean
-  starterQuestions?: Prisma.BotCreatestarterQuestionsInput | string[]
-  generateStarterQuestionsAfterResponse?: boolean
-  initialMessage?: string | null
-  headerStatusText?: string | null
-  style?: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  chatBackgroundColor?: string | null
-  headerFooterBackgroundColor?: string | null
-  footerBackgroundColor?: string | null
-  inputBackgroundColor?: string | null
-  inputTextColor?: string | null
-  starterQuestionsTextColor?: string | null
-  assistantMessageBackgroundColor?: string | null
-  userMessageBackgroundColor?: string | null
-  chatWidth?: number | null
-  chatHeight?: number | null
-  chatRadius?: number | null
-  messageRadius?: number | null
-  chatShadow?: string | null
-  floatingPosition?: string | null
-  model?: string | null
-  temperature?: number | null
-  maxTokens?: number | null
   maxMessagesPerDay?: number | null
   maxUserMessagesPerConversation?: number | null
   slug: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  style?: Prisma.BotStyleUncheckedCreateNestedOneWithoutBotInput
+  behavior?: Prisma.BotBehaviorUncheckedCreateNestedOneWithoutBotInput
   deployment?: Prisma.BotDeploymentUncheckedCreateNestedOneWithoutBotInput
   dailyChatUsage?: Prisma.ChatDailyUsageUncheckedCreateNestedManyWithoutBotInput
   generatedStarterQuestions?: Prisma.BotGeneratedStarterQuestionUncheckedCreateNestedManyWithoutBotInput
@@ -2172,42 +1285,16 @@ export type BotUpdateWithoutDocumentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  personality?: Prisma.EnumBotPersonalityFieldUpdateOperationsInput | $Enums.BotPersonality
-  language?: Prisma.StringFieldUpdateOperationsInput | string
-  systemMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarStorageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  inputPlaceholder?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  submitButtonText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  showMessageTimestamps?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  starterQuestions?: Prisma.BotUpdatestarterQuestionsInput | string[]
-  generateStarterQuestionsAfterResponse?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  initialMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  headerStatusText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  style?: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  chatBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  headerFooterBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  footerBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  inputBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  inputTextColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  starterQuestionsTextColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  assistantMessageBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  userMessageBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  chatWidth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  chatHeight?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  chatRadius?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  messageRadius?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  chatShadow?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  floatingPosition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  temperature?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  maxTokens?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   maxMessagesPerDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   maxUserMessagesPerConversation?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutBotsNestedInput
+  style?: Prisma.BotStyleUpdateOneWithoutBotNestedInput
+  behavior?: Prisma.BotBehaviorUpdateOneWithoutBotNestedInput
   deployment?: Prisma.BotDeploymentUpdateOneWithoutBotNestedInput
   dailyChatUsage?: Prisma.ChatDailyUsageUpdateManyWithoutBotNestedInput
   generatedStarterQuestions?: Prisma.BotGeneratedStarterQuestionUpdateManyWithoutBotNestedInput
@@ -2218,41 +1305,15 @@ export type BotUncheckedUpdateWithoutDocumentsInput = {
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  personality?: Prisma.EnumBotPersonalityFieldUpdateOperationsInput | $Enums.BotPersonality
-  language?: Prisma.StringFieldUpdateOperationsInput | string
-  systemMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarStorageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  inputPlaceholder?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  submitButtonText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  showMessageTimestamps?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  starterQuestions?: Prisma.BotUpdatestarterQuestionsInput | string[]
-  generateStarterQuestionsAfterResponse?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  initialMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  headerStatusText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  style?: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  chatBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  headerFooterBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  footerBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  inputBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  inputTextColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  starterQuestionsTextColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  assistantMessageBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  userMessageBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  chatWidth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  chatHeight?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  chatRadius?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  messageRadius?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  chatShadow?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  floatingPosition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  temperature?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  maxTokens?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   maxMessagesPerDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   maxUserMessagesPerConversation?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  style?: Prisma.BotStyleUncheckedUpdateOneWithoutBotNestedInput
+  behavior?: Prisma.BotBehaviorUncheckedUpdateOneWithoutBotNestedInput
   deployment?: Prisma.BotDeploymentUncheckedUpdateOneWithoutBotNestedInput
   dailyChatUsage?: Prisma.ChatDailyUsageUncheckedUpdateManyWithoutBotNestedInput
   generatedStarterQuestions?: Prisma.BotGeneratedStarterQuestionUncheckedUpdateManyWithoutBotNestedInput
@@ -2262,36 +1323,8 @@ export type BotCreateManyOrganizationInput = {
   id: string
   name: string
   description?: string | null
-  personality?: $Enums.BotPersonality
-  language?: string
-  systemMessage?: string | null
   avatarUrl?: string | null
   avatarStorageKey?: string | null
-  inputPlaceholder?: string | null
-  submitButtonText?: string | null
-  showMessageTimestamps?: boolean
-  starterQuestions?: Prisma.BotCreatestarterQuestionsInput | string[]
-  generateStarterQuestionsAfterResponse?: boolean
-  initialMessage?: string | null
-  headerStatusText?: string | null
-  style?: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  chatBackgroundColor?: string | null
-  headerFooterBackgroundColor?: string | null
-  footerBackgroundColor?: string | null
-  inputBackgroundColor?: string | null
-  inputTextColor?: string | null
-  starterQuestionsTextColor?: string | null
-  assistantMessageBackgroundColor?: string | null
-  userMessageBackgroundColor?: string | null
-  chatWidth?: number | null
-  chatHeight?: number | null
-  chatRadius?: number | null
-  messageRadius?: number | null
-  chatShadow?: string | null
-  floatingPosition?: string | null
-  model?: string | null
-  temperature?: number | null
-  maxTokens?: number | null
   maxMessagesPerDay?: number | null
   maxUserMessagesPerConversation?: number | null
   slug: string
@@ -2303,41 +1336,15 @@ export type BotUpdateWithoutOrganizationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  personality?: Prisma.EnumBotPersonalityFieldUpdateOperationsInput | $Enums.BotPersonality
-  language?: Prisma.StringFieldUpdateOperationsInput | string
-  systemMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarStorageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  inputPlaceholder?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  submitButtonText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  showMessageTimestamps?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  starterQuestions?: Prisma.BotUpdatestarterQuestionsInput | string[]
-  generateStarterQuestionsAfterResponse?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  initialMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  headerStatusText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  style?: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  chatBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  headerFooterBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  footerBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  inputBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  inputTextColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  starterQuestionsTextColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  assistantMessageBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  userMessageBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  chatWidth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  chatHeight?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  chatRadius?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  messageRadius?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  chatShadow?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  floatingPosition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  temperature?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  maxTokens?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   maxMessagesPerDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   maxUserMessagesPerConversation?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  style?: Prisma.BotStyleUpdateOneWithoutBotNestedInput
+  behavior?: Prisma.BotBehaviorUpdateOneWithoutBotNestedInput
   documents?: Prisma.DocumentUpdateManyWithoutBotNestedInput
   deployment?: Prisma.BotDeploymentUpdateOneWithoutBotNestedInput
   dailyChatUsage?: Prisma.ChatDailyUsageUpdateManyWithoutBotNestedInput
@@ -2348,41 +1355,15 @@ export type BotUncheckedUpdateWithoutOrganizationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  personality?: Prisma.EnumBotPersonalityFieldUpdateOperationsInput | $Enums.BotPersonality
-  language?: Prisma.StringFieldUpdateOperationsInput | string
-  systemMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarStorageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  inputPlaceholder?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  submitButtonText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  showMessageTimestamps?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  starterQuestions?: Prisma.BotUpdatestarterQuestionsInput | string[]
-  generateStarterQuestionsAfterResponse?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  initialMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  headerStatusText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  style?: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  chatBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  headerFooterBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  footerBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  inputBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  inputTextColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  starterQuestionsTextColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  assistantMessageBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  userMessageBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  chatWidth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  chatHeight?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  chatRadius?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  messageRadius?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  chatShadow?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  floatingPosition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  temperature?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  maxTokens?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   maxMessagesPerDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   maxUserMessagesPerConversation?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  style?: Prisma.BotStyleUncheckedUpdateOneWithoutBotNestedInput
+  behavior?: Prisma.BotBehaviorUncheckedUpdateOneWithoutBotNestedInput
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutBotNestedInput
   deployment?: Prisma.BotDeploymentUncheckedUpdateOneWithoutBotNestedInput
   dailyChatUsage?: Prisma.ChatDailyUsageUncheckedUpdateManyWithoutBotNestedInput
@@ -2393,36 +1374,8 @@ export type BotUncheckedUpdateManyWithoutOrganizationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  personality?: Prisma.EnumBotPersonalityFieldUpdateOperationsInput | $Enums.BotPersonality
-  language?: Prisma.StringFieldUpdateOperationsInput | string
-  systemMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarStorageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  inputPlaceholder?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  submitButtonText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  showMessageTimestamps?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  starterQuestions?: Prisma.BotUpdatestarterQuestionsInput | string[]
-  generateStarterQuestionsAfterResponse?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  initialMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  headerStatusText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  style?: Prisma.JsonNullValueInput | runtime.InputJsonValue
-  chatBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  headerFooterBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  footerBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  inputBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  inputTextColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  starterQuestionsTextColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  assistantMessageBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  userMessageBackgroundColor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  chatWidth?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  chatHeight?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  chatRadius?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  messageRadius?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  chatShadow?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  floatingPosition?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  model?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  temperature?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  maxTokens?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   maxMessagesPerDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   maxUserMessagesPerConversation?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   slug?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2484,42 +1437,16 @@ export type BotSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = ru
   organizationId?: boolean
   name?: boolean
   description?: boolean
-  personality?: boolean
-  language?: boolean
-  systemMessage?: boolean
   avatarUrl?: boolean
   avatarStorageKey?: boolean
-  inputPlaceholder?: boolean
-  submitButtonText?: boolean
-  showMessageTimestamps?: boolean
-  starterQuestions?: boolean
-  generateStarterQuestionsAfterResponse?: boolean
-  initialMessage?: boolean
-  headerStatusText?: boolean
-  style?: boolean
-  chatBackgroundColor?: boolean
-  headerFooterBackgroundColor?: boolean
-  footerBackgroundColor?: boolean
-  inputBackgroundColor?: boolean
-  inputTextColor?: boolean
-  starterQuestionsTextColor?: boolean
-  assistantMessageBackgroundColor?: boolean
-  userMessageBackgroundColor?: boolean
-  chatWidth?: boolean
-  chatHeight?: boolean
-  chatRadius?: boolean
-  messageRadius?: boolean
-  chatShadow?: boolean
-  floatingPosition?: boolean
-  model?: boolean
-  temperature?: boolean
-  maxTokens?: boolean
   maxMessagesPerDay?: boolean
   maxUserMessagesPerConversation?: boolean
   slug?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
+  style?: boolean | Prisma.Bot$styleArgs<ExtArgs>
+  behavior?: boolean | Prisma.Bot$behaviorArgs<ExtArgs>
   documents?: boolean | Prisma.Bot$documentsArgs<ExtArgs>
   deployment?: boolean | Prisma.Bot$deploymentArgs<ExtArgs>
   dailyChatUsage?: boolean | Prisma.Bot$dailyChatUsageArgs<ExtArgs>
@@ -2532,36 +1459,8 @@ export type BotSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extension
   organizationId?: boolean
   name?: boolean
   description?: boolean
-  personality?: boolean
-  language?: boolean
-  systemMessage?: boolean
   avatarUrl?: boolean
   avatarStorageKey?: boolean
-  inputPlaceholder?: boolean
-  submitButtonText?: boolean
-  showMessageTimestamps?: boolean
-  starterQuestions?: boolean
-  generateStarterQuestionsAfterResponse?: boolean
-  initialMessage?: boolean
-  headerStatusText?: boolean
-  style?: boolean
-  chatBackgroundColor?: boolean
-  headerFooterBackgroundColor?: boolean
-  footerBackgroundColor?: boolean
-  inputBackgroundColor?: boolean
-  inputTextColor?: boolean
-  starterQuestionsTextColor?: boolean
-  assistantMessageBackgroundColor?: boolean
-  userMessageBackgroundColor?: boolean
-  chatWidth?: boolean
-  chatHeight?: boolean
-  chatRadius?: boolean
-  messageRadius?: boolean
-  chatShadow?: boolean
-  floatingPosition?: boolean
-  model?: boolean
-  temperature?: boolean
-  maxTokens?: boolean
   maxMessagesPerDay?: boolean
   maxUserMessagesPerConversation?: boolean
   slug?: boolean
@@ -2575,36 +1474,8 @@ export type BotSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extension
   organizationId?: boolean
   name?: boolean
   description?: boolean
-  personality?: boolean
-  language?: boolean
-  systemMessage?: boolean
   avatarUrl?: boolean
   avatarStorageKey?: boolean
-  inputPlaceholder?: boolean
-  submitButtonText?: boolean
-  showMessageTimestamps?: boolean
-  starterQuestions?: boolean
-  generateStarterQuestionsAfterResponse?: boolean
-  initialMessage?: boolean
-  headerStatusText?: boolean
-  style?: boolean
-  chatBackgroundColor?: boolean
-  headerFooterBackgroundColor?: boolean
-  footerBackgroundColor?: boolean
-  inputBackgroundColor?: boolean
-  inputTextColor?: boolean
-  starterQuestionsTextColor?: boolean
-  assistantMessageBackgroundColor?: boolean
-  userMessageBackgroundColor?: boolean
-  chatWidth?: boolean
-  chatHeight?: boolean
-  chatRadius?: boolean
-  messageRadius?: boolean
-  chatShadow?: boolean
-  floatingPosition?: boolean
-  model?: boolean
-  temperature?: boolean
-  maxTokens?: boolean
   maxMessagesPerDay?: boolean
   maxUserMessagesPerConversation?: boolean
   slug?: boolean
@@ -2618,36 +1489,8 @@ export type BotSelectScalar = {
   organizationId?: boolean
   name?: boolean
   description?: boolean
-  personality?: boolean
-  language?: boolean
-  systemMessage?: boolean
   avatarUrl?: boolean
   avatarStorageKey?: boolean
-  inputPlaceholder?: boolean
-  submitButtonText?: boolean
-  showMessageTimestamps?: boolean
-  starterQuestions?: boolean
-  generateStarterQuestionsAfterResponse?: boolean
-  initialMessage?: boolean
-  headerStatusText?: boolean
-  style?: boolean
-  chatBackgroundColor?: boolean
-  headerFooterBackgroundColor?: boolean
-  footerBackgroundColor?: boolean
-  inputBackgroundColor?: boolean
-  inputTextColor?: boolean
-  starterQuestionsTextColor?: boolean
-  assistantMessageBackgroundColor?: boolean
-  userMessageBackgroundColor?: boolean
-  chatWidth?: boolean
-  chatHeight?: boolean
-  chatRadius?: boolean
-  messageRadius?: boolean
-  chatShadow?: boolean
-  floatingPosition?: boolean
-  model?: boolean
-  temperature?: boolean
-  maxTokens?: boolean
   maxMessagesPerDay?: boolean
   maxUserMessagesPerConversation?: boolean
   slug?: boolean
@@ -2655,9 +1498,11 @@ export type BotSelectScalar = {
   updatedAt?: boolean
 }
 
-export type BotOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "name" | "description" | "personality" | "language" | "systemMessage" | "avatarUrl" | "avatarStorageKey" | "inputPlaceholder" | "submitButtonText" | "showMessageTimestamps" | "starterQuestions" | "generateStarterQuestionsAfterResponse" | "initialMessage" | "headerStatusText" | "style" | "chatBackgroundColor" | "headerFooterBackgroundColor" | "footerBackgroundColor" | "inputBackgroundColor" | "inputTextColor" | "starterQuestionsTextColor" | "assistantMessageBackgroundColor" | "userMessageBackgroundColor" | "chatWidth" | "chatHeight" | "chatRadius" | "messageRadius" | "chatShadow" | "floatingPosition" | "model" | "temperature" | "maxTokens" | "maxMessagesPerDay" | "maxUserMessagesPerConversation" | "slug" | "createdAt" | "updatedAt", ExtArgs["result"]["bot"]>
+export type BotOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "name" | "description" | "avatarUrl" | "avatarStorageKey" | "maxMessagesPerDay" | "maxUserMessagesPerConversation" | "slug" | "createdAt" | "updatedAt", ExtArgs["result"]["bot"]>
 export type BotInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
+  style?: boolean | Prisma.Bot$styleArgs<ExtArgs>
+  behavior?: boolean | Prisma.Bot$behaviorArgs<ExtArgs>
   documents?: boolean | Prisma.Bot$documentsArgs<ExtArgs>
   deployment?: boolean | Prisma.Bot$deploymentArgs<ExtArgs>
   dailyChatUsage?: boolean | Prisma.Bot$dailyChatUsageArgs<ExtArgs>
@@ -2675,6 +1520,8 @@ export type $BotPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   name: "Bot"
   objects: {
     organization: Prisma.$OrganizationPayload<ExtArgs>
+    style: Prisma.$BotStylePayload<ExtArgs> | null
+    behavior: Prisma.$BotBehaviorPayload<ExtArgs> | null
     documents: Prisma.$DocumentPayload<ExtArgs>[]
     deployment: Prisma.$BotDeploymentPayload<ExtArgs> | null
     dailyChatUsage: Prisma.$ChatDailyUsagePayload<ExtArgs>[]
@@ -2685,36 +1532,8 @@ export type $BotPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
     organizationId: string
     name: string
     description: string | null
-    personality: $Enums.BotPersonality
-    language: string
-    systemMessage: string | null
     avatarUrl: string | null
     avatarStorageKey: string | null
-    inputPlaceholder: string | null
-    submitButtonText: string | null
-    showMessageTimestamps: boolean
-    starterQuestions: string[]
-    generateStarterQuestionsAfterResponse: boolean
-    initialMessage: string | null
-    headerStatusText: string | null
-    style: runtime.JsonValue
-    chatBackgroundColor: string | null
-    headerFooterBackgroundColor: string | null
-    footerBackgroundColor: string | null
-    inputBackgroundColor: string | null
-    inputTextColor: string | null
-    starterQuestionsTextColor: string | null
-    assistantMessageBackgroundColor: string | null
-    userMessageBackgroundColor: string | null
-    chatWidth: number | null
-    chatHeight: number | null
-    chatRadius: number | null
-    messageRadius: number | null
-    chatShadow: string | null
-    floatingPosition: string | null
-    model: string | null
-    temperature: number | null
-    maxTokens: number | null
     maxMessagesPerDay: number | null
     maxUserMessagesPerConversation: number | null
     slug: string
@@ -3115,6 +1934,8 @@ readonly fields: BotFieldRefs;
 export interface Prisma__BotClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   organization<T extends Prisma.OrganizationDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OrganizationDefaultArgs<ExtArgs>>): Prisma.Prisma__OrganizationClient<runtime.Types.Result.GetResult<Prisma.$OrganizationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  style<T extends Prisma.Bot$styleArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Bot$styleArgs<ExtArgs>>): Prisma.Prisma__BotStyleClient<runtime.Types.Result.GetResult<Prisma.$BotStylePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  behavior<T extends Prisma.Bot$behaviorArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Bot$behaviorArgs<ExtArgs>>): Prisma.Prisma__BotBehaviorClient<runtime.Types.Result.GetResult<Prisma.$BotBehaviorPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   documents<T extends Prisma.Bot$documentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Bot$documentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   deployment<T extends Prisma.Bot$deploymentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Bot$deploymentArgs<ExtArgs>>): Prisma.Prisma__BotDeploymentClient<runtime.Types.Result.GetResult<Prisma.$BotDeploymentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   dailyChatUsage<T extends Prisma.Bot$dailyChatUsageArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Bot$dailyChatUsageArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ChatDailyUsagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -3152,36 +1973,8 @@ export interface BotFieldRefs {
   readonly organizationId: Prisma.FieldRef<"Bot", 'String'>
   readonly name: Prisma.FieldRef<"Bot", 'String'>
   readonly description: Prisma.FieldRef<"Bot", 'String'>
-  readonly personality: Prisma.FieldRef<"Bot", 'BotPersonality'>
-  readonly language: Prisma.FieldRef<"Bot", 'String'>
-  readonly systemMessage: Prisma.FieldRef<"Bot", 'String'>
   readonly avatarUrl: Prisma.FieldRef<"Bot", 'String'>
   readonly avatarStorageKey: Prisma.FieldRef<"Bot", 'String'>
-  readonly inputPlaceholder: Prisma.FieldRef<"Bot", 'String'>
-  readonly submitButtonText: Prisma.FieldRef<"Bot", 'String'>
-  readonly showMessageTimestamps: Prisma.FieldRef<"Bot", 'Boolean'>
-  readonly starterQuestions: Prisma.FieldRef<"Bot", 'String[]'>
-  readonly generateStarterQuestionsAfterResponse: Prisma.FieldRef<"Bot", 'Boolean'>
-  readonly initialMessage: Prisma.FieldRef<"Bot", 'String'>
-  readonly headerStatusText: Prisma.FieldRef<"Bot", 'String'>
-  readonly style: Prisma.FieldRef<"Bot", 'Json'>
-  readonly chatBackgroundColor: Prisma.FieldRef<"Bot", 'String'>
-  readonly headerFooterBackgroundColor: Prisma.FieldRef<"Bot", 'String'>
-  readonly footerBackgroundColor: Prisma.FieldRef<"Bot", 'String'>
-  readonly inputBackgroundColor: Prisma.FieldRef<"Bot", 'String'>
-  readonly inputTextColor: Prisma.FieldRef<"Bot", 'String'>
-  readonly starterQuestionsTextColor: Prisma.FieldRef<"Bot", 'String'>
-  readonly assistantMessageBackgroundColor: Prisma.FieldRef<"Bot", 'String'>
-  readonly userMessageBackgroundColor: Prisma.FieldRef<"Bot", 'String'>
-  readonly chatWidth: Prisma.FieldRef<"Bot", 'Int'>
-  readonly chatHeight: Prisma.FieldRef<"Bot", 'Int'>
-  readonly chatRadius: Prisma.FieldRef<"Bot", 'Int'>
-  readonly messageRadius: Prisma.FieldRef<"Bot", 'Int'>
-  readonly chatShadow: Prisma.FieldRef<"Bot", 'String'>
-  readonly floatingPosition: Prisma.FieldRef<"Bot", 'String'>
-  readonly model: Prisma.FieldRef<"Bot", 'String'>
-  readonly temperature: Prisma.FieldRef<"Bot", 'Float'>
-  readonly maxTokens: Prisma.FieldRef<"Bot", 'Int'>
   readonly maxMessagesPerDay: Prisma.FieldRef<"Bot", 'Int'>
   readonly maxUserMessagesPerConversation: Prisma.FieldRef<"Bot", 'Int'>
   readonly slug: Prisma.FieldRef<"Bot", 'String'>
@@ -3585,6 +2378,44 @@ export type BotDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.InternalA
    * Limit how many Bots to delete.
    */
   limit?: number
+}
+
+/**
+ * Bot.style
+ */
+export type Bot$styleArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BotStyle
+   */
+  select?: Prisma.BotStyleSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the BotStyle
+   */
+  omit?: Prisma.BotStyleOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BotStyleInclude<ExtArgs> | null
+  where?: Prisma.BotStyleWhereInput
+}
+
+/**
+ * Bot.behavior
+ */
+export type Bot$behaviorArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BotBehavior
+   */
+  select?: Prisma.BotBehaviorSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the BotBehavior
+   */
+  omit?: Prisma.BotBehaviorOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BotBehaviorInclude<ExtArgs> | null
+  where?: Prisma.BotBehaviorWhereInput
 }
 
 /**

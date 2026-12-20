@@ -54,14 +54,17 @@ describe('Edit bot (E2E)', () => {
           slug: 'edit-bot',
         },
       },
+      include: { behavior: true },
     });
 
     expect(botOnDatabase).toMatchObject({
       name: 'Updated Bot',
       description: 'Updated bot description',
-      personality: 'PROFESSIONAL',
-      language: 'en-US',
-      systemMessage: 'Answer clearly and directly.',
+      behavior: {
+        personality: 'PROFESSIONAL',
+        language: 'en-US',
+        systemMessage: 'Answer clearly and directly.',
+      },
     });
   });
 });

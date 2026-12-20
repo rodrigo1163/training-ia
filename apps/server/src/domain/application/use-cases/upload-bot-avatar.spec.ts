@@ -26,11 +26,8 @@ describe('Upload bot avatar', () => {
       {
         orgId: organizationMember.orgId,
         name: 'Support Bot',
-        chatConfig: {
-          ...makeBot().chatConfig.toObject(),
-          avatarUrl: 'https://storage.example/old-avatar.webp',
-          avatarStorageKey: 'chat-avatars/bot-1/old-avatar.webp',
-        },
+        avatarUrl: 'https://storage.example/old-avatar.webp',
+        avatarStorageKey: 'chat-avatars/bot-1/old-avatar.webp',
       },
       new UniqueEntityId('bot-1'),
     );
@@ -55,7 +52,7 @@ describe('Upload bot avatar', () => {
     expect(uploader.deletedKeys).toEqual([
       'chat-avatars/bot-1/old-avatar.webp',
     ]);
-    expect(bots.items[0]?.chatConfig).toMatchObject({
+    expect(bots.items[0]).toMatchObject({
       avatarStorageKey: uploader.uploads[0]?.key,
       avatarUrl: `https://storage.example/${uploader.uploads[0]?.key}`,
     });

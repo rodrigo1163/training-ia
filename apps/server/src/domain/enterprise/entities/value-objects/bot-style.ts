@@ -12,7 +12,14 @@ import {
 } from '@training-ia/contracts';
 import { ValueObject } from '@/core/entities/value-object';
 
-export interface BotStyleProps extends BotStyleContract {}
+export interface BotStyleProps extends Omit<BotStyleContract, 'avatarUrl'> {
+  inputPlaceholder?: string | null;
+  submitButtonText?: string | null;
+  showMessageTimestamps?: boolean;
+  starterQuestions?: string[];
+  initialMessage?: string | null;
+  headerStatusText?: string | null;
+}
 
 export {
   CHAT_COLOR_FIELDS,
@@ -41,8 +48,28 @@ export class BotStyle extends ValueObject<BotStyleProps> {
     };
   }
 
-  get avatarUrl() {
-    return this.props.avatarUrl;
+  get inputPlaceholder() {
+    return this.props.inputPlaceholder ?? null;
+  }
+
+  get submitButtonText() {
+    return this.props.submitButtonText ?? null;
+  }
+
+  get showMessageTimestamps() {
+    return this.props.showMessageTimestamps ?? false;
+  }
+
+  get starterQuestions() {
+    return [...(this.props.starterQuestions ?? [])];
+  }
+
+  get initialMessage() {
+    return this.props.initialMessage ?? null;
+  }
+
+  get headerStatusText() {
+    return this.props.headerStatusText ?? null;
   }
 
   get launcherSize() {
@@ -90,11 +117,27 @@ export class BotStyle extends ValueObject<BotStyleProps> {
   }
 
   toContract(): BotStyleContract {
-    return copyStyle(this.props);
+    return {
+      colors: {
+        light: { ...this.props.colors.light },
+        dark: { ...this.props.colors.dark },
+      },
+      launcherSize: this.props.launcherSize,
+      launcherIcon: this.props.launcherIcon,
+      chatBorderWidth: this.props.chatBorderWidth,
+      chatFontFamily: this.props.chatFontFamily,
+      chatMessageFontSize: this.props.chatMessageFontSize,
+      chatWidth: this.props.chatWidth,
+      chatHeight: this.props.chatHeight,
+      chatRadius: this.props.chatRadius,
+      messageRadius: this.props.messageRadius,
+      chatShadow: this.props.chatShadow,
+      floatingPosition: this.props.floatingPosition,
+    };
   }
 
-  static create(props: BotStyleProps): BotStyle {
-    return new BotStyle(copyStyle(props));
+  static create(props: BotStyleProps | BotStyle): BotStyle {
+    return new BotStyle(copyStyle(props instanceof BotStyle ? props.props : props));
   }
 
   static createDefault(): BotStyle {
@@ -102,20 +145,6 @@ export class BotStyle extends ValueObject<BotStyleProps> {
   }
 
   private static validate(style: BotStyleProps): InvalidBotStyleError | null {
-    if (style.avatarUrl !== null) {
-      if (typeof style.avatarUrl !== 'string' || style.avatarUrl.length > 2000) {
-        return new InvalidBotStyleError(
-          'avatarUrl deve ter no máximo 2000 caracteres.',
-        );
-      }
-
-      try {
-        new URL(style.avatarUrl);
-      } catch {
-        return new InvalidBotStyleError('avatarUrl deve ser uma URL válida.');
-      }
-    }
-
     for (const theme of chatThemes) {
       for (const field of CHAT_COLOR_FIELDS) {
         const value = style.colors[theme][field];
@@ -214,13 +243,12 @@ function emptyColorPalette(): ChatColorPalette {
   };
 }
 
-function defaultStyle(): BotStyleContract {
+function defaultStyle(): BotStyleProps {
   return {
     colors: {
       light: emptyColorPalette(),
       dark: emptyColorPalette(),
     },
-    avatarUrl: null,
     launcherSize: null,
     launcherIcon: null,
     chatBorderWidth: null,
@@ -232,6 +260,12 @@ function defaultStyle(): BotStyleContract {
     messageRadius: null,
     chatShadow: null,
     floatingPosition: null,
+    inputPlaceholder: null,
+    submitButtonText: null,
+    showMessageTimestamps: false,
+    starterQuestions: [],
+    initialMessage: null,
+    headerStatusText: null,
   };
 }
 
@@ -256,9 +290,10 @@ function validateNullableNumber(
   return null;
 }
 
-function copyStyle(style: BotStyleContract): BotStyleContract {
+function copyStyle(style: BotStyleProps): BotStyleProps {
   return {
     ...style,
+    starterQuestions: [...(style.starterQuestions ?? [])],
     colors: {
       light: { ...style.colors.light },
       dark: { ...style.colors.dark },

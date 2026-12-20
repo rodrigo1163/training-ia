@@ -24,7 +24,6 @@ export type ChatMessageFontSize = "sm" | "md" | "lg";
 
 export type BotStyle = {
   colors: Record<ChatTheme, ChatColorPalette>;
-  avatarUrl: string | null;
   launcherSize: number | null;
   launcherIcon: LauncherIcon | null;
   chatBorderWidth: number | null;

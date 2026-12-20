@@ -1,74 +1,123 @@
 import { UniqueEntityId } from '@/core/entities/unique-entity-id';
 import { Bot } from '@/domain/enterprise/entities/bot';
+import { BotBehavior, type BotPersonality } from '@/domain/enterprise/entities/value-objects/bot-behavior';
 import { BotStyle } from '@/domain/enterprise/entities/value-objects/bot-style';
-import {
-  CHAT_COLOR_FIELDS,
-  type BotStyle as BotStyleContract,
-  type ChatColorPalette,
-} from '@training-ia/contracts';
-import type { ChatConfig } from '@/domain/enterprise/entities/value-objects/chat-config';
+import { BotDetails } from '@/domain/enterprise/entities/value-objects/bot-details';
 import { Slug } from '@/domain/enterprise/entities/value-objects/slug';
-import type {
-  Bot as PrismaBot,
-  Prisma,
-} from '../../../../../prisma/generated/prisma/client';
+import type { BotStyle as BotStyleContract, ChatColorPalette } from '@training-ia/contracts';
+import type { Prisma } from '../../../../../prisma/generated/prisma/client';
 
-type PrismaBotWithDocumentCount = PrismaBot & {
-  _count: {
-    documents: number;
+const paletteFields = [
+  'chatBackgroundColor',
+  'headerFooterBackgroundColor',
+  'footerBackgroundColor',
+  'inputBackgroundColor',
+  'inputTextColor',
+  'starterQuestionsTextColor',
+  'assistantMessageBackgroundColor',
+  'assistantMessageTextColor',
+  'userMessageBackgroundColor',
+  'userMessageTextColor',
+  'launcherBackgroundColor',
+  'chatBorderColor',
+] as const;
+
+type BotRow = Prisma.BotGetPayload<{}>;
+type BotWithDetails = Prisma.BotGetPayload<{
+  include: {
+    style: { include: { palettes: true } };
+    behavior: true;
+    _count: { select: { documents: true } };
   };
-};
+}>;
+
+export type BotPersistenceDetails = BotWithDetails;
 
 export class PrismaBotMapper {
-  static toDomain(raw: PrismaBotWithDocumentCount): Bot {
+  static toDomain(raw: BotRow): Bot {
     return Bot.create(
       {
         orgId: new UniqueEntityId(raw.organizationId),
         name: raw.name,
         description: raw.description,
-        personality: raw.personality,
-        language: raw.language,
-        systemMessage: raw.systemMessage,
-        chatConfig: {
-          avatarUrl: raw.avatarUrl,
-          avatarStorageKey: raw.avatarStorageKey,
-          inputPlaceholder: raw.inputPlaceholder,
-          submitButtonText: raw.submitButtonText,
-          showMessageTimestamps: raw.showMessageTimestamps,
-          starterQuestions: raw.starterQuestions,
-          generateStarterQuestionsAfterResponse:
-            raw.generateStarterQuestionsAfterResponse,
-          initialMessage: raw.initialMessage,
-          headerStatusText: raw.headerStatusText,
-          chatBackgroundColor: raw.chatBackgroundColor,
-          headerFooterBackgroundColor: raw.headerFooterBackgroundColor,
-          footerBackgroundColor: raw.footerBackgroundColor,
-          inputBackgroundColor: raw.inputBackgroundColor,
-          inputTextColor: raw.inputTextColor,
-          starterQuestionsTextColor: raw.starterQuestionsTextColor,
-          assistantMessageBackgroundColor: raw.assistantMessageBackgroundColor,
-          userMessageBackgroundColor: raw.userMessageBackgroundColor,
-          chatWidth: raw.chatWidth,
-          chatHeight: raw.chatHeight,
-          chatRadius: raw.chatRadius,
-          messageRadius: raw.messageRadius,
-          chatShadow: raw.chatShadow as ChatConfig['chatShadow'],
-          floatingPosition:
-            raw.floatingPosition as ChatConfig['floatingPosition'],
-          model: raw.model,
-          temperature: raw.temperature,
-          maxTokens: raw.maxTokens,
-          maxMessagesPerDay: raw.maxMessagesPerDay,
-          maxUserMessagesPerConversation: raw.maxUserMessagesPerConversation,
-        },
-        style: styleFromPersistence(raw.style),
+        avatarUrl: raw.avatarUrl,
+        avatarStorageKey: raw.avatarStorageKey,
+        maxMessagesPerDay: raw.maxMessagesPerDay,
+        maxUserMessagesPerConversation: raw.maxUserMessagesPerConversation,
         slug: Slug.create(raw.slug),
         createdAt: raw.createdAt,
         updatedAt: raw.updatedAt,
-        documentCount: raw._count.documents,
       },
       new UniqueEntityId(raw.id),
     );
+  }
+
+  static toStyle(raw: BotWithDetails): BotStyle {
+    const styleRow = raw.style;
+    const defaultStyle = BotStyle.createDefault();
+    const palette = (theme: 'LIGHT' | 'DARK'): ChatColorPalette => {
+      const row = styleRow?.palettes.find((item) => item.theme === theme);
+      const fallback = defaultStyle.colors[theme === 'LIGHT' ? 'light' : 'dark'];
+      if (!row) return fallback;
+
+      return Object.fromEntries(
+        paletteFields.map((field) => [field, row[field]]),
+      ) as ChatColorPalette;
+    };
+
+    return BotStyle.create({
+      colors: { light: palette('LIGHT'), dark: palette('DARK') },
+      launcherSize: styleRow?.launcherSize ?? null,
+      launcherIcon: (styleRow?.launcherIcon as BotStyleContract['launcherIcon']) ?? null,
+      chatBorderWidth: styleRow?.chatBorderWidth ?? null,
+      chatFontFamily: (styleRow?.chatFontFamily as BotStyleContract['chatFontFamily']) ?? null,
+      chatMessageFontSize: (styleRow?.chatMessageFontSize as BotStyleContract['chatMessageFontSize']) ?? null,
+      chatWidth: styleRow?.chatWidth ?? null,
+      chatHeight: styleRow?.chatHeight ?? null,
+      chatRadius: styleRow?.chatRadius ?? null,
+      messageRadius: styleRow?.messageRadius ?? null,
+      chatShadow: (styleRow?.chatShadow as BotStyleContract['chatShadow']) ?? null,
+      floatingPosition: (styleRow?.floatingPosition as BotStyleContract['floatingPosition']) ?? null,
+      inputPlaceholder: styleRow?.inputPlaceholder ?? null,
+      submitButtonText: styleRow?.submitButtonText ?? null,
+      showMessageTimestamps: styleRow?.showMessageTimestamps ?? false,
+      starterQuestions: styleRow?.starterQuestions ?? [],
+      initialMessage: styleRow?.initialMessage ?? null,
+      headerStatusText: styleRow?.headerStatusText ?? null,
+    });
+  }
+
+  static toBehavior(raw: BotWithDetails): BotBehavior {
+    return BotBehavior.create({
+      personality: (raw.behavior?.personality ?? 'NEUTRAL') as BotPersonality,
+      language: raw.behavior?.language ?? 'pt-BR',
+      systemMessage: raw.behavior?.systemMessage ?? null,
+      generateStarterQuestionsAfterResponse:
+        raw.behavior?.generateStarterQuestionsAfterResponse ?? false,
+      model: raw.behavior?.model ?? null,
+      temperature: raw.behavior?.temperature ?? null,
+      maxTokens: raw.behavior?.maxTokens ?? null,
+    });
+  }
+
+  static toDetails(raw: BotWithDetails): BotDetails {
+    const bot = this.toDomain(raw);
+    return BotDetails.create({
+      botId: bot.id,
+      orgId: bot.orgId,
+      name: bot.name,
+      description: bot.description,
+      avatarUrl: bot.avatarUrl,
+      avatarStorageKey: bot.avatarStorageKey,
+      maxMessagesPerDay: bot.maxMessagesPerDay,
+      maxUserMessagesPerConversation: bot.maxUserMessagesPerConversation,
+      behavior: this.toBehavior(raw),
+      style: this.toStyle(raw),
+      slug: bot.slug,
+      documentCount: raw._count.documents,
+      createdAt: bot.createdAt,
+      updatedAt: bot.updatedAt,
+    });
   }
 
   static toPrisma(bot: Bot): Prisma.BotUncheckedCreateInput {
@@ -77,44 +126,13 @@ export class PrismaBotMapper {
       organizationId: bot.orgId.toString(),
       name: bot.name,
       description: bot.description,
-      personality: bot.personality,
-      language: bot.language,
-      systemMessage: bot.systemMessage,
-      style: bot.style.toContract(),
-      avatarUrl: bot.chatConfig.avatarUrl,
-      avatarStorageKey: bot.chatConfig.avatarStorageKey,
-      inputPlaceholder: bot.chatConfig.inputPlaceholder,
-      submitButtonText: bot.chatConfig.submitButtonText,
-      showMessageTimestamps: bot.chatConfig.showMessageTimestamps,
-      starterQuestions: bot.chatConfig.starterQuestions,
-      generateStarterQuestionsAfterResponse:
-        bot.chatConfig.generateStarterQuestionsAfterResponse,
-      initialMessage: bot.chatConfig.initialMessage,
-      headerStatusText: bot.chatConfig.headerStatusText,
-      chatBackgroundColor: bot.chatConfig.chatBackgroundColor,
-      headerFooterBackgroundColor: bot.chatConfig.headerFooterBackgroundColor,
-      footerBackgroundColor: bot.chatConfig.footerBackgroundColor,
-      inputBackgroundColor: bot.chatConfig.inputBackgroundColor,
-      inputTextColor: bot.chatConfig.inputTextColor,
-      starterQuestionsTextColor: bot.chatConfig.starterQuestionsTextColor,
-      assistantMessageBackgroundColor:
-        bot.chatConfig.assistantMessageBackgroundColor,
-      userMessageBackgroundColor: bot.chatConfig.userMessageBackgroundColor,
-      chatWidth: bot.chatConfig.chatWidth,
-      chatHeight: bot.chatConfig.chatHeight,
-      chatRadius: bot.chatConfig.chatRadius,
-      messageRadius: bot.chatConfig.messageRadius,
-      chatShadow: bot.chatConfig.chatShadow,
-      floatingPosition: bot.chatConfig.floatingPosition,
-      model: bot.chatConfig.model,
-      temperature: bot.chatConfig.temperature,
-      maxTokens: bot.chatConfig.maxTokens,
-      maxMessagesPerDay: bot.chatConfig.maxMessagesPerDay,
-      maxUserMessagesPerConversation:
-        bot.chatConfig.maxUserMessagesPerConversation,
+      avatarUrl: bot.avatarUrl,
+      avatarStorageKey: bot.avatarStorageKey,
+      maxMessagesPerDay: bot.maxMessagesPerDay,
+      maxUserMessagesPerConversation: bot.maxUserMessagesPerConversation,
       slug: bot.slug.value,
       createdAt: bot.createdAt,
-      updatedAt: bot.updatedAt ?? undefined,
+      updatedAt: bot.updatedAt,
     };
   }
 
@@ -122,110 +140,65 @@ export class PrismaBotMapper {
     return {
       name: bot.name,
       description: bot.description,
-      personality: bot.personality,
-      language: bot.language,
-      systemMessage: bot.systemMessage,
-      style: bot.style.toContract(),
-      avatarUrl: bot.chatConfig.avatarUrl,
-      avatarStorageKey: bot.chatConfig.avatarStorageKey,
-      inputPlaceholder: bot.chatConfig.inputPlaceholder,
-      submitButtonText: bot.chatConfig.submitButtonText,
-      showMessageTimestamps: bot.chatConfig.showMessageTimestamps,
-      starterQuestions: bot.chatConfig.starterQuestions,
-      generateStarterQuestionsAfterResponse:
-        bot.chatConfig.generateStarterQuestionsAfterResponse,
-      initialMessage: bot.chatConfig.initialMessage,
-      headerStatusText: bot.chatConfig.headerStatusText,
-      chatBackgroundColor: bot.chatConfig.chatBackgroundColor,
-      headerFooterBackgroundColor: bot.chatConfig.headerFooterBackgroundColor,
-      footerBackgroundColor: bot.chatConfig.footerBackgroundColor,
-      inputBackgroundColor: bot.chatConfig.inputBackgroundColor,
-      inputTextColor: bot.chatConfig.inputTextColor,
-      starterQuestionsTextColor: bot.chatConfig.starterQuestionsTextColor,
-      assistantMessageBackgroundColor:
-        bot.chatConfig.assistantMessageBackgroundColor,
-      userMessageBackgroundColor: bot.chatConfig.userMessageBackgroundColor,
-      chatWidth: bot.chatConfig.chatWidth,
-      chatHeight: bot.chatConfig.chatHeight,
-      chatRadius: bot.chatConfig.chatRadius,
-      messageRadius: bot.chatConfig.messageRadius,
-      chatShadow: bot.chatConfig.chatShadow,
-      floatingPosition: bot.chatConfig.floatingPosition,
-      model: bot.chatConfig.model,
-      temperature: bot.chatConfig.temperature,
-      maxTokens: bot.chatConfig.maxTokens,
-      maxMessagesPerDay: bot.chatConfig.maxMessagesPerDay,
-      maxUserMessagesPerConversation:
-        bot.chatConfig.maxUserMessagesPerConversation,
-      updatedAt: bot.updatedAt ?? undefined,
+      avatarUrl: bot.avatarUrl,
+      avatarStorageKey: bot.avatarStorageKey,
+      maxMessagesPerDay: bot.maxMessagesPerDay,
+      maxUserMessagesPerConversation: bot.maxUserMessagesPerConversation,
+      updatedAt: bot.updatedAt,
     };
   }
-}
 
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
-}
-
-function nullableString(value: unknown): string | null {
-  return typeof value === 'string' ? value : null;
-}
-
-function nullableNumber(value: unknown): number | null {
-  return typeof value === 'number' ? value : null;
-}
-
-function normalizePalette(value: unknown): ChatColorPalette {
-  const palette = BotStyle.createDefault().colors.light;
-  if (!isRecord(value)) return palette;
-
-  for (const field of CHAT_COLOR_FIELDS) {
-    palette[field] = nullableString(value[field]);
+  static styleToPrisma(
+    botId: string,
+    style: BotStyle,
+  ): Prisma.BotStyleUncheckedCreateInput {
+    return {
+      botId,
+      inputPlaceholder: style.inputPlaceholder,
+      submitButtonText: style.submitButtonText,
+      showMessageTimestamps: style.showMessageTimestamps,
+      starterQuestions: style.starterQuestions,
+      initialMessage: style.initialMessage,
+      headerStatusText: style.headerStatusText,
+      launcherSize: style.launcherSize,
+      launcherIcon: style.launcherIcon,
+      chatBorderWidth: style.chatBorderWidth,
+      chatFontFamily: style.chatFontFamily,
+      chatMessageFontSize: style.chatMessageFontSize,
+      chatWidth: style.chatWidth,
+      chatHeight: style.chatHeight,
+      chatRadius: style.chatRadius,
+      messageRadius: style.messageRadius,
+      chatShadow: style.chatShadow,
+      floatingPosition: style.floatingPosition,
+    };
   }
 
-  return palette;
-}
+  static behaviorToPrisma(
+    botId: string,
+    behavior: BotBehavior,
+  ): Prisma.BotBehaviorUncheckedCreateInput {
+    return {
+      botId,
+      personality: behavior.personality,
+      language: behavior.language,
+      systemMessage: behavior.systemMessage,
+      generateStarterQuestionsAfterResponse:
+        behavior.generateStarterQuestionsAfterResponse,
+      model: behavior.model,
+      temperature: behavior.temperature,
+      maxTokens: behavior.maxTokens,
+    };
+  }
 
-function normalizeBotStyle(value: unknown): BotStyleContract {
-  const source = isRecord(value) ? value : {};
-  const colors = isRecord(source.colors) ? source.colors : {};
-
-  return {
-    colors: {
-      light: normalizePalette(colors.light),
-      dark: normalizePalette(colors.dark),
-    },
-    avatarUrl: nullableString(source.avatarUrl),
-    launcherSize: nullableNumber(source.launcherSize),
-    launcherIcon:
-      typeof source.launcherIcon === 'string'
-        ? source.launcherIcon as BotStyleContract['launcherIcon']
-        : null,
-    chatBorderWidth: nullableNumber(source.chatBorderWidth),
-    chatFontFamily:
-      typeof source.chatFontFamily === 'string'
-        ? source.chatFontFamily as BotStyleContract['chatFontFamily']
-        : null,
-    chatMessageFontSize:
-      typeof source.chatMessageFontSize === 'string'
-        ? source.chatMessageFontSize as BotStyleContract['chatMessageFontSize']
-        : null,
-    chatWidth: nullableNumber(source.chatWidth),
-    chatHeight: nullableNumber(source.chatHeight),
-    chatRadius: nullableNumber(source.chatRadius),
-    messageRadius: nullableNumber(source.messageRadius),
-    chatShadow:
-      typeof source.chatShadow === 'string'
-        ? source.chatShadow as BotStyleContract['chatShadow']
-        : null,
-    floatingPosition:
-      typeof source.floatingPosition === 'string'
-        ? source.floatingPosition as BotStyleContract['floatingPosition']
-        : null,
-  };
-}
-
-function styleFromPersistence(value: unknown): BotStyle {
-  const style = BotStyle.create(normalizeBotStyle(value));
-  if (!style.isValid()) throw style.error;
-  return style;
+  static palettesToPrisma(
+    botId: string,
+    style: BotStyle,
+  ): Prisma.BotColorPaletteUncheckedCreateInput[] {
+    return (['light', 'dark'] as const).map((theme) => ({
+      botId,
+      theme: theme.toUpperCase() as 'LIGHT' | 'DARK',
+      ...style.colors[theme],
+    }));
+  }
 }
