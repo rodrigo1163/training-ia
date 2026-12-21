@@ -19,8 +19,8 @@ it('updates the bot daily message limit without changing the conversation limit'
   });
 
   expect(result.isRight()).toBe(true);
-  expect(bots.items[0]?.maxMessagesPerDay).toBe(100);
-  expect(bots.items[0]?.maxUserMessagesPerConversation).toBe(10);
+  expect(bots.items[0]?.maxMessagesPerDay?.value).toBe(100);
+  expect(bots.items[0]?.maxUserMessagesPerConversation?.value).toBe(10);
 });
 
 it('clears the bot daily message limit', async () => {

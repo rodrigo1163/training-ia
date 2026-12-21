@@ -178,10 +178,10 @@ export class SendBotMessageUseCase {
         clientMessageId,
         content,
         context,
-        initialMessage:
-          bot.style.initialMessage ?? DEFAULT_INITIAL_MESSAGE,
-        maxMessagesPerDay: bot.maxMessagesPerDay,
-        maxUserMessagesPerConversation: bot.maxUserMessagesPerConversation,
+        initialMessage: bot.style.initialMessage ?? DEFAULT_INITIAL_MESSAGE,
+        maxMessagesPerDay: bot.maxMessagesPerDay?.value ?? null,
+        maxUserMessagesPerConversation:
+          bot.maxUserMessagesPerConversation?.value ?? null,
       });
     } catch (error) {
       if (error instanceof DuplicateChatMessageError) {

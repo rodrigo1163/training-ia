@@ -2,20 +2,22 @@ import { Entity } from '@/core/entities/entity';
 import { UniqueEntityId } from '@/core/entities/unique-entity-id';
 import type { Optional } from '@/core/types/optional';
 import { Slug } from './value-objects/slug';
+import { MaxMessagesPerDay } from './value-objects/max-messages-per-day';
+import { MaxUserMessagesPerConversation } from './value-objects/max-user-messages-per-conversation';
+import { InvalidBotSettingsError } from './value-objects/errors/bot-message-limit';
+
+export {
+  InvalidBotSettingsError,
+  MAX_BOT_MESSAGE_LIMIT,
+} from './value-objects/errors/bot-message-limit';
 
 export { botPersonalities } from './value-objects/bot-behavior';
 export type { BotPersonality } from './value-objects/bot-behavior';
 
-export const MAX_BOT_MESSAGE_LIMIT = 1_000_000;
-
-export class InvalidBotSettingsError extends Error {
-  constructor(message: string) {
-    super(message);
-  }
-}
-
 export function isAvatarStorageKey(value: string): boolean {
-  return /^chat-avatars\/[A-Za-z0-9_-]+\/[A-Za-z0-9_-]+\.(?:png|jpe?g|webp)$/.test(value);
+  return /^chat-avatars\/[A-Za-z0-9_-]+\/[A-Za-z0-9_-]+\.(?:png|jpe?g|webp)$/.test(
+    value,
+  );
 }
 
 export interface BotProps {
@@ -24,24 +26,26 @@ export interface BotProps {
   description: string | null;
   avatarUrl: string | null;
   avatarStorageKey: string | null;
-  maxMessagesPerDay: number | null;
-  maxUserMessagesPerConversation: number | null;
+  maxMessagesPerDay: MaxMessagesPerDay | null;
+  maxUserMessagesPerConversation: MaxUserMessagesPerConversation | null;
   slug: Slug;
   createdAt: Date;
   updatedAt: Date;
 }
 
 export type BotCreateProps = Optional<
-  BotProps,
+  Omit<BotProps, 'maxMessagesPerDay' | 'maxUserMessagesPerConversation'>,
   | 'description'
   | 'avatarUrl'
   | 'avatarStorageKey'
-  | 'maxMessagesPerDay'
-  | 'maxUserMessagesPerConversation'
   | 'slug'
   | 'createdAt'
   | 'updatedAt'
->;
+> & {
+  maxMessagesPerDay?: MaxMessagesPerDay | number | null;
+  maxUserMessagesPerConversation?:
+    MaxUserMessagesPerConversation | number | null;
+};
 
 export class Bot extends Entity<BotProps> {
   get orgId() {
@@ -108,45 +112,56 @@ export class Bot extends Entity<BotProps> {
     maxMessagesPerDay?: number | null;
     maxUserMessagesPerConversation?: number | null;
   }): InvalidBotSettingsError | null {
-    for (const [field, value] of [
-      ['maxMessagesPerDay', input.maxMessagesPerDay],
-      ['maxUserMessagesPerConversation', input.maxUserMessagesPerConversation],
-    ] as const) {
-      if (
-        value !== undefined &&
-        value !== null &&
-        (!Number.isInteger(value) || value < 1 || value > MAX_BOT_MESSAGE_LIMIT)
-      ) {
-        return new InvalidBotSettingsError(
-          `${field} deve ser um número inteiro entre 1 e ${MAX_BOT_MESSAGE_LIMIT}.`,
-        );
-      }
-    }
+    const maxMessagesPerDay =
+      input.maxMessagesPerDay === undefined
+        ? this.props.maxMessagesPerDay
+        : input.maxMessagesPerDay === null
+          ? null
+          : MaxMessagesPerDay.create(input.maxMessagesPerDay);
+    const maxUserMessagesPerConversation =
+      input.maxUserMessagesPerConversation === undefined
+        ? this.props.maxUserMessagesPerConversation
+        : input.maxUserMessagesPerConversation === null
+          ? null
+          : MaxUserMessagesPerConversation.create(
+              input.maxUserMessagesPerConversation,
+            );
 
-    if (input.maxMessagesPerDay !== undefined) {
-      this.props.maxMessagesPerDay = input.maxMessagesPerDay;
-    }
-    if (input.maxUserMessagesPerConversation !== undefined) {
-      this.props.maxUserMessagesPerConversation =
-        input.maxUserMessagesPerConversation;
-    }
+    const error =
+      maxMessagesPerDay?.error ?? maxUserMessagesPerConversation?.error;
+
+    if (error) return error;
+
+    this.props.maxMessagesPerDay = maxMessagesPerDay;
+    this.props.maxUserMessagesPerConversation = maxUserMessagesPerConversation;
     this.touch();
     return null;
   }
 
-  static create(
-    props: BotCreateProps,
-    id?: UniqueEntityId,
-  ) {
+  static create(props: BotCreateProps, id?: UniqueEntityId) {
     return new Bot(
       {
         ...props,
         description: props.description ?? null,
         avatarUrl: props.avatarUrl ?? null,
         avatarStorageKey: props.avatarStorageKey ?? null,
-        maxMessagesPerDay: props.maxMessagesPerDay ?? null,
+        maxMessagesPerDay:
+          props.maxMessagesPerDay instanceof MaxMessagesPerDay
+            ? props.maxMessagesPerDay
+            : props.maxMessagesPerDay === undefined ||
+                props.maxMessagesPerDay === null
+              ? null
+              : MaxMessagesPerDay.create(props.maxMessagesPerDay),
         maxUserMessagesPerConversation:
-          props.maxUserMessagesPerConversation ?? null,
+          props.maxUserMessagesPerConversation instanceof
+          MaxUserMessagesPerConversation
+            ? props.maxUserMessagesPerConversation
+            : props.maxUserMessagesPerConversation === undefined ||
+                props.maxUserMessagesPerConversation === null
+              ? null
+              : MaxUserMessagesPerConversation.create(
+                  props.maxUserMessagesPerConversation,
+                ),
         slug: props.slug ?? Slug.create(props.name),
         createdAt: props.createdAt ?? new Date(),
         updatedAt: props.updatedAt ?? new Date(),

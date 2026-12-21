@@ -2,6 +2,8 @@ import { UniqueEntityId } from '@/core/entities/unique-entity-id';
 import { ValueObject } from '@/core/entities/value-object';
 import type { BotBehavior } from './bot-behavior';
 import type { BotStyle } from './bot-style';
+import type { MaxMessagesPerDay } from './max-messages-per-day';
+import type { MaxUserMessagesPerConversation } from './max-user-messages-per-conversation';
 import type { Slug } from './slug';
 
 export interface BotDetailsProps {
@@ -11,8 +13,8 @@ export interface BotDetailsProps {
   description: string | null;
   avatarUrl: string | null;
   avatarStorageKey: string | null;
-  maxMessagesPerDay: number | null;
-  maxUserMessagesPerConversation: number | null;
+  maxMessagesPerDay: MaxMessagesPerDay | null;
+  maxUserMessagesPerConversation: MaxUserMessagesPerConversation | null;
   behavior: BotBehavior;
   style: BotStyle;
   slug: Slug;
