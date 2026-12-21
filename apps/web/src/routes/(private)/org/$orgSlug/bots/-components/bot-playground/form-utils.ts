@@ -185,7 +185,7 @@ const nullableMaxTokensSchema = z
   .nullable();
 
 export const MAX_CHAT_MESSAGE_LIMIT = 1_000_000;
-const nullableChatMessageLimitSchema = z
+export const nullableChatMessageLimitSchema = z
   .number({ error: "O limite de mensagens deve ser um número." })
   .int({ error: "O limite de mensagens deve ser um número inteiro." })
   .min(1, { error: "O limite de mensagens deve ser de pelo menos 1." })
@@ -193,6 +193,12 @@ const nullableChatMessageLimitSchema = z
     error: `O limite de mensagens deve ser de no máximo ${MAX_CHAT_MESSAGE_LIMIT}.`,
   })
   .nullable();
+
+export const botMessageLimitSchema = z.object({
+  value: nullableChatMessageLimitSchema,
+});
+
+export type BotMessageLimitFormValues = z.infer<typeof botMessageLimitSchema>;
 
 export const CHAT_CONFIG_TEXT_LIMITS = {
   inputPlaceholder: 120,
@@ -267,8 +273,6 @@ export const chatConfigSchema = z
     model: chatModelSchema,
     temperature: nullableTemperatureSchema,
     maxTokens: nullableMaxTokensSchema,
-    maxMessagesPerDay: nullableChatMessageLimitSchema,
-    maxUserMessagesPerConversation: nullableChatMessageLimitSchema,
     generateStarterQuestionsAfterResponse: z.boolean(),
   })
   .superRefine((values, context) => {
@@ -385,8 +389,6 @@ export function getChatConfigValues(
     model: config.model,
     temperature: config.temperature,
     maxTokens: config.maxTokens,
-    maxMessagesPerDay: config.maxMessagesPerDay,
-    maxUserMessagesPerConversation: config.maxUserMessagesPerConversation,
     generateStarterQuestionsAfterResponse:
       config.generateStarterQuestionsAfterResponse,
   };

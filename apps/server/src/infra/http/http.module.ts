@@ -71,7 +71,8 @@ import { GetBotBehaviorController } from './controllers/get-bot-behavior.control
 import { EditBotBehaviorController } from './controllers/edit-bot-behavior.controller';
 import { GetBotColorPaletteController } from './controllers/get-bot-color-palette.controller';
 import { EditBotColorPaletteController } from './controllers/edit-bot-color-palette.controller';
-import { EditBotSettingsController } from './controllers/edit-bot-settings.controller';
+import { EditBotMaxMessagesPerDayController } from './controllers/edit-bot-max-messages-per-day.controller';
+import { EditBotMaxUserMessagesPerConversationController } from './controllers/edit-bot-max-user-messages-per-conversation.controller';
 import { UploadBotAvatarUseCase } from '@/domain/application/use-cases/upload-bot-avatar';
 import { RemoveBotAvatarUseCase } from '@/domain/application/use-cases/remove-bot-avatar';
 import { UploadUserAvatarUseCase } from '@/domain/application/use-cases/upload-user-avatar';
@@ -86,7 +87,8 @@ import { GetBotBehaviorUseCase } from '@/domain/application/use-cases/get-bot-be
 import { EditBotBehaviorUseCase } from '@/domain/application/use-cases/edit-bot-behavior';
 import { GetBotColorPaletteUseCase } from '@/domain/application/use-cases/get-bot-color-palette';
 import { EditBotColorPaletteUseCase } from '@/domain/application/use-cases/edit-bot-color-palette';
-import { EditBotSettingsUseCase } from '@/domain/application/use-cases/edit-bot-settings';
+import { EditBotMaxMessagesPerDayUseCase } from '@/domain/application/use-cases/edit-bot-max-messages-per-day';
+import { EditBotMaxUserMessagesPerConversationUseCase } from '@/domain/application/use-cases/edit-bot-max-user-messages-per-conversation';
 
 @Module({
   imports: [
@@ -138,7 +140,8 @@ import { EditBotSettingsUseCase } from '@/domain/application/use-cases/edit-bot-
     EditBotBehaviorController,
     GetBotColorPaletteController,
     EditBotColorPaletteController,
-    EditBotSettingsController,
+    EditBotMaxMessagesPerDayController,
+    EditBotMaxUserMessagesPerConversationController,
   ],
   providers: [
     UploadBotFileUseCase,
@@ -181,7 +184,8 @@ import { EditBotSettingsUseCase } from '@/domain/application/use-cases/edit-bot-
     EditBotBehaviorUseCase,
     GetBotColorPaletteUseCase,
     EditBotColorPaletteUseCase,
-    EditBotSettingsUseCase,
+    EditBotMaxMessagesPerDayUseCase,
+    EditBotMaxUserMessagesPerConversationUseCase,
   ],
 })
 export class HttpModule {}

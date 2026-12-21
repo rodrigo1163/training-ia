@@ -4,11 +4,7 @@ import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
 import { useEditChatConfigMutation } from "@/hooks/use-bots";
-import type {
-  Bot,
-  ChatConfigPatch,
-  ChatWidgetConfig,
-} from "@/api/bots/types";
+import type { Bot, ChatConfigPatch, ChatWidgetConfig } from "@/api/bots/types";
 import {
   CHAT_COLOR_FIELDS,
   DEFAULT_CHAT_MODEL_ID,
@@ -23,6 +19,7 @@ import { AiConfigurationSection } from "./ai-configuration-section";
 import { ChatAvatarSection } from "./chat-avatar-section";
 import { ChatConfigurationSection } from "./chat-configuration-section";
 import { ChatStyleSection } from "./chat-style-section";
+import { BotMessageLimitsSection } from "./bot-message-limits-section";
 import { StarterQuestionsSection } from "./starter-questions-section";
 import {
   chatConfigSchema,
@@ -32,9 +29,7 @@ import {
   type ChatConfigFormValues,
 } from "./form-utils";
 
-const botDetailsRouteApi = getRouteApi(
-  "/(private)/org/$orgSlug/bots/$botSlug",
-);
+const botDetailsRouteApi = getRouteApi("/(private)/org/$orgSlug/bots/$botSlug");
 
 function normalizePalette(
   palette: ChatConfigFormValues["style"]["colors"]["light"],
@@ -44,10 +39,7 @@ function normalizePalette(
   ) as BotStyle["colors"]["light"];
 }
 
-function getLiveStyle(
-  style: BotStyle,
-  values: ChatConfigFormValues,
-): BotStyle {
+function getLiveStyle(style: BotStyle, values: ChatConfigFormValues): BotStyle {
   return {
     ...style,
     colors: {
@@ -202,13 +194,6 @@ export function ChatConfigSection({
     if (dirtyFields.model) patch.model = values.model;
     if (dirtyFields.temperature) patch.temperature = values.temperature;
     if (dirtyFields.maxTokens) patch.maxTokens = values.maxTokens;
-    if (dirtyFields.maxMessagesPerDay) {
-      patch.maxMessagesPerDay = values.maxMessagesPerDay;
-    }
-    if (dirtyFields.maxUserMessagesPerConversation) {
-      patch.maxUserMessagesPerConversation =
-        values.maxUserMessagesPerConversation;
-    }
     if (dirtyFields.generateStarterQuestionsAfterResponse) {
       patch.generateStarterQuestionsAfterResponse =
         values.generateStarterQuestionsAfterResponse;
@@ -229,22 +214,30 @@ export function ChatConfigSection({
   }
 
   return (
-    <form noValidate onSubmit={chatForm.handleSubmit(onSubmit)}>
-      <ChatAvatarSection bot={bot} />
-      <ChatConfigurationSection form={chatForm} isSaving={isSaving} />
-      <StarterQuestionsSection form={chatForm} isSaving={isSaving} />
-      <ChatStyleSection
-        form={chatForm}
-        isSaving={isSaving}
-        onPaletteThemeChange={onPaletteThemeChange}
-        paletteTheme={paletteTheme}
+    <>
+      <form noValidate onSubmit={chatForm.handleSubmit(onSubmit)}>
+        <ChatAvatarSection bot={bot} />
+        <ChatConfigurationSection form={chatForm} isSaving={isSaving} />
+        <StarterQuestionsSection form={chatForm} isSaving={isSaving} />
+        <ChatStyleSection
+          form={chatForm}
+          isSaving={isSaving}
+          onPaletteThemeChange={onPaletteThemeChange}
+          paletteTheme={paletteTheme}
+        />
+        <AiConfigurationSection
+          form={chatForm}
+          isSaving={isSaving}
+          primaryModelDefinition={primaryModelDefinition}
+          suggestionsModel={suggestionsModel}
+        />
+      </form>
+      <BotMessageLimitsSection
+        bot={bot}
+        isOtherMutationPending={
+          isOtherMutationPending || chatConfigMutation.isPending
+        }
       />
-      <AiConfigurationSection
-        form={chatForm}
-        isSaving={isSaving}
-        primaryModelDefinition={primaryModelDefinition}
-        suggestionsModel={suggestionsModel}
-      />
-    </form>
+    </>
   );
 }

@@ -66,7 +66,9 @@ export type ChatWidgetConfig = Omit<
   | "maxUserMessagesPerConversation"
 > & { style: BotStyle };
 
-export type ChatConfigPatch = Partial<ChatConfig> & { style?: BotStyle };
+export type ChatConfigPatch = Partial<
+  Omit<ChatConfig, "maxMessagesPerDay" | "maxUserMessagesPerConversation">
+> & { style?: BotStyle };
 export type BotStyleUpdate = Partial<BotStyle> & {
   inputPlaceholder?: string | null;
   submitButtonText?: string | null;
@@ -85,10 +87,6 @@ export type BotBehavior = {
   maxTokens: number | null;
 };
 export type BotBehaviorUpdate = Partial<BotBehavior>;
-export type BotSettingsUpdate = {
-  maxMessagesPerDay?: number | null;
-  maxUserMessagesPerConversation?: number | null;
-};
 export type ChatConfigResponse = { bot?: Bot };
 
 export type EditBotInput = {

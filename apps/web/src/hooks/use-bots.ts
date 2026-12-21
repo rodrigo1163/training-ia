@@ -8,6 +8,8 @@ import {
 import { createBot } from "@/api/bots/create-bot";
 import { deleteBot } from "@/api/bots/delete-bot";
 import { editBot } from "@/api/bots/edit-bot";
+import { editBotMaxMessagesPerDay } from "@/api/bots/edit-bot-max-messages-per-day";
+import { editBotMaxUserMessagesPerConversation } from "@/api/bots/edit-bot-max-user-messages-per-conversation";
 import { editChatConfig } from "@/api/bots/edit-chat-config";
 import { fetchBot } from "@/api/bots/fetch-bot";
 import { fetchBots } from "@/api/bots/fetch-bots";
@@ -79,6 +81,40 @@ export function useEditChatConfigMutation(orgSlug: string, botSlug: string) {
   });
 }
 
+export function useEditBotMaxMessagesPerDayMutation(
+  orgSlug: string,
+  botSlug: string,
+) {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (value: number | null) =>
+      editBotMaxMessagesPerDay(orgSlug, botSlug, value),
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({
+        queryKey: botQueryKey(orgSlug, botSlug),
+      });
+    },
+  });
+}
+
+export function useEditBotMaxUserMessagesPerConversationMutation(
+  orgSlug: string,
+  botSlug: string,
+) {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (value: number | null) =>
+      editBotMaxUserMessagesPerConversation(orgSlug, botSlug, value),
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({
+        queryKey: botQueryKey(orgSlug, botSlug),
+      });
+    },
+  });
+}
+
 export function useUploadBotAvatarMutation(orgSlug: string, botSlug: string) {
   const queryClient = useQueryClient();
 
@@ -106,7 +142,9 @@ export function useRemoveBotAvatarMutation(orgSlug: string, botSlug: string) {
   return useMutation({
     mutationFn: () => removeAvatar(orgSlug, botSlug),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: botQueryKey(orgSlug, botSlug) });
+      queryClient.invalidateQueries({
+        queryKey: botQueryKey(orgSlug, botSlug),
+      });
     },
   });
 }

@@ -1,0 +1,70 @@
+import { UniqueEntityId } from '@/core/entities/unique-entity-id';
+import { makeBot } from '../../../../test/factories/make-bot';
+import { InMemoryBotRepository } from '../../../../test/repositories/in-memory-bot-repository';
+import { EditBotMaxMessagesPerDayUseCase } from './edit-bot-max-messages-per-day';
+
+it('updates the bot daily message limit without changing the conversation limit', async () => {
+  const bots = new InMemoryBotRepository();
+  const bot = makeBot({
+    orgId: new UniqueEntityId('org-1'),
+    maxMessagesPerDay: 50,
+    maxUserMessagesPerConversation: 10,
+  });
+  bots.items.push(bot);
+
+  const result = await new EditBotMaxMessagesPerDayUseCase(bots).execute({
+    botSlug: bot.slug.value,
+    orgId: new UniqueEntityId('org-1'),
+    value: 100,
+  });
+
+  expect(result.isRight()).toBe(true);
+  expect(bots.items[0]?.maxMessagesPerDay).toBe(100);
+  expect(bots.items[0]?.maxUserMessagesPerConversation).toBe(10);
+});
+
+it('clears the bot daily message limit', async () => {
+  const bots = new InMemoryBotRepository();
+  const bot = makeBot({
+    orgId: new UniqueEntityId('org-1'),
+    maxMessagesPerDay: 50,
+  });
+  bots.items.push(bot);
+
+  const result = await new EditBotMaxMessagesPerDayUseCase(bots).execute({
+    botSlug: bot.slug.value,
+    orgId: new UniqueEntityId('org-1'),
+    value: null,
+  });
+
+  expect(result.isRight()).toBe(true);
+  expect(bots.items[0]?.maxMessagesPerDay).toBeNull();
+});
+
+it('returns not found when the bot does not belong to the organization', async () => {
+  const bots = new InMemoryBotRepository();
+  const bot = makeBot({ orgId: new UniqueEntityId('org-1') });
+  bots.items.push(bot);
+
+  const result = await new EditBotMaxMessagesPerDayUseCase(bots).execute({
+    botSlug: bot.slug.value,
+    orgId: new UniqueEntityId('org-2'),
+    value: 100,
+  });
+
+  expect(result.isLeft()).toBe(true);
+});
+
+it('returns an error for an invalid daily message limit', async () => {
+  const bots = new InMemoryBotRepository();
+  const bot = makeBot({ orgId: new UniqueEntityId('org-1') });
+  bots.items.push(bot);
+
+  const result = await new EditBotMaxMessagesPerDayUseCase(bots).execute({
+    botSlug: bot.slug.value,
+    orgId: new UniqueEntityId('org-1'),
+    value: 0,
+  });
+
+  expect(result.isLeft()).toBe(true);
+});

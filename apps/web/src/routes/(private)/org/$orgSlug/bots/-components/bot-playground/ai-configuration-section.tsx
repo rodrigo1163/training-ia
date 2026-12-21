@@ -22,11 +22,7 @@ import {
   SelectValue,
 } from "@training-ia/ui/components/ui/select";
 
-import {
-  chatModelDefinitions,
-  MAX_CHAT_MESSAGE_LIMIT,
-  type ChatConfigFormValues,
-} from "./form-utils";
+import { chatModelDefinitions, type ChatConfigFormValues } from "./form-utils";
 
 type AiConfigurationSectionProps = {
   form: UseFormReturn<ChatConfigFormValues>;
@@ -48,8 +44,8 @@ export function AiConfigurationSection({
       <div>
         <h3 className="font-medium">Configuração de IA</h3>
         <p className="mt-1 text-sm text-muted-foreground">
-          Configure o modelo e os parâmetros de geração usados por este bot.
-          As alterações são salvas quando você clica em Salvar alterações.
+          Configure o modelo e os parâmetros de geração usados por este bot. As
+          alterações são salvas quando você clica em Salvar alterações.
         </p>
       </div>
 
@@ -95,9 +91,7 @@ export function AiConfigurationSection({
               <p className="text-xs text-muted-foreground">
                 The default option is stored as null in the configuration.
               </p>
-              {fieldState.invalid && (
-                <FieldError errors={[fieldState.error]} />
-              )}
+              {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
             </Field>
           )}
         />
@@ -108,7 +102,7 @@ export function AiConfigurationSection({
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid}>
               <div className="flex items-center justify-between gap-3">
-              <FieldLabel htmlFor={field.name}>Temperatura</FieldLabel>
+                <FieldLabel htmlFor={field.name}>Temperatura</FieldLabel>
                 <span className="text-xs font-medium tabular-nums text-muted-foreground">
                   {field.value === null
                     ? "Model default"
@@ -149,9 +143,7 @@ export function AiConfigurationSection({
                   </Button>
                 )}
               </div>
-              {fieldState.invalid && (
-                <FieldError errors={[fieldState.error]} />
-              )}
+              {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
             </Field>
           )}
         />
@@ -239,130 +231,13 @@ export function AiConfigurationSection({
                 Gerar perguntas iniciais após uma resposta
               </label>
               <p className="ml-6 text-xs text-muted-foreground">
-                As sugestões usam o modelo {suggestionsModel?.label ?? "configurado"}{" "}
-                e continuam sob controle do backend.
+                As sugestões usam o modelo{" "}
+                {suggestionsModel?.label ?? "configurado"} e continuam sob
+                controle do backend.
               </p>
             </div>
           )}
         />
-      </div>
-
-      <div className="mt-6">
-        <h4 className="mb-1 text-sm font-medium">Limites de uso</h4>
-        <p className="mb-3 text-xs text-muted-foreground">
-          Deixe um campo vazio para permitir mensagens ilimitadas. Os valores
-          são salvos quando você clica em Salvar alterações.
-        </p>
-        <div className="grid min-w-0 gap-5 md:grid-cols-2">
-          <Controller
-            control={form.control}
-            name="maxMessagesPerDay"
-            render={({ field, fieldState }) => (
-              <Field data-invalid={fieldState.invalid}>
-                <div className="flex items-center justify-between gap-3">
-                  <FieldLabel htmlFor={field.name}>
-                    Máximo de mensagens por dia
-                  </FieldLabel>
-                  <span className="text-xs font-medium tabular-nums text-muted-foreground">
-                    {field.value === null
-                      ? "Ilimitado"
-                      : field.value.toLocaleString()}
-                  </span>
-                </div>
-                <Slider
-                  aria-invalid={fieldState.invalid}
-                  aria-label="Máximo de mensagens por dia"
-                  disabled={isSaving}
-                  id={field.name}
-                  max={MAX_CHAT_MESSAGE_LIMIT}
-                  min={1}
-                  onBlur={field.onBlur}
-                  onValueChange={([value]) => {
-                    if (value !== undefined) field.onChange(value);
-                  }}
-                  ref={field.ref}
-                  step={1}
-                  value={[field.value ?? 100]}
-                />
-                <div className="flex items-start justify-between gap-3">
-                  <p className="text-xs text-muted-foreground">
-                    Opcional. Arraste para definir um limite diário de até{" "}
-                    {MAX_CHAT_MESSAGE_LIMIT.toLocaleString()}.
-                  </p>
-                  {field.value !== null && (
-                    <Button
-                      className="-mt-1"
-                      disabled={isSaving}
-                      onClick={() => field.onChange(null)}
-                      size="xs"
-                      type="button"
-                      variant="ghost"
-                    >
-                      Ilimitado
-                    </Button>
-                  )}
-                </div>
-                {fieldState.invalid && (
-                  <FieldError errors={[fieldState.error]} />
-                )}
-              </Field>
-            )}
-          />
-          <Controller
-            control={form.control}
-            name="maxUserMessagesPerConversation"
-            render={({ field, fieldState }) => (
-              <Field data-invalid={fieldState.invalid}>
-                <div className="flex items-center justify-between gap-3">
-                  <FieldLabel htmlFor={field.name}>
-                    Máximo de mensagens do usuário por conversa
-                  </FieldLabel>
-                  <span className="text-xs font-medium tabular-nums text-muted-foreground">
-                    {field.value === null
-                      ? "Ilimitado"
-                      : field.value.toLocaleString()}
-                  </span>
-                </div>
-                <Slider
-                  aria-invalid={fieldState.invalid}
-                  aria-label="Máximo de mensagens do usuário por conversa"
-                  disabled={isSaving}
-                  id={field.name}
-                  max={MAX_CHAT_MESSAGE_LIMIT}
-                  min={1}
-                  onBlur={field.onBlur}
-                  onValueChange={([value]) => {
-                    if (value !== undefined) field.onChange(value);
-                  }}
-                  ref={field.ref}
-                  step={1}
-                  value={[field.value ?? 10]}
-                />
-                <div className="flex items-start justify-between gap-3">
-                  <p className="text-xs text-muted-foreground">
-                    Opcional. Arraste para definir um limite por conversa de até{" "}
-                    {MAX_CHAT_MESSAGE_LIMIT.toLocaleString()}.
-                  </p>
-                  {field.value !== null && (
-                    <Button
-                      className="-mt-1"
-                      disabled={isSaving}
-                      onClick={() => field.onChange(null)}
-                      size="xs"
-                      type="button"
-                      variant="ghost"
-                    >
-                      Ilimitado
-                    </Button>
-                  )}
-                </div>
-                {fieldState.invalid && (
-                  <FieldError errors={[fieldState.error]} />
-                )}
-              </Field>
-            )}
-          />
-        </div>
       </div>
 
       <div className="mt-6 flex justify-end">
