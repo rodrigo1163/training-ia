@@ -37,7 +37,7 @@ export class PrismaBotMapper {
   }
 
   static toDetails(raw: BotWithDetails): BotDetails {
-    const bot = this.toDomain(raw);
+    const bot = PrismaBotMapper.toDomain(raw);
     return BotDetails.create({
       botId: bot.id,
       orgId: bot.orgId,
