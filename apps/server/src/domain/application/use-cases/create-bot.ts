@@ -31,12 +31,12 @@ export class CreateBotUseCase {
       description: description?.trim() || null,
     });
 
-    const existingBot = await this.bots.findBySlugAndOrgId(
+    const existingBotSlug = await this.bots.findBySlugAndOrgId(
       bot.slug.value,
       orgId.toString(),
     );
 
-    if (existingBot) {
+    if (existingBotSlug) {
       return left(new BotAlreadyExistsError());
     }
 
