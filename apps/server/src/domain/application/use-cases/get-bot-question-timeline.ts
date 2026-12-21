@@ -26,7 +26,9 @@ export class GetBotQuestionTimelineUseCase {
     timezone,
   }: BotAnalyticsRequest): Promise<Response> {
     const bot = await this.bots.findBySlugAndOrgId(botSlug, orgId.toString());
-    if (!bot) return left(new ResourceNotFoundError());
+    if (!bot) {
+      return left(new ResourceNotFoundError());
+    }
 
     const questionTimeline = await this.analytics.findQuestionTimeline({
       botId: bot.id.toString(),

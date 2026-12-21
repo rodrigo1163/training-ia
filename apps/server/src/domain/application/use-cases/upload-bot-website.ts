@@ -42,7 +42,9 @@ export class UploadBotWebsiteUseCase {
       botSlug,
       orgId.toString(),
     );
-    if (!bot) return left(new ResourceNotFoundError());
+    if (!bot) {
+      return left(new ResourceNotFoundError());
+    }
 
     let html: string;
     try {
@@ -52,7 +54,9 @@ export class UploadBotWebsiteUseCase {
         signal: AbortSignal.timeout(WEBSITE_FETCH_TIMEOUT_MS),
       });
 
-      if (!response.ok) return left(new WebsiteFetchError());
+      if (!response.ok) {
+        return left(new WebsiteFetchError());
+      }
 
       const contentLength = Number(response.headers.get('content-length'));
 

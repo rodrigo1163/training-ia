@@ -23,7 +23,9 @@ export class RemoveBotAvatarUseCase {
     botSlug: string;
   }): Promise<RemoveBotAvatarResponse> {
     const bot = await this.bots.findBySlugAndOrgId(botSlug, orgId.toString());
-    if (!bot) return left(new ResourceNotFoundError());
+    if (!bot) {
+      return left(new ResourceNotFoundError());
+    }
 
     const previousStorageKey = bot.avatarStorageKey;
     bot.updateAvatar(null, null);

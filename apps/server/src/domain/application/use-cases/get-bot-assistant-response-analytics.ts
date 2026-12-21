@@ -15,7 +15,7 @@ export class GetBotAssistantResponseAnalyticsUseCase {
   constructor(
     private readonly bots: BotRepository,
     private readonly analytics: BotAnalyticsRepository,
-  ) {}
+  ) { }
 
   async execute({
     orgId,
@@ -25,7 +25,10 @@ export class GetBotAssistantResponseAnalyticsUseCase {
     timezone,
   }: BotAnalyticsRequest): Promise<Response> {
     const bot = await this.bots.findBySlugAndOrgId(botSlug, orgId.toString());
-    if (!bot) return left(new ResourceNotFoundError());
+
+    if (!bot) {
+      return left(new ResourceNotFoundError());
+    }
 
     const assistantResponseCount = await this.analytics.countAssistantResponses(
       {

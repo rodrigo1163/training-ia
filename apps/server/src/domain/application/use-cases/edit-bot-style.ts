@@ -27,7 +27,9 @@ export class EditBotStyleUseCase {
 
   async execute(input: { orgId: UniqueEntityId; botSlug: string; patch: BotStylePatch }): Promise<Either<ResourceNotFoundError | InvalidBotStyleError, { style: BotStyle }>> {
     const details = await this.bots.findDetailsByBotSlugAndOrgId(input.botSlug, input.orgId.toString());
-    if (!details) return left(new ResourceNotFoundError());
+    if (!details) {
+      return left(new ResourceNotFoundError());
+    }
     const current = {
       ...details.style.toContract(),
       inputPlaceholder: details.style.inputPlaceholder,
@@ -47,7 +49,9 @@ export class EditBotStyleUseCase {
       },
     });
     const error = style.error;
-    if (error) return left(error);
+    if (error) {
+      return left(error);
+    }
     await this.styles.update(details.botId.toString(), style);
     for (const theme of chatThemes) {
       await this.palettes.update(

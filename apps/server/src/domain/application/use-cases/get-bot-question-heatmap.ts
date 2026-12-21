@@ -26,7 +26,9 @@ export class GetBotQuestionHeatmapUseCase {
     timezone,
   }: BotAnalyticsRequest): Promise<Response> {
     const bot = await this.bots.findBySlugAndOrgId(botSlug, orgId.toString());
-    if (!bot) return left(new ResourceNotFoundError());
+    if (!bot) {
+      return left(new ResourceNotFoundError());
+    }
 
     const questionHeatmap = await this.analytics.findQuestionHeatmap({
       botId: bot.id.toString(),

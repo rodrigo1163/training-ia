@@ -61,7 +61,9 @@ export class UploadBotAvatarUseCase {
       botSlug,
       orgId.toString(),
     );
-    if (!bot) return left(new ResourceNotFoundError());
+    if (!bot) {
+      return left(new ResourceNotFoundError());
+    }
 
     const extension =
       contentType === 'image/jpeg' ? 'jpg' : contentType.slice(6);

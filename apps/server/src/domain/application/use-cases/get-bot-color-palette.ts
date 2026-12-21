@@ -12,7 +12,9 @@ export class GetBotColorPaletteUseCase {
 
   async execute(input: { orgId: UniqueEntityId; botSlug: string; theme: ChatTheme }): Promise<Either<ResourceNotFoundError, { palette: BotColorPalette; theme: ChatTheme }>> {
     const bot = await this.bots.findDetailsByBotSlugAndOrgId(input.botSlug, input.orgId.toString());
-    if (!bot) return left(new ResourceNotFoundError());
+    if (!bot) {
+      return left(new ResourceNotFoundError());
+    }
     return right({ palette: BotColorPalette.create(bot.style.colors[input.theme]), theme: input.theme });
   }
 }

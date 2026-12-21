@@ -37,7 +37,9 @@ export class GetPublicChatConfigUseCase {
 
     const bot = await this.bots.findDetailsById(deployment.botId.toString());
 
-    if (!bot) return left(new PublicChatNotFoundError());
+    if (!bot) {
+      return left(new PublicChatNotFoundError());
+    }
 
     if (conversationId !== undefined) {
       const conversation = await this.chats.findConversationByIdAndDeploymentId(
@@ -45,7 +47,9 @@ export class GetPublicChatConfigUseCase {
         deployment.id.toString(),
       );
 
-      if (!conversation) return left(new PublicChatNotFoundError());
+      if (!conversation) {
+        return left(new PublicChatNotFoundError());
+      }
     }
 
     const generatedQuestions =

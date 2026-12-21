@@ -18,7 +18,9 @@ export class EditBotMaxUserMessagesPerConversationUseCase {
       input.orgId.toString(),
     );
 
-    if (!bot) return left(new ResourceNotFoundError());
+    if (!bot) {
+      return left(new ResourceNotFoundError());
+    }
 
     bot.maxUserMessagesPerConversation = input.value;
 

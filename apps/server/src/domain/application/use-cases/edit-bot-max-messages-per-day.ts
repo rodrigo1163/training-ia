@@ -18,7 +18,9 @@ export class EditBotMaxMessagesPerDayUseCase {
       input.orgId.toString(),
     );
 
-    if (!bot) return left(new ResourceNotFoundError());
+    if (!bot) {
+      return left(new ResourceNotFoundError());
+    }
 
     bot.maxMessagesPerDay = input.value;
 

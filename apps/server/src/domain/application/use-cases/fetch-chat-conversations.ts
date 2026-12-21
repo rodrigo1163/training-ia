@@ -40,7 +40,9 @@ export class FetchChatConversationsUseCase {
       orgId.toString(),
     );
 
-    if (!bot) return left(new ResourceNotFoundError());
+    if (!bot) {
+      return left(new ResourceNotFoundError());
+    }
 
     const deployment = await this.deployments.findByBotId(bot.id.toString());
 

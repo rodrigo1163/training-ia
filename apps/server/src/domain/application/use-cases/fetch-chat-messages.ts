@@ -42,18 +42,24 @@ export class FetchChatMessagesUseCase {
       orgId.toString(),
     );
 
-    if (!bot) return left(new ResourceNotFoundError());
+    if (!bot) {
+      return left(new ResourceNotFoundError());
+    }
 
     const deployment = await this.deployments.findByBotId(bot.id.toString());
 
-    if (!deployment) return left(new ResourceNotFoundError());
+    if (!deployment) {
+      return left(new ResourceNotFoundError());
+    }
 
     const conversation = await this.chats.findConversationByIdAndDeploymentId(
       conversationId,
       deployment.id.toString(),
     );
 
-    if (!conversation) return left(new ResourceNotFoundError());
+    if (!conversation) {
+      return left(new ResourceNotFoundError());
+    }
 
     const messages = await this.chats.findManyMessagesByConversationId(
       conversation.id.toString(),

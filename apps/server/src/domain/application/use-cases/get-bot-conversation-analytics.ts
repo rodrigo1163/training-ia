@@ -27,7 +27,9 @@ export class GetBotConversationAnalyticsUseCase {
     timezone,
   }: BotAnalyticsRequest): Promise<Response> {
     const bot = await this.bots.findBySlugAndOrgId(botSlug, orgId.toString());
-    if (!bot) return left(new ResourceNotFoundError());
+    if (!bot) {
+      return left(new ResourceNotFoundError());
+    }
 
     const conversationCount = await this.analytics.countConversations({
       botId: bot.id.toString(),
