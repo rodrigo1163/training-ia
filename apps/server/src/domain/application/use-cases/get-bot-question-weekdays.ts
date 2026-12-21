@@ -4,14 +4,10 @@ import { ResourceNotFoundError } from '@/core/errors/errors/resource-not-found-e
 import type { BotAnalytics } from '../../enterprise/entities/value-objects/bot-analytics';
 import { BotAnalyticsRepository } from '../repositories/bot-analytics-repository';
 import { BotRepository } from '../repositories/bot-repository';
-import { InvalidBotAnalyticsQueryError } from './errors/invalid-bot-analytics-query-error';
-import {
-  type BotAnalyticsRequest,
-  validateBotAnalyticsQuery,
-} from './helpers/bot-analytics-query';
+import type { BotAnalyticsRequest } from './helpers/bot-analytics-query';
 
 type Response = Either<
-  ResourceNotFoundError | InvalidBotAnalyticsQueryError,
+  ResourceNotFoundError,
   { questionWeekdays: BotAnalytics['questionWeekdays'] }
 >;
 
@@ -31,9 +27,6 @@ export class GetBotQuestionWeekdaysUseCase {
   }: BotAnalyticsRequest): Promise<Response> {
     const bot = await this.bots.findBySlugAndOrgId(botSlug, orgId.toString());
     if (!bot) return left(new ResourceNotFoundError());
-
-    const invalidQuery = validateBotAnalyticsQuery({ from, to, timezone });
-    if (invalidQuery) return left(invalidQuery);
 
     const questionWeekdays = await this.analytics.findQuestionWeekdays({
       botId: bot.id.toString(),

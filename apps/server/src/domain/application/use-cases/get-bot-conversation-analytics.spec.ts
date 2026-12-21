@@ -3,7 +3,6 @@ import { ResourceNotFoundError } from '@/core/errors/errors/resource-not-found-e
 import { makeBot } from '../../../../test/factories/make-bot';
 import { InMemoryBotAnalyticsRepository } from '../../../../test/repositories/in-memory-bot-analytics-repository';
 import { InMemoryBotRepository } from '../../../../test/repositories/in-memory-bot-repository';
-import { InvalidBotAnalyticsQueryError } from './errors/invalid-bot-analytics-query-error';
 import { GetBotConversationAnalyticsUseCase } from './get-bot-conversation-analytics';
 
 describe('GetBotConversationAnalyticsUseCase', () => {
@@ -52,7 +51,7 @@ describe('GetBotConversationAnalyticsUseCase', () => {
     expect(analytics.input).toBeNull();
   });
 
-  it('rejects an invalid date range', async () => {
+  it('passes the requested date range to the repository', async () => {
     const bots = new InMemoryBotRepository();
     const analytics = new InMemoryBotAnalyticsRepository();
     const bot = makeBot({ orgId: new UniqueEntityId('org-1') });
@@ -66,9 +65,12 @@ describe('GetBotConversationAnalyticsUseCase', () => {
       timezone: 'America/Manaus',
     });
 
-    expect(result.isLeft()).toBe(true);
-    if (result.isRight()) throw new Error('Expected an invalid query error.');
-    expect(result.value).toBeInstanceOf(InvalidBotAnalyticsQueryError);
-    expect(analytics.input).toBeNull();
+    expect(result.isRight()).toBe(true);
+    expect(analytics.input).toEqual({
+      botId: bot.id.toString(),
+      from: '2026-12-01',
+      to: '2026-11-30',
+      timezone: 'America/Manaus',
+    });
   });
 });

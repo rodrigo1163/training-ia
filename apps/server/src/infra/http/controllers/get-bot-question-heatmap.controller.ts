@@ -1,6 +1,5 @@
 import { ResourceNotFoundError } from '@/core/errors/errors/resource-not-found-error';
 import { GetBotQuestionHeatmapUseCase } from '@/domain/application/use-cases/get-bot-question-heatmap';
-import { InvalidBotAnalyticsQueryError } from '@/domain/application/use-cases/errors/invalid-bot-analytics-query-error';
 import type { BotAnalyticsRequest } from '@/domain/application/use-cases/helpers/bot-analytics-query';
 import type { OrganizationMember } from '@/domain/enterprise/entities/organization-member';
 import { OrganizationMemberContext } from '@/infra/http/decorators/organization-member.decorator';
@@ -55,8 +54,6 @@ export class GetBotQuestionHeatmapController {
       switch (error.constructor) {
         case ResourceNotFoundError:
           throw new NotFoundException(error.message);
-        case InvalidBotAnalyticsQueryError:
-          throw new BadRequestException(error.message);
         default:
           throw new BadRequestException(error.message);
       }
