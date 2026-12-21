@@ -94,6 +94,16 @@ export class Bot extends Entity<BotProps> {
     this.touch();
   }
 
+  set avatarUrl(avatarUrl: string | null) {
+    this.props.avatarUrl = avatarUrl;
+    this.touch();
+  }
+
+  set avatarStorageKey(avatarStorageKey: string | null) {
+    this.props.avatarStorageKey = avatarStorageKey;
+    this.touch();
+  }
+
   set maxMessagesPerDay(maxMessagesPerDay: number | null) {
     this.props.maxMessagesPerDay = maxMessagesPerDay;
     this.touch();
@@ -103,12 +113,6 @@ export class Bot extends Entity<BotProps> {
     maxUserMessagesPerConversation: number | null,
   ) {
     this.props.maxUserMessagesPerConversation = maxUserMessagesPerConversation;
-    this.touch();
-  }
-
-  updateAvatar(avatarUrl: string | null, avatarStorageKey: string | null) {
-    this.props.avatarUrl = avatarUrl;
-    this.props.avatarStorageKey = avatarStorageKey;
     this.touch();
   }
 

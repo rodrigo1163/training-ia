@@ -14,7 +14,8 @@ describe('RemoveBotAvatarUseCase', () => {
     });
     const bot = makeBot({ orgId: organizationMember.orgId });
     const previousKey = 'chat-avatars/org-1/avatar.webp';
-    bot.updateAvatar('https://storage.example/avatar.webp', previousKey);
+    bot.avatarUrl = 'https://storage.example/avatar.webp';
+    bot.avatarStorageKey = previousKey;
     await bots.create(bot);
     const uploader = new FakeUploader();
 

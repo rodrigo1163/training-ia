@@ -23,10 +23,8 @@ it('updates avatar and message limits on the bot aggregate', () => {
     name: 'Support bot',
   });
 
-  bot.updateAvatar(
-    'https://cdn.example.com/avatar.png',
-    'chat-avatars/bot/avatar.png',
-  );
+  bot.avatarUrl = 'https://cdn.example.com/avatar.png';
+  bot.avatarStorageKey = 'chat-avatars/bot/avatar.png';
   expect(bot.avatarUrl).toBe('https://cdn.example.com/avatar.png');
   expect(bot.avatarStorageKey).toBe('chat-avatars/bot/avatar.png');
 

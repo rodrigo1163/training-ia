@@ -75,7 +75,8 @@ export class UploadBotAvatarUseCase {
     });
 
     const previousStorageKey = bot.avatarStorageKey;
-    bot.updateAvatar(this.uploader.publicUrl({ key: storageKey }), storageKey);
+    bot.avatarUrl = this.uploader.publicUrl({ key: storageKey });
+    bot.avatarStorageKey = storageKey;
 
     await this.bots.update(bot);
 

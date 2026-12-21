@@ -28,7 +28,8 @@ export class RemoveBotAvatarUseCase {
     }
 
     const previousStorageKey = bot.avatarStorageKey;
-    bot.updateAvatar(null, null);
+    bot.avatarUrl = null;
+    bot.avatarStorageKey = null;
 
     await this.bots.update(bot);
 
