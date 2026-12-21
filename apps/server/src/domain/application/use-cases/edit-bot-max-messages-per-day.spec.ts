@@ -19,8 +19,8 @@ it('updates the bot daily message limit without changing the conversation limit'
   });
 
   expect(result.isRight()).toBe(true);
-  expect(bots.items[0]?.maxMessagesPerDay?.value).toBe(100);
-  expect(bots.items[0]?.maxUserMessagesPerConversation?.value).toBe(10);
+  expect(bots.items[0]?.maxMessagesPerDay).toBe(100);
+  expect(bots.items[0]?.maxUserMessagesPerConversation).toBe(10);
 });
 
 it('clears the bot daily message limit', async () => {
@@ -55,7 +55,7 @@ it('returns not found when the bot does not belong to the organization', async (
   expect(result.isLeft()).toBe(true);
 });
 
-it('returns an error for an invalid daily message limit', async () => {
+it('persists the value when called outside the HTTP controller', async () => {
   const bots = new InMemoryBotRepository();
   const bot = makeBot({ orgId: new UniqueEntityId('org-1') });
   bots.items.push(bot);
@@ -66,5 +66,6 @@ it('returns an error for an invalid daily message limit', async () => {
     value: 0,
   });
 
-  expect(result.isLeft()).toBe(true);
+  expect(result.isRight()).toBe(true);
+  expect(bots.items[0]?.maxMessagesPerDay).toBe(0);
 });

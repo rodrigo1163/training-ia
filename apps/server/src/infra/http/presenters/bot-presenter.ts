@@ -16,18 +16,16 @@ export class BotPresenter {
       language: bot.language,
       systemMessage: bot.systemMessage,
       avatarUrl: bot.avatarUrl,
-      maxMessagesPerDay: bot.maxMessagesPerDay?.value ?? null,
-      maxUserMessagesPerConversation:
-        bot.maxUserMessagesPerConversation?.value ?? null,
+      maxMessagesPerDay: bot.maxMessagesPerDay,
+      maxUserMessagesPerConversation: bot.maxUserMessagesPerConversation,
       behavior: BotBehaviorPresenter.toHTTP(bot.behavior),
       chatConfig: {
         ...chatConfig,
         model: bot.behavior.model,
         temperature: bot.behavior.temperature,
         maxTokens: bot.behavior.maxTokens,
-        maxMessagesPerDay: bot.maxMessagesPerDay?.value ?? null,
-        maxUserMessagesPerConversation:
-          bot.maxUserMessagesPerConversation?.value ?? null,
+        maxMessagesPerDay: bot.maxMessagesPerDay,
+        maxUserMessagesPerConversation: bot.maxUserMessagesPerConversation,
       },
       style: BotStylePresenter.toHTTP(bot.style),
       slug: bot.slug.value,

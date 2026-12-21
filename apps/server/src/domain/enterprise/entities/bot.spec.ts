@@ -30,22 +30,23 @@ it('updates avatar and message limits on the bot aggregate', () => {
   expect(bot.avatarUrl).toBe('https://cdn.example.com/avatar.png');
   expect(bot.avatarStorageKey).toBe('chat-avatars/bot/avatar.png');
 
-  expect(
-    bot.updateLimits({
-      maxMessagesPerDay: 100,
-      maxUserMessagesPerConversation: 20,
-    }),
-  ).toBeNull();
-  expect(bot.maxMessagesPerDay?.value).toBe(100);
-  expect(bot.maxUserMessagesPerConversation?.value).toBe(20);
+  bot.maxMessagesPerDay = 100;
+  bot.maxUserMessagesPerConversation = 20;
+  expect(bot.maxMessagesPerDay).toBe(100);
+  expect(bot.maxUserMessagesPerConversation).toBe(20);
 });
 
-it('rejects invalid message limits without changing the bot', () => {
+it('clears message limits through their setters', () => {
   const bot = Bot.create({
     orgId: new UniqueEntityId('org-1'),
     name: 'Support bot',
   });
 
-  expect(bot.updateLimits({ maxMessagesPerDay: 0 })).not.toBeNull();
+  bot.maxMessagesPerDay = 100;
+  bot.maxUserMessagesPerConversation = 20;
+  bot.maxMessagesPerDay = null;
+  bot.maxUserMessagesPerConversation = null;
+
   expect(bot.maxMessagesPerDay).toBeNull();
+  expect(bot.maxUserMessagesPerConversation).toBeNull();
 });

@@ -64,9 +64,8 @@ export class PrismaBotMapper {
       description: bot.description,
       avatarUrl: bot.avatarUrl,
       avatarStorageKey: bot.avatarStorageKey,
-      maxMessagesPerDay: bot.maxMessagesPerDay?.value ?? null,
-      maxUserMessagesPerConversation:
-        bot.maxUserMessagesPerConversation?.value ?? null,
+      maxMessagesPerDay: bot.maxMessagesPerDay,
+      maxUserMessagesPerConversation: bot.maxUserMessagesPerConversation,
       slug: bot.slug.value,
       createdAt: bot.createdAt,
       updatedAt: bot.updatedAt,
@@ -79,9 +78,8 @@ export class PrismaBotMapper {
       description: bot.description,
       avatarUrl: bot.avatarUrl,
       avatarStorageKey: bot.avatarStorageKey,
-      maxMessagesPerDay: bot.maxMessagesPerDay?.value ?? null,
-      maxUserMessagesPerConversation:
-        bot.maxUserMessagesPerConversation?.value ?? null,
+      maxMessagesPerDay: bot.maxMessagesPerDay,
+      maxUserMessagesPerConversation: bot.maxUserMessagesPerConversation,
       updatedAt: bot.updatedAt,
     };
   }

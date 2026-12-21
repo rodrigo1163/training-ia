@@ -179,9 +179,8 @@ export class SendBotMessageUseCase {
         content,
         context,
         initialMessage: bot.style.initialMessage ?? DEFAULT_INITIAL_MESSAGE,
-        maxMessagesPerDay: bot.maxMessagesPerDay?.value ?? null,
-        maxUserMessagesPerConversation:
-          bot.maxUserMessagesPerConversation?.value ?? null,
+        maxMessagesPerDay: bot.maxMessagesPerDay,
+        maxUserMessagesPerConversation: bot.maxUserMessagesPerConversation,
       });
     } catch (error) {
       if (error instanceof DuplicateChatMessageError) {
