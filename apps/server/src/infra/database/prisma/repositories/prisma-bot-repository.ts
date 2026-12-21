@@ -1,65 +1,22 @@
 import { Injectable } from '@nestjs/common';
 import type { BotRepository } from '../../../../domain/application/repositories/bot-repository';
 import type { Bot } from '../../../../domain/enterprise/entities/bot';
-import { BotBehavior } from '../../../../domain/enterprise/entities/value-objects/bot-behavior';
 import type { BotDetails } from '../../../../domain/enterprise/entities/value-objects/bot-details';
-import { BotStyle } from '../../../../domain/enterprise/entities/value-objects/bot-style';
 import { PrismaService } from '../prisma.service';
 import { PrismaBotMapper } from '../mappers/prisma-bot-mapper';
 
 @Injectable()
 export class PrismaBotRepository implements BotRepository {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(private readonly prisma: PrismaService) { }
 
-  async create(bot: Bot, behavior = BotBehavior.createDefault()): Promise<void> {
-    const style = BotStyle.createDefault();
-
-    await this.prisma.$transaction(async (tx) => {
-      await tx.bot.create({ data: PrismaBotMapper.toPrisma(bot) });
-      await tx.botStyle.create({
-        data: PrismaBotMapper.styleToPrisma(bot.id.toString(), style),
-      });
-      await tx.botBehavior.create({
-        data: PrismaBotMapper.behaviorToPrisma(bot.id.toString(), behavior),
-      });
-      await tx.botColorPalette.createMany({
-        data: PrismaBotMapper.palettesToPrisma(bot.id.toString(), style),
-      });
-    });
+  async create(bot: Bot): Promise<void> {
+    await this.prisma.bot.create({ data: PrismaBotMapper.toPrisma(bot) });
   }
 
   async update(bot: Bot): Promise<void> {
     await this.prisma.bot.update({
       where: { id: bot.id.toString() },
       data: PrismaBotMapper.toPrismaUpdate(bot),
-    });
-  }
-
-  async updateStyle(botId: string, style: BotStyle): Promise<void> {
-    await this.prisma.$transaction(async (tx) => {
-      await tx.botStyle.upsert({
-        where: { botId },
-        create: PrismaBotMapper.styleToPrisma(botId, style),
-        update: PrismaBotMapper.styleToPrisma(botId, style),
-      });
-
-      for (const palette of PrismaBotMapper.palettesToPrisma(botId, style)) {
-        await tx.botColorPalette.upsert({
-          where: {
-            botId_theme: { botId: palette.botId, theme: palette.theme },
-          },
-          create: palette,
-          update: palette,
-        });
-      }
-    });
-  }
-
-  async updateBehavior(botId: string, behavior: BotBehavior): Promise<void> {
-    await this.prisma.botBehavior.upsert({
-      where: { botId },
-      create: PrismaBotMapper.behaviorToPrisma(botId, behavior),
-      update: PrismaBotMapper.behaviorToPrisma(botId, behavior),
     });
   }
 

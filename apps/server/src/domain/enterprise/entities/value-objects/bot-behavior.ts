@@ -29,28 +29,59 @@ export class BotBehavior extends ValueObject<BotBehaviorProps> {
     return this.props.personality;
   }
 
+  set personality(personality: BotPersonality) {
+    this.props.personality = personality;
+  }
+
   get language() {
     return this.props.language;
+  }
+
+  set language(language: string) {
+    this.props.language = language;
   }
 
   get systemMessage() {
     return this.props.systemMessage;
   }
 
+  set systemMessage(systemMessage: string | null) {
+    this.props.systemMessage = systemMessage;
+  }
+
   get generateStarterQuestionsAfterResponse() {
     return this.props.generateStarterQuestionsAfterResponse;
+  }
+
+  set generateStarterQuestionsAfterResponse(
+    generateStarterQuestionsAfterResponse: boolean,
+  ) {
+    this.props.generateStarterQuestionsAfterResponse =
+      generateStarterQuestionsAfterResponse;
   }
 
   get model() {
     return this.props.model;
   }
 
+  set model(model: string | null) {
+    this.props.model = model;
+  }
+
   get temperature() {
     return this.props.temperature;
   }
 
+  set temperature(temperature: number | null) {
+    this.props.temperature = temperature;
+  }
+
   get maxTokens() {
     return this.props.maxTokens;
+  }
+
+  set maxTokens(maxTokens: number | null) {
+    this.props.maxTokens = maxTokens;
   }
 
   static create(props: BotBehaviorProps) {

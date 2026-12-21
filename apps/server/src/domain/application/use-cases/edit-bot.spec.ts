@@ -1,8 +1,9 @@
-import { UniqueEntityId } from '@/core/entities/unique-entity-id'
+import { UniqueEntityId } from '@/core/entities/unique-entity-id';
 import { ResourceNotFoundError } from '@/core/errors/errors/resource-not-found-error';
 import { makeBot } from '../../../../test/factories/make-bot';
 import { makeOrganizationMember } from '../../../../test/factories/make-organization-member';
 import { InMemoryBotRepository } from '../../../../test/repositories/in-memory-bot-repository';
+import { BotBehavior } from '../../enterprise/entities/value-objects/bot-behavior';
 import type { OrganizationMember } from '../../enterprise/entities/organization-member';
 import { EditBotUseCase } from './edit-bot';
 
@@ -24,10 +25,22 @@ describe('Edit bot', () => {
         new UniqueEntityId('bot-1'),
       ),
     );
+    bots.saveBehavior(
+      'bot-1',
+      BotBehavior.create({
+        personality: 'FRIENDLY',
+        language: 'en-US',
+        systemMessage: 'Answer clearly.',
+        generateStarterQuestionsAfterResponse: true,
+        model: 'custom-model',
+        temperature: 0.4,
+        maxTokens: 512,
+      }),
+    );
     sut = new EditBotUseCase(bots);
   });
 
-  it('saves the bot name and AI configuration', async () => {
+  it('saves the bot name and description without changing its behavior', async () => {
     const originalBot = bots.items[0];
 
     const result = await sut.execute({
@@ -35,9 +48,6 @@ describe('Edit bot', () => {
       botSlug: 'support-bot',
       name: 'Support Bot Updated',
       description: 'Ajuda clientes.',
-      personality: 'FRIENDLY',
-      language: 'pt-BR',
-      systemMessage: 'Responda com clareza.',
     });
 
     expect(result.isRight()).toBe(true);
@@ -53,8 +63,12 @@ describe('Edit bot', () => {
       'organization-1',
     );
     expect(details?.personality).toBe('FRIENDLY');
-    expect(details?.language).toBe('pt-BR');
-    expect(details?.systemMessage).toBe('Responda com clareza.');
+    expect(details?.language).toBe('en-US');
+    expect(details?.systemMessage).toBe('Answer clearly.');
+    expect(details?.behavior.generateStarterQuestionsAfterResponse).toBe(true);
+    expect(details?.behavior.model).toBe('custom-model');
+    expect(details?.behavior.temperature).toBe(0.4);
+    expect(details?.behavior.maxTokens).toBe(512);
     expect(bots.items[0]?.updatedAt).toBeInstanceOf(Date);
   });
 
@@ -64,9 +78,6 @@ describe('Edit bot', () => {
       botSlug: 'missing-bot',
       name: 'Missing Bot',
       description: null,
-      personality: 'NEUTRAL',
-      language: 'pt-BR',
-      systemMessage: null,
     });
 
     expect(result.isLeft()).toBe(true);

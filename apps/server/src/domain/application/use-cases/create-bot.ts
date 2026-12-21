@@ -4,7 +4,6 @@ import { BotRepository } from '../repositories/bot-repository';
 import { Bot, type BotPersonality } from '../../enterprise/entities/bot';
 import type { UniqueEntityId } from '@/core/entities/unique-entity-id';
 import { BotAlreadyExistsError } from './errors/bot-already-exists-error';
-import { BotBehavior } from '../../enterprise/entities/value-objects/bot-behavior';
 
 export interface CreateBotRequest {
   orgId: UniqueEntityId;
@@ -25,9 +24,6 @@ export class CreateBotUseCase {
     orgId,
     name,
     description,
-    personality,
-    language,
-    systemMessage,
   }: CreateBotRequest): Promise<CreateBotResponse> {
     const bot = Bot.create({
       orgId,
@@ -44,18 +40,7 @@ export class CreateBotUseCase {
       return left(new BotAlreadyExistsError());
     }
 
-    await this.bots.create(
-      bot,
-      BotBehavior.create({
-        personality: personality ?? 'NEUTRAL',
-        language: language?.trim() || 'pt-BR',
-        systemMessage: systemMessage?.trim() || null,
-        generateStarterQuestionsAfterResponse: false,
-        model: null,
-        temperature: null,
-        maxTokens: null,
-      }),
-    );
+    await this.bots.create(bot);
 
     return right({ bot });
   }

@@ -34,6 +34,11 @@ describe('Edit bot (E2E)', () => {
     await botFactory.makePrismaBot({
       orgId: new UniqueEntityId(auth.organization.id),
       name: 'Edit Bot',
+      behavior: {
+        personality: 'PROFESSIONAL',
+        language: 'en-US',
+        systemMessage: 'Answer clearly and directly.',
+      },
     });
 
     await auth.agent
@@ -41,9 +46,6 @@ describe('Edit bot (E2E)', () => {
       .send({
         name: 'Updated Bot',
         description: 'Updated bot description',
-        personality: 'PROFESSIONAL',
-        language: 'en-US',
-        systemMessage: 'Answer clearly and directly.',
       })
       .expect(204);
 

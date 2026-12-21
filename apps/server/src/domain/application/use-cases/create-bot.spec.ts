@@ -35,7 +35,7 @@ describe('Create bot', () => {
     expect(details?.documentCount).toBe(0);
   });
 
-  it('creates a bot with its AI configuration', async () => {
+  it('uses the default AI configuration when child records are absent', async () => {
     const result = await new CreateBotUseCase(bots).execute({
       orgId: organizationMember.orgId,
       name: 'Support Bot',
@@ -51,9 +51,9 @@ describe('Create bot', () => {
       'support-bot',
       'organization-1',
     );
-    expect(details?.personality).toBe('PROFESSIONAL');
+    expect(details?.personality).toBe('NEUTRAL');
     expect(details?.language).toBe('pt-BR');
-    expect(details?.systemMessage).toBe('Responda de forma clara.');
+    expect(details?.systemMessage).toBeNull();
   });
 
   it('rejects another name that normalizes to the same slug', async () => {

@@ -8,7 +8,10 @@ import {
 import { BotBehavior } from '../../src/domain/enterprise/entities/value-objects/bot-behavior';
 import { BotStyle, type BotStyleProps } from '../../src/domain/enterprise/entities/value-objects/bot-style';
 import type { BotBehaviorProps } from '../../src/domain/enterprise/entities/value-objects/bot-behavior';
+import { PrismaBotBehaviorMapper } from '../../src/infra/database/prisma/mappers/prisma-bot-behavior-mapper';
+import { PrismaBotColorPaletteMapper } from '../../src/infra/database/prisma/mappers/prisma-bot-color-palette-mapper';
 import { PrismaBotMapper } from '../../src/infra/database/prisma/mappers/prisma-bot-mapper';
+import { PrismaBotStyleMapper } from '../../src/infra/database/prisma/mappers/prisma-bot-style-mapper';
 import { PrismaService } from '../../src/infra/database/prisma/prisma.service';
 
 export function makeBot(
@@ -59,9 +62,9 @@ export class BotFactory {
 
     await this.prisma.$transaction(async (tx) => {
       await tx.bot.create({ data: PrismaBotMapper.toPrisma(bot) });
-      await tx.botStyle.create({ data: PrismaBotMapper.styleToPrisma(bot.id.toString(), style) });
-      await tx.botBehavior.create({ data: PrismaBotMapper.behaviorToPrisma(bot.id.toString(), behavior) });
-      await tx.botColorPalette.createMany({ data: PrismaBotMapper.palettesToPrisma(bot.id.toString(), style) });
+      await tx.botStyle.create({ data: PrismaBotStyleMapper.toPrisma(bot.id.toString(), style) });
+      await tx.botBehavior.create({ data: PrismaBotBehaviorMapper.toPrisma(bot.id.toString(), behavior) });
+      await tx.botColorPalette.createMany({ data: PrismaBotColorPaletteMapper.palettesToPrisma(bot.id.toString(), style) });
     });
 
     return bot;

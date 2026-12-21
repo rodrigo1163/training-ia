@@ -221,9 +221,6 @@ class FakeBotRepository implements BotRepository {
 
   async findDetailsById() { return this.details; }
   async findManyDetailsByOrgId() { return this.details ? [this.details] : []; }
-  async updateStyle() {}
-  async updateBehavior() {}
-
   async delete() {}
 }
 

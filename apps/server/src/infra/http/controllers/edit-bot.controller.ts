@@ -1,5 +1,4 @@
 import { ResourceNotFoundError } from '@/core/errors/errors/resource-not-found-error';
-import { botPersonalities } from '@/domain/enterprise/entities/bot';
 import { EditBotUseCase } from '@/domain/application/use-cases/edit-bot';
 import { OrganizationMemberContext } from '@/infra/http/decorators/organization-member.decorator';
 import { OrganizationGuard } from '@/infra/http/guards/organization.guard';
@@ -21,9 +20,6 @@ import z from 'zod';
 const editBotBodySchema = z.object({
   name: z.string().trim().min(2).max(80),
   description: z.string().trim().max(500).nullable(),
-  personality: z.enum(botPersonalities),
-  language: z.string().trim().min(2).max(20),
-  systemMessage: z.string().trim().max(10000).nullable(),
 });
 
 type EditBotBody = z.infer<typeof editBotBodySchema>;
@@ -42,7 +38,7 @@ export class EditBotController {
     @Body(bodyValidationPipe) body: EditBotBody,
     @OrganizationMemberContext() organizationMember: OrganizationMember,
   ) {
-    const { name, description, personality, language, systemMessage } = body;
+    const { name, description } = body;
     const { orgId } = organizationMember;
 
     const result = await this.editBot.execute({
@@ -50,9 +46,6 @@ export class EditBotController {
       botSlug,
       name,
       description,
-      personality,
-      language,
-      systemMessage,
     });
 
     if (result.isLeft()) {
@@ -65,6 +58,5 @@ export class EditBotController {
           throw new BadRequestException(error.message);
       }
     }
-
   }
 }

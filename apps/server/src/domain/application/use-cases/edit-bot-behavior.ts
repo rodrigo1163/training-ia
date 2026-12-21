@@ -4,30 +4,53 @@ import type { UniqueEntityId } from '@/core/entities/unique-entity-id';
 import { ResourceNotFoundError } from '@/core/errors/errors/resource-not-found-error';
 import { BotBehavior, type BotBehaviorProps } from '../../enterprise/entities/value-objects/bot-behavior';
 import { BotRepository } from '../repositories/bot-repository';
-import { validateChatGenerationConfig, type InvalidBotGenerationConfigError } from '../ai/chat-generation-config';
+import { BotBehaviorRepository } from '../repositories/bot-behavior-repository';
 
 export type BotBehaviorPatch = Partial<BotBehaviorProps>;
 
 @Injectable()
 export class EditBotBehaviorUseCase {
-  constructor(private readonly bots: BotRepository) {}
+  constructor(
+    private readonly bots: BotRepository,
+    private readonly behaviors: BotBehaviorRepository,
+  ) { }
 
-  async execute(input: { orgId: UniqueEntityId; botSlug: string; patch: BotBehaviorPatch }): Promise<Either<ResourceNotFoundError | InvalidBotGenerationConfigError, { behavior: BotBehavior }>> {
-    const details = await this.bots.findDetailsByBotSlugAndOrgId(input.botSlug, input.orgId.toString());
-    if (!details) return left(new ResourceNotFoundError());
-    const next = BotBehavior.create({
-      personality: details.behavior.personality,
-      language: details.behavior.language,
-      systemMessage: details.behavior.systemMessage,
-      generateStarterQuestionsAfterResponse: details.behavior.generateStarterQuestionsAfterResponse,
-      model: details.behavior.model,
-      temperature: details.behavior.temperature,
-      maxTokens: details.behavior.maxTokens,
-      ...input.patch,
-    });
-    const error = validateChatGenerationConfig(next);
-    if (error) return left(error);
-    await this.bots.updateBehavior(details.botId.toString(), next);
-    return right({ behavior: next });
+  async execute(input: { orgId: UniqueEntityId; botSlug: string; patch: BotBehaviorPatch }): Promise<Either<ResourceNotFoundError, { behavior: BotBehavior }>> {
+    const bot = await this.bots.findDetailsByBotSlugAndOrgId(input.botSlug, input.orgId.toString());
+
+    if (!bot) {
+      return left(new ResourceNotFoundError());
+    }
+
+    const behavior = bot.behavior;
+
+    const { patch } = input;
+
+    if (patch.personality !== undefined) {
+      behavior.personality = patch.personality;
+    }
+    if (patch.language !== undefined) {
+      behavior.language = patch.language;
+    }
+    if (patch.systemMessage !== undefined) {
+      behavior.systemMessage = patch.systemMessage;
+    }
+    if (patch.generateStarterQuestionsAfterResponse !== undefined) {
+      behavior.generateStarterQuestionsAfterResponse =
+        patch.generateStarterQuestionsAfterResponse;
+    }
+    if (patch.model !== undefined) {
+      behavior.model = patch.model;
+    }
+    if (patch.temperature !== undefined) {
+      behavior.temperature = patch.temperature;
+    }
+    if (patch.maxTokens !== undefined) {
+      behavior.maxTokens = patch.maxTokens;
+    }
+
+    await this.behaviors.update(bot.botId.toString(), behavior);
+
+    return right({ behavior });
   }
 }

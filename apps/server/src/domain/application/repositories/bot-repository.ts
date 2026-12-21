@@ -1,7 +1,5 @@
 import type { Bot } from '../../enterprise/entities/bot';
 import { BotDetails } from '../../enterprise/entities/value-objects/bot-details';
-import type { BotBehavior } from '../../enterprise/entities/value-objects/bot-behavior';
-import type { BotStyle } from '../../enterprise/entities/value-objects/bot-style';
 import { BotBehavior as BotBehaviorValueObject } from '../../enterprise/entities/value-objects/bot-behavior';
 import { BotStyle as BotStyleValueObject } from '../../enterprise/entities/value-objects/bot-style';
 import { Slug } from '../../enterprise/entities/value-objects/slug';
@@ -26,7 +24,7 @@ function createDefaultBotDetails(bot: Bot): BotDetails {
 }
 
 export abstract class BotRepository {
-  abstract create(bot: Bot, behavior?: BotBehavior): Promise<void>;
+  abstract create(bot: Bot): Promise<void>;
   abstract update(bot: Bot): Promise<void>;
   abstract findManyByOrgId(orgId: string): Promise<Bot[]>;
   abstract findById(id: string): Promise<Bot | null>;
@@ -49,8 +47,5 @@ export abstract class BotRepository {
     const bot = await this.findBySlugAndOrgId(slug, orgId);
     return bot ? createDefaultBotDetails(bot) : null;
   }
-  abstract updateStyle(botId: string, style: BotStyle): Promise<void>;
-  abstract updateBehavior(botId: string, behavior: BotBehavior): Promise<void>;
   abstract delete(bot: Bot): Promise<void>;
-
 }

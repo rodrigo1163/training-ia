@@ -3,7 +3,11 @@ import { BotDeployment } from '../../enterprise/entities/bot-deployment';
 import { AllowedOriginsList } from '../../enterprise/entities/value-objects/allowed-origins-list';
 import { makeBot } from '../../../../test/factories/make-bot';
 import { InMemoryBotDeploymentRepository } from '../../../../test/repositories/in-memory-bot-deployment-repository';
-import { InMemoryBotRepository } from '../../../../test/repositories/in-memory-bot-repository';
+import {
+  InMemoryBotBehaviorRepository,
+  InMemoryBotRepository,
+  InMemoryBotStyleRepository,
+} from '../../../../test/repositories/in-memory-bot-repository';
 import { GetPublicChatConfigUseCase } from './get-public-chat-config';
 import { ChatConversation } from '../../enterprise/entities/chat-conversation';
 import { GeneratedStarterQuestion } from '../../enterprise/entities/generated-starter-question';
@@ -86,6 +90,8 @@ class FakeGeneratedStarterQuestionRepository extends GeneratedStarterQuestionRep
 
 async function makeTestContext() {
   const bots = new InMemoryBotRepository();
+  const styles = new InMemoryBotStyleRepository(bots);
+  const behaviors = new InMemoryBotBehaviorRepository(bots);
   const deployments = new InMemoryBotDeploymentRepository();
   const chats = new FakeChatRepository();
   const generatedQuestions = new FakeGeneratedStarterQuestionRepository();
@@ -104,6 +110,8 @@ async function makeTestContext() {
 
   return {
     bots,
+    styles,
+    behaviors,
     deployments,
     chats,
     generatedQuestions,
@@ -125,7 +133,7 @@ describe('Get public chat config', () => {
   it('returns the config without a conversation id', async () => {
     const context = await makeTestContext();
     const details = (await context.bots.findDetailsById(botId.toString()))!;
-    await context.bots.updateStyle(botId.toString(), BotStyle.create({
+    await context.styles.update(botId.toString(), BotStyle.create({
       ...details.style.toContract(),
       inputPlaceholder: details.style.inputPlaceholder,
       submitButtonText: details.style.submitButtonText,
@@ -134,7 +142,7 @@ describe('Get public chat config', () => {
       initialMessage: 'Welcome!',
       headerStatusText: details.style.headerStatusText,
     }));
-    await context.bots.updateBehavior(botId.toString(), BotBehavior.create({
+    await context.behaviors.update(botId.toString(), BotBehavior.create({
       personality: details.behavior.personality,
       language: details.behavior.language,
       systemMessage: details.behavior.systemMessage,
@@ -252,7 +260,7 @@ describe('Get public chat config', () => {
   it('prioritizes configured questions and fills the remaining slots from the catalog', async () => {
     const context = await makeTestContext();
     const details = (await context.bots.findDetailsById(botId.toString()))!;
-    await context.bots.updateStyle(botId.toString(), BotStyle.create({
+    await context.styles.update(botId.toString(), BotStyle.create({
       ...details.style.toContract(),
       inputPlaceholder: details.style.inputPlaceholder,
       submitButtonText: details.style.submitButtonText,

@@ -1,8 +1,13 @@
 import type { BotRepository } from '../../src/domain/application/repositories/bot-repository';
+import type { BotBehaviorRepository } from '../../src/domain/application/repositories/bot-behavior-repository';
+import type { BotColorPaletteRepository } from '../../src/domain/application/repositories/bot-color-palette-repository';
+import type { BotStyleRepository } from '../../src/domain/application/repositories/bot-style-repository';
 import type { Bot } from '../../src/domain/enterprise/entities/bot';
 import { BotBehavior } from '../../src/domain/enterprise/entities/value-objects/bot-behavior';
+import { BotColorPalette } from '../../src/domain/enterprise/entities/value-objects/bot-color-palette';
 import { BotDetails } from '../../src/domain/enterprise/entities/value-objects/bot-details';
 import { BotStyle } from '../../src/domain/enterprise/entities/value-objects/bot-style';
+import type { ChatTheme } from '@training-ia/contracts';
 
 export class InMemoryBotRepository implements BotRepository {
   public items: Bot[] = [];
@@ -41,26 +46,53 @@ export class InMemoryBotRepository implements BotRepository {
     });
   }
 
-  async create(
-    bot: Bot,
-    behavior = BotBehavior.createDefault(),
-  ): Promise<void> {
+  async create(bot: Bot): Promise<void> {
     this.items.push(bot);
     this.styles.set(bot.id.toString(), BotStyle.createDefault());
-    this.behaviors.set(bot.id.toString(), behavior);
+    this.behaviors.set(bot.id.toString(), BotBehavior.createDefault());
+  }
+
+  saveStyle(botId: string, style: BotStyle): void {
+    this.styles.set(botId, style);
+  }
+
+  saveBehavior(botId: string, behavior: BotBehavior): void {
+    this.behaviors.set(botId, behavior);
+  }
+
+  findStyle(botId: string): BotStyle | null {
+    return this.styles.get(botId) ?? null;
+  }
+
+  findBehavior(botId: string): BotBehavior | null {
+    return this.behaviors.get(botId) ?? null;
+  }
+
+  findPalette(botId: string, theme: ChatTheme): BotColorPalette | null {
+    const style = this.styles.get(botId);
+    return style ? BotColorPalette.create(style.colors[theme]) : null;
+  }
+
+  savePalette(botId: string, theme: ChatTheme, palette: BotColorPalette): void {
+    const current = this.getStyle(botId);
+    this.styles.set(
+      botId,
+      BotStyle.create({
+        ...current.toContract(),
+        colors: { ...current.colors, [theme]: palette.toContract() },
+        inputPlaceholder: current.inputPlaceholder,
+        submitButtonText: current.submitButtonText,
+        showMessageTimestamps: current.showMessageTimestamps,
+        starterQuestions: current.starterQuestions,
+        initialMessage: current.initialMessage,
+        headerStatusText: current.headerStatusText,
+      }),
+    );
   }
 
   async update(bot: Bot): Promise<void> {
     const index = this.items.findIndex((item) => item.id.equals(bot.id));
     if (index >= 0) this.items[index] = bot;
-  }
-
-  async updateStyle(botId: string, style: BotStyle): Promise<void> {
-    this.styles.set(botId, style);
-  }
-
-  async updateBehavior(botId: string, behavior: BotBehavior): Promise<void> {
-    this.behaviors.set(botId, behavior);
   }
 
   async findManyByOrgId(orgId: string): Promise<Bot[]> {
@@ -109,5 +141,66 @@ export class InMemoryBotRepository implements BotRepository {
     this.styles.delete(bot.id.toString());
     this.behaviors.delete(bot.id.toString());
     this.documentCounts.delete(bot.id.toString());
+  }
+}
+
+export class InMemoryBotStyleRepository implements BotStyleRepository {
+  constructor(private readonly bots: InMemoryBotRepository) {}
+
+  async findById(botId: string): Promise<BotStyle | null> {
+    return this.bots.findStyle(botId);
+  }
+
+  async create(botId: string, style: BotStyle): Promise<void> {
+    this.bots.saveStyle(botId, style);
+  }
+
+  async update(botId: string, style: BotStyle): Promise<void> {
+    this.bots.saveStyle(botId, style);
+  }
+}
+
+export class InMemoryBotBehaviorRepository implements BotBehaviorRepository {
+  constructor(private readonly bots: InMemoryBotRepository) {}
+
+  async findById(botId: string): Promise<BotBehavior | null> {
+    return this.bots.findBehavior(botId);
+  }
+
+  async create(botId: string, behavior: BotBehavior): Promise<void> {
+    this.bots.saveBehavior(botId, behavior);
+  }
+
+  async update(botId: string, behavior: BotBehavior): Promise<void> {
+    this.bots.saveBehavior(botId, behavior);
+  }
+}
+
+export class InMemoryBotColorPaletteRepository
+  implements BotColorPaletteRepository
+{
+  constructor(private readonly bots: InMemoryBotRepository) {}
+
+  async findById(
+    botId: string,
+    theme: ChatTheme,
+  ): Promise<BotColorPalette | null> {
+    return this.bots.findPalette(botId, theme);
+  }
+
+  async create(
+    botId: string,
+    theme: ChatTheme,
+    palette: BotColorPalette,
+  ): Promise<void> {
+    this.bots.savePalette(botId, theme, palette);
+  }
+
+  async update(
+    botId: string,
+    theme: ChatTheme,
+    palette: BotColorPalette,
+  ): Promise<void> {
+    this.bots.savePalette(botId, theme, palette);
   }
 }

@@ -1,7 +1,10 @@
 import { Module } from '@nestjs/common'
 import { EnvModule } from '@/infra/env/env.module'
 import { BotDeploymentRepository } from '@/domain/application/repositories/bot-deployment-repository'
+import { BotBehaviorRepository } from '@/domain/application/repositories/bot-behavior-repository'
+import { BotColorPaletteRepository } from '@/domain/application/repositories/bot-color-palette-repository'
 import { BotRepository } from '@/domain/application/repositories/bot-repository'
+import { BotStyleRepository } from '@/domain/application/repositories/bot-style-repository'
 import { ChatRepository } from '@/domain/application/repositories/chat-repository'
 import { BotAnalyticsRepository } from '@/domain/application/repositories/bot-analytics-repository'
 import { GeneratedStarterQuestionRepository } from '@/domain/application/repositories/generated-starter-question-repository'
@@ -14,7 +17,10 @@ import { DocumentProcessingRepository } from '@/domain/application/repositories/
 import { KnowledgeRepository } from '@/domain/application/repositories/knowledge-repository'
 import { PrismaService } from './prisma/prisma.service'
 import { PrismaBotDeploymentRepository } from './prisma/repositories/prisma-bot-deployment-repository'
+import { PrismaBotBehaviorRepository } from './prisma/repositories/prisma-bot-behavior-repository'
+import { PrismaBotColorPaletteRepository } from './prisma/repositories/prisma-bot-color-palette-repository'
 import { PrismaBotRepository } from './prisma/repositories/prisma-bot-repository'
+import { PrismaBotStyleRepository } from './prisma/repositories/prisma-bot-style-repository'
 import { PrismaChatRepository } from './prisma/repositories/prisma-chat-repository'
 import { PrismaBotAnalyticsRepository } from './prisma/repositories/prisma-bot-analytics-repository'
 import { PrismaGeneratedStarterQuestionRepository } from './prisma/repositories/prisma-generated-starter-question-repository'
@@ -30,8 +36,11 @@ import { PrismaKnowledgeRepository } from './prisma/repositories/prisma-knowledg
   imports: [EnvModule],
   providers: [
     PrismaService,
+    PrismaBotBehaviorRepository,
+    PrismaBotColorPaletteRepository,
     PrismaBotDeploymentRepository,
     PrismaBotRepository,
+    PrismaBotStyleRepository,
     PrismaChatRepository,
     PrismaBotAnalyticsRepository,
     PrismaGeneratedStarterQuestionRepository,
@@ -47,8 +56,20 @@ import { PrismaKnowledgeRepository } from './prisma/repositories/prisma-knowledg
       useExisting: PrismaBotDeploymentRepository,
     },
     {
+      provide: BotBehaviorRepository,
+      useExisting: PrismaBotBehaviorRepository,
+    },
+    {
+      provide: BotColorPaletteRepository,
+      useExisting: PrismaBotColorPaletteRepository,
+    },
+    {
       provide: BotRepository,
       useExisting: PrismaBotRepository,
+    },
+    {
+      provide: BotStyleRepository,
+      useExisting: PrismaBotStyleRepository,
     },
     {
       provide: ChatRepository,
@@ -93,8 +114,11 @@ import { PrismaKnowledgeRepository } from './prisma/repositories/prisma-knowledg
   ],
   exports: [
     PrismaService,
+    BotBehaviorRepository,
+    BotColorPaletteRepository,
     BotDeploymentRepository,
     BotRepository,
+    BotStyleRepository,
     ChatRepository,
     BotAnalyticsRepository,
     GeneratedStarterQuestionRepository,
