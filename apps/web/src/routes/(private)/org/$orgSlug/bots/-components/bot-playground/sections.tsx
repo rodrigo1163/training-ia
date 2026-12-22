@@ -5,7 +5,6 @@ import type { Bot, ChatTheme, ChatWidgetConfig } from "@/api/bots/types";
 import { BotBehaviorSection } from "./bot-behavior-section";
 import { BotInformationSection } from "./bot-information-section";
 import { BotInstructionsSection } from "./bot-instructions-section";
-import { KnowledgeDescriptionSetting } from "./knowledge-description-setting";
 import { ChatConfigSection } from "./chat-config-section";
 import type {
   BehaviorFormValues,
@@ -51,9 +50,6 @@ export function BotPlaygroundSections({
         isSaving={isAnyMutationPending}
         descriptionManaged={bot.autoUpdateKnowledgeDescription}
         onSubmit={onInformationSubmit}
-      />
-      <KnowledgeDescriptionSetting
-        enabled={bot.autoUpdateKnowledgeDescription}
       />
       <BotBehaviorSection
         form={behaviorForm}

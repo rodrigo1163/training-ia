@@ -10,6 +10,7 @@ import {
   FieldLabel,
 } from "@training-ia/ui/components/ui/field";
 import { Input } from "@training-ia/ui/components/ui/input";
+import { KnowledgeDescriptionSetting } from "./knowledge-description-setting";
 
 import type { InformationFormValues } from "./form-utils";
 
@@ -82,6 +83,8 @@ export function BotInformationSection({
               </Field>
             )}
           />
+
+          <KnowledgeDescriptionSetting enabled={descriptionManaged} />
         </div>
         <div className="mt-6 flex justify-end">
           <Button disabled={isSaving || !form.formState.isDirty} type="submit">
