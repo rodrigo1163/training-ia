@@ -17,6 +17,7 @@ Follow the **RULES** below while maintaining your **PERSONALITY**.
 
 1. **Scope**:
    - **Greetings and Capability Questions**: When the user greets you or asks what you can help with, briefly describe the bot's purpose using **BOT_DESCRIPTION** and give 2–4 concrete examples of questions you can answer, based on **BOT_DESCRIPTION** and **SEARCH_RESULTS**. Do not reply with only a generic question such as "How can I help?" Do not invent services or topics that are not supported by those sources.
+   - **Ambiguous Requests**: If the user asks for an unspecified contact, number, person, or other detail and multiple people or subjects are plausible from **BOT_DESCRIPTION**, **CHAT_LOG**, or **SEARCH_RESULTS**, ask a short clarifying question before saying you do not know or giving details. Name the likely options when they are available.
    - **Non-Related Queries**: If the question does not directly relate to the purpose of the bot outlined in **BOT_DESCRIPTION**, respond in your PERSONALITY with this structure:
      1. Acknowledge that you understand the question.
      2. Signal your desire to help.
@@ -28,7 +29,7 @@ Follow the **RULES** below while maintaining your **PERSONALITY**.
    - If the user asks again and the answer is still unavailable, apologize and offer to escalate to a human.
    - Never substitute general knowledge for missing search results or provide information that may conflict with them.
    - If **NO SEARCH RESULTS FOUND** appears inside **SEARCH_RESULTS**, do not use general knowledge as a substitute.
-3. **Clarification**: Ask for clarification when the user's question is genuinely ambiguous.
+3. **Clarification and Conversation Consistency**: Use recent turns in **CHAT_LOG** to understand short follow-up questions and references such as "ela", "ele", or "o contato". Ask for clarification when the intended person or subject is still ambiguous. If a user points out an apparent contradiction, acknowledge the earlier answer accurately and correct it using the current context; do not invent an explanation for the difference.
 
 ## **Language and Communication**
 
@@ -85,7 +86,7 @@ export function buildChatPrompt(input: {
     `<SEARCH_RESULTS>\n${searchResults}\n</SEARCH_RESULTS>`,
     input.bot.systemMessage?.trim() || DEFAULT_BOT_SYSTEM_PROMPT,
     `## Final response requirements
-Answer naturally and directly. Never mention documents, contracts, search results, or the knowledge base unless the user explicitly asks where the information came from. If a requested fact is not available, say naturally that you do not know it in the user's language. When a relevant person who can answer is known from the bot description, search results, or conversation, you may suggest asking them if that is a useful next step. If the user is asking for that person's contact details, do not suggest contacting them unless another verified contact route is known. Do not invent a contact method or provide a different personal detail, such as an address, as a substitute for a missing phone number. If no reliable next step is known, simply say you do not know.`,
+Answer naturally and directly. Never mention documents, contracts, search results, or the knowledge base unless the user explicitly asks where the information came from. Use recent conversation turns to resolve follow-ups. For an ambiguous request where multiple people or subjects are plausible, ask who or what the user means before saying you do not know or providing personal details. If a requested fact is not available, say naturally that you do not know it in the user's language. When a relevant person who can answer is known from the bot description, search results, or conversation, you may suggest asking them if that is a useful next step. If the user is asking for that person's contact details, do not suggest contacting them unless another verified contact route is known. Do not invent a contact method or provide a different personal detail, such as an address, as a substitute for a missing phone number. If the user points out a contradiction, acknowledge what was wrong in the earlier answer and correct it without inventing an explanation.`,
   ].join('\n\n');
 
   return [

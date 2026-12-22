@@ -93,6 +93,17 @@ interface StreamResponseRequest {
   signal: AbortSignal;
 }
 
+function buildKnowledgeQuery(history: ChatMessage[], currentQuestion: string) {
+  const recentContext = history.slice(-4);
+  if (recentContext.length < 2) return currentQuestion;
+
+  const context = recentContext
+    .map((message) => `${message.role}: ${message.content.slice(0, 400)}`)
+    .join('\n');
+
+  return `Current question: ${currentQuestion}\nRecent conversation:\n${context}`;
+}
+
 @Injectable()
 export class SendBotMessageUseCase {
   constructor(
@@ -308,24 +319,23 @@ export class SendBotMessageUseCase {
         },
       };
 
-      const [history, knowledge] = await Promise.all([
-        isNewConversation
-          ? Promise.resolve(
-              initialAssistantMessage ? [initialAssistantMessage] : [],
-            )
-          : this.chats.findRecentCompletedMessages(
-              conversationId,
-              userMessageId,
-              20,
-            ),
+      const history = isNewConversation
+        ? initialAssistantMessage
+          ? [initialAssistantMessage]
+          : []
+        : await this.chats.findRecentCompletedMessages(
+            conversationId,
+            userMessageId,
+            20,
+          );
+      const knowledge =
         bot.documentCount > 0
-          ? this.knowledge.retrieve({
+          ? await this.knowledge.retrieve({
               botId: bot.id.toString(),
-              query,
+              query: buildKnowledgeQuery(history, query),
               limit: 5,
             })
-          : Promise.resolve([]),
-      ]);
+          : [];
 
       if (signal.aborted) {
         throw new DOMException('The client disconnected.', 'AbortError');
