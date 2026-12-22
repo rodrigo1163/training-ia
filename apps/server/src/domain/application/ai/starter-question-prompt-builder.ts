@@ -2,7 +2,6 @@ import type { BotDetails } from '@/domain/enterprise/entities/value-objects/bot-
 import type { ChatMessage } from '@/domain/enterprise/entities/chat-message';
 import type { ChatPromptMessage } from './chat-model';
 import type { KnowledgeChunk } from './knowledge-retriever';
-import { DEFAULT_BOT_SYSTEM_PROMPT } from './chat-prompt-builder';
 
 export function buildStarterQuestionPrompt(input: {
   bot: BotDetails;
@@ -31,7 +30,7 @@ export function buildStarterQuestionPrompt(input: {
     'The output must be a single question and must be at most 120 characters.',
     'Do not repeat any question from the used-question list after trimming, lowercasing, and normalizing spaces.',
     `BOT PROFILE:\nName: ${input.bot.name}${input.bot.description ? `\nKNOWLEDGE SUMMARY: ${input.bot.description.trim()}` : ''}`,
-    input.bot.systemMessage?.trim() || DEFAULT_BOT_SYSTEM_PROMPT,
+    input.bot.systemMessage?.trim(),
     `USED QUESTIONS:\n${usedQuestions}`,
     `DOCUMENT EXCERPTS:\n${documents}`,
   ]
