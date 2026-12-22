@@ -73,9 +73,9 @@ model Verification {
 }
 
 model Organization {
-  id          String               @id
+  id          String       @id
   name        String
-  slug        String               @unique
+  slug        String       @unique
   logo        String?
   createdAt   DateTime
   metadata    String?
@@ -98,26 +98,36 @@ enum BotPersonality {
   EDUCATIONAL
 }
 
+enum KnowledgeDescriptionStatus {
+  IDLE
+  PROCESSING
+  READY
+  FAILED
+}
+
 model Bot {
-  id                             String                         @id
-  organizationId                 String
-  name                           String
-  description                    String?                        @db.Text
-  autoUpdateKnowledgeDescription Boolean                        @default(true)
-  avatarUrl                      String?                        @db.Text
-  avatarStorageKey               String?                        @db.Text
-  maxMessagesPerDay              Int?
-  maxUserMessagesPerConversation Int?
-  slug                           String
-  createdAt                      DateTime                       @default(now())
-  updatedAt                      DateTime                       @updatedAt
-  organization                   Organization                   @relation(fields: [organizationId], references: [id], onDelete: Cascade)
-  style                          BotStyle?
-  behavior                       BotBehavior?
-  documents                      Document[]
-  deployment                     BotDeployment?
-  dailyChatUsage                 ChatDailyUsage[]
-  generatedStarterQuestions      BotGeneratedStarterQuestion[]
+  id                                  String                        @id
+  organizationId                      String
+  name                                String
+  description                         String?                       @db.Text
+  autoUpdateKnowledgeDescription      Boolean                       @default(true)
+  knowledgeDescriptionStatus          KnowledgeDescriptionStatus    @default(IDLE)
+  knowledgeDescriptionStatusUpdatedAt DateTime                      @default(now())
+  knowledgeDescriptionExecutionId     String?
+  avatarUrl                           String?                       @db.Text
+  avatarStorageKey                    String?                       @db.Text
+  maxMessagesPerDay                   Int?
+  maxUserMessagesPerConversation      Int?
+  slug                                String
+  createdAt                           DateTime                      @default(now())
+  updatedAt                           DateTime                      @updatedAt
+  organization                        Organization                  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  style                               BotStyle?
+  behavior                            BotBehavior?
+  documents                           Document[]
+  deployment                          BotDeployment?
+  dailyChatUsage                      ChatDailyUsage[]
+  generatedStarterQuestions           BotGeneratedStarterQuestion[]
 
   @@unique([organizationId, slug])
   @@index([organizationId])
@@ -125,12 +135,12 @@ model Bot {
 }
 
 model BotStyle {
-  botId                 String   @id
+  botId                 String            @id
   inputPlaceholder      String?
   submitButtonText      String?
-  showMessageTimestamps Boolean  @default(false)
-  starterQuestions      String[] @default([])
-  initialMessage        String?  @db.Text
+  showMessageTimestamps Boolean           @default(false)
+  starterQuestions      String[]          @default([])
+  initialMessage        String?           @db.Text
   headerStatusText      String?
   launcherSize          Int?
   launcherIcon          String?
@@ -143,9 +153,9 @@ model BotStyle {
   messageRadius         Int?
   chatShadow            String?
   floatingPosition      String?
-  createdAt             DateTime @default(now())
-  updatedAt             DateTime @updatedAt
-  bot                   Bot      @relation(fields: [botId], references: [id], onDelete: Cascade)
+  createdAt             DateTime          @default(now())
+  updatedAt             DateTime          @updatedAt
+  bot                   Bot               @relation(fields: [botId], references: [id], onDelete: Cascade)
   palettes              BotColorPalette[]
 
   @@map("bot_style")
@@ -201,13 +211,13 @@ enum BotDeploymentStatus {
 }
 
 model BotDeployment {
-  id             String              @id
-  botId          String              @unique
-  publicKey      String              @unique
-  status         BotDeploymentStatus @default(ACTIVE)
-  createdAt      DateTime            @default(now())
-  updatedAt      DateTime            @updatedAt
-  bot            Bot                 @relation(fields: [botId], references: [id], onDelete: Cascade)
+  id             String                       @id
+  botId          String                       @unique
+  publicKey      String                       @unique
+  status         BotDeploymentStatus          @default(ACTIVE)
+  createdAt      DateTime                     @default(now())
+  updatedAt      DateTime                     @updatedAt
+  bot            Bot                          @relation(fields: [botId], references: [id], onDelete: Cascade)
   allowedOrigins BotDeploymentAllowedOrigin[]
   conversations  ChatConversation[]
 

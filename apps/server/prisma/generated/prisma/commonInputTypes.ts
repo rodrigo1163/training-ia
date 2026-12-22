@@ -148,6 +148,13 @@ export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedDateTimeNullableFilter<$PrismaModel>
 }
 
+export type EnumKnowledgeDescriptionStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.KnowledgeDescriptionStatus | Prisma.EnumKnowledgeDescriptionStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.KnowledgeDescriptionStatus[] | Prisma.ListEnumKnowledgeDescriptionStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.KnowledgeDescriptionStatus[] | Prisma.ListEnumKnowledgeDescriptionStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumKnowledgeDescriptionStatusFilter<$PrismaModel> | $Enums.KnowledgeDescriptionStatus
+}
+
 export type IntNullableFilter<$PrismaModel = never> = {
   equals?: number | Prisma.IntFieldRefInput<$PrismaModel> | null
   in?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel> | null
@@ -157,6 +164,16 @@ export type IntNullableFilter<$PrismaModel = never> = {
   gt?: number | Prisma.IntFieldRefInput<$PrismaModel>
   gte?: number | Prisma.IntFieldRefInput<$PrismaModel>
   not?: Prisma.NestedIntNullableFilter<$PrismaModel> | number | null
+}
+
+export type EnumKnowledgeDescriptionStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.KnowledgeDescriptionStatus | Prisma.EnumKnowledgeDescriptionStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.KnowledgeDescriptionStatus[] | Prisma.ListEnumKnowledgeDescriptionStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.KnowledgeDescriptionStatus[] | Prisma.ListEnumKnowledgeDescriptionStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumKnowledgeDescriptionStatusWithAggregatesFilter<$PrismaModel> | $Enums.KnowledgeDescriptionStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumKnowledgeDescriptionStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumKnowledgeDescriptionStatusFilter<$PrismaModel>
 }
 
 export type IntNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -588,6 +605,23 @@ export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
   _min?: Prisma.NestedDateTimeNullableFilter<$PrismaModel>
   _max?: Prisma.NestedDateTimeNullableFilter<$PrismaModel>
+}
+
+export type NestedEnumKnowledgeDescriptionStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.KnowledgeDescriptionStatus | Prisma.EnumKnowledgeDescriptionStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.KnowledgeDescriptionStatus[] | Prisma.ListEnumKnowledgeDescriptionStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.KnowledgeDescriptionStatus[] | Prisma.ListEnumKnowledgeDescriptionStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumKnowledgeDescriptionStatusFilter<$PrismaModel> | $Enums.KnowledgeDescriptionStatus
+}
+
+export type NestedEnumKnowledgeDescriptionStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.KnowledgeDescriptionStatus | Prisma.EnumKnowledgeDescriptionStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.KnowledgeDescriptionStatus[] | Prisma.ListEnumKnowledgeDescriptionStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.KnowledgeDescriptionStatus[] | Prisma.ListEnumKnowledgeDescriptionStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumKnowledgeDescriptionStatusWithAggregatesFilter<$PrismaModel> | $Enums.KnowledgeDescriptionStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumKnowledgeDescriptionStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumKnowledgeDescriptionStatusFilter<$PrismaModel>
 }
 
 export type NestedIntNullableWithAggregatesFilter<$PrismaModel = never> = {

@@ -3,6 +3,7 @@ import { ValueObject } from '@/core/entities/value-object';
 import type { BotBehavior } from './bot-behavior';
 import type { BotStyle } from './bot-style';
 import type { Slug } from './slug';
+import type { KnowledgeDescriptionStatus } from '../knowledge-description-status';
 
 export interface BotDetailsProps {
   botId: UniqueEntityId;
@@ -10,6 +11,8 @@ export interface BotDetailsProps {
   name: string;
   description: string | null;
   autoUpdateKnowledgeDescription: boolean;
+  knowledgeDescriptionStatus?: KnowledgeDescriptionStatus;
+  knowledgeDescriptionStatusUpdatedAt?: Date;
   avatarUrl: string | null;
   avatarStorageKey: string | null;
   maxMessagesPerDay: number | null;
@@ -45,6 +48,16 @@ export class BotDetails extends ValueObject<BotDetailsProps> {
 
   get autoUpdateKnowledgeDescription() {
     return this.props.autoUpdateKnowledgeDescription;
+  }
+
+  get knowledgeDescriptionStatus(): KnowledgeDescriptionStatus {
+    return this.props.knowledgeDescriptionStatus ?? 'IDLE';
+  }
+
+  get knowledgeDescriptionStatusUpdatedAt(): Date {
+    return (
+      this.props.knowledgeDescriptionStatusUpdatedAt ?? this.props.createdAt
+    );
   }
 
   get avatarUrl() {

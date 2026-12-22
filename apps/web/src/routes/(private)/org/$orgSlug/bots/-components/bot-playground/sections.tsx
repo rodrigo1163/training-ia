@@ -49,6 +49,7 @@ export function BotPlaygroundSections({
         form={informationForm}
         isSaving={isAnyMutationPending}
         descriptionManaged={bot.autoUpdateKnowledgeDescription}
+        descriptionStatus={bot.knowledgeDescriptionStatus}
         onSubmit={onInformationSubmit}
       />
       <BotBehaviorSection

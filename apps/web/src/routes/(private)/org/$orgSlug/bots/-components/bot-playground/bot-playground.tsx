@@ -29,6 +29,7 @@ import {
   type InstructionsFormValues,
 } from "./form-utils";
 import { BotPlaygroundSections } from "./sections";
+import { useKnowledgeDescriptionEvents } from "@/hooks/use-knowledge-description-events";
 
 const botDetailsRouteApi = getRouteApi("/(private)/org/$orgSlug/bots/$botSlug");
 
@@ -54,6 +55,7 @@ export function BotPlayground({
   onOpenEmbed: () => Promise<void>;
 }) {
   const { botSlug, orgSlug } = botDetailsRouteApi.useParams();
+  useKnowledgeDescriptionEvents({ orgSlug, botSlug, botId: bot.id });
   const [liveChatConfig, setLiveChatConfig] = useState<ChatWidgetConfig>({
     ...bot.chatConfig,
     style: bot.style,

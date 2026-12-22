@@ -31,6 +31,9 @@ export class PrismaBotMapper {
         name: raw.name,
         description: raw.description,
         autoUpdateKnowledgeDescription: raw.autoUpdateKnowledgeDescription,
+        knowledgeDescriptionStatus: raw.knowledgeDescriptionStatus,
+        knowledgeDescriptionStatusUpdatedAt:
+          raw.knowledgeDescriptionStatusUpdatedAt,
         avatarUrl: raw.avatarUrl,
         avatarStorageKey: raw.avatarStorageKey,
         maxMessagesPerDay: raw.maxMessagesPerDay,
@@ -51,6 +54,9 @@ export class PrismaBotMapper {
       name: bot.name,
       description: bot.description,
       autoUpdateKnowledgeDescription: bot.autoUpdateKnowledgeDescription,
+      knowledgeDescriptionStatus: bot.knowledgeDescriptionStatus,
+      knowledgeDescriptionStatusUpdatedAt:
+        bot.knowledgeDescriptionStatusUpdatedAt,
       avatarUrl: bot.avatarUrl,
       avatarStorageKey: bot.avatarStorageKey,
       maxMessagesPerDay: bot.maxMessagesPerDay,
@@ -71,6 +77,9 @@ export class PrismaBotMapper {
       name: bot.name,
       description: bot.description,
       autoUpdateKnowledgeDescription: bot.autoUpdateKnowledgeDescription,
+      knowledgeDescriptionStatus: bot.knowledgeDescriptionStatus,
+      knowledgeDescriptionStatusUpdatedAt:
+        bot.knowledgeDescriptionStatusUpdatedAt,
       avatarUrl: bot.avatarUrl,
       avatarStorageKey: bot.avatarStorageKey,
       maxMessagesPerDay: bot.maxMessagesPerDay,

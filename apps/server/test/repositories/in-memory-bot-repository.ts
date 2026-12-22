@@ -11,6 +11,7 @@ import type { ChatTheme } from '@training-ia/contracts';
 
 export class InMemoryBotRepository implements BotRepository {
   public items: Bot[] = [];
+  private readonly knowledgeDescriptionExecutionIds = new Map<string, string>();
   private readonly styles = new Map<string, BotStyle>();
   private readonly behaviors = new Map<string, BotBehavior>();
   private readonly documentCounts = new Map<string, number>();
@@ -34,6 +35,9 @@ export class InMemoryBotRepository implements BotRepository {
       name: bot.name,
       description: bot.description,
       autoUpdateKnowledgeDescription: bot.autoUpdateKnowledgeDescription,
+      knowledgeDescriptionStatus: bot.knowledgeDescriptionStatus,
+      knowledgeDescriptionStatusUpdatedAt:
+        bot.knowledgeDescriptionStatusUpdatedAt,
       avatarUrl: bot.avatarUrl,
       avatarStorageKey: bot.avatarStorageKey,
       maxMessagesPerDay: bot.maxMessagesPerDay,
@@ -103,6 +107,41 @@ export class InMemoryBotRepository implements BotRepository {
     const bot = await this.findById(botId);
     if (!bot?.autoUpdateKnowledgeDescription) return false;
     bot.description = description;
+    return true;
+  }
+
+  async startKnowledgeDescriptionGeneration(
+    botId: string,
+    executionId: string,
+    updatedAt: Date,
+  ): Promise<boolean> {
+    const bot = await this.findById(botId);
+    if (!bot?.autoUpdateKnowledgeDescription) return false;
+    bot.setKnowledgeDescriptionStatus('PROCESSING', updatedAt);
+    this.knowledgeDescriptionExecutionIds.set(botId, executionId);
+    return true;
+  }
+
+  async finishKnowledgeDescriptionGeneration(input: {
+    botId: string;
+    executionId: string;
+    updatedAt: Date;
+    status: import('../../src/domain/application/messaging/contracts/knowledge-description-status').KnowledgeDescriptionStatus;
+    description?: string | null;
+  }): Promise<boolean> {
+    const bot = await this.findById(input.botId);
+    if (
+      !bot ||
+      bot.knowledgeDescriptionStatus !== 'PROCESSING' ||
+      this.knowledgeDescriptionExecutionIds.get(input.botId) !==
+        input.executionId
+    )
+      return false;
+    if (input.status === 'READY' && !bot.autoUpdateKnowledgeDescription)
+      return false;
+    if (input.status === 'READY') bot.description = input.description ?? null;
+    bot.setKnowledgeDescriptionStatus(input.status, input.updatedAt);
+    this.knowledgeDescriptionExecutionIds.delete(input.botId);
     return true;
   }
 

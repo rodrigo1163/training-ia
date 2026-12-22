@@ -117,7 +117,6 @@ class FakeBotDeploymentRepository implements BotDeploymentRepository {
   async create() {}
 
   async update() {}
-
 }
 
 class FakeBotRepository implements BotRepository {
@@ -219,6 +218,13 @@ class FakeBotRepository implements BotRepository {
     if (!this.bot?.autoUpdateKnowledgeDescription) return false;
     this.bot.description = description;
     return true;
+  }
+
+  async startKnowledgeDescriptionGeneration() {
+    return false;
+  }
+  async finishKnowledgeDescriptionGeneration() {
+    return false;
   }
 
   async findManyByOrgId(_orgId: string): Promise<Bot[]> {

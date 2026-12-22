@@ -24,6 +24,16 @@ export const BotPersonality = {
 export type BotPersonality = (typeof BotPersonality)[keyof typeof BotPersonality]
 
 
+export const KnowledgeDescriptionStatus = {
+  IDLE: 'IDLE',
+  PROCESSING: 'PROCESSING',
+  READY: 'READY',
+  FAILED: 'FAILED'
+} as const
+
+export type KnowledgeDescriptionStatus = (typeof KnowledgeDescriptionStatus)[keyof typeof KnowledgeDescriptionStatus]
+
+
 export const BotTheme = {
   LIGHT: 'LIGHT',
   DARK: 'DARK'

@@ -151,6 +151,12 @@ class FakeBotRepository implements BotRepository {
   async updateKnowledgeDescriptionIfEnabled() {
     return false;
   }
+  async startKnowledgeDescriptionGeneration() {
+    return false;
+  }
+  async finishKnowledgeDescriptionGeneration() {
+    return false;
+  }
   async findManyByOrgId() {
     return this.bot ? [this.bot] : [];
   }

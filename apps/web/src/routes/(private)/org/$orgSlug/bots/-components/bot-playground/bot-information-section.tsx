@@ -13,12 +13,15 @@ import { Input } from "@training-ia/ui/components/ui/input";
 import { KnowledgeDescriptionSetting } from "./knowledge-description-setting";
 
 import type { InformationFormValues } from "./form-utils";
+import { KnowledgeDescriptionStatusMessage } from "../knowledge-description-status";
+import type { KnowledgeDescriptionStatus } from "@/api/bots/types";
 
 type BotInformationSectionProps = {
   form: UseFormReturn<InformationFormValues>;
   isSaving: boolean;
   onSubmit: (values: InformationFormValues) => void;
   descriptionManaged: boolean;
+  descriptionStatus: KnowledgeDescriptionStatus;
 };
 
 export function BotInformationSection({
@@ -26,6 +29,7 @@ export function BotInformationSection({
   isSaving,
   onSubmit,
   descriptionManaged,
+  descriptionStatus,
 }: BotInformationSectionProps) {
   return (
     <form noValidate onSubmit={form.handleSubmit(onSubmit)}>
@@ -64,6 +68,7 @@ export function BotInformationSection({
             render={({ field, fieldState }) => (
               <Field data-invalid={fieldState.invalid}>
                 <FieldLabel>Descrição</FieldLabel>
+                <KnowledgeDescriptionStatusMessage status={descriptionStatus} />
                 <p className="text-sm text-muted-foreground">
                   {descriptionManaged
                     ? "Gerenciada pela base de conhecimento e sujeita a atualização automática."

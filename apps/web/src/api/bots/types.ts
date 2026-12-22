@@ -27,6 +27,8 @@ export type Bot = {
   name: string;
   description: string | null;
   autoUpdateKnowledgeDescription: boolean;
+  knowledgeDescriptionStatus: KnowledgeDescriptionStatus;
+  knowledgeDescriptionStatusUpdatedAt: string;
   personality: BotPersonality;
   language: string;
   systemMessage: string | null;
@@ -39,6 +41,14 @@ export type Bot = {
   slug: string;
   documentCount: number;
   createdAt: string;
+};
+
+export type KnowledgeDescriptionStatus =
+  "IDLE" | "PROCESSING" | "READY" | "FAILED";
+export type KnowledgeDescriptionStatusEvent = {
+  botId: string;
+  status: KnowledgeDescriptionStatus;
+  updatedAt: string;
 };
 
 export type ChatConfig = {

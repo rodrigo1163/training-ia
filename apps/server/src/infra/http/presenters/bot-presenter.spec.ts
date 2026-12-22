@@ -22,6 +22,9 @@ describe('Bot presenter', () => {
         name: bot.name,
         description: bot.description,
         autoUpdateKnowledgeDescription: bot.autoUpdateKnowledgeDescription,
+        knowledgeDescriptionStatus: bot.knowledgeDescriptionStatus,
+        knowledgeDescriptionStatusUpdatedAt:
+          bot.knowledgeDescriptionStatusUpdatedAt,
         avatarUrl: bot.avatarUrl,
         avatarStorageKey: bot.avatarStorageKey,
         maxMessagesPerDay: bot.maxMessagesPerDay,
@@ -38,6 +41,7 @@ describe('Bot presenter', () => {
     expect(response).toMatchObject({
       id: 'bot-1',
       name: 'Support Bot',
+      knowledgeDescriptionStatus: 'IDLE',
       chatConfig: {
         avatarUrl: null,
         inputPlaceholder: null,

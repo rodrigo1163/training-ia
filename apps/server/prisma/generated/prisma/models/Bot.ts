@@ -42,6 +42,9 @@ export type BotMinAggregateOutputType = {
   name: string | null
   description: string | null
   autoUpdateKnowledgeDescription: boolean | null
+  knowledgeDescriptionStatus: $Enums.KnowledgeDescriptionStatus | null
+  knowledgeDescriptionStatusUpdatedAt: Date | null
+  knowledgeDescriptionExecutionId: string | null
   avatarUrl: string | null
   avatarStorageKey: string | null
   maxMessagesPerDay: number | null
@@ -57,6 +60,9 @@ export type BotMaxAggregateOutputType = {
   name: string | null
   description: string | null
   autoUpdateKnowledgeDescription: boolean | null
+  knowledgeDescriptionStatus: $Enums.KnowledgeDescriptionStatus | null
+  knowledgeDescriptionStatusUpdatedAt: Date | null
+  knowledgeDescriptionExecutionId: string | null
   avatarUrl: string | null
   avatarStorageKey: string | null
   maxMessagesPerDay: number | null
@@ -72,6 +78,9 @@ export type BotCountAggregateOutputType = {
   name: number
   description: number
   autoUpdateKnowledgeDescription: number
+  knowledgeDescriptionStatus: number
+  knowledgeDescriptionStatusUpdatedAt: number
+  knowledgeDescriptionExecutionId: number
   avatarUrl: number
   avatarStorageKey: number
   maxMessagesPerDay: number
@@ -99,6 +108,9 @@ export type BotMinAggregateInputType = {
   name?: true
   description?: true
   autoUpdateKnowledgeDescription?: true
+  knowledgeDescriptionStatus?: true
+  knowledgeDescriptionStatusUpdatedAt?: true
+  knowledgeDescriptionExecutionId?: true
   avatarUrl?: true
   avatarStorageKey?: true
   maxMessagesPerDay?: true
@@ -114,6 +126,9 @@ export type BotMaxAggregateInputType = {
   name?: true
   description?: true
   autoUpdateKnowledgeDescription?: true
+  knowledgeDescriptionStatus?: true
+  knowledgeDescriptionStatusUpdatedAt?: true
+  knowledgeDescriptionExecutionId?: true
   avatarUrl?: true
   avatarStorageKey?: true
   maxMessagesPerDay?: true
@@ -129,6 +144,9 @@ export type BotCountAggregateInputType = {
   name?: true
   description?: true
   autoUpdateKnowledgeDescription?: true
+  knowledgeDescriptionStatus?: true
+  knowledgeDescriptionStatusUpdatedAt?: true
+  knowledgeDescriptionExecutionId?: true
   avatarUrl?: true
   avatarStorageKey?: true
   maxMessagesPerDay?: true
@@ -231,6 +249,9 @@ export type BotGroupByOutputType = {
   name: string
   description: string | null
   autoUpdateKnowledgeDescription: boolean
+  knowledgeDescriptionStatus: $Enums.KnowledgeDescriptionStatus
+  knowledgeDescriptionStatusUpdatedAt: Date
+  knowledgeDescriptionExecutionId: string | null
   avatarUrl: string | null
   avatarStorageKey: string | null
   maxMessagesPerDay: number | null
@@ -269,6 +290,9 @@ export type BotWhereInput = {
   name?: Prisma.StringFilter<"Bot"> | string
   description?: Prisma.StringNullableFilter<"Bot"> | string | null
   autoUpdateKnowledgeDescription?: Prisma.BoolFilter<"Bot"> | boolean
+  knowledgeDescriptionStatus?: Prisma.EnumKnowledgeDescriptionStatusFilter<"Bot"> | $Enums.KnowledgeDescriptionStatus
+  knowledgeDescriptionStatusUpdatedAt?: Prisma.DateTimeFilter<"Bot"> | Date | string
+  knowledgeDescriptionExecutionId?: Prisma.StringNullableFilter<"Bot"> | string | null
   avatarUrl?: Prisma.StringNullableFilter<"Bot"> | string | null
   avatarStorageKey?: Prisma.StringNullableFilter<"Bot"> | string | null
   maxMessagesPerDay?: Prisma.IntNullableFilter<"Bot"> | number | null
@@ -291,6 +315,9 @@ export type BotOrderByWithRelationInput = {
   name?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   autoUpdateKnowledgeDescription?: Prisma.SortOrder
+  knowledgeDescriptionStatus?: Prisma.SortOrder
+  knowledgeDescriptionStatusUpdatedAt?: Prisma.SortOrder
+  knowledgeDescriptionExecutionId?: Prisma.SortOrderInput | Prisma.SortOrder
   avatarUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   avatarStorageKey?: Prisma.SortOrderInput | Prisma.SortOrder
   maxMessagesPerDay?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -317,6 +344,9 @@ export type BotWhereUniqueInput = Prisma.AtLeast<{
   name?: Prisma.StringFilter<"Bot"> | string
   description?: Prisma.StringNullableFilter<"Bot"> | string | null
   autoUpdateKnowledgeDescription?: Prisma.BoolFilter<"Bot"> | boolean
+  knowledgeDescriptionStatus?: Prisma.EnumKnowledgeDescriptionStatusFilter<"Bot"> | $Enums.KnowledgeDescriptionStatus
+  knowledgeDescriptionStatusUpdatedAt?: Prisma.DateTimeFilter<"Bot"> | Date | string
+  knowledgeDescriptionExecutionId?: Prisma.StringNullableFilter<"Bot"> | string | null
   avatarUrl?: Prisma.StringNullableFilter<"Bot"> | string | null
   avatarStorageKey?: Prisma.StringNullableFilter<"Bot"> | string | null
   maxMessagesPerDay?: Prisma.IntNullableFilter<"Bot"> | number | null
@@ -339,6 +369,9 @@ export type BotOrderByWithAggregationInput = {
   name?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   autoUpdateKnowledgeDescription?: Prisma.SortOrder
+  knowledgeDescriptionStatus?: Prisma.SortOrder
+  knowledgeDescriptionStatusUpdatedAt?: Prisma.SortOrder
+  knowledgeDescriptionExecutionId?: Prisma.SortOrderInput | Prisma.SortOrder
   avatarUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   avatarStorageKey?: Prisma.SortOrderInput | Prisma.SortOrder
   maxMessagesPerDay?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -362,6 +395,9 @@ export type BotScalarWhereWithAggregatesInput = {
   name?: Prisma.StringWithAggregatesFilter<"Bot"> | string
   description?: Prisma.StringNullableWithAggregatesFilter<"Bot"> | string | null
   autoUpdateKnowledgeDescription?: Prisma.BoolWithAggregatesFilter<"Bot"> | boolean
+  knowledgeDescriptionStatus?: Prisma.EnumKnowledgeDescriptionStatusWithAggregatesFilter<"Bot"> | $Enums.KnowledgeDescriptionStatus
+  knowledgeDescriptionStatusUpdatedAt?: Prisma.DateTimeWithAggregatesFilter<"Bot"> | Date | string
+  knowledgeDescriptionExecutionId?: Prisma.StringNullableWithAggregatesFilter<"Bot"> | string | null
   avatarUrl?: Prisma.StringNullableWithAggregatesFilter<"Bot"> | string | null
   avatarStorageKey?: Prisma.StringNullableWithAggregatesFilter<"Bot"> | string | null
   maxMessagesPerDay?: Prisma.IntNullableWithAggregatesFilter<"Bot"> | number | null
@@ -376,6 +412,9 @@ export type BotCreateInput = {
   name: string
   description?: string | null
   autoUpdateKnowledgeDescription?: boolean
+  knowledgeDescriptionStatus?: $Enums.KnowledgeDescriptionStatus
+  knowledgeDescriptionStatusUpdatedAt?: Date | string
+  knowledgeDescriptionExecutionId?: string | null
   avatarUrl?: string | null
   avatarStorageKey?: string | null
   maxMessagesPerDay?: number | null
@@ -398,6 +437,9 @@ export type BotUncheckedCreateInput = {
   name: string
   description?: string | null
   autoUpdateKnowledgeDescription?: boolean
+  knowledgeDescriptionStatus?: $Enums.KnowledgeDescriptionStatus
+  knowledgeDescriptionStatusUpdatedAt?: Date | string
+  knowledgeDescriptionExecutionId?: string | null
   avatarUrl?: string | null
   avatarStorageKey?: string | null
   maxMessagesPerDay?: number | null
@@ -418,6 +460,9 @@ export type BotUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   autoUpdateKnowledgeDescription?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  knowledgeDescriptionStatus?: Prisma.EnumKnowledgeDescriptionStatusFieldUpdateOperationsInput | $Enums.KnowledgeDescriptionStatus
+  knowledgeDescriptionStatusUpdatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  knowledgeDescriptionExecutionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarStorageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   maxMessagesPerDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -440,6 +485,9 @@ export type BotUncheckedUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   autoUpdateKnowledgeDescription?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  knowledgeDescriptionStatus?: Prisma.EnumKnowledgeDescriptionStatusFieldUpdateOperationsInput | $Enums.KnowledgeDescriptionStatus
+  knowledgeDescriptionStatusUpdatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  knowledgeDescriptionExecutionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarStorageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   maxMessagesPerDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -461,6 +509,9 @@ export type BotCreateManyInput = {
   name: string
   description?: string | null
   autoUpdateKnowledgeDescription?: boolean
+  knowledgeDescriptionStatus?: $Enums.KnowledgeDescriptionStatus
+  knowledgeDescriptionStatusUpdatedAt?: Date | string
+  knowledgeDescriptionExecutionId?: string | null
   avatarUrl?: string | null
   avatarStorageKey?: string | null
   maxMessagesPerDay?: number | null
@@ -475,6 +526,9 @@ export type BotUpdateManyMutationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   autoUpdateKnowledgeDescription?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  knowledgeDescriptionStatus?: Prisma.EnumKnowledgeDescriptionStatusFieldUpdateOperationsInput | $Enums.KnowledgeDescriptionStatus
+  knowledgeDescriptionStatusUpdatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  knowledgeDescriptionExecutionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarStorageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   maxMessagesPerDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -490,6 +544,9 @@ export type BotUncheckedUpdateManyInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   autoUpdateKnowledgeDescription?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  knowledgeDescriptionStatus?: Prisma.EnumKnowledgeDescriptionStatusFieldUpdateOperationsInput | $Enums.KnowledgeDescriptionStatus
+  knowledgeDescriptionStatusUpdatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  knowledgeDescriptionExecutionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarStorageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   maxMessagesPerDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -520,6 +577,9 @@ export type BotCountOrderByAggregateInput = {
   name?: Prisma.SortOrder
   description?: Prisma.SortOrder
   autoUpdateKnowledgeDescription?: Prisma.SortOrder
+  knowledgeDescriptionStatus?: Prisma.SortOrder
+  knowledgeDescriptionStatusUpdatedAt?: Prisma.SortOrder
+  knowledgeDescriptionExecutionId?: Prisma.SortOrder
   avatarUrl?: Prisma.SortOrder
   avatarStorageKey?: Prisma.SortOrder
   maxMessagesPerDay?: Prisma.SortOrder
@@ -540,6 +600,9 @@ export type BotMaxOrderByAggregateInput = {
   name?: Prisma.SortOrder
   description?: Prisma.SortOrder
   autoUpdateKnowledgeDescription?: Prisma.SortOrder
+  knowledgeDescriptionStatus?: Prisma.SortOrder
+  knowledgeDescriptionStatusUpdatedAt?: Prisma.SortOrder
+  knowledgeDescriptionExecutionId?: Prisma.SortOrder
   avatarUrl?: Prisma.SortOrder
   avatarStorageKey?: Prisma.SortOrder
   maxMessagesPerDay?: Prisma.SortOrder
@@ -555,6 +618,9 @@ export type BotMinOrderByAggregateInput = {
   name?: Prisma.SortOrder
   description?: Prisma.SortOrder
   autoUpdateKnowledgeDescription?: Prisma.SortOrder
+  knowledgeDescriptionStatus?: Prisma.SortOrder
+  knowledgeDescriptionStatusUpdatedAt?: Prisma.SortOrder
+  knowledgeDescriptionExecutionId?: Prisma.SortOrder
   avatarUrl?: Prisma.SortOrder
   avatarStorageKey?: Prisma.SortOrder
   maxMessagesPerDay?: Prisma.SortOrder
@@ -614,6 +680,10 @@ export type BotUncheckedUpdateManyWithoutOrganizationNestedInput = {
   update?: Prisma.BotUpdateWithWhereUniqueWithoutOrganizationInput | Prisma.BotUpdateWithWhereUniqueWithoutOrganizationInput[]
   updateMany?: Prisma.BotUpdateManyWithWhereWithoutOrganizationInput | Prisma.BotUpdateManyWithWhereWithoutOrganizationInput[]
   deleteMany?: Prisma.BotScalarWhereInput | Prisma.BotScalarWhereInput[]
+}
+
+export type EnumKnowledgeDescriptionStatusFieldUpdateOperationsInput = {
+  set?: $Enums.KnowledgeDescriptionStatus
 }
 
 export type NullableIntFieldUpdateOperationsInput = {
@@ -713,6 +783,9 @@ export type BotCreateWithoutOrganizationInput = {
   name: string
   description?: string | null
   autoUpdateKnowledgeDescription?: boolean
+  knowledgeDescriptionStatus?: $Enums.KnowledgeDescriptionStatus
+  knowledgeDescriptionStatusUpdatedAt?: Date | string
+  knowledgeDescriptionExecutionId?: string | null
   avatarUrl?: string | null
   avatarStorageKey?: string | null
   maxMessagesPerDay?: number | null
@@ -733,6 +806,9 @@ export type BotUncheckedCreateWithoutOrganizationInput = {
   name: string
   description?: string | null
   autoUpdateKnowledgeDescription?: boolean
+  knowledgeDescriptionStatus?: $Enums.KnowledgeDescriptionStatus
+  knowledgeDescriptionStatusUpdatedAt?: Date | string
+  knowledgeDescriptionExecutionId?: string | null
   avatarUrl?: string | null
   avatarStorageKey?: string | null
   maxMessagesPerDay?: number | null
@@ -783,6 +859,9 @@ export type BotScalarWhereInput = {
   name?: Prisma.StringFilter<"Bot"> | string
   description?: Prisma.StringNullableFilter<"Bot"> | string | null
   autoUpdateKnowledgeDescription?: Prisma.BoolFilter<"Bot"> | boolean
+  knowledgeDescriptionStatus?: Prisma.EnumKnowledgeDescriptionStatusFilter<"Bot"> | $Enums.KnowledgeDescriptionStatus
+  knowledgeDescriptionStatusUpdatedAt?: Prisma.DateTimeFilter<"Bot"> | Date | string
+  knowledgeDescriptionExecutionId?: Prisma.StringNullableFilter<"Bot"> | string | null
   avatarUrl?: Prisma.StringNullableFilter<"Bot"> | string | null
   avatarStorageKey?: Prisma.StringNullableFilter<"Bot"> | string | null
   maxMessagesPerDay?: Prisma.IntNullableFilter<"Bot"> | number | null
@@ -797,6 +876,9 @@ export type BotCreateWithoutStyleInput = {
   name: string
   description?: string | null
   autoUpdateKnowledgeDescription?: boolean
+  knowledgeDescriptionStatus?: $Enums.KnowledgeDescriptionStatus
+  knowledgeDescriptionStatusUpdatedAt?: Date | string
+  knowledgeDescriptionExecutionId?: string | null
   avatarUrl?: string | null
   avatarStorageKey?: string | null
   maxMessagesPerDay?: number | null
@@ -818,6 +900,9 @@ export type BotUncheckedCreateWithoutStyleInput = {
   name: string
   description?: string | null
   autoUpdateKnowledgeDescription?: boolean
+  knowledgeDescriptionStatus?: $Enums.KnowledgeDescriptionStatus
+  knowledgeDescriptionStatusUpdatedAt?: Date | string
+  knowledgeDescriptionExecutionId?: string | null
   avatarUrl?: string | null
   avatarStorageKey?: string | null
   maxMessagesPerDay?: number | null
@@ -853,6 +938,9 @@ export type BotUpdateWithoutStyleInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   autoUpdateKnowledgeDescription?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  knowledgeDescriptionStatus?: Prisma.EnumKnowledgeDescriptionStatusFieldUpdateOperationsInput | $Enums.KnowledgeDescriptionStatus
+  knowledgeDescriptionStatusUpdatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  knowledgeDescriptionExecutionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarStorageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   maxMessagesPerDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -874,6 +962,9 @@ export type BotUncheckedUpdateWithoutStyleInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   autoUpdateKnowledgeDescription?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  knowledgeDescriptionStatus?: Prisma.EnumKnowledgeDescriptionStatusFieldUpdateOperationsInput | $Enums.KnowledgeDescriptionStatus
+  knowledgeDescriptionStatusUpdatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  knowledgeDescriptionExecutionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarStorageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   maxMessagesPerDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -893,6 +984,9 @@ export type BotCreateWithoutBehaviorInput = {
   name: string
   description?: string | null
   autoUpdateKnowledgeDescription?: boolean
+  knowledgeDescriptionStatus?: $Enums.KnowledgeDescriptionStatus
+  knowledgeDescriptionStatusUpdatedAt?: Date | string
+  knowledgeDescriptionExecutionId?: string | null
   avatarUrl?: string | null
   avatarStorageKey?: string | null
   maxMessagesPerDay?: number | null
@@ -914,6 +1008,9 @@ export type BotUncheckedCreateWithoutBehaviorInput = {
   name: string
   description?: string | null
   autoUpdateKnowledgeDescription?: boolean
+  knowledgeDescriptionStatus?: $Enums.KnowledgeDescriptionStatus
+  knowledgeDescriptionStatusUpdatedAt?: Date | string
+  knowledgeDescriptionExecutionId?: string | null
   avatarUrl?: string | null
   avatarStorageKey?: string | null
   maxMessagesPerDay?: number | null
@@ -949,6 +1046,9 @@ export type BotUpdateWithoutBehaviorInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   autoUpdateKnowledgeDescription?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  knowledgeDescriptionStatus?: Prisma.EnumKnowledgeDescriptionStatusFieldUpdateOperationsInput | $Enums.KnowledgeDescriptionStatus
+  knowledgeDescriptionStatusUpdatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  knowledgeDescriptionExecutionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarStorageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   maxMessagesPerDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -970,6 +1070,9 @@ export type BotUncheckedUpdateWithoutBehaviorInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   autoUpdateKnowledgeDescription?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  knowledgeDescriptionStatus?: Prisma.EnumKnowledgeDescriptionStatusFieldUpdateOperationsInput | $Enums.KnowledgeDescriptionStatus
+  knowledgeDescriptionStatusUpdatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  knowledgeDescriptionExecutionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarStorageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   maxMessagesPerDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -989,6 +1092,9 @@ export type BotCreateWithoutDeploymentInput = {
   name: string
   description?: string | null
   autoUpdateKnowledgeDescription?: boolean
+  knowledgeDescriptionStatus?: $Enums.KnowledgeDescriptionStatus
+  knowledgeDescriptionStatusUpdatedAt?: Date | string
+  knowledgeDescriptionExecutionId?: string | null
   avatarUrl?: string | null
   avatarStorageKey?: string | null
   maxMessagesPerDay?: number | null
@@ -1010,6 +1116,9 @@ export type BotUncheckedCreateWithoutDeploymentInput = {
   name: string
   description?: string | null
   autoUpdateKnowledgeDescription?: boolean
+  knowledgeDescriptionStatus?: $Enums.KnowledgeDescriptionStatus
+  knowledgeDescriptionStatusUpdatedAt?: Date | string
+  knowledgeDescriptionExecutionId?: string | null
   avatarUrl?: string | null
   avatarStorageKey?: string | null
   maxMessagesPerDay?: number | null
@@ -1045,6 +1154,9 @@ export type BotUpdateWithoutDeploymentInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   autoUpdateKnowledgeDescription?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  knowledgeDescriptionStatus?: Prisma.EnumKnowledgeDescriptionStatusFieldUpdateOperationsInput | $Enums.KnowledgeDescriptionStatus
+  knowledgeDescriptionStatusUpdatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  knowledgeDescriptionExecutionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarStorageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   maxMessagesPerDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1066,6 +1178,9 @@ export type BotUncheckedUpdateWithoutDeploymentInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   autoUpdateKnowledgeDescription?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  knowledgeDescriptionStatus?: Prisma.EnumKnowledgeDescriptionStatusFieldUpdateOperationsInput | $Enums.KnowledgeDescriptionStatus
+  knowledgeDescriptionStatusUpdatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  knowledgeDescriptionExecutionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarStorageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   maxMessagesPerDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1085,6 +1200,9 @@ export type BotCreateWithoutDailyChatUsageInput = {
   name: string
   description?: string | null
   autoUpdateKnowledgeDescription?: boolean
+  knowledgeDescriptionStatus?: $Enums.KnowledgeDescriptionStatus
+  knowledgeDescriptionStatusUpdatedAt?: Date | string
+  knowledgeDescriptionExecutionId?: string | null
   avatarUrl?: string | null
   avatarStorageKey?: string | null
   maxMessagesPerDay?: number | null
@@ -1106,6 +1224,9 @@ export type BotUncheckedCreateWithoutDailyChatUsageInput = {
   name: string
   description?: string | null
   autoUpdateKnowledgeDescription?: boolean
+  knowledgeDescriptionStatus?: $Enums.KnowledgeDescriptionStatus
+  knowledgeDescriptionStatusUpdatedAt?: Date | string
+  knowledgeDescriptionExecutionId?: string | null
   avatarUrl?: string | null
   avatarStorageKey?: string | null
   maxMessagesPerDay?: number | null
@@ -1141,6 +1262,9 @@ export type BotUpdateWithoutDailyChatUsageInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   autoUpdateKnowledgeDescription?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  knowledgeDescriptionStatus?: Prisma.EnumKnowledgeDescriptionStatusFieldUpdateOperationsInput | $Enums.KnowledgeDescriptionStatus
+  knowledgeDescriptionStatusUpdatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  knowledgeDescriptionExecutionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarStorageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   maxMessagesPerDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1162,6 +1286,9 @@ export type BotUncheckedUpdateWithoutDailyChatUsageInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   autoUpdateKnowledgeDescription?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  knowledgeDescriptionStatus?: Prisma.EnumKnowledgeDescriptionStatusFieldUpdateOperationsInput | $Enums.KnowledgeDescriptionStatus
+  knowledgeDescriptionStatusUpdatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  knowledgeDescriptionExecutionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarStorageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   maxMessagesPerDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1181,6 +1308,9 @@ export type BotCreateWithoutGeneratedStarterQuestionsInput = {
   name: string
   description?: string | null
   autoUpdateKnowledgeDescription?: boolean
+  knowledgeDescriptionStatus?: $Enums.KnowledgeDescriptionStatus
+  knowledgeDescriptionStatusUpdatedAt?: Date | string
+  knowledgeDescriptionExecutionId?: string | null
   avatarUrl?: string | null
   avatarStorageKey?: string | null
   maxMessagesPerDay?: number | null
@@ -1202,6 +1332,9 @@ export type BotUncheckedCreateWithoutGeneratedStarterQuestionsInput = {
   name: string
   description?: string | null
   autoUpdateKnowledgeDescription?: boolean
+  knowledgeDescriptionStatus?: $Enums.KnowledgeDescriptionStatus
+  knowledgeDescriptionStatusUpdatedAt?: Date | string
+  knowledgeDescriptionExecutionId?: string | null
   avatarUrl?: string | null
   avatarStorageKey?: string | null
   maxMessagesPerDay?: number | null
@@ -1237,6 +1370,9 @@ export type BotUpdateWithoutGeneratedStarterQuestionsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   autoUpdateKnowledgeDescription?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  knowledgeDescriptionStatus?: Prisma.EnumKnowledgeDescriptionStatusFieldUpdateOperationsInput | $Enums.KnowledgeDescriptionStatus
+  knowledgeDescriptionStatusUpdatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  knowledgeDescriptionExecutionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarStorageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   maxMessagesPerDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1258,6 +1394,9 @@ export type BotUncheckedUpdateWithoutGeneratedStarterQuestionsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   autoUpdateKnowledgeDescription?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  knowledgeDescriptionStatus?: Prisma.EnumKnowledgeDescriptionStatusFieldUpdateOperationsInput | $Enums.KnowledgeDescriptionStatus
+  knowledgeDescriptionStatusUpdatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  knowledgeDescriptionExecutionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarStorageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   maxMessagesPerDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1277,6 +1416,9 @@ export type BotCreateWithoutDocumentsInput = {
   name: string
   description?: string | null
   autoUpdateKnowledgeDescription?: boolean
+  knowledgeDescriptionStatus?: $Enums.KnowledgeDescriptionStatus
+  knowledgeDescriptionStatusUpdatedAt?: Date | string
+  knowledgeDescriptionExecutionId?: string | null
   avatarUrl?: string | null
   avatarStorageKey?: string | null
   maxMessagesPerDay?: number | null
@@ -1298,6 +1440,9 @@ export type BotUncheckedCreateWithoutDocumentsInput = {
   name: string
   description?: string | null
   autoUpdateKnowledgeDescription?: boolean
+  knowledgeDescriptionStatus?: $Enums.KnowledgeDescriptionStatus
+  knowledgeDescriptionStatusUpdatedAt?: Date | string
+  knowledgeDescriptionExecutionId?: string | null
   avatarUrl?: string | null
   avatarStorageKey?: string | null
   maxMessagesPerDay?: number | null
@@ -1333,6 +1478,9 @@ export type BotUpdateWithoutDocumentsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   autoUpdateKnowledgeDescription?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  knowledgeDescriptionStatus?: Prisma.EnumKnowledgeDescriptionStatusFieldUpdateOperationsInput | $Enums.KnowledgeDescriptionStatus
+  knowledgeDescriptionStatusUpdatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  knowledgeDescriptionExecutionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarStorageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   maxMessagesPerDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1354,6 +1502,9 @@ export type BotUncheckedUpdateWithoutDocumentsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   autoUpdateKnowledgeDescription?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  knowledgeDescriptionStatus?: Prisma.EnumKnowledgeDescriptionStatusFieldUpdateOperationsInput | $Enums.KnowledgeDescriptionStatus
+  knowledgeDescriptionStatusUpdatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  knowledgeDescriptionExecutionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarStorageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   maxMessagesPerDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1373,6 +1524,9 @@ export type BotCreateManyOrganizationInput = {
   name: string
   description?: string | null
   autoUpdateKnowledgeDescription?: boolean
+  knowledgeDescriptionStatus?: $Enums.KnowledgeDescriptionStatus
+  knowledgeDescriptionStatusUpdatedAt?: Date | string
+  knowledgeDescriptionExecutionId?: string | null
   avatarUrl?: string | null
   avatarStorageKey?: string | null
   maxMessagesPerDay?: number | null
@@ -1387,6 +1541,9 @@ export type BotUpdateWithoutOrganizationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   autoUpdateKnowledgeDescription?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  knowledgeDescriptionStatus?: Prisma.EnumKnowledgeDescriptionStatusFieldUpdateOperationsInput | $Enums.KnowledgeDescriptionStatus
+  knowledgeDescriptionStatusUpdatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  knowledgeDescriptionExecutionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarStorageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   maxMessagesPerDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1407,6 +1564,9 @@ export type BotUncheckedUpdateWithoutOrganizationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   autoUpdateKnowledgeDescription?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  knowledgeDescriptionStatus?: Prisma.EnumKnowledgeDescriptionStatusFieldUpdateOperationsInput | $Enums.KnowledgeDescriptionStatus
+  knowledgeDescriptionStatusUpdatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  knowledgeDescriptionExecutionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarStorageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   maxMessagesPerDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1427,6 +1587,9 @@ export type BotUncheckedUpdateManyWithoutOrganizationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   autoUpdateKnowledgeDescription?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  knowledgeDescriptionStatus?: Prisma.EnumKnowledgeDescriptionStatusFieldUpdateOperationsInput | $Enums.KnowledgeDescriptionStatus
+  knowledgeDescriptionStatusUpdatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  knowledgeDescriptionExecutionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarStorageKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   maxMessagesPerDay?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1491,6 +1654,9 @@ export type BotSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = ru
   name?: boolean
   description?: boolean
   autoUpdateKnowledgeDescription?: boolean
+  knowledgeDescriptionStatus?: boolean
+  knowledgeDescriptionStatusUpdatedAt?: boolean
+  knowledgeDescriptionExecutionId?: boolean
   avatarUrl?: boolean
   avatarStorageKey?: boolean
   maxMessagesPerDay?: boolean
@@ -1514,6 +1680,9 @@ export type BotSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extension
   name?: boolean
   description?: boolean
   autoUpdateKnowledgeDescription?: boolean
+  knowledgeDescriptionStatus?: boolean
+  knowledgeDescriptionStatusUpdatedAt?: boolean
+  knowledgeDescriptionExecutionId?: boolean
   avatarUrl?: boolean
   avatarStorageKey?: boolean
   maxMessagesPerDay?: boolean
@@ -1530,6 +1699,9 @@ export type BotSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extension
   name?: boolean
   description?: boolean
   autoUpdateKnowledgeDescription?: boolean
+  knowledgeDescriptionStatus?: boolean
+  knowledgeDescriptionStatusUpdatedAt?: boolean
+  knowledgeDescriptionExecutionId?: boolean
   avatarUrl?: boolean
   avatarStorageKey?: boolean
   maxMessagesPerDay?: boolean
@@ -1546,6 +1718,9 @@ export type BotSelectScalar = {
   name?: boolean
   description?: boolean
   autoUpdateKnowledgeDescription?: boolean
+  knowledgeDescriptionStatus?: boolean
+  knowledgeDescriptionStatusUpdatedAt?: boolean
+  knowledgeDescriptionExecutionId?: boolean
   avatarUrl?: boolean
   avatarStorageKey?: boolean
   maxMessagesPerDay?: boolean
@@ -1555,7 +1730,7 @@ export type BotSelectScalar = {
   updatedAt?: boolean
 }
 
-export type BotOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "name" | "description" | "autoUpdateKnowledgeDescription" | "avatarUrl" | "avatarStorageKey" | "maxMessagesPerDay" | "maxUserMessagesPerConversation" | "slug" | "createdAt" | "updatedAt", ExtArgs["result"]["bot"]>
+export type BotOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "name" | "description" | "autoUpdateKnowledgeDescription" | "knowledgeDescriptionStatus" | "knowledgeDescriptionStatusUpdatedAt" | "knowledgeDescriptionExecutionId" | "avatarUrl" | "avatarStorageKey" | "maxMessagesPerDay" | "maxUserMessagesPerConversation" | "slug" | "createdAt" | "updatedAt", ExtArgs["result"]["bot"]>
 export type BotInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   style?: boolean | Prisma.Bot$styleArgs<ExtArgs>
@@ -1590,6 +1765,9 @@ export type $BotPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
     name: string
     description: string | null
     autoUpdateKnowledgeDescription: boolean
+    knowledgeDescriptionStatus: $Enums.KnowledgeDescriptionStatus
+    knowledgeDescriptionStatusUpdatedAt: Date
+    knowledgeDescriptionExecutionId: string | null
     avatarUrl: string | null
     avatarStorageKey: string | null
     maxMessagesPerDay: number | null
@@ -2032,6 +2210,9 @@ export interface BotFieldRefs {
   readonly name: Prisma.FieldRef<"Bot", 'String'>
   readonly description: Prisma.FieldRef<"Bot", 'String'>
   readonly autoUpdateKnowledgeDescription: Prisma.FieldRef<"Bot", 'Boolean'>
+  readonly knowledgeDescriptionStatus: Prisma.FieldRef<"Bot", 'KnowledgeDescriptionStatus'>
+  readonly knowledgeDescriptionStatusUpdatedAt: Prisma.FieldRef<"Bot", 'DateTime'>
+  readonly knowledgeDescriptionExecutionId: Prisma.FieldRef<"Bot", 'String'>
   readonly avatarUrl: Prisma.FieldRef<"Bot", 'String'>
   readonly avatarStorageKey: Prisma.FieldRef<"Bot", 'String'>
   readonly maxMessagesPerDay: Prisma.FieldRef<"Bot", 'Int'>

@@ -91,6 +91,7 @@ import { EditBotMaxMessagesPerDayUseCase } from '@/domain/application/use-cases/
 import { EditBotMaxUserMessagesPerConversationUseCase } from '@/domain/application/use-cases/edit-bot-max-user-messages-per-conversation';
 import { EditBotKnowledgeDescriptionSettingController } from './controllers/edit-bot-knowledge-description-setting.controller';
 import { EditBotKnowledgeDescriptionSettingUseCase } from '@/domain/application/use-cases/edit-bot-knowledge-description-setting';
+import { KnowledgeDescriptionStatusEventsController } from './controllers/knowledge-description-status-events.controller';
 
 @Module({
   imports: [
@@ -106,6 +107,7 @@ import { EditBotKnowledgeDescriptionSettingUseCase } from '@/domain/application/
     UploadBotWebsiteController,
     FetchDataController,
     DocumentStatusEventsController,
+    KnowledgeDescriptionStatusEventsController,
     GetDocumentDetailsController,
     GetDataFileController,
     EditDocumentTextController,

@@ -13,6 +13,9 @@ export class BotPresenter {
       name: bot.name,
       description: bot.description,
       autoUpdateKnowledgeDescription: bot.autoUpdateKnowledgeDescription,
+      knowledgeDescriptionStatus: bot.knowledgeDescriptionStatus,
+      knowledgeDescriptionStatusUpdatedAt:
+        bot.knowledgeDescriptionStatusUpdatedAt.toISOString(),
       personality: bot.personality,
       language: bot.language,
       systemMessage: bot.systemMessage,

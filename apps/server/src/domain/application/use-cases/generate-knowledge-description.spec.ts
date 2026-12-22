@@ -7,6 +7,19 @@ import {
   type KnowledgeDescriptionSource,
 } from '../repositories/knowledge-description-repository';
 import { GenerateKnowledgeDescriptionUseCase } from './generate-knowledge-description';
+import { KnowledgeDescriptionStatusPublisher } from '../messaging/knowledge-description-status-publisher';
+import { randomUUID } from 'node:crypto';
+
+class FakeStatusPublisher extends KnowledgeDescriptionStatusPublisher {
+  events: Array<{ status: string; updatedAt: Date }> = [];
+  async publish(input: {
+    botId: string;
+    status: 'IDLE' | 'PROCESSING' | 'READY' | 'FAILED';
+    updatedAt: Date;
+  }) {
+    this.events.push({ status: input.status, updatedAt: input.updatedAt });
+  }
+}
 
 class FakeDescriptionRepository extends KnowledgeDescriptionRepository {
   sources: KnowledgeDescriptionSource[] = [
@@ -49,13 +62,15 @@ async function makeSut(autoUpdateKnowledgeDescription = true) {
   await bots.create(bot);
   const descriptions = new FakeDescriptionRepository();
   const generator = new FakeDescriptionGenerator();
+  const statusPublisher = new FakeStatusPublisher();
   const sut = new GenerateKnowledgeDescriptionUseCase(
     bots,
     descriptions,
     generator,
+    statusPublisher,
   );
 
-  return { sut, bots, bot, descriptions, generator };
+  return { sut, bots, bot, descriptions, generator, statusPublisher };
 }
 
 describe('Generate knowledge description', () => {
@@ -71,9 +86,10 @@ describe('Generate knowledge description', () => {
     descriptions.sources = [];
     await sut.execute('bot-1');
     expect(bot.description).toBeNull();
+    expect(bot.knowledgeDescriptionStatus).toBe('READY');
   });
 
-  it('does not save results when the source state changed', async () => {
+  it('regenerates when the source state changed during generation', async () => {
     const { sut, bot, descriptions } = await makeSut();
     descriptions.onRead = (readCount) => {
       if (readCount === 2) {
@@ -83,7 +99,7 @@ describe('Generate knowledge description', () => {
       }
     };
     await sut.execute('bot-1');
-    expect(bot.description).toBe('Existing description');
+    expect(bot.description).toBe('Factual summary');
   });
 
   it('does not read sources when automatic updates are disabled', async () => {
@@ -101,5 +117,27 @@ describe('Generate knowledge description', () => {
     };
     await expect(sut.execute('bot-1')).rejects.toThrow('provider failed');
     expect(bot.description).toBe('Existing description');
+    expect(bot.knowledgeDescriptionStatus).toBe('FAILED');
+  });
+
+  it('does not let an older queued execution finish over a newer one', async () => {
+    const { sut, bots, bot } = await makeSut();
+    const oldExecution = randomUUID();
+    const newExecution = randomUUID();
+    await bots.startKnowledgeDescriptionGeneration(
+      'bot-1',
+      oldExecution,
+      new Date(),
+    );
+    await bots.startKnowledgeDescriptionGeneration(
+      'bot-1',
+      newExecution,
+      new Date(),
+    );
+
+    await sut.execute('bot-1', oldExecution);
+
+    expect(bot.description).toBe('Existing description');
+    expect(bot.knowledgeDescriptionStatus).toBe('PROCESSING');
   });
 });

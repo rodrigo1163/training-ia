@@ -2,6 +2,7 @@ import { Entity } from '@/core/entities/entity';
 import { UniqueEntityId } from '@/core/entities/unique-entity-id';
 import type { Optional } from '@/core/types/optional';
 import { Slug } from './value-objects/slug';
+import type { KnowledgeDescriptionStatus } from './knowledge-description-status';
 
 export const MAX_BOT_MESSAGE_LIMIT = 1_000_000;
 
@@ -19,6 +20,8 @@ export interface BotProps {
   name: string;
   description: string | null;
   autoUpdateKnowledgeDescription: boolean;
+  knowledgeDescriptionStatus: KnowledgeDescriptionStatus;
+  knowledgeDescriptionStatusUpdatedAt: Date;
   avatarUrl: string | null;
   avatarStorageKey: string | null;
   maxMessagesPerDay: number | null;
@@ -32,6 +35,8 @@ export type BotCreateProps = Optional<
   BotProps,
   | 'description'
   | 'autoUpdateKnowledgeDescription'
+  | 'knowledgeDescriptionStatus'
+  | 'knowledgeDescriptionStatusUpdatedAt'
   | 'avatarUrl'
   | 'avatarStorageKey'
   | 'maxMessagesPerDay'
@@ -56,6 +61,22 @@ export class Bot extends Entity<BotProps> {
 
   get autoUpdateKnowledgeDescription() {
     return this.props.autoUpdateKnowledgeDescription;
+  }
+
+  get knowledgeDescriptionStatus() {
+    return this.props.knowledgeDescriptionStatus;
+  }
+
+  get knowledgeDescriptionStatusUpdatedAt() {
+    return this.props.knowledgeDescriptionStatusUpdatedAt;
+  }
+
+  setKnowledgeDescriptionStatus(
+    status: KnowledgeDescriptionStatus,
+    updatedAt: Date,
+  ) {
+    this.props.knowledgeDescriptionStatus = status;
+    this.props.knowledgeDescriptionStatusUpdatedAt = updatedAt;
   }
 
   get avatarUrl() {
@@ -134,6 +155,9 @@ export class Bot extends Entity<BotProps> {
         description: props.description ?? null,
         autoUpdateKnowledgeDescription:
           props.autoUpdateKnowledgeDescription ?? true,
+        knowledgeDescriptionStatus: props.knowledgeDescriptionStatus ?? 'IDLE',
+        knowledgeDescriptionStatusUpdatedAt:
+          props.knowledgeDescriptionStatusUpdatedAt ?? new Date(),
         avatarUrl: props.avatarUrl ?? null,
         avatarStorageKey: props.avatarStorageKey ?? null,
         maxMessagesPerDay: props.maxMessagesPerDay ?? null,

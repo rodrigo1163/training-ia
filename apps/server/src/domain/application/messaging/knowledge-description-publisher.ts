@@ -1,3 +1,3 @@
 export abstract class KnowledgeDescriptionPublisher {
-  abstract publish(botId: string): Promise<void>;
+  abstract publish(botId: string, executionId: string): Promise<void>;
 }

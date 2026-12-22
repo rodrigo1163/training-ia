@@ -10,6 +10,10 @@ import { RedisDocumentStatusEventHub } from './redis/redis-document-status-event
 import { RedisDocumentStatusPublisher } from './redis/redis-document-status-publisher';
 import { KnowledgeDescriptionPublisher } from '@/domain/application/messaging/knowledge-description-publisher';
 import { RabbitMqKnowledgeDescriptionPublisher } from './rabbitmq/rabbitmq-knowledge-description-publisher';
+import { KnowledgeDescriptionStatusEventHub } from '@/domain/application/messaging/knowledge-description-status-events';
+import { KnowledgeDescriptionStatusPublisher } from '@/domain/application/messaging/knowledge-description-status-publisher';
+import { RedisKnowledgeDescriptionStatusPublisher } from './redis/redis-knowledge-description-status-publisher';
+import { RedisKnowledgeDescriptionStatusEventHub } from './redis/redis-knowledge-description-status-event-hub';
 
 @Module({
   imports: [EnvModule],
@@ -17,12 +21,22 @@ import { RabbitMqKnowledgeDescriptionPublisher } from './rabbitmq/rabbitmq-knowl
     RedisService,
     RedisDocumentStatusEventHub,
     RedisDocumentStatusPublisher,
+    RedisKnowledgeDescriptionStatusPublisher,
+    RedisKnowledgeDescriptionStatusEventHub,
     RabbitMqService,
     RabbitMqDocumentProcessingPublisher,
     RabbitMqKnowledgeDescriptionPublisher,
     {
       provide: DocumentStatusEventHub,
       useExisting: RedisDocumentStatusEventHub,
+    },
+    {
+      provide: KnowledgeDescriptionStatusEventHub,
+      useExisting: RedisKnowledgeDescriptionStatusEventHub,
+    },
+    {
+      provide: KnowledgeDescriptionStatusPublisher,
+      useExisting: RedisKnowledgeDescriptionStatusPublisher,
     },
     {
       provide: DocumentStatusPublisher,
@@ -39,6 +53,8 @@ import { RabbitMqKnowledgeDescriptionPublisher } from './rabbitmq/rabbitmq-knowl
   ],
   exports: [
     DocumentStatusEventHub,
+    KnowledgeDescriptionStatusEventHub,
+    KnowledgeDescriptionStatusPublisher,
     DocumentStatusPublisher,
     DocumentProcessingPublisher,
     KnowledgeDescriptionPublisher,

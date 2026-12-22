@@ -8,7 +8,10 @@ export class RabbitMqKnowledgeDescriptionPublisher extends KnowledgeDescriptionP
   constructor(private readonly rabbit: RabbitMqService) {
     super();
   }
-  async publish(botId: string): Promise<void> {
-    await this.rabbit.publish(KNOWLEDGE_DESCRIPTION_QUEUE, { botId });
+  async publish(botId: string, executionId: string): Promise<void> {
+    await this.rabbit.publish(KNOWLEDGE_DESCRIPTION_QUEUE, {
+      botId,
+      executionId,
+    });
   }
 }

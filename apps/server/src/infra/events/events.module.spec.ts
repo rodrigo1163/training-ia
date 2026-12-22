@@ -7,6 +7,7 @@ import { OnDocumentProcessingRequested } from '@/domain/application/subscribers/
 import { RabbitMqService } from '@/infra/messaging/rabbitmq/rabbitmq.service';
 import { RedisService } from '@/infra/messaging/redis/redis.service';
 import { RedisDocumentStatusEventHub } from '@/infra/messaging/redis/redis-document-status-event-hub';
+import { RedisKnowledgeDescriptionStatusEventHub } from '@/infra/messaging/redis/redis-knowledge-description-status-event-hub';
 
 describe('EventsModule', () => {
   beforeEach(() => {
@@ -59,6 +60,8 @@ describe('EventsModule', () => {
       .overrideProvider(RedisService)
       .useValue({})
       .overrideProvider(RedisDocumentStatusEventHub)
+      .useValue({})
+      .overrideProvider(RedisKnowledgeDescriptionStatusEventHub)
       .useValue({})
       .compile();
 
