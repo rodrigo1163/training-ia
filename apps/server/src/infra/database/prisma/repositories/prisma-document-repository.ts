@@ -240,6 +240,7 @@ export class PrismaDocumentRepository implements DocumentRepository {
         botId: document.botId.toString(),
       },
     });
+    await DomainEvents.dispatchEventsForAggregate(document.id);
   }
 
   async deleteMany(documents: Document[]): Promise<void> {
@@ -251,5 +252,8 @@ export class PrismaDocumentRepository implements DocumentRepository {
         botId: documents[0].botId.toString(),
       },
     });
+    for (const document of documents) {
+      await DomainEvents.dispatchEventsForAggregate(document.id);
+    }
   }
 }

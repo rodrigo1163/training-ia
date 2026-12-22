@@ -55,10 +55,16 @@ const currentMessageId = new UniqueEntityId('message-1');
 const origin = 'https://example.com';
 
 function makeBot(documentCount = 1) {
-  return { bot: Bot.create({
-    orgId: new UniqueEntityId('organization-1'),
-    name: 'Support bot',
-  }, botId), documentCount };
+  return {
+    bot: Bot.create(
+      {
+        orgId: new UniqueEntityId('organization-1'),
+        name: 'Support bot',
+      },
+      botId,
+    ),
+    documentCount,
+  };
 }
 
 function makeDetails(input: ReturnType<typeof makeBot>) {
@@ -85,6 +91,7 @@ function makeDetails(input: ReturnType<typeof makeBot>) {
     orgId: input.bot.orgId,
     name: input.bot.name,
     description: input.bot.description,
+    autoUpdateKnowledgeDescription: input.bot.autoUpdateKnowledgeDescription,
     avatarUrl: input.bot.avatarUrl,
     avatarStorageKey: input.bot.avatarStorageKey,
     maxMessagesPerDay: input.bot.maxMessagesPerDay,
@@ -141,6 +148,9 @@ class FakeBotRepository implements BotRepository {
 
   async create() {}
   async update() {}
+  async updateKnowledgeDescriptionIfEnabled() {
+    return false;
+  }
   async findManyByOrgId() {
     return this.bot ? [this.bot] : [];
   }
@@ -153,8 +163,12 @@ class FakeBotRepository implements BotRepository {
   async findDetailsByBotSlugAndOrgId() {
     return this.details;
   }
-  async findDetailsById() { return this.details; }
-  async findManyDetailsByOrgId() { return this.details ? [this.details] : []; }
+  async findDetailsById() {
+    return this.details;
+  }
+  async findManyDetailsByOrgId() {
+    return this.details ? [this.details] : [];
+  }
   async delete() {}
 }
 

@@ -26,7 +26,7 @@ export class ProcessDocumentUseCase {
     private readonly embeddings: DocumentEmbeddingGenerator,
     private readonly splitter: TextSplitter,
     private readonly statusPublisher: DocumentStatusPublisher,
-  ) { }
+  ) {}
 
   async execute({
     documentId,
@@ -80,9 +80,15 @@ export class ProcessDocumentUseCase {
 
       return 'READY';
     } catch (error) {
-      console.error(`[server] Failed to process document ${document.id}`, error);
+      console.error(
+        `[server] Failed to process document ${document.id}`,
+        error,
+      );
 
-      const failed = await this.documents.markFailed(document.id, contentVersion);
+      const failed = await this.documents.markFailed(
+        document.id,
+        contentVersion,
+      );
 
       if (!failed) {
         return 'IGNORED';

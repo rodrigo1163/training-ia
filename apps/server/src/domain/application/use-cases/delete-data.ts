@@ -12,10 +12,7 @@ interface DeleteDataUseCaseRequest {
   documentId: string;
 }
 
-type DeleteDataUseCaseResponse = Either<
-  ResourceNotFoundError,
-  null
->;
+type DeleteDataUseCaseResponse = Either<ResourceNotFoundError, null>;
 
 @Injectable()
 export class DeleteDataUseCase {
@@ -30,10 +27,7 @@ export class DeleteDataUseCase {
     orgId,
     documentId,
   }: DeleteDataUseCaseRequest): Promise<DeleteDataUseCaseResponse> {
-    const bot = await this.bots.findBySlugAndOrgId(
-      botSlug,
-      orgId.toString(),
-    );
+    const bot = await this.bots.findBySlugAndOrgId(botSlug, orgId.toString());
 
     if (!bot) {
       return left(new ResourceNotFoundError());
@@ -50,6 +44,10 @@ export class DeleteDataUseCase {
 
     if (document.storageKey) {
       await this.storage.deleteObject({ key: document.storageKey });
+    }
+
+    if (bot.autoUpdateKnowledgeDescription) {
+      document.requestKnowledgeDescriptionUpdate();
     }
 
     await this.documents.delete(document);

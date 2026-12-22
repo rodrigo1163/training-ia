@@ -20,6 +20,17 @@ export class PrismaBotRepository implements BotRepository {
     });
   }
 
+  async updateKnowledgeDescriptionIfEnabled(
+    botId: string,
+    description: string | null,
+  ): Promise<boolean> {
+    const result = await this.prisma.bot.updateMany({
+      where: { id: botId, autoUpdateKnowledgeDescription: true },
+      data: PrismaBotMapper.toKnowledgeDescriptionUpdate(description),
+    });
+    return result.count === 1;
+  }
+
   async findManyByOrgId(orgId: string): Promise<Bot[]> {
     const bots = await this.prisma.bot.findMany({
       where: { organizationId: orgId },

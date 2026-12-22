@@ -3,7 +3,7 @@ import { InMemoryDocumentRepository } from '../../../../test/repositories/in-mem
 import { FakeUploader } from '../../../../test/storage/fake-uploader';
 import { DeleteDataUseCase } from './delete-data';
 import { InMemoryBotRepository } from '../../../../test/repositories/in-memory-bot-repository';
-import { UniqueEntityId } from '@/core/entities/unique-entity-id'
+import { UniqueEntityId } from '@/core/entities/unique-entity-id';
 import { makeBot } from '../../../../test/factories/make-bot';
 import { makeDocument } from '../../../../test/factories/make-document';
 import { makeOrganizationMember } from '../../../../test/factories/make-organization-member';

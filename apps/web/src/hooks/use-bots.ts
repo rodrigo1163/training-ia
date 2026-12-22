@@ -8,6 +8,8 @@ import {
 import { createBot } from "@/api/bots/create-bot";
 import { deleteBot } from "@/api/bots/delete-bot";
 import { editBot } from "@/api/bots/edit-bot";
+import { editKnowledgeDescriptionSetting } from "@/api/bots/edit-knowledge-description-setting";
+import { editBotBehavior } from "@/api/bots/edit-bot-behavior";
 import { editBotMaxMessagesPerDay } from "@/api/bots/edit-bot-max-messages-per-day";
 import { editBotMaxUserMessagesPerConversation } from "@/api/bots/edit-bot-max-user-messages-per-conversation";
 import { editChatConfig } from "@/api/bots/edit-chat-config";
@@ -15,7 +17,12 @@ import { fetchBot } from "@/api/bots/fetch-bot";
 import { fetchBots } from "@/api/bots/fetch-bots";
 import { removeAvatar } from "@/api/bots/remove-avatar";
 import { uploadAvatar } from "@/api/bots/upload-avatar";
-import type { Bot, ChatConfigPatch, EditBotInput } from "@/api/bots/types";
+import type {
+  Bot,
+  BotBehaviorUpdate,
+  ChatConfigPatch,
+  EditBotInput,
+} from "@/api/bots/types";
 
 export const botsQueryKey = (orgSlug: string) => ["bots", orgSlug] as const;
 export const botQueryKey = (orgSlug: string, botSlug: string) =>
@@ -77,6 +84,37 @@ export function useEditChatConfigMutation(orgSlug: string, botSlug: string) {
       await queryClient.invalidateQueries({
         queryKey: botQueryKey(orgSlug, botSlug),
       });
+    },
+  });
+}
+
+export function useEditKnowledgeDescriptionSettingMutation(
+  orgSlug: string,
+  botSlug: string,
+) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (value: boolean) =>
+      editKnowledgeDescriptionSetting(orgSlug, botSlug, value),
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({
+        queryKey: botQueryKey(orgSlug, botSlug),
+      });
+      await queryClient.invalidateQueries({ queryKey: botsQueryKey(orgSlug) });
+    },
+  });
+}
+
+export function useEditBotBehaviorMutation(orgSlug: string, botSlug: string) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (patch: BotBehaviorUpdate) =>
+      editBotBehavior(orgSlug, botSlug, patch),
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({
+        queryKey: botQueryKey(orgSlug, botSlug),
+      });
+      await queryClient.invalidateQueries({ queryKey: botsQueryKey(orgSlug) });
     },
   });
 }

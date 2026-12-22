@@ -33,6 +33,7 @@ export class InMemoryBotRepository implements BotRepository {
       orgId: bot.orgId,
       name: bot.name,
       description: bot.description,
+      autoUpdateKnowledgeDescription: bot.autoUpdateKnowledgeDescription,
       avatarUrl: bot.avatarUrl,
       avatarStorageKey: bot.avatarStorageKey,
       maxMessagesPerDay: bot.maxMessagesPerDay,
@@ -95,6 +96,16 @@ export class InMemoryBotRepository implements BotRepository {
     if (index >= 0) this.items[index] = bot;
   }
 
+  async updateKnowledgeDescriptionIfEnabled(
+    botId: string,
+    description: string | null,
+  ): Promise<boolean> {
+    const bot = await this.findById(botId);
+    if (!bot?.autoUpdateKnowledgeDescription) return false;
+    bot.description = description;
+    return true;
+  }
+
   async findManyByOrgId(orgId: string): Promise<Bot[]> {
     return this.items
       .filter((bot) => bot.orgId.toString() === orgId)
@@ -106,7 +117,9 @@ export class InMemoryBotRepository implements BotRepository {
   }
 
   async findManyDetailsByOrgId(orgId: string): Promise<BotDetails[]> {
-    return (await this.findManyByOrgId(orgId)).map((bot) => this.toDetails(bot));
+    return (await this.findManyByOrgId(orgId)).map((bot) =>
+      this.toDetails(bot),
+    );
   }
 
   async findById(id: string): Promise<Bot | null> {
@@ -176,9 +189,7 @@ export class InMemoryBotBehaviorRepository implements BotBehaviorRepository {
   }
 }
 
-export class InMemoryBotColorPaletteRepository
-  implements BotColorPaletteRepository
-{
+export class InMemoryBotColorPaletteRepository implements BotColorPaletteRepository {
   constructor(private readonly bots: InMemoryBotRepository) {}
 
   async findById(

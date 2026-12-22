@@ -11,20 +11,20 @@ import {
 } from "@training-ia/ui/components/ui/field";
 import { Input } from "@training-ia/ui/components/ui/input";
 
-import type {
-  InformationFormValues,
-} from "./form-utils";
+import type { InformationFormValues } from "./form-utils";
 
 type BotInformationSectionProps = {
   form: UseFormReturn<InformationFormValues>;
   isSaving: boolean;
   onSubmit: (values: InformationFormValues) => void;
+  descriptionManaged: boolean;
 };
 
 export function BotInformationSection({
   form,
   isSaving,
   onSubmit,
+  descriptionManaged,
 }: BotInformationSectionProps) {
   return (
     <form noValidate onSubmit={form.handleSubmit(onSubmit)}>
@@ -63,6 +63,11 @@ export function BotInformationSection({
             render={({ field, fieldState }) => (
               <Field data-invalid={fieldState.invalid}>
                 <FieldLabel>Descrição</FieldLabel>
+                <p className="text-sm text-muted-foreground">
+                  {descriptionManaged
+                    ? "Gerenciada pela base de conhecimento e sujeita a atualização automática."
+                    : "Descrição do bot."}
+                </p>
                 <DocumentTextEditor
                   ariaLabel="Bot description"
                   className="mb-0 h-64"

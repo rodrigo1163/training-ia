@@ -15,22 +15,25 @@ describe('Bot presenter', () => {
       },
       new UniqueEntityId('bot-1'),
     );
-    const response = BotPresenter.toHTTP(BotDetails.create({
-      botId: bot.id,
-      orgId: bot.orgId,
-      name: bot.name,
-      description: bot.description,
-      avatarUrl: bot.avatarUrl,
-      avatarStorageKey: bot.avatarStorageKey,
-      maxMessagesPerDay: bot.maxMessagesPerDay,
-      maxUserMessagesPerConversation: bot.maxUserMessagesPerConversation,
-      behavior: BotBehavior.createDefault(),
-      style: BotStyle.createDefault(),
-      slug: bot.slug,
-      documentCount: 3,
-      createdAt: bot.createdAt,
-      updatedAt: bot.updatedAt,
-    }));
+    const response = BotPresenter.toHTTP(
+      BotDetails.create({
+        botId: bot.id,
+        orgId: bot.orgId,
+        name: bot.name,
+        description: bot.description,
+        autoUpdateKnowledgeDescription: bot.autoUpdateKnowledgeDescription,
+        avatarUrl: bot.avatarUrl,
+        avatarStorageKey: bot.avatarStorageKey,
+        maxMessagesPerDay: bot.maxMessagesPerDay,
+        maxUserMessagesPerConversation: bot.maxUserMessagesPerConversation,
+        behavior: BotBehavior.createDefault(),
+        style: BotStyle.createDefault(),
+        slug: bot.slug,
+        documentCount: 3,
+        createdAt: bot.createdAt,
+        updatedAt: bot.updatedAt,
+      }),
+    );
 
     expect(response).toMatchObject({
       id: 'bot-1',

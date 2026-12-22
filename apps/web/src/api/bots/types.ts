@@ -26,6 +26,7 @@ export type Bot = {
   id: string;
   name: string;
   description: string | null;
+  autoUpdateKnowledgeDescription: boolean;
   personality: BotPersonality;
   language: string;
   systemMessage: string | null;

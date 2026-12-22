@@ -18,12 +18,19 @@ type BotWithDetails = Prisma.BotGetPayload<{
 export type BotPersistenceDetails = BotWithDetails;
 
 export class PrismaBotMapper {
+  static toKnowledgeDescriptionUpdate(
+    description: string | null,
+  ): Prisma.BotUpdateManyMutationInput {
+    return { description };
+  }
+
   static toDomain(raw: BotRow): Bot {
     return Bot.create(
       {
         orgId: new UniqueEntityId(raw.organizationId),
         name: raw.name,
         description: raw.description,
+        autoUpdateKnowledgeDescription: raw.autoUpdateKnowledgeDescription,
         avatarUrl: raw.avatarUrl,
         avatarStorageKey: raw.avatarStorageKey,
         maxMessagesPerDay: raw.maxMessagesPerDay,
@@ -43,6 +50,7 @@ export class PrismaBotMapper {
       orgId: bot.orgId,
       name: bot.name,
       description: bot.description,
+      autoUpdateKnowledgeDescription: bot.autoUpdateKnowledgeDescription,
       avatarUrl: bot.avatarUrl,
       avatarStorageKey: bot.avatarStorageKey,
       maxMessagesPerDay: bot.maxMessagesPerDay,
@@ -62,6 +70,7 @@ export class PrismaBotMapper {
       organizationId: bot.orgId.toString(),
       name: bot.name,
       description: bot.description,
+      autoUpdateKnowledgeDescription: bot.autoUpdateKnowledgeDescription,
       avatarUrl: bot.avatarUrl,
       avatarStorageKey: bot.avatarStorageKey,
       maxMessagesPerDay: bot.maxMessagesPerDay,
@@ -76,6 +85,7 @@ export class PrismaBotMapper {
     return {
       name: bot.name,
       description: bot.description,
+      autoUpdateKnowledgeDescription: bot.autoUpdateKnowledgeDescription,
       avatarUrl: bot.avatarUrl,
       avatarStorageKey: bot.avatarStorageKey,
       maxMessagesPerDay: bot.maxMessagesPerDay,

@@ -9,6 +9,7 @@ export interface BotDetailsProps {
   orgId: UniqueEntityId;
   name: string;
   description: string | null;
+  autoUpdateKnowledgeDescription: boolean;
   avatarUrl: string | null;
   avatarStorageKey: string | null;
   maxMessagesPerDay: number | null;
@@ -40,6 +41,10 @@ export class BotDetails extends ValueObject<BotDetailsProps> {
 
   get description() {
     return this.props.description;
+  }
+
+  get autoUpdateKnowledgeDescription() {
+    return this.props.autoUpdateKnowledgeDescription;
   }
 
   get avatarUrl() {

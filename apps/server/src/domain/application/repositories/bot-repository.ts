@@ -10,6 +10,7 @@ function createDefaultBotDetails(bot: Bot): BotDetails {
     orgId: bot.orgId,
     name: bot.name,
     description: bot.description,
+    autoUpdateKnowledgeDescription: bot.autoUpdateKnowledgeDescription,
     avatarUrl: bot.avatarUrl,
     avatarStorageKey: bot.avatarStorageKey,
     maxMessagesPerDay: bot.maxMessagesPerDay,
@@ -26,12 +27,13 @@ function createDefaultBotDetails(bot: Bot): BotDetails {
 export abstract class BotRepository {
   abstract create(bot: Bot): Promise<void>;
   abstract update(bot: Bot): Promise<void>;
+  abstract updateKnowledgeDescriptionIfEnabled(
+    botId: string,
+    description: string | null,
+  ): Promise<boolean>;
   abstract findManyByOrgId(orgId: string): Promise<Bot[]>;
   abstract findById(id: string): Promise<Bot | null>;
-  abstract findBySlugAndOrgId(
-    slug: string,
-    orgId: string,
-  ): Promise<Bot | null>;
+  abstract findBySlugAndOrgId(slug: string, orgId: string): Promise<Bot | null>;
   async findDetailsById(id: string): Promise<BotDetails | null> {
     const bot = await this.findById(id);
     return bot ? createDefaultBotDetails(bot) : null;

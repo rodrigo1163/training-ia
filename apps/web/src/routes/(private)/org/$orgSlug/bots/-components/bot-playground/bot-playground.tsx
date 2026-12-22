@@ -5,6 +5,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 
 import {
   useEditBotMutation,
+  useEditBotBehaviorMutation,
 } from "@/hooks/use-bots";
 import type {
   Bot,
@@ -22,15 +23,14 @@ import {
   getBehaviorValues,
   getInformationValues,
   getInstructionsValues,
+  DEFAULT_BOT_SYSTEM_PROMPT,
   type BehaviorFormValues,
   type InformationFormValues,
   type InstructionsFormValues,
 } from "./form-utils";
 import { BotPlaygroundSections } from "./sections";
 
-const botDetailsRouteApi = getRouteApi(
-  "/(private)/org/$orgSlug/bots/$botSlug",
-);
+const botDetailsRouteApi = getRouteApi("/(private)/org/$orgSlug/bots/$botSlug");
 
 function getEditBotInput(
   bot: Bot,
@@ -101,8 +101,8 @@ export function BotPlayground({
   }, [bot, botSlug, behaviorForm, informationForm, instructionsForm]);
 
   const informationMutation = useEditBotMutation(orgSlug, botSlug);
-  const behaviorMutation = useEditBotMutation(orgSlug, botSlug);
-  const instructionsMutation = useEditBotMutation(orgSlug, botSlug);
+  const behaviorMutation = useEditBotBehaviorMutation(orgSlug, botSlug);
+  const instructionsMutation = useEditBotBehaviorMutation(orgSlug, botSlug);
   const isOtherMutationPending =
     informationMutation.isPending ||
     behaviorMutation.isPending ||
@@ -142,10 +142,7 @@ export function BotPlayground({
     if (isAnyMutationPending) return;
 
     behaviorMutation.mutate(
-      getEditBotInput(bot, {
-        personality: values.personality,
-        language: values.language,
-      }),
+      { personality: values.personality, language: values.language },
       {
         onError,
         onSuccess: () => {
@@ -160,9 +157,12 @@ export function BotPlayground({
     if (isAnyMutationPending) return;
 
     instructionsMutation.mutate(
-      getEditBotInput(bot, {
-        systemMessage: values.systemMessage || null,
-      }),
+      {
+        systemMessage:
+          values.systemMessage.trim() === DEFAULT_BOT_SYSTEM_PROMPT
+            ? null
+            : values.systemMessage || null,
+      },
       {
         onError,
         onSuccess: () => {
@@ -174,9 +174,7 @@ export function BotPlayground({
   }
 
   return (
-    <div
-      className="grid min-w-0 flex-1 grid-cols-1 lg:items-start lg:grid-cols-[minmax(0,1fr)_minmax(24rem,26.5rem)]"
-    >
+    <div className="grid min-w-0 flex-1 grid-cols-1 lg:items-start lg:grid-cols-[minmax(0,1fr)_minmax(24rem,26.5rem)]">
       <div className="min-w-0 lg:pr-3">
         <BotPlaygroundSections
           behaviorForm={behaviorForm}

@@ -2256,6 +2256,7 @@ export const BotScalarFieldEnum = {
   organizationId: 'organizationId',
   name: 'name',
   description: 'description',
+  autoUpdateKnowledgeDescription: 'autoUpdateKnowledgeDescription',
   avatarUrl: 'avatarUrl',
   avatarStorageKey: 'avatarStorageKey',
   maxMessagesPerDay: 'maxMessagesPerDay',

@@ -3,6 +3,7 @@ import { UniqueEntityId } from '@/core/entities/unique-entity-id';
 import type { Optional } from '@/core/types/optional';
 import type { DocumentContent } from './document-content';
 import { DocumentProcessingRequestedEvent } from '../events/document-processing-requested-event';
+import { KnowledgeDescriptionUpdateRequestedEvent } from '../events/knowledge-description-update-requested-event';
 
 export type DocumentStatus = 'PENDING' | 'PROCESSING' | 'READY' | 'FAILED';
 export type DocumentSourceType = 'FILE' | 'WEBSITE' | 'TEXT';
@@ -126,6 +127,10 @@ export class Document extends AggregateRoot<DocumentProps> {
     this.props.status = 'PROCESSING';
     this.touch();
     this.addDomainEvent(new DocumentProcessingRequestedEvent(this));
+  }
+
+  requestKnowledgeDescriptionUpdate() {
+    this.addDomainEvent(new KnowledgeDescriptionUpdateRequestedEvent(this));
   }
 
   static create(

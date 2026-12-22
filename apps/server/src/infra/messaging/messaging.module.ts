@@ -8,6 +8,8 @@ import { RabbitMqDocumentProcessingPublisher } from './rabbitmq/rabbitmq-documen
 import { RedisService } from './redis/redis.service';
 import { RedisDocumentStatusEventHub } from './redis/redis-document-status-event-hub';
 import { RedisDocumentStatusPublisher } from './redis/redis-document-status-publisher';
+import { KnowledgeDescriptionPublisher } from '@/domain/application/messaging/knowledge-description-publisher';
+import { RabbitMqKnowledgeDescriptionPublisher } from './rabbitmq/rabbitmq-knowledge-description-publisher';
 
 @Module({
   imports: [EnvModule],
@@ -17,6 +19,7 @@ import { RedisDocumentStatusPublisher } from './redis/redis-document-status-publ
     RedisDocumentStatusPublisher,
     RabbitMqService,
     RabbitMqDocumentProcessingPublisher,
+    RabbitMqKnowledgeDescriptionPublisher,
     {
       provide: DocumentStatusEventHub,
       useExisting: RedisDocumentStatusEventHub,
@@ -29,12 +32,17 @@ import { RedisDocumentStatusPublisher } from './redis/redis-document-status-publ
       provide: DocumentProcessingPublisher,
       useExisting: RabbitMqDocumentProcessingPublisher,
     },
+    {
+      provide: KnowledgeDescriptionPublisher,
+      useExisting: RabbitMqKnowledgeDescriptionPublisher,
+    },
   ],
   exports: [
     DocumentStatusEventHub,
     DocumentStatusPublisher,
     DocumentProcessingPublisher,
+    KnowledgeDescriptionPublisher,
     RabbitMqService,
   ],
 })
-export class MessagingModule { }
+export class MessagingModule {}

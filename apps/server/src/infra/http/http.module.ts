@@ -89,6 +89,8 @@ import { GetBotColorPaletteUseCase } from '@/domain/application/use-cases/get-bo
 import { EditBotColorPaletteUseCase } from '@/domain/application/use-cases/edit-bot-color-palette';
 import { EditBotMaxMessagesPerDayUseCase } from '@/domain/application/use-cases/edit-bot-max-messages-per-day';
 import { EditBotMaxUserMessagesPerConversationUseCase } from '@/domain/application/use-cases/edit-bot-max-user-messages-per-conversation';
+import { EditBotKnowledgeDescriptionSettingController } from './controllers/edit-bot-knowledge-description-setting.controller';
+import { EditBotKnowledgeDescriptionSettingUseCase } from '@/domain/application/use-cases/edit-bot-knowledge-description-setting';
 
 @Module({
   imports: [
@@ -142,6 +144,7 @@ import { EditBotMaxUserMessagesPerConversationUseCase } from '@/domain/applicati
     EditBotColorPaletteController,
     EditBotMaxMessagesPerDayController,
     EditBotMaxUserMessagesPerConversationController,
+    EditBotKnowledgeDescriptionSettingController,
   ],
   providers: [
     UploadBotFileUseCase,
@@ -186,6 +189,7 @@ import { EditBotMaxUserMessagesPerConversationUseCase } from '@/domain/applicati
     EditBotColorPaletteUseCase,
     EditBotMaxMessagesPerDayUseCase,
     EditBotMaxUserMessagesPerConversationUseCase,
+    EditBotKnowledgeDescriptionSettingUseCase,
   ],
 })
 export class HttpModule {}

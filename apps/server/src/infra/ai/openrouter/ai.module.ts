@@ -9,6 +9,8 @@ import { OpenRouterChatModelFactory } from './openrouter-chat-model';
 import { OpenRouterEmbeddingGenerator } from './openrouter-embedding-generator';
 import { OpenRouterDocumentEmbeddingGenerator } from './openrouter-document-embedding-generator';
 import { PrismaKnowledgeRetriever } from './prisma-knowledge-retriever';
+import { KnowledgeDescriptionGenerator } from '@/domain/application/ai/knowledge-description-generator';
+import { OpenRouterKnowledgeDescriptionGenerator } from './openrouter-knowledge-description-generator';
 
 @Module({
   imports: [EnvModule, DatabaseModule],
@@ -17,6 +19,7 @@ import { PrismaKnowledgeRetriever } from './prisma-knowledge-retriever';
     OpenRouterDocumentEmbeddingGenerator,
     PrismaKnowledgeRetriever,
     OpenRouterChatModelFactory,
+    OpenRouterKnowledgeDescriptionGenerator,
     {
       provide: EmbeddingGenerator,
       useExisting: OpenRouterEmbeddingGenerator,
@@ -33,12 +36,17 @@ import { PrismaKnowledgeRetriever } from './prisma-knowledge-retriever';
       provide: ChatModelFactory,
       useExisting: OpenRouterChatModelFactory,
     },
+    {
+      provide: KnowledgeDescriptionGenerator,
+      useExisting: OpenRouterKnowledgeDescriptionGenerator,
+    },
   ],
   exports: [
     EmbeddingGenerator,
     DocumentEmbeddingGenerator,
     KnowledgeRetriever,
     ChatModelFactory,
+    KnowledgeDescriptionGenerator,
   ],
 })
-export class AiModule { }
+export class AiModule {}

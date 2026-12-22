@@ -18,6 +18,7 @@ export interface BotProps {
   orgId: UniqueEntityId;
   name: string;
   description: string | null;
+  autoUpdateKnowledgeDescription: boolean;
   avatarUrl: string | null;
   avatarStorageKey: string | null;
   maxMessagesPerDay: number | null;
@@ -30,6 +31,7 @@ export interface BotProps {
 export type BotCreateProps = Optional<
   BotProps,
   | 'description'
+  | 'autoUpdateKnowledgeDescription'
   | 'avatarUrl'
   | 'avatarStorageKey'
   | 'maxMessagesPerDay'
@@ -50,6 +52,10 @@ export class Bot extends Entity<BotProps> {
 
   get description() {
     return this.props.description;
+  }
+
+  get autoUpdateKnowledgeDescription() {
+    return this.props.autoUpdateKnowledgeDescription;
   }
 
   get avatarUrl() {
@@ -94,6 +100,11 @@ export class Bot extends Entity<BotProps> {
     this.touch();
   }
 
+  set autoUpdateKnowledgeDescription(value: boolean) {
+    this.props.autoUpdateKnowledgeDescription = value;
+    this.touch();
+  }
+
   set avatarUrl(avatarUrl: string | null) {
     this.props.avatarUrl = avatarUrl;
     this.touch();
@@ -121,6 +132,8 @@ export class Bot extends Entity<BotProps> {
       {
         ...props,
         description: props.description ?? null,
+        autoUpdateKnowledgeDescription:
+          props.autoUpdateKnowledgeDescription ?? true,
         avatarUrl: props.avatarUrl ?? null,
         avatarStorageKey: props.avatarStorageKey ?? null,
         maxMessagesPerDay: props.maxMessagesPerDay ?? null,

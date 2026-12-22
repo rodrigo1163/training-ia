@@ -12,10 +12,7 @@ interface DeleteManyDataUseCaseRequest {
   documentIds: string[];
 }
 
-type DeleteManyDataUseCaseResponse = Either<
-  ResourceNotFoundError,
-  null
->;
+type DeleteManyDataUseCaseResponse = Either<ResourceNotFoundError, null>;
 
 @Injectable()
 export class DeleteManyDataUseCase {
@@ -36,10 +33,7 @@ export class DeleteManyDataUseCase {
       return left(new ResourceNotFoundError());
     }
 
-    const bot = await this.bots.findBySlugAndOrgId(
-      botSlug,
-      orgId.toString(),
-    );
+    const bot = await this.bots.findBySlugAndOrgId(botSlug, orgId.toString());
 
     if (!bot) {
       return left(new ResourceNotFoundError());
@@ -61,6 +55,10 @@ export class DeleteManyDataUseCase {
           : [],
       ),
     );
+
+    if (bot.autoUpdateKnowledgeDescription) {
+      documents[0]?.requestKnowledgeDescriptionUpdate();
+    }
 
     await this.documents.deleteMany(documents);
 

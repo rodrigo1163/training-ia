@@ -54,10 +54,13 @@ const origin = 'https://example.com';
 
 function makeBot(documentCount = 0) {
   return {
-    bot: Bot.create({
-      orgId: new UniqueEntityId('organization-1'),
-      name: 'Support bot',
-    }, botId),
+    bot: Bot.create(
+      {
+        orgId: new UniqueEntityId('organization-1'),
+        name: 'Support bot',
+      },
+      botId,
+    ),
     documentCount,
   };
 }
@@ -114,6 +117,7 @@ class FakeBotDeploymentRepository implements BotDeploymentRepository {
   async create() {}
 
   async update() {}
+
 }
 
 class FakeBotRepository implements BotRepository {
@@ -142,6 +146,7 @@ class FakeBotRepository implements BotRepository {
       orgId: bot.orgId,
       name: bot.name,
       description: bot.description,
+      autoUpdateKnowledgeDescription: bot.autoUpdateKnowledgeDescription,
       avatarUrl: bot.avatarUrl,
       avatarStorageKey: bot.avatarStorageKey,
       maxMessagesPerDay: bot.maxMessagesPerDay,
@@ -175,7 +180,8 @@ class FakeBotRepository implements BotRepository {
       personality: this.details.behavior.personality,
       language: this.details.behavior.language,
       systemMessage: this.details.behavior.systemMessage,
-      generateStarterQuestionsAfterResponse: this.details.behavior.generateStarterQuestionsAfterResponse,
+      generateStarterQuestionsAfterResponse:
+        this.details.behavior.generateStarterQuestionsAfterResponse,
       model: patch.model ?? this.details.behavior.model,
       temperature: patch.temperature ?? this.details.behavior.temperature,
       maxTokens: patch.maxTokens ?? this.details.behavior.maxTokens,
@@ -185,10 +191,13 @@ class FakeBotRepository implements BotRepository {
       orgId: this.details.orgId,
       name: this.details.name,
       description: this.details.description,
+      autoUpdateKnowledgeDescription:
+        this.details.autoUpdateKnowledgeDescription,
       avatarUrl: this.details.avatarUrl,
       avatarStorageKey: this.details.avatarStorageKey,
       maxMessagesPerDay: this.details.maxMessagesPerDay,
-      maxUserMessagesPerConversation: this.details.maxUserMessagesPerConversation,
+      maxUserMessagesPerConversation:
+        this.details.maxUserMessagesPerConversation,
       behavior,
       style,
       slug: this.details.slug,
@@ -202,6 +211,15 @@ class FakeBotRepository implements BotRepository {
   async create() {}
 
   async update() {}
+
+  async updateKnowledgeDescriptionIfEnabled(
+    _botId: string,
+    description: string | null,
+  ): Promise<boolean> {
+    if (!this.bot?.autoUpdateKnowledgeDescription) return false;
+    this.bot.description = description;
+    return true;
+  }
 
   async findManyByOrgId(_orgId: string): Promise<Bot[]> {
     return this.bot ? [this.bot] : [];
@@ -219,8 +237,12 @@ class FakeBotRepository implements BotRepository {
     return this.details;
   }
 
-  async findDetailsById() { return this.details; }
-  async findManyDetailsByOrgId() { return this.details ? [this.details] : []; }
+  async findDetailsById() {
+    return this.details;
+  }
+  async findManyDetailsByOrgId() {
+    return this.details ? [this.details] : [];
+  }
   async delete() {}
 }
 
